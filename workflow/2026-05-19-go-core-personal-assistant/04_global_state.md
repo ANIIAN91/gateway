@@ -34,10 +34,11 @@ Part 01 implementation.
 - Part 18 acceptance checklist refreshed.
 - Part 19 repeatable smoke command implemented and verified.
 - Part 20 structured smoke assertions implemented and verified.
+- Part 21 exact frontend and LLM smoke endpoint assertions implemented and verified.
 
 ## Current Work
 
-Part 20 commit preparation.
+Part 21 commit preparation.
 
 ## Blockers
 
@@ -45,11 +46,11 @@ None currently.
 
 ## Next Step
 
-Commit structured smoke assertions and continue the MAGI review pass.
+Commit exact smoke endpoint assertions and continue the MAGI review pass.
 
 ## Status Sentence
 
-第二十部分提升阶段，smoke 验证已升级为结构化 JSON 断言。
+第二十一部分提升阶段，前端和 LLM smoke 断言已收紧。
 
 ## Last Update
 

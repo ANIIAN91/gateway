@@ -88,16 +88,17 @@ else
   echo "skip drain smoke: $pending pending jobs"
 fi
 
-curl -fsS --max-time 5 -I "$FRONTEND_URL/" | grep -q "200"
+frontend_status="$(curl -fsS --max-time 5 -o /dev/null -w '%{http_code}' "$FRONTEND_URL/")"
+if [ "$frontend_status" != "200" ]; then
+  echo "expected frontend HTTP 200, got $frontend_status" >&2
+  exit 1
+fi
 
 if [ "$CHECK_LLM" = "1" ]; then
   llm="$(curl -fsS --max-time 20 -X POST "$GO_URL/llm/chat" \
     -H 'Content-Type: application/json' \
     -d '{"prompt":"Reply exactly: API_OK"}')"
-  if ! grep -q "API_OK" <<<"$llm"; then
-    echo "LLM smoke failed: $llm" >&2
-    exit 1
-  fi
+  require_json_value "$llm" "message" "API_OK"
 fi
 
 echo "smoke ok"
