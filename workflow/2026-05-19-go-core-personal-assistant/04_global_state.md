@@ -52,10 +52,11 @@ Part 01 implementation.
 - Part 36 Go core startup now aligns `RESEARCHOPS_DB_PATH` with repo-root `.env` semantics.
 - Part 37 pre-acceptance snapshot recorded: verify, non-LLM smoke, live status, and LLM runtime caveat.
 - Part 38 unified `make acceptance` target added and verified.
+- Part 39 post-window completion audit recorded; engineering is acceptance-ready, user acceptance still missing.
 
 ## Current Work
 
-Part 38 acceptance target commit preparation.
+Part 39 audit commit preparation.
 
 ## Blockers
 
@@ -63,11 +64,11 @@ None currently.
 
 ## Next Step
 
-Commit the acceptance target and continue monitoring until user acceptance.
+Commit the post-window completion audit and wait for user acceptance before marking the goal complete.
 
 ## Status Sentence
 
-第三十八部分提升阶段，验收入口已收束并通过，目标仍待用户验收。
+第三十九部分提升阶段，完成审计已确认工程可验收，但目标仍待用户验收。
 
 ## Last Update
 

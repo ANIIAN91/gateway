@@ -60,3 +60,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 36 startup DB path: `RESEARCHOPS_DB_PATH` from `.env` is interpreted relative to the repository root for `go-start`; full `make verify` passed.
 - Part 37 pre-acceptance snapshot: full verify, non-LLM smoke, and live status passed; real LLM smoke requires secure runtime key injection and restart.
 - Part 38 acceptance target: `make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python` passed.
+- Part 39 completion audit: current evidence supports acceptance readiness, but user acceptance is still missing, so goal was not marked complete.

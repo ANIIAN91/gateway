@@ -72,6 +72,7 @@
 | `.env` DB path alignment | `go-start` interprets `RESEARCHOPS_DB_PATH` as repository-root-relative when needed | Done |
 | Pre-acceptance snapshot | Full verify, non-LLM smoke, live status, and runtime LLM caveat recorded | Done |
 | Unified acceptance target | `make acceptance` runs `verify` and `smoke` | Done |
+| Post-window completion audit | Current evidence reviewed; goal remains open pending user acceptance | Done |
 
 ## Verification Evidence
 
@@ -177,6 +178,9 @@ curl -fsS --max-time 5 http://127.0.0.1:18789/status
 
 make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
 # doctor ok, Python tests passed, Go tests passed, frontend build passed, smoke ok
+
+make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
+# latest post-window audit run passed
 ```
 
 ## Residual Scope Notes
@@ -184,4 +188,5 @@ make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
 - Live Telegram requires credentials and is intentionally not exercised in automated tests.
 - LLM live check passed with credentials supplied during this round; the key was not committed.
 - Current background Go core was restarted without an LLM key; run `make go-stop && make go-start` after adding LLM values to ignored `.env` or the shell environment before `make smoke CHECK_LLM=1`.
+- Post-window completion audit found no user acceptance event yet, so the active goal was not marked complete.
 - This is a first personal-version vertical slice, not full OpenClaw parity.
