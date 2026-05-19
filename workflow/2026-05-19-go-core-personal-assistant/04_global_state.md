@@ -42,10 +42,11 @@ Part 01 implementation.
 - Part 26 smoke array type assertion implemented and verified.
 - Part 27 Go server tests split by behavior area.
 - Part 28 post-split verify and smoke baseline recorded.
+- Part 29 mid-goal completion audit recorded; goal remains active pending user acceptance.
 
 ## Current Work
 
-Part 28 commit preparation.
+Part 29 commit preparation.
 
 ## Blockers
 
@@ -53,11 +54,11 @@ None currently.
 
 ## Next Step
 
-Commit post-split verification baseline and continue the MAGI review pass.
+Commit mid-goal completion audit and continue the MAGI review pass.
 
 ## Status Sentence
 
-第二十八部分提升阶段，post-split 验证基线已记录。
+第二十九部分提升阶段，中途完成度审计已记录，目标仍待用户验收。
 
 ## Last Update
 
