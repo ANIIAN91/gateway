@@ -23,7 +23,13 @@ type Client struct {
 	HTTPClient *http.Client
 }
 
+var ErrInvalidMessages = errors.New("llm messages are required")
+
 func (c Client) Chat(ctx context.Context, messages []Message) (string, error) {
+	normalizedMessages, err := normalizeMessages(messages)
+	if err != nil {
+		return "", err
+	}
 	if c.APIKey == "" {
 		return "", errors.New("llm api key is not configured")
 	}
@@ -36,7 +42,7 @@ func (c Client) Chat(ctx context.Context, messages []Message) (string, error) {
 	}
 	payload, err := json.Marshal(map[string]any{
 		"model":    c.Model,
-		"messages": messages,
+		"messages": normalizedMessages,
 	})
 	if err != nil {
 		return "", err
@@ -86,4 +92,23 @@ func (c Client) chatAt(ctx context.Context, client *http.Client, endpoint string
 		return "", errors.New("llm response had no choices")
 	}
 	return decoded.Choices[0].Message.Content, nil
+}
+
+func normalizeMessages(messages []Message) ([]Message, error) {
+	if len(messages) == 0 {
+		return nil, ErrInvalidMessages
+	}
+	normalized := make([]Message, 0, len(messages))
+	for i, message := range messages {
+		role := strings.TrimSpace(message.Role)
+		content := strings.TrimSpace(message.Content)
+		if role == "" {
+			return nil, fmt.Errorf("%w: message %d role is required", ErrInvalidMessages, i)
+		}
+		if content == "" {
+			return nil, fmt.Errorf("%w: message %d content is required", ErrInvalidMessages, i)
+		}
+		normalized = append(normalized, Message{Role: role, Content: content})
+	}
+	return normalized, nil
 }

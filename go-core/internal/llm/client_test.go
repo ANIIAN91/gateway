@@ -55,6 +55,20 @@ func TestChatRequiresAPIKey(t *testing.T) {
 	}
 }
 
+func TestChatRequiresMessages(t *testing.T) {
+	client := Client{APIKey: "test-key", Model: "test-model"}
+	if _, err := client.Chat(context.Background(), nil); err == nil {
+		t.Fatal("expected missing messages error")
+	}
+}
+
+func TestChatRequiresMessageContent(t *testing.T) {
+	client := Client{APIKey: "test-key", Model: "test-model"}
+	if _, err := client.Chat(context.Background(), []Message{{Role: "user", Content: "  "}}); err == nil {
+		t.Fatal("expected missing message content error")
+	}
+}
+
 func TestChatRetriesV1PathAfterNotFound(t *testing.T) {
 	var paths []string
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

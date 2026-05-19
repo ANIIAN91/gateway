@@ -43,10 +43,11 @@ Part 01 implementation.
 - Part 27 Go server tests split by behavior area.
 - Part 28 post-split verify and smoke baseline recorded.
 - Part 29 mid-goal completion audit recorded; goal remains active pending user acceptance.
+- Part 30 LLM empty request validation implemented and targeted tests passed.
 
 ## Current Work
 
-Part 29 commit preparation.
+Part 30 full verification and commit preparation.
 
 ## Blockers
 
@@ -54,11 +55,11 @@ None currently.
 
 ## Next Step
 
-Commit mid-goal completion audit and continue the MAGI review pass.
+Run full verification for Part 30, commit the validation change, and continue the MAGI review pass.
 
 ## Status Sentence
 
-第二十九部分提升阶段，中途完成度审计已记录，目标仍待用户验收。
+第三十部分提升阶段，LLM 空请求校验已实现，正在做全量验证和提交。
 
 ## Last Update
 

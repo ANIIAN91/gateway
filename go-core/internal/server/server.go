@@ -279,6 +279,10 @@ func (a *App) llmChat(w http.ResponseWriter, r *http.Request) {
 		req.Messages = []llm.Message{{Role: "user", Content: req.Prompt}}
 	}
 	content, err := a.LLM.Chat(r.Context(), req.Messages)
+	if errors.Is(err, llm.ErrInvalidMessages) {
+		writeError(w, http.StatusBadRequest, err)
+		return
+	}
 	if err != nil {
 		writeError(w, http.StatusServiceUnavailable, err)
 		return

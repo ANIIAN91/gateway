@@ -63,6 +63,7 @@
 | Server test split | Go server queue and status tests are in focused files, reducing `server_test.go` to 121 lines | Done |
 | Post-split verification baseline | `make verify` and `make smoke CHECK_LLM=1` passed after server test split | Done |
 | Mid-goal audit | Objective mapped to artifacts; goal remains active pending user acceptance | Done |
+| LLM empty request validation | `internal/llm` rejects empty/blank messages and `/llm/chat` returns HTTP 400 for invalid input | Done |
 
 ## Verification Evidence
 
@@ -117,6 +118,12 @@ curl -sS http://127.0.0.1:18789/executor/capabilities
 
 go run ./cmd/researchops-gateway --db /tmp/researchops-drain-1779197600.sqlite --python-executor-url http://127.0.0.1:8000 queue drain 2
 # consumed two of three pending Python jobs
+
+cd go-core && go test ./internal/llm ./internal/server
+# passed
+
+make verify PYTHON=.venv/bin/python
+# doctor ok, Python tests passed, Go tests passed, frontend build passed
 ```
 
 ## Residual Scope Notes
