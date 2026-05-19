@@ -49,3 +49,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 25 verify target: `make verify PYTHON=.venv/bin/python` passed.
 - Part 26 smoke array assertion: capabilities response must be a JSON array.
 - Part 27 server test split: queue and status tests moved to focused files.
+- Part 28 verification baseline: `make verify` and `make smoke CHECK_LLM=1` passed after the test split.

@@ -41,10 +41,11 @@ Part 01 implementation.
 - Part 25 unified offline verify target implemented and verified.
 - Part 26 smoke array type assertion implemented and verified.
 - Part 27 Go server tests split by behavior area.
+- Part 28 post-split verify and smoke baseline recorded.
 
 ## Current Work
 
-Part 27 commit preparation.
+Part 28 commit preparation.
 
 ## Blockers
 
@@ -52,11 +53,11 @@ None currently.
 
 ## Next Step
 
-Commit Go server test split and continue the MAGI review pass.
+Commit post-split verification baseline and continue the MAGI review pass.
 
 ## Status Sentence
 
-第二十七部分提升阶段，Go server 测试已按职责拆分。
+第二十八部分提升阶段，post-split 验证基线已记录。
 
 ## Last Update
 
