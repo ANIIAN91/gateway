@@ -70,6 +70,7 @@
 | LLM invalid-input smoke | `make smoke` asserts empty `/llm/chat` returns HTTP 400 without needing API credentials | Done |
 | `.env` startup loading | `scripts/start-go-core.sh` loads ignored local `.env` before starting Go core | Done |
 | `.env` DB path alignment | `go-start` interprets `RESEARCHOPS_DB_PATH` as repository-root-relative when needed | Done |
+| Pre-acceptance snapshot | Full verify, non-LLM smoke, live status, and runtime LLM caveat recorded | Done |
 
 ## Verification Evidence
 
@@ -166,10 +167,17 @@ ENV_FILE=<temp env with RESEARCHOPS_DB_PATH=data/gateway.sqlite> scripts/start-g
 
 make verify PYTHON=.venv/bin/python
 # doctor ok, Python tests passed, Go tests passed, frontend build passed
+
+make smoke CHECK_LLM=0 PYTHON=.venv/bin/python
+# smoke ok
+
+curl -fsS --max-time 5 http://127.0.0.1:18789/status
+# ok=true; queue pending/running/failed=0; worker disabled
 ```
 
 ## Residual Scope Notes
 
 - Live Telegram requires credentials and is intentionally not exercised in automated tests.
 - LLM live check passed with credentials supplied during this round; the key was not committed.
+- Current background Go core was restarted without an LLM key; run `make go-stop && make go-start` after adding LLM values to ignored `.env` or the shell environment before `make smoke CHECK_LLM=1`.
 - This is a first personal-version vertical slice, not full OpenClaw parity.

@@ -58,3 +58,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 34 smoke hardening: non-LLM smoke now asserts empty `/llm/chat` returns HTTP 400; full `make verify` passed.
 - Part 35 startup config: Go core background startup can load ignored `.env` runtime configuration; full `make verify` passed.
 - Part 36 startup DB path: `RESEARCHOPS_DB_PATH` from `.env` is interpreted relative to the repository root for `go-start`; full `make verify` passed.
+- Part 37 pre-acceptance snapshot: full verify, non-LLM smoke, and live status passed; real LLM smoke requires secure runtime key injection and restart.

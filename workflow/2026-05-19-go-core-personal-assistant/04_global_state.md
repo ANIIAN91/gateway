@@ -50,10 +50,11 @@ Part 01 implementation.
 - Part 34 smoke now asserts empty LLM requests return HTTP 400 without requiring credentials.
 - Part 35 Go core startup now loads ignored `.env` configuration without printing secrets.
 - Part 36 Go core startup now aligns `RESEARCHOPS_DB_PATH` with repo-root `.env` semantics.
+- Part 37 pre-acceptance snapshot recorded: verify, non-LLM smoke, live status, and LLM runtime caveat.
 
 ## Current Work
 
-Part 36 full verification and commit preparation.
+Part 37 pre-acceptance snapshot commit preparation.
 
 ## Blockers
 
@@ -61,11 +62,11 @@ None currently.
 
 ## Next Step
 
-Run full verification for Part 36, commit DB path alignment, and continue the MAGI review pass.
+Commit the pre-acceptance snapshot and continue monitoring until user acceptance.
 
 ## Status Sentence
 
-第三十六部分提升阶段，Go core `.env` 数据库路径语义已对齐，正在做全量验证和提交。
+第三十七部分提升阶段，预验收快照已记录，目标仍待用户验收。
 
 ## Last Update
 
