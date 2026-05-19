@@ -1,10 +1,15 @@
-.PHONY: install init test test-go test-frontend test-all doctor workflow-doctor verify smoke acceptance review-status serve python-serve go-serve go-start go-stop go-status frontend-dev frontend-build daemon command health docker
+.PHONY: install init test test-go test-frontend test-all doctor workflow-doctor verify smoke acceptance acceptance-live review-status local-start local-stop local-status serve python-serve go-serve go-start go-stop go-status frontend-dev frontend-build daemon command health docker
 
 PYTHON ?= python
 GO ?= go
 NPM ?= npm
 GO_URL ?= http://127.0.0.1:18789
+PYTHON_EXECUTOR_URL ?= http://127.0.0.1:8000
+PYTHON_EXECUTOR_HOST ?= 127.0.0.1
+PYTHON_EXECUTOR_PORT ?= 8000
 FRONTEND_URL ?= http://127.0.0.1:5173
+FRONTEND_HOST ?= 127.0.0.1
+FRONTEND_PORT ?= 5173
 CHECK_LLM ?= 0
 EXPECTED_BRANCH ?= feature/go-core-personal-assistant
 GO_CORE_DB ?= ../data/gateway.sqlite
@@ -39,8 +44,19 @@ smoke:
 
 acceptance: verify smoke
 
+acceptance-live: local-start acceptance
+
 review-status:
-	PYTHON=$(PYTHON) GO_URL=$(GO_URL) ./scripts/review-status.sh
+	PYTHON=$(PYTHON) GO_URL=$(GO_URL) PYTHON_EXECUTOR_URL=$(PYTHON_EXECUTOR_URL) FRONTEND_URL=$(FRONTEND_URL) ./scripts/review-status.sh
+
+local-start:
+	PYTHON=$(PYTHON) NPM=$(NPM) GO=$(GO) GO_URL=$(GO_URL) PYTHON_EXECUTOR_URL=$(PYTHON_EXECUTOR_URL) PYTHON_EXECUTOR_HOST=$(PYTHON_EXECUTOR_HOST) PYTHON_EXECUTOR_PORT=$(PYTHON_EXECUTOR_PORT) FRONTEND_URL=$(FRONTEND_URL) FRONTEND_HOST=$(FRONTEND_HOST) FRONTEND_PORT=$(FRONTEND_PORT) ./scripts/start-local-stack.sh
+
+local-stop:
+	GO_URL=$(GO_URL) PYTHON_EXECUTOR_URL=$(PYTHON_EXECUTOR_URL) FRONTEND_URL=$(FRONTEND_URL) ./scripts/stop-local-stack.sh
+
+local-status:
+	GO_URL=$(GO_URL) PYTHON_EXECUTOR_URL=$(PYTHON_EXECUTOR_URL) FRONTEND_URL=$(FRONTEND_URL) ./scripts/local-stack-status.sh
 
 serve: python-serve
 

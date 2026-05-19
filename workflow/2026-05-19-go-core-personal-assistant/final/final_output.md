@@ -79,6 +79,7 @@
 | Telegram frontend settings/status | Frontend Telegram tab shows runtime config status without storing bot token | Done |
 | Telegram Bot settings visibility | Frontend tab is labeled `Telegram Bot`, panel is titled `Telegram Bot Settings`, and smoke checks the live frontend markers | Done |
 | Workflow integrity gate | `scripts/workflow-doctor.sh`, `make workflow-doctor`, and `make doctor` check workflow continuity and file-size governance | Done |
+| Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 
 ## Verification Evidence
 
@@ -226,6 +227,9 @@ make doctor PYTHON=.venv/bin/python
 
 make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
 # workflow doctor ok, Python tests passed, Go tests passed, frontend build passed, smoke ok
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# local stack ready; workflow doctor ok; Python tests passed; Go tests passed; frontend build passed; smoke ok
 ```
 
 ## Residual Scope Notes

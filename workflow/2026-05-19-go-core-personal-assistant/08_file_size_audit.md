@@ -7,8 +7,12 @@ Keep generated and modified files under 600 lines unless an exception is documen
 ## Current Watch List
 
 - Existing `src/researchops_gateway/storage/database.py`: 363 lines, below limit.
-- `Makefile`: 78 lines after Part 45.
-- `scripts/doctor.sh`: 73 lines after Part 45.
+- `Makefile`: 94 lines after Part 46.
+- `scripts/doctor.sh`: 76 lines after Part 46.
+- `scripts/start-local-stack.sh`: 101 lines after Part 46.
+- `scripts/stop-local-stack.sh`: 64 lines after Part 46.
+- `scripts/local-stack-status.sh`: 23 lines after Part 46.
+- `scripts/review-status.sh`: 77 lines after Part 46.
 - `scripts/workflow-doctor.sh`: 78 lines after Part 45.
 - `scripts/smoke.sh`: 175 lines after Part 44.
 - `docs/RUNBOOK.md`: 117 lines after Part 25.

@@ -2,6 +2,8 @@
 set -euo pipefail
 
 GO_URL="${GO_URL:-http://127.0.0.1:18789}"
+PYTHON_EXECUTOR_URL="${PYTHON_EXECUTOR_URL:-http://127.0.0.1:8000}"
+FRONTEND_URL="${FRONTEND_URL:-http://127.0.0.1:5173}"
 PYTHON="${PYTHON:-python}"
 
 branch="$(git branch --show-current)"
@@ -19,6 +21,20 @@ printf 'branch: %s\n' "$branch"
 printf 'latest_commit: %s\n' "$commit"
 printf 'worktree: %s\n' "$worktree"
 printf 'go_url: %s\n' "$GO_URL"
+printf 'python_executor_url: %s\n' "$PYTHON_EXECUTOR_URL"
+printf 'frontend_url: %s\n' "$FRONTEND_URL"
+
+if curl -fsS --max-time 3 "$PYTHON_EXECUTOR_URL/health" >/dev/null 2>&1; then
+	printf 'python_executor_ready: true\n'
+else
+	printf 'python_executor_ready: false\n'
+fi
+
+if curl -fsS --max-time 3 "$FRONTEND_URL/" >/dev/null 2>&1; then
+	printf 'frontend_ready: true\n'
+else
+	printf 'frontend_ready: false\n'
+fi
 
 printf '%s' "$ready" | "$PYTHON" -c '
 import json
@@ -57,5 +73,5 @@ print("telegram_bot_token_configured: " + telegram_token_configured)
 print("telegram_chat_id_configured: " + telegram_chat_configured)
 '
 
-printf 'acceptance_command: make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python\n'
+printf 'acceptance_command: make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python\n'
 printf 'review_packet: docs/REVIEW_PACKET.md\n'

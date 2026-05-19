@@ -260,6 +260,7 @@ make frontend-dev
 make doctor PYTHON=.venv/bin/python
 make smoke CHECK_LLM=1
 make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 make review-status PYTHON=.venv/bin/python
 ```
 

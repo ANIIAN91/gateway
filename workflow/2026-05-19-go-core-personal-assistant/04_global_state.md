@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 45 workflow integrity hardening.
+Part 46 local stack lifecycle hardening.
 
 ## Completed Work
 
@@ -59,10 +59,11 @@ Part 45 workflow integrity hardening.
 - Part 43 Telegram frontend settings/status surface implemented after user identified the missing UI.
 - Part 44 Telegram bot settings UI clarified and live frontend smoke coverage added.
 - Part 45 workflow integrity doctor added and wired into the normal doctor gate.
+- Part 46 local stack start/stop/status scripts and self-starting acceptance target added.
 
 ## Current Work
 
-Part 45 workflow integrity gate verification and commit preparation.
+Part 46 local stack lifecycle verification and commit preparation.
 
 ## Blockers
 
@@ -70,11 +71,11 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the workflow integrity gate, then wait for user acceptance before marking the goal complete.
+Run final checks, commit the local stack lifecycle hardening, then wait for user acceptance before marking the goal complete.
 
 ## Status Sentence
 
-第四十五部分提升阶段，工作流完整性已纳入自动 doctor 门禁，目标仍待用户验收。
+第四十六部分提升阶段，本地验收栈启动/停止/状态已脚本化，目标仍待用户验收。
 
 ## Last Update
 

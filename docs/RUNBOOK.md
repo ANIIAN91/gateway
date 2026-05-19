@@ -2,7 +2,28 @@
 
 ## Local Startup
 
-Start the Python executor backend:
+Start the full local stack in the background:
+
+```bash
+make local-start PYTHON=.venv/bin/python
+make local-status
+```
+
+This starts or reuses:
+
+- Python executor: `http://127.0.0.1:8000`
+- Go core: `http://127.0.0.1:18789`
+- Frontend: `http://127.0.0.1:5173`
+
+Logs and pid files are written under `logs/`.
+
+Stop the background local stack:
+
+```bash
+make local-stop
+```
+
+You can still start each service manually. Start the Python executor backend:
 
 ```bash
 .venv/bin/python -m researchops_gateway serve --host 127.0.0.1 --port 8000
@@ -131,11 +152,15 @@ make go-status
 make go-serve
 make go-start
 make go-stop
+make local-start PYTHON=.venv/bin/python
+make local-status
+make local-stop
 make frontend-dev
 make python-serve PYTHON=.venv/bin/python
 make doctor PYTHON=.venv/bin/python
 make smoke CHECK_LLM=1
 make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 make review-status PYTHON=.venv/bin/python
 ```
 

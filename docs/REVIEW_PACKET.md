@@ -10,20 +10,25 @@
 
 ## What To Run
 
-The live acceptance path expects the Go core, Python executor, and frontend to be running. If they are not already up, start them first:
+Run the no-secret live acceptance path:
 
 ```bash
-make go-start
-make python-serve PYTHON=.venv/bin/python
-make frontend-dev
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 ```
 
-`python-serve` and `frontend-dev` are foreground commands, so run them in separate terminals or keep existing local service processes running.
+This starts or reuses the local Go core, Python executor, and frontend, then runs the no-secret acceptance checks.
 
-Run the no-secret acceptance path:
+If you prefer separate steps:
 
 ```bash
+make local-start PYTHON=.venv/bin/python
 make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
+```
+
+Check local stack state:
+
+```bash
+make local-status
 ```
 
 This runs:
@@ -63,9 +68,8 @@ RESEARCHOPS_LLM_MODEL=...
 Then restart and run the credentialed smoke:
 
 ```bash
-make go-stop
-make go-start
-make acceptance CHECK_LLM=1 PYTHON=.venv/bin/python
+make local-stop
+make acceptance-live CHECK_LLM=1 PYTHON=.venv/bin/python
 ```
 
 Do not commit `.env`.
