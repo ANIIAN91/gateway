@@ -116,8 +116,11 @@ func (s *Service) DispatchNext(ctx context.Context, runner Runner) (DispatchResu
 }
 
 func (s *Service) Drain(ctx context.Context, runner Runner, max int) DrainResult {
-	if max <= 0 || max > 100 {
+	if max <= 0 {
 		max = 10
+	}
+	if max > 100 {
+		max = 100
 	}
 	result := DrainResult{Dispatched: []DispatchResult{}}
 	for result.Attempted < max {

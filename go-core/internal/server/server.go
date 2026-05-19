@@ -215,9 +215,9 @@ func (a *App) queueDrain(w http.ResponseWriter, r *http.Request) {
 		methodNotAllowed(w)
 		return
 	}
-	max := parseLimit(r)
-	if max == 200 {
-		max = a.Config.QueueWorkerBatchSize
+	max := a.Config.QueueWorkerBatchSize
+	if parsed, ok := parseOptionalLimit(r); ok {
+		max = parsed
 	}
 	result := a.Queue.Drain(r.Context(), a.Executor, max)
 	writeJSON(w, http.StatusOK, result)
@@ -311,6 +311,18 @@ func parseLimit(r *http.Request) int {
 		return 200
 	}
 	return limit
+}
+
+func parseOptionalLimit(r *http.Request) (int, bool) {
+	raw := strings.TrimSpace(r.URL.Query().Get("limit"))
+	if raw == "" {
+		return 0, false
+	}
+	limit, err := strconv.Atoi(raw)
+	if err != nil || limit <= 0 {
+		return 0, false
+	}
+	return limit, true
 }
 
 func withCORS(next http.Handler) http.Handler {

@@ -46,6 +46,7 @@
 | Database-backed status aggregation | `/status` and CLI `status` count task/job statuses with SQLite aggregates instead of bounded list scans | Done |
 | Shared status payload | HTTP, CLI, and Telegram status flows use `server.App.Status` | Done |
 | Frontend aggregate metrics | Overview task/queue metrics use typed `/status` counts with list fallback | Done |
+| Queue drain limit fix | `/queue/drain` distinguishes absent limit from explicit limit and caps oversized batches at 100 | Done |
 
 ## Verification Evidence
 

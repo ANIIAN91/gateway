@@ -72,7 +72,7 @@ go run ./cmd/researchops-gateway --db ../data/gateway.sqlite serve
 - Go core：`GET /status`、`GET /queue/jobs`、`POST /queue/jobs`、`POST /scheduler/scan`、`POST /llm/chat`
 - Go status observability：`GET /status` 和 CLI `status` 返回任务计数、队列状态分布和 queue worker 配置
 - Go dispatch bridge：`POST /queue/dispatch` 会把 pending Python job 派发到 Python FastAPI executor
-- Go queue drain：`POST /queue/drain` 会按批量派发 pending Python jobs
+- Go queue drain：`POST /queue/drain` 会按批量派发 pending Python jobs；未传 `limit` 时使用 worker batch size，单次最多 100 个
 - Go executor capabilities：`GET /executor/capabilities` 会代理 Python FastAPI executor 能力清单
 
 ## 启动常驻 Daemon

@@ -26,10 +26,11 @@ Part 01 implementation.
 - Part 10 database-backed status aggregation implemented and verified.
 - Part 11 shared status payload builder implemented and verified.
 - Part 12 frontend aggregate status metrics implemented and verified.
+- Part 13 queue drain limit parsing fixed and verified.
 
 ## Current Work
 
-Part 12 commit preparation.
+Part 13 commit preparation.
 
 ## Blockers
 
@@ -37,11 +38,11 @@ None currently.
 
 ## Next Step
 
-Commit frontend aggregate metrics and start the next MAGI review pass.
+Commit queue drain limit fix and start the next MAGI review pass.
 
 ## Status Sentence
 
-第十二部分提升阶段，前端 overview 已使用 `/status` 聚合指标。
+第十三部分提升阶段，queue drain limit 边界已修复。
 
 ## Last Update
 

@@ -84,6 +84,8 @@ POST /llm/chat
 {"prompt":"summarize today's tasks"}
 ```
 
+`POST /queue/drain` uses `RESEARCHOPS_QUEUE_WORKER_BATCH_SIZE` when no `limit` query parameter is supplied. Explicit limits are honored up to the service cap of 100 jobs per request.
+
 ## Python Executor Backend
 
 Python FastAPI remains the automation/tool backend. It runs controlled local executor capabilities and records resulting tasks, jobs, evidence, and audit logs.

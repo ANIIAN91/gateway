@@ -100,6 +100,26 @@ func TestDrainStopsWhenNoPendingJobs(t *testing.T) {
 	}
 }
 
+func TestDrainCapsOversizedBatch(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	service := NewService(st)
+	for i := 0; i < 105; i++ {
+		if _, err := service.Enqueue(ctx, nil, "backup-check", "python", ""); err != nil {
+			t.Fatal(err)
+		}
+	}
+	result := service.Drain(ctx, fakeRunner{result: executor.Result{OK: true, Message: "ok"}}, 200)
+	if result.Attempted != 100 || len(result.Dispatched) != 100 {
+		t.Fatalf("unexpected capped drain result: %#v", result)
+	}
+}
+
 func TestSummarizeJobsIncludesKnownStatuses(t *testing.T) {
 	summary := SummarizeJobs([]store.Job{
 		{Status: StatusPending},
