@@ -88,37 +88,12 @@ func (a *App) status(w http.ResponseWriter, r *http.Request) {
 		methodNotAllowed(w)
 		return
 	}
-	taskCounts, err := a.Store.CountTasksByStatus(r.Context())
+	payload, err := a.Status(r.Context(), StatusOptions{IncludeConfig: true})
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, err)
 		return
 	}
-	queueSummary, err := a.Queue.Summary(r.Context())
-	if err != nil {
-		writeError(w, http.StatusInternalServerError, err)
-		return
-	}
-	writeJSON(w, http.StatusOK, map[string]any{
-		"ok": true,
-		"config": map[string]any{
-			"name":      a.Config.Name,
-			"timezone":  a.Config.Timezone,
-			"llm_model": a.Config.LLMModel,
-		},
-		"tasks": map[string]any{
-			"total":     taskCounts.Total,
-			"by_status": taskCounts.ByStatus,
-		},
-		"queue": map[string]any{
-			"total":     queueSummary.Total,
-			"by_status": queueSummary.ByStatus,
-			"worker": map[string]any{
-				"enabled":          a.Config.QueueWorkerEnabled,
-				"interval_seconds": a.Config.QueueWorkerIntervalSeconds,
-				"batch_size":       a.Config.QueueWorkerBatchSize,
-			},
-		},
-	})
+	writeJSON(w, http.StatusOK, payload)
 }
 
 func (a *App) tasksRoot(w http.ResponseWriter, r *http.Request) {

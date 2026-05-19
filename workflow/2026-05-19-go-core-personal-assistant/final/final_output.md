@@ -44,6 +44,7 @@
 | Frontend file-size governance | Dashboard panels extracted, `App.tsx` reduced to 240 lines | Done |
 | Queue and worker observability | `/status` and CLI `status` expose `queue.by_status` and `queue.worker`; frontend shows pending/running/failed job metrics | Done |
 | Database-backed status aggregation | `/status` and CLI `status` count task/job statuses with SQLite aggregates instead of bounded list scans | Done |
+| Shared status payload | HTTP, CLI, and Telegram status flows use `server.App.Status` | Done |
 
 ## Verification Evidence
 
@@ -65,6 +66,9 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-status-obse
 
 cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-status-aggregate.sqlite status
 # returned aggregate-backed tasks.by_status and queue.by_status
+
+cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-shared-status.sqlite status
+# returned health plus shared task/queue status payload
 
 curl -sS -X POST http://127.0.0.1:18789/queue/dispatch
 # returned a success job with Python executor task/evidence ids

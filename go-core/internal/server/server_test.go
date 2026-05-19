@@ -165,6 +165,30 @@ func TestExecutorCapabilitiesProxy(t *testing.T) {
 	}
 }
 
+func TestStatusPayloadOptions(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := New(config.Config{Name: "Test Go Gateway", Timezone: "Asia/Shanghai", LLMModel: "mock"}, st)
+	payload, err := app.Status(ctx, StatusOptions{IncludeConfig: true, IncludeHealth: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if payload.Config == nil || payload.Config.Name != "Test Go Gateway" {
+		t.Fatalf("expected config in payload: %#v", payload.Config)
+	}
+	if payload.Health == nil || !payload.Health.OK {
+		t.Fatalf("expected health in payload: %#v", payload.Health)
+	}
+	if payload.Queue.ByStatus["pending"] != 0 {
+		t.Fatalf("expected stable queue status keys: %#v", payload.Queue.ByStatus)
+	}
+}
+
 func TestQueueDrainDispatchesBatch(t *testing.T) {
 	ctx := context.Background()
 	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
@@ -267,5 +291,36 @@ func TestStatusIncludesQueueBreakdownAndWorkerConfig(t *testing.T) {
 	}
 	if !body.Queue.Worker.Enabled || body.Queue.Worker.IntervalSeconds != 7 || body.Queue.Worker.BatchSize != 3 {
 		t.Fatalf("unexpected worker config: %#v", body.Queue.Worker)
+	}
+}
+
+func TestHTTPStatusKeepsConfigAndOmitsHealth(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := New(config.Config{Name: "Test Go Gateway"}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Get(server.URL + "/status")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("status code = %d", resp.StatusCode)
+	}
+	var raw map[string]json.RawMessage
+	if err := json.NewDecoder(resp.Body).Decode(&raw); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := raw["config"]; !ok {
+		t.Fatalf("expected config in HTTP status: %#v", raw)
+	}
+	if _, ok := raw["health"]; ok {
+		t.Fatalf("did not expect health in HTTP status: %#v", raw)
 	}
 }

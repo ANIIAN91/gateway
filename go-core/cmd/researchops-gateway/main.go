@@ -126,29 +126,8 @@ func serve(ctx context.Context, cfg config.Config, app *server.App) error {
 	return err
 }
 
-func status(ctx context.Context, app *server.App) (map[string]any, error) {
-	taskCounts, err := app.Store.CountTasksByStatus(ctx)
-	if err != nil {
-		return nil, err
-	}
-	queueSummary, err := app.Queue.Summary(ctx)
-	if err != nil {
-		return nil, err
-	}
-	return map[string]any{
-		"ok":     true,
-		"health": app.Store.Health(ctx),
-		"tasks":  map[string]any{"total": taskCounts.Total, "by_status": taskCounts.ByStatus},
-		"queue": map[string]any{
-			"total":     queueSummary.Total,
-			"by_status": queueSummary.ByStatus,
-			"worker": map[string]any{
-				"enabled":          app.Config.QueueWorkerEnabled,
-				"interval_seconds": app.Config.QueueWorkerIntervalSeconds,
-				"batch_size":       app.Config.QueueWorkerBatchSize,
-			},
-		},
-	}, nil
+func status(ctx context.Context, app *server.App) (server.StatusPayload, error) {
+	return app.Status(ctx, server.StatusOptions{IncludeHealth: true})
 }
 
 func tasksCommand(ctx context.Context, app *server.App, args []string) error {

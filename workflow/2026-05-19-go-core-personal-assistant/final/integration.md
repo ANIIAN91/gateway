@@ -32,3 +32,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 08 frontend split: `App.tsx` reduced to 240 lines and frontend build passed.
 - Part 09 queue observability: CLI status returned `queue.by_status` and `queue.worker`.
 - Part 10 status aggregation: task and queue status counts now use SQLite aggregates.
+- Part 11 shared status payload: HTTP, CLI, and Telegram status flows now use `App.Status`.
