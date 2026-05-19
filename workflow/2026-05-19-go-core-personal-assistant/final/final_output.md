@@ -53,6 +53,7 @@
 | Live smoke | Current local Go core, Python executor, frontend, queue drain, and LLM endpoint verified | Done |
 | Acceptance refresh | `docs/ACCEPTANCE.md` includes Makefile, runbook, Docker scope, and live smoke items | Done |
 | Repeatable smoke command | `scripts/smoke.sh` and `make smoke` added; `CHECK_LLM=1` verifies LLM when configured | Done |
+| Structured smoke assertions | `scripts/smoke.sh` validates JSON paths and exact `ok=true` values instead of key grep | Done |
 
 ## Verification Evidence
 

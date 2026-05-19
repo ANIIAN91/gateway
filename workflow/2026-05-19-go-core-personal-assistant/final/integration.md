@@ -41,3 +41,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 17 live smoke: current Go core, Python executor, frontend, queue drain, and LLM endpoint verified.
 - Part 18 acceptance checklist: operational deliverables added to `docs/ACCEPTANCE.md`.
 - Part 19 smoke command: `make smoke CHECK_LLM=1 PYTHON=.venv/bin/python` returned `smoke ok`.
+- Part 20 smoke assertions: smoke script now parses JSON paths and exact values.

@@ -6,30 +6,84 @@ FRONTEND_URL="${FRONTEND_URL:-http://127.0.0.1:5173}"
 CHECK_LLM="${CHECK_LLM:-0}"
 PYTHON="${PYTHON:-python}"
 
-require_json_key() {
+json_path() {
   local payload="$1"
-  local key="$2"
-  if ! grep -q "\"$key\"" <<<"$payload"; then
-    echo "missing key '$key' in response: $payload" >&2
+  local path="$2"
+  printf '%s' "$payload" | "$PYTHON" -c '
+import json
+import sys
+
+path = sys.argv[1].split(".")
+data = json.load(sys.stdin)
+try:
+    for key in path:
+        data = data[int(key)] if isinstance(data, list) else data[key]
+except (KeyError, IndexError, TypeError, ValueError) as exc:
+    print(exc, file=sys.stderr)
+    sys.exit(1)
+
+if isinstance(data, bool):
+    print("true" if data else "false")
+elif isinstance(data, (dict, list)):
+    print(json.dumps(data, separators=(",", ":")))
+elif data is None:
+    print("null")
+else:
+    print(data)
+' "$path"
+}
+
+json_array_length() {
+  local payload="$1"
+  local path="$2"
+  local value
+  value="$(json_path "$payload" "$path")"
+  printf '%s' "$value" | "$PYTHON" -c 'import json, sys; print(len(json.load(sys.stdin)))'
+}
+
+require_json_path() {
+  local payload="$1"
+  local path="$2"
+  if ! json_path "$payload" "$path" >/dev/null; then
+    echo "missing JSON path '$path' in response: $payload" >&2
+    exit 1
+  fi
+}
+
+require_json_value() {
+  local payload="$1"
+  local path="$2"
+  local expected="$3"
+  local actual
+  actual="$(json_path "$payload" "$path")"
+  if [ "$actual" != "$expected" ]; then
+    echo "expected '$path' to be '$expected', got '$actual'" >&2
     exit 1
   fi
 }
 
 ready="$(curl -fsS --max-time 5 "$GO_URL/ready")"
-require_json_key "$ready" "ok"
+require_json_value "$ready" "ok" "true"
 
 status="$(curl -fsS --max-time 5 "$GO_URL/status")"
-require_json_key "$status" "queue"
-require_json_key "$status" "by_status"
-require_json_key "$status" "worker"
-pending="$("$PYTHON" -c 'import json,sys; print(json.load(sys.stdin)["queue"]["by_status"].get("pending", 0))' <<<"$status")"
+require_json_value "$status" "ok" "true"
+require_json_path "$status" "queue.by_status.pending"
+require_json_path "$status" "queue.by_status.running"
+require_json_path "$status" "queue.by_status.success"
+require_json_path "$status" "queue.by_status.failed"
+require_json_path "$status" "queue.worker.enabled"
+require_json_path "$status" "queue.worker.batch_size"
+pending="$(json_path "$status" "queue.by_status.pending")"
 
 capabilities="$(curl -fsS --max-time 5 "$GO_URL/executor/capabilities")"
-require_json_key "$capabilities" "capabilities"
+if [ "$(json_array_length "$capabilities" "capabilities")" -lt 1 ]; then
+  echo "expected at least one executor capability: $capabilities" >&2
+  exit 1
+fi
 
 if [ "$pending" = "0" ]; then
   drain="$(curl -fsS --max-time 5 -X POST "$GO_URL/queue/drain?limit=200")"
-  require_json_key "$drain" "dispatched"
+  require_json_path "$drain" "dispatched"
 else
   echo "skip drain smoke: $pending pending jobs"
 fi

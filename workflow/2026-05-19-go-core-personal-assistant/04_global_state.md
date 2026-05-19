@@ -33,10 +33,11 @@ Part 01 implementation.
 - Part 17 live acceptance smoke passed on current services.
 - Part 18 acceptance checklist refreshed.
 - Part 19 repeatable smoke command implemented and verified.
+- Part 20 structured smoke assertions implemented and verified.
 
 ## Current Work
 
-Part 19 commit preparation.
+Part 20 commit preparation.
 
 ## Blockers
 
@@ -44,11 +45,11 @@ None currently.
 
 ## Next Step
 
-Commit repeatable smoke command and continue the MAGI review pass.
+Commit structured smoke assertions and continue the MAGI review pass.
 
 ## Status Sentence
 
-第十九部分提升阶段，live smoke 已固化为可重复命令。
+第二十部分提升阶段，smoke 验证已升级为结构化 JSON 断言。
 
 ## Last Update
 
