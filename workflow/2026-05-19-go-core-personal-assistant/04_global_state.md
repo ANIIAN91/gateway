@@ -49,10 +49,11 @@ Part 01 implementation.
 - Part 33 Go core background stop helper implemented; stop/start/smoke passed.
 - Part 34 smoke now asserts empty LLM requests return HTTP 400 without requiring credentials.
 - Part 35 Go core startup now loads ignored `.env` configuration without printing secrets.
+- Part 36 Go core startup now aligns `RESEARCHOPS_DB_PATH` with repo-root `.env` semantics.
 
 ## Current Work
 
-Part 35 full verification and commit preparation.
+Part 36 full verification and commit preparation.
 
 ## Blockers
 
@@ -60,11 +61,11 @@ None currently.
 
 ## Next Step
 
-Run full verification for Part 35, commit `.env` startup support, and continue the MAGI review pass.
+Run full verification for Part 36, commit DB path alignment, and continue the MAGI review pass.
 
 ## Status Sentence
 
-第三十五部分提升阶段，Go core 后台启动已支持 `.env` 配置注入，正在做全量验证和提交。
+第三十六部分提升阶段，Go core `.env` 数据库路径语义已对齐，正在做全量验证和提交。
 
 ## Last Update
 

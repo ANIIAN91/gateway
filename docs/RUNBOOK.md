@@ -107,6 +107,7 @@ export RESEARCHOPS_LLM_MODEL=gpt-4o-mini
 ```bash
 cp .env.example .env
 # Fill RESEARCHOPS_LLM_BASE_URL, RESEARCHOPS_LLM_API_KEY, and RESEARCHOPS_LLM_MODEL.
+# RESEARCHOPS_DB_PATH is interpreted relative to the repository root when using go-start.
 make go-stop
 make go-start
 ```

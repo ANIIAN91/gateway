@@ -168,6 +168,7 @@ export RESEARCHOPS_LLM_MODEL=gpt-4o-mini
 ```bash
 cp .env.example .env
 # 填写 RESEARCHOPS_LLM_BASE_URL / RESEARCHOPS_LLM_API_KEY / RESEARCHOPS_LLM_MODEL
+# go-start 会把 RESEARCHOPS_DB_PATH 按仓库根目录相对路径解释
 make go-stop
 make go-start
 ```

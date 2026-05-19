@@ -12,7 +12,11 @@ if [ -f "$ENV_FILE" ]; then
 fi
 
 GO="${GO:-go}"
-GO_CORE_DB="${GO_CORE_DB:-../data/gateway.sqlite}"
+GO_CORE_DB="${GO_CORE_DB:-${RESEARCHOPS_DB_PATH:-data/gateway.sqlite}}"
+case "$GO_CORE_DB" in
+  /* | ../*) GO_CORE_DB_FOR_CMD="$GO_CORE_DB" ;;
+  *) GO_CORE_DB_FOR_CMD="../$GO_CORE_DB" ;;
+esac
 GO_URL="${GO_URL:-http://${RESEARCHOPS_GO_ADDR:-127.0.0.1:18789}}"
 LOG_DIR="${LOG_DIR:-$ROOT/logs}"
 PID_FILE="${GO_CORE_PID_FILE:-$LOG_DIR/go-core.pid}"
@@ -37,7 +41,7 @@ fi
 
 (
   cd "$ROOT/go-core"
-  nohup setsid "$GO" run ./cmd/researchops-gateway --db "$GO_CORE_DB" serve >"$LOG_FILE" 2>&1 < /dev/null &
+  nohup setsid "$GO" run ./cmd/researchops-gateway --db "$GO_CORE_DB_FOR_CMD" serve >"$LOG_FILE" 2>&1 < /dev/null &
   echo $! >"$PID_FILE"
 )
 

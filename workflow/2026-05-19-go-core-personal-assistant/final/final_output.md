@@ -69,6 +69,7 @@
 | Go core background stop | `scripts/stop-go-core.sh` and `make go-stop` complete the local process lifecycle | Done |
 | LLM invalid-input smoke | `make smoke` asserts empty `/llm/chat` returns HTTP 400 without needing API credentials | Done |
 | `.env` startup loading | `scripts/start-go-core.sh` loads ignored local `.env` before starting Go core | Done |
+| `.env` DB path alignment | `go-start` interprets `RESEARCHOPS_DB_PATH` as repository-root-relative when needed | Done |
 
 ## Verification Evidence
 
@@ -156,6 +157,12 @@ make verify PYTHON=.venv/bin/python
 
 ENV_FILE=<temp nonsecret env> scripts/start-go-core.sh
 # go core already ready
+
+make verify PYTHON=.venv/bin/python
+# doctor ok, Python tests passed, Go tests passed, frontend build passed
+
+ENV_FILE=<temp env with RESEARCHOPS_DB_PATH=data/gateway.sqlite> scripts/start-go-core.sh
+# go core ready
 
 make verify PYTHON=.venv/bin/python
 # doctor ok, Python tests passed, Go tests passed, frontend build passed
