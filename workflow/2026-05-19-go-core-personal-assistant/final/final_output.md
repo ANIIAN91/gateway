@@ -50,6 +50,7 @@
 | Hybrid Makefile | `make test-all`, `make go-serve`, `make go-status`, and frontend targets added | Done |
 | Operator runbook | `docs/RUNBOOK.md` covers local startup, validation, queue operations, worker settings, and LLM checks | Done |
 | Docker scope clarity | README and runbook state current Compose starts the Python API / executor, not the full hybrid stack | Done |
+| Live smoke | Current local Go core, Python executor, frontend, queue drain, and LLM endpoint verified | Done |
 
 ## Verification Evidence
 
@@ -77,6 +78,12 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-shared-stat
 
 make test-all PYTHON=.venv/bin/python
 # ran Python tests, Go tests, and frontend build successfully
+
+curl -sS http://127.0.0.1:18789/status
+# returned current status payload with queue.by_status and queue.worker
+
+curl -sS -X POST http://127.0.0.1:18789/llm/chat ...
+# returned API_OK
 
 curl -sS -X POST http://127.0.0.1:18789/queue/dispatch
 # returned a success job with Python executor task/evidence ids

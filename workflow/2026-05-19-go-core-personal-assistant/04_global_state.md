@@ -30,10 +30,11 @@ Part 01 implementation.
 - Part 14 hybrid Makefile commands implemented and verified.
 - Part 15 operator runbook added.
 - Part 16 Docker scope clarified in docs.
+- Part 17 live acceptance smoke passed on current services.
 
 ## Current Work
 
-Part 16 commit preparation.
+Part 17 commit preparation.
 
 ## Blockers
 
@@ -41,11 +42,11 @@ None currently.
 
 ## Next Step
 
-Commit Docker scope clarification and start the next MAGI review pass.
+Commit live smoke record and continue the MAGI review pass.
 
 ## Status Sentence
 
-第十六部分提升阶段，Docker Compose 当前范围已澄清。
+第十七部分提升阶段，最新运行栈 smoke 验证已通过。
 
 ## Last Update
 
