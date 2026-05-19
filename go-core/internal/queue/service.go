@@ -78,7 +78,7 @@ func (s *Service) Drain(ctx context.Context, runner Runner, max int) DrainResult
 	if max <= 0 || max > 100 {
 		max = 10
 	}
-	result := DrainResult{}
+	result := DrainResult{Dispatched: []DispatchResult{}}
 	for result.Attempted < max {
 		dispatched, err := s.DispatchNext(ctx, runner)
 		if errors.Is(err, ErrNoPendingJobs) {

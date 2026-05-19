@@ -95,7 +95,7 @@ func TestDrainStopsWhenNoPendingJobs(t *testing.T) {
 
 	service := NewService(st)
 	result := service.Drain(ctx, fakeRunner{result: executor.Result{OK: true, Message: "ok"}}, 5)
-	if result.Attempted != 0 || len(result.Dispatched) != 0 {
+	if result.Attempted != 0 || len(result.Dispatched) != 0 || result.Dispatched == nil {
 		t.Fatalf("unexpected drain result: %#v", result)
 	}
 }
