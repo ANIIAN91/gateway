@@ -47,3 +47,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 23 doctor branch check: `EXPECTED_BRANCH` is configurable and default doctor still passes.
 - Part 24 doctor hygiene: generated/runtime artifact tracking check added.
 - Part 25 verify target: `make verify PYTHON=.venv/bin/python` passed.
+- Part 26 smoke array assertion: capabilities response must be a JSON array.

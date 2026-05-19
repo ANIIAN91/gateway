@@ -39,10 +39,11 @@ Part 01 implementation.
 - Part 23 configurable doctor branch check implemented and verified.
 - Part 24 generated-artifact doctor check implemented and verified.
 - Part 25 unified offline verify target implemented and verified.
+- Part 26 smoke array type assertion implemented and verified.
 
 ## Current Work
 
-Part 25 commit preparation.
+Part 26 commit preparation.
 
 ## Blockers
 
@@ -50,11 +51,11 @@ None currently.
 
 ## Next Step
 
-Commit unified offline verify target and continue the MAGI review pass.
+Commit smoke array type assertion and continue the MAGI review pass.
 
 ## Status Sentence
 
-第二十五部分提升阶段，统一离线 verify 目标已通过验证。
+第二十六部分提升阶段，smoke 数组类型断言已收紧。
 
 ## Last Update
 

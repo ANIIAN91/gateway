@@ -38,7 +38,16 @@ json_array_length() {
   local path="$2"
   local value
   value="$(json_path "$payload" "$path")"
-  printf '%s' "$value" | "$PYTHON" -c 'import json, sys; print(len(json.load(sys.stdin)))'
+  printf '%s' "$value" | "$PYTHON" -c '
+import json
+import sys
+
+data = json.load(sys.stdin)
+if not isinstance(data, list):
+    print("expected JSON array", file=sys.stderr)
+    sys.exit(1)
+print(len(data))
+'
 }
 
 require_json_path() {
