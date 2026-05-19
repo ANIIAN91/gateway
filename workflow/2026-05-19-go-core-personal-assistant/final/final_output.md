@@ -40,6 +40,7 @@
 | User-provided LLM base URL/model/key | Used via local process environment; not committed; live `/llm/chat` returned `API_OK` | Done |
 | Go executor capabilities proxy | `GET /executor/capabilities`, CLI `executor capabilities`, frontend Queue selector | Done |
 | File-size governance | `go-core/internal/store/jobs.go` split, `store.go` reduced to 402 lines | Done |
+| Queue drain and optional worker | `POST /queue/drain`, CLI `queue drain`, opt-in worker config, live bounded drain | Done |
 
 ## Verification Evidence
 
@@ -64,6 +65,9 @@ curl -sS -X POST http://127.0.0.1:18789/llm/chat -H 'Content-Type: application/j
 
 curl -sS http://127.0.0.1:18789/executor/capabilities
 # returned Python executor capabilities
+
+go run ./cmd/researchops-gateway --db /tmp/researchops-drain-1779197600.sqlite --python-executor-url http://127.0.0.1:8000 queue drain 2
+# consumed two of three pending Python jobs
 ```
 
 ## Residual Scope Notes

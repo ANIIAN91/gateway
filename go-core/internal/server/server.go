@@ -54,6 +54,7 @@ func (a *App) Handler() http.Handler {
 	mux.HandleFunc("/tasks/", a.taskSubroutes)
 	mux.HandleFunc("/queue/jobs", a.jobsRoot)
 	mux.HandleFunc("/queue/dispatch", a.queueDispatch)
+	mux.HandleFunc("/queue/drain", a.queueDrain)
 	mux.HandleFunc("/executor/capabilities", a.executorCapabilities)
 	mux.HandleFunc("/audit", a.auditRoot)
 	mux.HandleFunc("/scheduler/scan", a.schedulerScan)
@@ -227,6 +228,19 @@ func (a *App) queueDispatch(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadGateway, err)
 		return
 	}
+	writeJSON(w, http.StatusOK, result)
+}
+
+func (a *App) queueDrain(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		methodNotAllowed(w)
+		return
+	}
+	max := parseLimit(r)
+	if max == 200 {
+		max = a.Config.QueueWorkerBatchSize
+	}
+	result := a.Queue.Drain(r.Context(), a.Executor, max)
 	writeJSON(w, http.StatusOK, result)
 }
 

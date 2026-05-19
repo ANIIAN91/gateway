@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"strings"
+	"time"
 
 	"researchops-gateway-go/internal/executor"
 	"researchops-gateway-go/internal/store"
@@ -73,6 +74,45 @@ func (s *Service) DispatchNext(ctx context.Context, runner Runner) (DispatchResu
 	return DispatchResult{Job: finished, Result: result}, nil
 }
 
+func (s *Service) Drain(ctx context.Context, runner Runner, max int) DrainResult {
+	if max <= 0 || max > 100 {
+		max = 10
+	}
+	result := DrainResult{}
+	for result.Attempted < max {
+		dispatched, err := s.DispatchNext(ctx, runner)
+		if errors.Is(err, ErrNoPendingJobs) {
+			break
+		}
+		result.Attempted++
+		if err != nil {
+			result.Errors = append(result.Errors, err.Error())
+			if dispatched.Job.ID != "" {
+				result.Dispatched = append(result.Dispatched, dispatched)
+			}
+			continue
+		}
+		result.Dispatched = append(result.Dispatched, dispatched)
+	}
+	return result
+}
+
+func (s *Service) RunWorker(ctx context.Context, runner Runner, interval time.Duration, batchSize int) {
+	if interval <= 0 {
+		interval = time.Minute
+	}
+	ticker := time.NewTicker(interval)
+	defer ticker.Stop()
+	for {
+		select {
+		case <-ctx.Done():
+			return
+		case <-ticker.C:
+			_ = s.Drain(ctx, runner, batchSize)
+		}
+	}
+}
+
 type Runner interface {
 	Run(ctx context.Context, jobType string, input string) (executor.Result, error)
 }
@@ -80,6 +120,12 @@ type Runner interface {
 type DispatchResult struct {
 	Job    store.Job       `json:"job"`
 	Result executor.Result `json:"result"`
+}
+
+type DrainResult struct {
+	Attempted  int              `json:"attempted"`
+	Dispatched []DispatchResult `json:"dispatched"`
+	Errors     []string         `json:"errors,omitempty"`
 }
 
 func marshalResult(result executor.Result) string {

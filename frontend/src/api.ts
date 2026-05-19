@@ -55,6 +55,7 @@ export const api = {
       body: JSON.stringify({ job_type: jobType, executor: "python", input }),
     }),
   dispatchQueue: () => request<{ job: Job; result: Record<string, unknown> }>("/queue/dispatch", { method: "POST" }),
+  drainQueue: () => request<{ attempted: number; dispatched: Array<{ job: Job }> }>("/queue/drain", { method: "POST" }),
   capabilities: () => request<{ executor: string; capabilities: Capability[] }>("/executor/capabilities"),
   audit: () => request<{ audit_logs: AuditLog[] }>("/audit"),
   scan: () => request<Record<string, unknown>>("/scheduler/scan", { method: "POST" }),

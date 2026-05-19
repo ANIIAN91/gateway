@@ -28,3 +28,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 04 LLM live check: `/llm/chat` returned `API_OK` using local process environment credentials.
 - Part 05 capabilities bridge: live `GET /executor/capabilities` through Go returned Python capabilities.
 - Part 06 store split: `store.go` reduced to 402 lines and tests remained green.
+- Part 07 queue drain: live bounded drain consumed two of three pending Python jobs.

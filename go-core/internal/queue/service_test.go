@@ -54,6 +54,52 @@ func TestDispatchNextFailure(t *testing.T) {
 	}
 }
 
+func TestDrainDispatchesMultipleJobs(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	service := NewService(st)
+	for i := 0; i < 3; i++ {
+		if _, err := service.Enqueue(ctx, nil, "backup-check", "python", ""); err != nil {
+			t.Fatal(err)
+		}
+	}
+	result := service.Drain(ctx, fakeRunner{result: executor.Result{OK: true, Message: "ok"}}, 2)
+	if result.Attempted != 2 || len(result.Dispatched) != 2 || len(result.Errors) != 0 {
+		t.Fatalf("unexpected drain result: %#v", result)
+	}
+	jobs, err := service.List(ctx, 10)
+	if err != nil {
+		t.Fatal(err)
+	}
+	statuses := map[string]int{}
+	for _, job := range jobs {
+		statuses[job.Status]++
+	}
+	if statuses["success"] != 2 || statuses["pending"] != 1 {
+		t.Fatalf("unexpected statuses: %#v", statuses)
+	}
+}
+
+func TestDrainStopsWhenNoPendingJobs(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	service := NewService(st)
+	result := service.Drain(ctx, fakeRunner{result: executor.Result{OK: true, Message: "ok"}}, 5)
+	if result.Attempted != 0 || len(result.Dispatched) != 0 {
+		t.Fatalf("unexpected drain result: %#v", result)
+	}
+}
+
 type fakeRunner struct {
 	result executor.Result
 	err    error

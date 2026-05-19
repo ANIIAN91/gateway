@@ -116,6 +116,19 @@ export default function App() {
     }
   }
 
+  async function drainQueue() {
+    setBusy(true);
+    setError("");
+    try {
+      await api.drainQueue();
+      await refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Drain failed");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function scanDue() {
     setBusy(true);
     setError("");
@@ -213,6 +226,7 @@ export default function App() {
               onInput={setJobInput}
               onAdd={enqueueJob}
               onDispatch={dispatchQueue}
+              onDrain={drainQueue}
               busy={busy}
             />
           ) : null}
@@ -332,6 +346,7 @@ function QueuePanel(props: {
   onInput: (value: string) => void;
   onAdd: () => void;
   onDispatch: () => void;
+  onDrain: () => void;
   busy: boolean;
 }) {
   return (
@@ -368,6 +383,10 @@ function QueuePanel(props: {
           <Button variant="secondary" onClick={props.onDispatch} disabled={props.busy}>
             <RefreshCw className="h-4 w-4" aria-hidden="true" />
             Dispatch
+          </Button>
+          <Button variant="secondary" className="ml-2" onClick={props.onDrain} disabled={props.busy}>
+            <ListChecks className="h-4 w-4" aria-hidden="true" />
+            Drain
           </Button>
         </div>
         <div className="overflow-x-auto">

@@ -23,8 +23,9 @@ go run ./cmd/researchops-gateway --db ../data/gateway.sqlite status
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite tasks add "写迁移计划"
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite queue add script '{"name":"backup-check"}'
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite --python-executor-url http://127.0.0.1:8000 queue dispatch
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite --python-executor-url http://127.0.0.1:8000 queue drain 5
 go run ./cmd/researchops-gateway --python-executor-url http://127.0.0.1:8000 executor capabilities
-go run ./cmd/researchops-gateway --db ../data/gateway.sqlite serve
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite --queue-worker serve
 ```
 
 Default HTTP address:
@@ -51,7 +52,16 @@ Go dispatches pending Python jobs through:
 
 ```text
 POST /queue/dispatch
+POST /queue/drain
 GET  /executor/capabilities
+```
+
+The automatic queue worker is opt-in:
+
+```bash
+export RESEARCHOPS_QUEUE_WORKER_ENABLED=true
+export RESEARCHOPS_QUEUE_WORKER_INTERVAL_SECONDS=60
+export RESEARCHOPS_QUEUE_WORKER_BATCH_SIZE=5
 ```
 
 ## LLM Configuration

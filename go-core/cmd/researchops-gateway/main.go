@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"os"
 	"os/signal"
+	"strconv"
 	"strings"
 	"syscall"
 	"time"
@@ -34,6 +35,7 @@ func run(args []string) error {
 	fs.StringVar(&cfg.LLMBaseURL, "llm-base-url", cfg.LLMBaseURL, "OpenAI-compatible base URL")
 	fs.StringVar(&cfg.LLMModel, "llm-model", cfg.LLMModel, "OpenAI-compatible model")
 	fs.StringVar(&cfg.PythonExecutorURL, "python-executor-url", cfg.PythonExecutorURL, "Python executor FastAPI base URL")
+	fs.BoolVar(&cfg.QueueWorkerEnabled, "queue-worker", cfg.QueueWorkerEnabled, "enable automatic queue worker")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -92,6 +94,7 @@ func usage() {
   researchops-gateway [--db path] tasks transition TASK_ID STATUS
   researchops-gateway [--db path] queue add JOB_TYPE [INPUT]
   researchops-gateway [--db path] queue dispatch
+  researchops-gateway [--db path] queue drain [max]
   researchops-gateway [--db path] queue list
   researchops-gateway [--python-executor-url url] executor capabilities
   researchops-gateway [--db path] audit
@@ -103,6 +106,10 @@ func usage() {
 func serve(ctx context.Context, cfg config.Config, app *server.App) error {
 	if cfg.SchedulerEnabled {
 		go app.Scheduler.Run(ctx, 10*time.Minute)
+	}
+	if cfg.QueueWorkerEnabled {
+		interval := time.Duration(cfg.QueueWorkerIntervalSeconds) * time.Second
+		go app.Queue.RunWorker(ctx, app.Executor, interval, cfg.QueueWorkerBatchSize)
 	}
 	srv := &http.Server{Addr: cfg.Addr, Handler: app.Handler()}
 	go func() {
@@ -190,6 +197,16 @@ func queueCommand(ctx context.Context, app *server.App, args []string) error {
 			if err != nil {
 				return err
 			}
+			return printJSON(result)
+		}
+		if args[0] == "drain" {
+			max := app.Config.QueueWorkerBatchSize
+			if len(args) > 1 {
+				if parsed, err := strconv.Atoi(args[1]); err == nil {
+					max = parsed
+				}
+			}
+			result := app.Queue.Drain(ctx, app.Executor, max)
 			return printJSON(result)
 		}
 		return fmt.Errorf("unknown queue command: %s", args[0])

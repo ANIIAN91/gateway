@@ -20,10 +20,11 @@ Part 01 implementation.
 - Part 04 dispatch bridge implemented and live-verified.
 - Part 05 executor capabilities bridge implemented and live-verified.
 - Part 06 store job persistence split completed.
+- Part 07 queue drain and opt-in worker implemented and live-verified.
 
 ## Current Work
 
-Part 06 commit preparation.
+Part 07 commit preparation.
 
 ## Blockers
 
@@ -31,11 +32,11 @@ None currently.
 
 ## Next Step
 
-Commit store split and start the next MAGI review pass.
+Commit queue drain/worker and start the next MAGI review pass.
 
 ## Status Sentence
 
-第六部分提升阶段，Go store 文件大小风险已降低。
+第七部分提升阶段，队列已支持批量 drain 和可选自动 worker。
 
 ## Last Update
 

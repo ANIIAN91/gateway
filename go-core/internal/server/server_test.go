@@ -164,3 +164,53 @@ func TestExecutorCapabilitiesProxy(t *testing.T) {
 		t.Fatalf("unexpected capabilities: %#v", body)
 	}
 }
+
+func TestQueueDrainDispatchesBatch(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	executorServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"result": map[string]any{"ok": true, "message": "executed"},
+		})
+	}))
+	defer executorServer.Close()
+
+	app := New(config.Config{Name: "Test Go Gateway", PythonExecutorURL: executorServer.URL, QueueWorkerBatchSize: 2}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	for i := 0; i < 3; i++ {
+		resp, err := http.Post(server.URL+"/queue/jobs", "application/json", bytes.NewBufferString(`{"job_type":"backup-check","executor":"python"}`))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if resp.StatusCode != http.StatusCreated {
+			t.Fatalf("create job status = %d", resp.StatusCode)
+		}
+	}
+
+	resp, err := http.Post(server.URL+"/queue/drain?limit=2", "application/json", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("drain status = %d", resp.StatusCode)
+	}
+	var body struct {
+		Attempted  int `json:"attempted"`
+		Dispatched []struct {
+			Job store.Job `json:"job"`
+		} `json:"dispatched"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	if body.Attempted != 2 || len(body.Dispatched) != 2 {
+		t.Fatalf("unexpected drain body: %#v", body)
+	}
+}

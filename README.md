@@ -71,6 +71,7 @@ go run ./cmd/researchops-gateway --db ../data/gateway.sqlite serve
 - Python executor：`GET /executor/capabilities`、`POST /executor/run`
 - Go core：`GET /status`、`GET /queue/jobs`、`POST /queue/jobs`、`POST /scheduler/scan`、`POST /llm/chat`
 - Go dispatch bridge：`POST /queue/dispatch` 会把 pending Python job 派发到 Python FastAPI executor
+- Go queue drain：`POST /queue/drain` 会按批量派发 pending Python jobs
 - Go executor capabilities：`GET /executor/capabilities` 会代理 Python FastAPI executor 能力清单
 
 ## 启动常驻 Daemon
@@ -125,7 +126,16 @@ go run ./cmd/researchops-gateway --db ../data/gateway.sqlite status
 cd go-core
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite queue add backup-check '{}'
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite --python-executor-url http://127.0.0.1:8000 queue dispatch
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite --python-executor-url http://127.0.0.1:8000 queue drain 5
 go run ./cmd/researchops-gateway --python-executor-url http://127.0.0.1:8000 executor capabilities
+```
+
+自动队列 worker 默认关闭，避免 Python executor 未启动时误处理 pending job。需要常驻自动消费时：
+
+```bash
+export RESEARCHOPS_QUEUE_WORKER_ENABLED=true
+export RESEARCHOPS_QUEUE_WORKER_INTERVAL_SECONDS=60
+export RESEARCHOPS_QUEUE_WORKER_BATCH_SIZE=5
 ```
 
 ## LLM 配置
