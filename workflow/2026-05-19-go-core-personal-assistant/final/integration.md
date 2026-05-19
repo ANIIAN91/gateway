@@ -45,3 +45,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 21 smoke endpoint assertions: frontend HTTP code and LLM JSON message are asserted exactly.
 - Part 22 doctor command: `make doctor PYTHON=.venv/bin/python` returned `doctor ok`.
 - Part 23 doctor branch check: `EXPECTED_BRANCH` is configurable and default doctor still passes.
+- Part 24 doctor hygiene: generated/runtime artifact tracking check added.

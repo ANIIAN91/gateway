@@ -57,6 +57,7 @@
 | Exact smoke endpoint assertions | Frontend HTTP status must be 200 and LLM JSON message must equal `API_OK` | Done |
 | Local doctor command | `scripts/doctor.sh` and `make doctor` check tools, structure, branch, script permissions, and obvious tracked keys | Done |
 | Configurable doctor branch | `EXPECTED_BRANCH` lets `make doctor` validate non-default review branches | Done |
+| Doctor repository hygiene | `make doctor` now fails if common generated/runtime artifacts are tracked | Done |
 
 ## Verification Evidence
 

@@ -37,10 +37,11 @@ Part 01 implementation.
 - Part 21 exact frontend and LLM smoke endpoint assertions implemented and verified.
 - Part 22 local doctor command implemented and verified.
 - Part 23 configurable doctor branch check implemented and verified.
+- Part 24 generated-artifact doctor check implemented and verified.
 
 ## Current Work
 
-Part 23 commit preparation.
+Part 24 commit preparation.
 
 ## Blockers
 
@@ -48,11 +49,11 @@ None currently.
 
 ## Next Step
 
-Commit configurable doctor branch check and continue the MAGI review pass.
+Commit generated-artifact doctor check and continue the MAGI review pass.
 
 ## Status Sentence
 
-第二十三部分提升阶段，doctor 分支检查已可配置。
+第二十四部分提升阶段，生成物跟踪检查已加入 doctor。
 
 ## Last Update
 

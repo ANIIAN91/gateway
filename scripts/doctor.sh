@@ -46,4 +46,9 @@ if git grep -nE '(RESEARCHOPS_LLM_API_KEY|OPENAI_API_KEY)=sk-|sk-[A-Za-z0-9]{20,
   exit 1
 fi
 
+if git ls-files | grep -E '(^|/)(node_modules|dist|__pycache__|\.pytest_cache)(/|$)|(^data/|^logs/)|\.tsbuildinfo$'; then
+  echo "generated or runtime artifact is tracked" >&2
+  exit 1
+fi
+
 echo "doctor ok"
