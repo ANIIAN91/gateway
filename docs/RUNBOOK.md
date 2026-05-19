@@ -1,0 +1,108 @@
+# RUNBOOK
+
+## Local Startup
+
+Start the Python executor backend:
+
+```bash
+.venv/bin/python -m researchops_gateway serve --host 127.0.0.1 --port 8000
+```
+
+Start the Go core:
+
+```bash
+cd go-core
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite serve
+```
+
+Start the frontend console:
+
+```bash
+cd frontend
+npm run dev
+```
+
+Default URLs:
+
+- Python executor: `http://127.0.0.1:8000`
+- Go core: `http://127.0.0.1:18789`
+- Frontend: `http://127.0.0.1:5173`
+
+## Verification
+
+Run the full local verification suite:
+
+```bash
+make test-all PYTHON=.venv/bin/python
+```
+
+Check Go core readiness and status:
+
+```bash
+curl -sS http://127.0.0.1:18789/ready
+curl -sS http://127.0.0.1:18789/status
+```
+
+Check Python executor capabilities through the Go core:
+
+```bash
+curl -sS http://127.0.0.1:18789/executor/capabilities
+```
+
+## Queue Operations
+
+Add and dispatch one Python executor job:
+
+```bash
+cd go-core
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite queue add backup-check '{}'
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite --python-executor-url http://127.0.0.1:8000 queue dispatch
+```
+
+Drain a batch:
+
+```bash
+curl -sS -X POST 'http://127.0.0.1:18789/queue/drain?limit=5'
+```
+
+If `limit` is omitted, the Go core uses `RESEARCHOPS_QUEUE_WORKER_BATCH_SIZE`. Explicit oversized limits are capped at 100.
+
+## Optional Worker
+
+The queue worker is disabled by default. Enable it only when the Python executor is reachable:
+
+```bash
+export RESEARCHOPS_QUEUE_WORKER_ENABLED=true
+export RESEARCHOPS_QUEUE_WORKER_INTERVAL_SECONDS=60
+export RESEARCHOPS_QUEUE_WORKER_BATCH_SIZE=5
+```
+
+Then start the Go core with `serve`.
+
+## LLM Configuration
+
+The Go core uses OpenAI-compatible chat completions. Set values through environment variables and keep keys out of tracked files:
+
+```bash
+export RESEARCHOPS_LLM_BASE_URL=https://api.openai.com/v1
+export RESEARCHOPS_LLM_API_KEY=...
+export RESEARCHOPS_LLM_MODEL=gpt-4o-mini
+```
+
+Quick check:
+
+```bash
+curl -sS -X POST http://127.0.0.1:18789/llm/chat \
+  -H 'Content-Type: application/json' \
+  -d '{"prompt":"Reply exactly: API_OK"}'
+```
+
+## Make Targets
+
+```bash
+make test-all PYTHON=.venv/bin/python
+make go-status
+make go-serve
+make frontend-dev
+make python-serve PYTHON=.venv/bin/python
+```

@@ -28,10 +28,11 @@ Part 01 implementation.
 - Part 12 frontend aggregate status metrics implemented and verified.
 - Part 13 queue drain limit parsing fixed and verified.
 - Part 14 hybrid Makefile commands implemented and verified.
+- Part 15 operator runbook added.
 
 ## Current Work
 
-Part 14 commit preparation.
+Part 15 commit preparation.
 
 ## Blockers
 
@@ -39,11 +40,11 @@ None currently.
 
 ## Next Step
 
-Commit hybrid Makefile commands and start the next MAGI review pass.
+Commit operator runbook and start the next MAGI review pass.
 
 ## Status Sentence
 
-第十四部分提升阶段，混合架构 Makefile 命令已通过验证。
+第十五部分提升阶段，本地运行和验收 runbook 已补齐。
 
 ## Last Update
 

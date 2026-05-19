@@ -48,6 +48,7 @@
 | Frontend aggregate metrics | Overview task/queue metrics use typed `/status` counts with list fallback | Done |
 | Queue drain limit fix | `/queue/drain` distinguishes absent limit from explicit limit and caps oversized batches at 100 | Done |
 | Hybrid Makefile | `make test-all`, `make go-serve`, `make go-status`, and frontend targets added | Done |
+| Operator runbook | `docs/RUNBOOK.md` covers local startup, validation, queue operations, worker settings, and LLM checks | Done |
 
 ## Verification Evidence
 

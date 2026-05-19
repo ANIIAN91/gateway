@@ -36,3 +36,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 12 frontend metrics: overview now reads aggregate task/queue counts from `/status`.
 - Part 13 queue drain limit parsing: absent limits use worker batch size, explicit oversized limits cap at 100.
 - Part 14 Makefile: `make test-all PYTHON=.venv/bin/python` now verifies Python, Go, and frontend.
+- Part 15 runbook: local startup, verification, queue operations, worker settings, and LLM checks documented.
