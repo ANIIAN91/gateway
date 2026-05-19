@@ -40,10 +40,11 @@ Part 01 implementation.
 - Part 24 generated-artifact doctor check implemented and verified.
 - Part 25 unified offline verify target implemented and verified.
 - Part 26 smoke array type assertion implemented and verified.
+- Part 27 Go server tests split by behavior area.
 
 ## Current Work
 
-Part 26 commit preparation.
+Part 27 commit preparation.
 
 ## Blockers
 
@@ -51,11 +52,11 @@ None currently.
 
 ## Next Step
 
-Commit smoke array type assertion and continue the MAGI review pass.
+Commit Go server test split and continue the MAGI review pass.
 
 ## Status Sentence
 
-第二十六部分提升阶段，smoke 数组类型断言已收紧。
+第二十七部分提升阶段，Go server 测试已按职责拆分。
 
 ## Last Update
 

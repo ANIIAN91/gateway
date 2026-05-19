@@ -23,7 +23,9 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/queue/service.go`: 186 lines after Part 13, below limit.
 - `go-core/internal/server/status.go`: 74 lines after Part 11.
 - `go-core/internal/server/server.go`: 347 lines after Part 13, below limit.
-- `go-core/internal/server/server_test.go`: 412 lines after Part 13, below limit.
+- `go-core/internal/server/server_test.go`: 121 lines after Part 27.
+- `go-core/internal/server/queue_test.go`: 195 lines after Part 27.
+- `go-core/internal/server/status_test.go`: 123 lines after Part 27.
 
 ## Exceptions
 

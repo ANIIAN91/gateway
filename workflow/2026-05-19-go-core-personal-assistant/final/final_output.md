@@ -60,6 +60,7 @@
 | Doctor repository hygiene | `make doctor` now fails if common generated/runtime artifacts are tracked | Done |
 | Unified offline verify | `make verify` runs doctor plus Python, Go, and frontend verification without requiring live services | Done |
 | Smoke array type assertion | Capabilities smoke now requires a real JSON array, not only a non-empty value | Done |
+| Server test split | Go server queue and status tests are in focused files, reducing `server_test.go` to 121 lines | Done |
 
 ## Verification Evidence
 
