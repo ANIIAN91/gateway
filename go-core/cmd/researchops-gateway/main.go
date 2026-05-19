@@ -33,6 +33,7 @@ func run(args []string) error {
 	fs.StringVar(&cfg.Addr, "addr", cfg.Addr, "HTTP listen address")
 	fs.StringVar(&cfg.LLMBaseURL, "llm-base-url", cfg.LLMBaseURL, "OpenAI-compatible base URL")
 	fs.StringVar(&cfg.LLMModel, "llm-model", cfg.LLMModel, "OpenAI-compatible model")
+	fs.StringVar(&cfg.PythonExecutorURL, "python-executor-url", cfg.PythonExecutorURL, "Python executor FastAPI base URL")
 	if err := fs.Parse(args); err != nil {
 		return err
 	}
@@ -88,6 +89,7 @@ func usage() {
   researchops-gateway [--db path] tasks add "title" [due_at]
   researchops-gateway [--db path] tasks transition TASK_ID STATUS
   researchops-gateway [--db path] queue add JOB_TYPE [INPUT]
+  researchops-gateway [--db path] queue dispatch
   researchops-gateway [--db path] queue list
   researchops-gateway [--db path] audit
   researchops-gateway [--db path] scan
@@ -180,6 +182,13 @@ func queueCommand(ctx context.Context, app *server.App, args []string) error {
 		return printJSON(map[string]any{"jobs": jobs})
 	}
 	if args[0] != "add" {
+		if args[0] == "dispatch" {
+			result, err := app.Queue.DispatchNext(ctx, app.Executor)
+			if err != nil {
+				return err
+			}
+			return printJSON(result)
+		}
 		return fmt.Errorf("unknown queue command: %s", args[0])
 	}
 	if len(args) < 2 {

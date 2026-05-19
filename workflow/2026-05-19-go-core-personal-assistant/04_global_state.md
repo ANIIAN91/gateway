@@ -17,10 +17,11 @@ Part 01 implementation.
 - Go core vertical slice implemented and tested.
 - Python FastAPI executor backend implemented and tested.
 - React/Vite frontend implemented and built successfully.
+- Part 04 dispatch bridge implemented and live-verified.
 
 ## Current Work
 
-Feature branch committed.
+Part 04 commit preparation.
 
 ## Blockers
 
@@ -28,11 +29,11 @@ None currently.
 
 ## Next Step
 
-Report final result.
+Commit dispatch bridge and start the next MAGI review pass.
 
 ## Status Sentence
 
-最终整合阶段，功能分支已提交并完成验收审计。
+第四部分提升阶段，Go 队列到 Python 执行器的桥接已验证。
 
 ## Last Update
 

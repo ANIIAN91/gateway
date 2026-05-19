@@ -100,6 +100,19 @@ export default function App() {
     }
   }
 
+  async function dispatchQueue() {
+    setBusy(true);
+    setError("");
+    try {
+      await api.dispatchQueue();
+      await refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Dispatch failed");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function scanDue() {
     setBusy(true);
     setError("");
@@ -195,6 +208,7 @@ export default function App() {
               onJobType={setJobType}
               onInput={setJobInput}
               onAdd={enqueueJob}
+              onDispatch={dispatchQueue}
               busy={busy}
             />
           ) : null}
@@ -312,6 +326,7 @@ function QueuePanel(props: {
   onJobType: (value: string) => void;
   onInput: (value: string) => void;
   onAdd: () => void;
+  onDispatch: () => void;
   busy: boolean;
 }) {
   return (
@@ -326,6 +341,12 @@ function QueuePanel(props: {
           <Button onClick={props.onAdd} disabled={props.busy}>
             <Plus className="h-4 w-4" aria-hidden="true" />
             Enqueue
+          </Button>
+        </div>
+        <div>
+          <Button variant="secondary" onClick={props.onDispatch} disabled={props.busy}>
+            <RefreshCw className="h-4 w-4" aria-hidden="true" />
+            Dispatch
           </Button>
         </div>
         <div className="overflow-x-auto">

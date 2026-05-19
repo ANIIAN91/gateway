@@ -22,6 +22,7 @@ go test ./...
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite status
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite tasks add "写迁移计划"
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite queue add script '{"name":"backup-check"}'
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite --python-executor-url http://127.0.0.1:8000 queue dispatch
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite serve
 ```
 
@@ -43,6 +44,12 @@ Executor endpoints:
 ```text
 GET  /executor/capabilities
 POST /executor/run
+```
+
+Go dispatches pending Python jobs through:
+
+```text
+POST /queue/dispatch
 ```
 
 ## LLM Configuration

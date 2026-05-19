@@ -49,6 +49,7 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ job_type: jobType, executor: "python", input }),
     }),
+  dispatchQueue: () => request<{ job: Job; result: Record<string, unknown> }>("/queue/dispatch", { method: "POST" }),
   audit: () => request<{ audit_logs: AuditLog[] }>("/audit"),
   scan: () => request<Record<string, unknown>>("/scheduler/scan", { method: "POST" }),
   chat: (prompt: string) => request<{ message: string }>("/llm/chat", { method: "POST", body: JSON.stringify({ prompt }) }),

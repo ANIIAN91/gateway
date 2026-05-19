@@ -34,24 +34,38 @@ func (c Client) Chat(ctx context.Context, messages []Message) (string, error) {
 	if base == "" {
 		base = "https://api.openai.com/v1"
 	}
-	body := map[string]any{
+	payload, err := json.Marshal(map[string]any{
 		"model":    c.Model,
 		"messages": messages,
-	}
-	payload, err := json.Marshal(body)
+	})
 	if err != nil {
 		return "", err
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodPost, base+"/chat/completions", bytes.NewReader(payload))
+	client := c.HTTPClient
+	if client == nil {
+		client = &http.Client{Timeout: 60 * time.Second}
+	}
+
+	content, err := c.chatAt(ctx, client, base+"/chat/completions", payload)
+	if err == nil {
+		return content, nil
+	}
+	if !strings.HasSuffix(base, "/v1") {
+		fallbackContent, fallbackErr := c.chatAt(ctx, client, base+"/v1/chat/completions", payload)
+		if fallbackErr == nil {
+			return fallbackContent, nil
+		}
+	}
+	return "", err
+}
+
+func (c Client) chatAt(ctx context.Context, client *http.Client, endpoint string, payload []byte) (string, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, endpoint, bytes.NewReader(payload))
 	if err != nil {
 		return "", err
 	}
 	req.Header.Set("Content-Type", "application/json")
 	req.Header.Set("Authorization", "Bearer "+c.APIKey)
-	client := c.HTTPClient
-	if client == nil {
-		client = &http.Client{Timeout: 60 * time.Second}
-	}
 	resp, err := client.Do(req)
 	if err != nil {
 		return "", err

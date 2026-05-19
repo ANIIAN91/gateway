@@ -9,6 +9,7 @@ import (
 	"strings"
 
 	"researchops-gateway-go/internal/config"
+	"researchops-gateway-go/internal/executor"
 	"researchops-gateway-go/internal/llm"
 	"researchops-gateway-go/internal/queue"
 	"researchops-gateway-go/internal/scheduler"
@@ -24,6 +25,7 @@ type App struct {
 	Queue     *queue.Service
 	Scheduler *scheduler.Service
 	LLM       llm.Client
+	Executor  executor.Client
 }
 
 func New(cfg config.Config, st *store.Store) *App {
@@ -39,6 +41,7 @@ func New(cfg config.Config, st *store.Store) *App {
 			APIKey:  cfg.LLMAPIKey,
 			Model:   cfg.LLMModel,
 		},
+		Executor: executor.Client{BaseURL: cfg.PythonExecutorURL},
 	}
 }
 
@@ -50,6 +53,7 @@ func (a *App) Handler() http.Handler {
 	mux.HandleFunc("/tasks", a.tasksRoot)
 	mux.HandleFunc("/tasks/", a.taskSubroutes)
 	mux.HandleFunc("/queue/jobs", a.jobsRoot)
+	mux.HandleFunc("/queue/dispatch", a.queueDispatch)
 	mux.HandleFunc("/audit", a.auditRoot)
 	mux.HandleFunc("/scheduler/scan", a.schedulerScan)
 	mux.HandleFunc("/llm/chat", a.llmChat)
@@ -206,6 +210,23 @@ func (a *App) jobsRoot(w http.ResponseWriter, r *http.Request) {
 	default:
 		methodNotAllowed(w)
 	}
+}
+
+func (a *App) queueDispatch(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		methodNotAllowed(w)
+		return
+	}
+	result, err := a.Queue.DispatchNext(r.Context(), a.Executor)
+	if errors.Is(err, queue.ErrNoPendingJobs) {
+		writeError(w, http.StatusNotFound, err)
+		return
+	}
+	if err != nil {
+		writeError(w, http.StatusBadGateway, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, result)
 }
 
 func (a *App) auditRoot(w http.ResponseWriter, r *http.Request) {

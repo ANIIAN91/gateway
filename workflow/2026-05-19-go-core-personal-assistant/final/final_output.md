@@ -36,6 +36,8 @@
 | UI: shadcn/ui + Tailwind CSS | `frontend/components.json`, `frontend/src/components/ui/*`, `frontend/src/styles.css` | Done |
 | Tests | Python 15 passed, Go tests passed, frontend build passed | Done |
 | Branch commit | `feat: add go core personal assistant` on `feature/go-core-personal-assistant` | Done |
+| Go queue dispatch to Python executor | `POST /queue/dispatch`, CLI `queue dispatch`, live dispatch success | Done |
+| User-provided LLM base URL/model/key | Used via local process environment; not committed; live `/llm/chat` returned `API_OK` | Done |
 
 ## Verification Evidence
 
@@ -51,9 +53,16 @@ cd frontend && npm run build
 
 cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli.sqlite status
 # ok=true, database ok=true
+
+curl -sS -X POST http://127.0.0.1:18789/queue/dispatch
+# returned a success job with Python executor task/evidence ids
+
+curl -sS -X POST http://127.0.0.1:18789/llm/chat -H 'Content-Type: application/json' -d '{"prompt":"Reply exactly: API_OK"}'
+# returned API_OK
 ```
 
 ## Residual Scope Notes
 
-- Live Telegram and LLM calls require credentials and are intentionally not exercised in automated tests.
+- Live Telegram requires credentials and is intentionally not exercised in automated tests.
+- LLM live check passed with credentials supplied during this round; the key was not committed.
 - This is a first personal-version vertical slice, not full OpenClaw parity.

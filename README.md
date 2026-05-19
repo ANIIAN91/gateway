@@ -70,6 +70,7 @@ go run ./cmd/researchops-gateway --db ../data/gateway.sqlite serve
 - `GET /evidences`
 - Python executor：`GET /executor/capabilities`、`POST /executor/run`
 - Go core：`GET /status`、`GET /queue/jobs`、`POST /queue/jobs`、`POST /scheduler/scan`、`POST /llm/chat`
+- Go dispatch bridge：`POST /queue/dispatch` 会把 pending Python job 派发到 Python FastAPI executor
 
 ## 启动常驻 Daemon
 
@@ -115,6 +116,14 @@ Go core 状态：
 ```bash
 cd go-core
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite status
+```
+
+派发一个 Python executor job：
+
+```bash
+cd go-core
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite queue add backup-check '{}'
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite --python-executor-url http://127.0.0.1:8000 queue dispatch
 ```
 
 ## LLM 配置

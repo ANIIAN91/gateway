@@ -274,6 +274,54 @@ created_at,started_at,finished_at FROM jobs ORDER BY created_at DESC LIMIT ?`, l
 	return jobs, rows.Err()
 }
 
+func (s *Store) NextPendingJob(ctx context.Context, executor string) (Job, error) {
+	row := s.db.QueryRowContext(ctx, `SELECT id,task_instance_id,job_type,status,executor,input,output,error,
+created_at,started_at,finished_at FROM jobs
+WHERE status = 'pending' AND executor = ?
+ORDER BY created_at ASC LIMIT 1`, executor)
+	return scanJob(row)
+}
+
+func (s *Store) MarkJobRunning(ctx context.Context, id string) (Job, error) {
+	now := Now()
+	_, err := s.db.ExecContext(ctx, "UPDATE jobs SET status = ?, started_at = ? WHERE id = ?", "running", now, id)
+	if err != nil {
+		return Job{}, err
+	}
+	if _, err := s.AddAudit(ctx, "go-core", "dispatch_job", "job", &id, "allow", "started"); err != nil {
+		return Job{}, err
+	}
+	return s.GetJob(ctx, id)
+}
+
+func (s *Store) FinishJob(ctx context.Context, id string, ok bool, output string, errorMessage string) (Job, error) {
+	status := "success"
+	if !ok {
+		status = "failed"
+	}
+	var outputPtr *string
+	if output != "" {
+		outputPtr = &output
+	}
+	var errorPtr *string
+	if errorMessage != "" {
+		errorPtr = &errorMessage
+	}
+	_, err := s.db.ExecContext(ctx, `UPDATE jobs
+SET status = ?, output = ?, error = ?, finished_at = ? WHERE id = ?`, status, outputPtr, errorPtr, Now(), id)
+	if err != nil {
+		return Job{}, err
+	}
+	decision := "allow"
+	if !ok {
+		decision = "deny"
+	}
+	if _, err := s.AddAudit(ctx, "go-core", "finish_job", "job", &id, decision, status); err != nil {
+		return Job{}, err
+	}
+	return s.GetJob(ctx, id)
+}
+
 func (s *Store) AddAudit(ctx context.Context, actor, action, targetType string, targetID *string, decision, reason string) (AuditLog, error) {
 	id := NewID()
 	if _, err := s.db.ExecContext(ctx, `INSERT INTO audit_logs
