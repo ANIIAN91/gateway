@@ -49,6 +49,8 @@ Run the full local verification suite:
 make test-all PYTHON=.venv/bin/python
 ```
 
+For user acceptance, follow `docs/REVIEW_PACKET.md`.
+
 Check Go core readiness and status:
 
 ```bash

@@ -264,6 +264,8 @@ make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
 
 本地启动、验收检查和队列操作可以按 [RUNBOOK](docs/RUNBOOK.md) 执行。
 
+验收时可以直接按 [REVIEW_PACKET](docs/REVIEW_PACKET.md) 执行。
+
 ## 安全边界
 
 默认不做自动付款、自动删文件、读取密钥、修改 SSH/防火墙、发送正式邮件等高风险动作。高风险任务只提醒和等待人工确认。

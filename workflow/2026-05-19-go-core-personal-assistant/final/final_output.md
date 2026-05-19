@@ -73,6 +73,7 @@
 | Pre-acceptance snapshot | Full verify, non-LLM smoke, live status, and runtime LLM caveat recorded | Done |
 | Unified acceptance target | `make acceptance` runs `verify` and `smoke` | Done |
 | Post-window completion audit | Current evidence reviewed; goal remains open pending user acceptance | Done |
+| User review packet | `docs/REVIEW_PACKET.md` provides the concrete acceptance handoff | Done |
 
 ## Verification Evidence
 
@@ -181,6 +182,12 @@ make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
 
 make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
 # latest post-window audit run passed
+
+docs/REVIEW_PACKET.md
+# user-facing acceptance handoff
+
+make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after adding review packet
 ```
 
 ## Residual Scope Notes
