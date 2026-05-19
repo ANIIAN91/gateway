@@ -40,9 +40,10 @@ require_path pyproject.toml
 require_path scripts/smoke.sh
 require_path scripts/start-go-core.sh
 require_path scripts/stop-go-core.sh
+require_path scripts/review-status.sh
 require_path docs/RUNBOOK.md
 
-for script in scripts/doctor.sh scripts/smoke.sh scripts/start-go-core.sh scripts/stop-go-core.sh; do
+for script in scripts/doctor.sh scripts/smoke.sh scripts/start-go-core.sh scripts/stop-go-core.sh scripts/review-status.sh; do
 	if [ ! -x "$script" ]; then
 		echo "$script is not executable" >&2
 		exit 1

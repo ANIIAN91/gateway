@@ -62,3 +62,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 38 acceptance target: `make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python` passed.
 - Part 39 completion audit: current evidence supports acceptance readiness, but user acceptance is still missing, so goal was not marked complete.
 - Part 40 review packet: `docs/REVIEW_PACKET.md` gives a concise user acceptance path and caveats; `make acceptance CHECK_LLM=0` passed after the doc change.
+- Part 41 review status: `make review-status` summarizes current review state without printing secrets; full acceptance passed.

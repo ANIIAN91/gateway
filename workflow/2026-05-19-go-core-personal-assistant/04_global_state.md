@@ -54,10 +54,11 @@ Part 01 implementation.
 - Part 38 unified `make acceptance` target added and verified.
 - Part 39 post-window completion audit recorded; engineering is acceptance-ready, user acceptance still missing.
 - Part 40 user review packet added to make acceptance steps explicit.
+- Part 41 quick review-status command added for user acceptance preflight.
 
 ## Current Work
 
-Part 40 review packet commit preparation.
+Part 41 quick review-status commit preparation.
 
 ## Blockers
 
@@ -65,11 +66,11 @@ None currently.
 
 ## Next Step
 
-Commit the review packet, then wait for user acceptance before marking the goal complete.
+Commit the review-status command, then wait for user acceptance before marking the goal complete.
 
 ## Status Sentence
 
-第四十部分提升阶段，用户验收交接包已补充，目标仍待用户验收。
+第四十一部分提升阶段，快速验收状态命令已添加，目标仍待用户验收。
 
 ## Last Update
 

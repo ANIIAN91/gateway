@@ -74,6 +74,7 @@
 | Unified acceptance target | `make acceptance` runs `verify` and `smoke` | Done |
 | Post-window completion audit | Current evidence reviewed; goal remains open pending user acceptance | Done |
 | User review packet | `docs/REVIEW_PACKET.md` provides the concrete acceptance handoff | Done |
+| Quick review status | `make review-status` prints branch, commit, worktree, ready/status summary, and acceptance command | Done |
 
 ## Verification Evidence
 
@@ -188,6 +189,12 @@ docs/REVIEW_PACKET.md
 
 make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
 # passed after adding review packet
+
+make review-status PYTHON=.venv/bin/python
+# prints current branch, commit, Go ready/status summary, and acceptance command
+
+make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after adding review-status
 ```
 
 ## Residual Scope Notes

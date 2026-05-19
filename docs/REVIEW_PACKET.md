@@ -28,6 +28,7 @@ This runs:
 Check live status:
 
 ```bash
+make review-status PYTHON=.venv/bin/python
 curl -sS http://127.0.0.1:18789/status
 ```
 

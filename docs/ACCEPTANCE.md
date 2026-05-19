@@ -79,6 +79,7 @@
 - [x] Makefile 提供离线预检 + 测试构建入口：`make verify PYTHON=.venv/bin/python`
 - [x] Makefile 提供结构化 JSON 断言的 live smoke 入口：`make smoke CHECK_LLM=1`
 - [x] Makefile 提供一条验收入口：`make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python`
+- [x] Makefile 提供快速验收状态入口：`make review-status PYTHON=.venv/bin/python`
 - [x] Makefile 提供本地环境 doctor 入口：`make doctor PYTHON=.venv/bin/python`
 - [x] `docs/REVIEW_PACKET.md` 提供用户验收交接步骤
 - [x] `docs/RUNBOOK.md` 提供本地启动、验收检查、队列操作、worker 与 LLM 配置说明

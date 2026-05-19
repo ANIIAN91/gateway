@@ -260,6 +260,7 @@ make frontend-dev
 make doctor PYTHON=.venv/bin/python
 make smoke CHECK_LLM=1
 make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
+make review-status PYTHON=.venv/bin/python
 ```
 
 本地启动、验收检查和队列操作可以按 [RUNBOOK](docs/RUNBOOK.md) 执行。
