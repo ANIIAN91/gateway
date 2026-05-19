@@ -29,10 +29,11 @@ Part 01 implementation.
 - Part 13 queue drain limit parsing fixed and verified.
 - Part 14 hybrid Makefile commands implemented and verified.
 - Part 15 operator runbook added.
+- Part 16 Docker scope clarified in docs.
 
 ## Current Work
 
-Part 15 commit preparation.
+Part 16 commit preparation.
 
 ## Blockers
 
@@ -40,11 +41,11 @@ None currently.
 
 ## Next Step
 
-Commit operator runbook and start the next MAGI review pass.
+Commit Docker scope clarification and start the next MAGI review pass.
 
 ## Status Sentence
 
-第十五部分提升阶段，本地运行和验收 runbook 已补齐。
+第十六部分提升阶段，Docker Compose 当前范围已澄清。
 
 ## Last Update
 

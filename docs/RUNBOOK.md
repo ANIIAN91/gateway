@@ -106,3 +106,7 @@ make go-serve
 make frontend-dev
 make python-serve PYTHON=.venv/bin/python
 ```
+
+## Docker Scope
+
+Current `docker compose up --build` starts the Python compatibility API / executor container and mounts `./data`. The Go core and frontend are operated with the local commands above until a dedicated container deployment is added.

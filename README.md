@@ -171,7 +171,7 @@ VITE_GATEWAY_API_URL=http://127.0.0.1:18789 npm run dev
 docker compose up --build
 ```
 
-默认启动 API。数据目录挂载到 `./data`。
+当前 Docker Compose 启动的是 Python 兼容 API / executor 容器，数据目录挂载到 `./data`。Go core 与前端仍按上面的本地命令运行；将它们纳入容器编排是后续部署项。
 
 ## 常用命令
 

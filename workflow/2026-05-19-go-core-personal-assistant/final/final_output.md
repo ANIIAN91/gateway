@@ -49,6 +49,7 @@
 | Queue drain limit fix | `/queue/drain` distinguishes absent limit from explicit limit and caps oversized batches at 100 | Done |
 | Hybrid Makefile | `make test-all`, `make go-serve`, `make go-status`, and frontend targets added | Done |
 | Operator runbook | `docs/RUNBOOK.md` covers local startup, validation, queue operations, worker settings, and LLM checks | Done |
+| Docker scope clarity | README and runbook state current Compose starts the Python API / executor, not the full hybrid stack | Done |
 
 ## Verification Evidence
 
