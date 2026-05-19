@@ -121,7 +121,7 @@ cd go-core
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite status
 ```
 
-状态输出包含 `queue.by_status.pending/running/success/failed` 和 `queue.worker.enabled/interval_seconds/batch_size`。
+状态输出包含数据库聚合的 `tasks.by_status`、`queue.by_status.pending/running/success/failed` 和 `queue.worker.enabled/interval_seconds/batch_size`。
 
 派发一个 Python executor job：
 

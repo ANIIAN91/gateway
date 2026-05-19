@@ -31,3 +31,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 07 queue drain: live bounded drain consumed two of three pending Python jobs.
 - Part 08 frontend split: `App.tsx` reduced to 240 lines and frontend build passed.
 - Part 09 queue observability: CLI status returned `queue.by_status` and `queue.worker`.
+- Part 10 status aggregation: task and queue status counts now use SQLite aggregates.

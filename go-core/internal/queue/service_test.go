@@ -121,6 +121,35 @@ func TestSummarizeJobsIncludesKnownStatuses(t *testing.T) {
 	}
 }
 
+func TestSummaryUsesStoreAggregate(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	service := NewService(st)
+	for i := 0; i < 3; i++ {
+		if _, err := service.Enqueue(ctx, nil, "backup-check", "python", ""); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := service.DispatchNext(ctx, fakeRunner{result: executor.Result{OK: true, Message: "ok"}}); err != nil {
+		t.Fatal(err)
+	}
+	summary, err := service.Summary(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if summary.Total != 3 || summary.ByStatus[StatusSuccess] != 1 || summary.ByStatus[StatusPending] != 2 {
+		t.Fatalf("unexpected queue summary: %#v", summary)
+	}
+	if summary.ByStatus[StatusRunning] != 0 || summary.ByStatus[StatusFailed] != 0 {
+		t.Fatalf("expected stable zero-value keys: %#v", summary.ByStatus)
+	}
+}
+
 type fakeRunner struct {
 	result executor.Result
 	err    error

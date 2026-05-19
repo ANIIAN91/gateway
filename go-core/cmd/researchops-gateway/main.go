@@ -17,7 +17,6 @@ import (
 
 	"researchops-gateway-go/internal/config"
 	"researchops-gateway-go/internal/llm"
-	"researchops-gateway-go/internal/queue"
 	"researchops-gateway-go/internal/server"
 	"researchops-gateway-go/internal/telegram"
 )
@@ -128,23 +127,18 @@ func serve(ctx context.Context, cfg config.Config, app *server.App) error {
 }
 
 func status(ctx context.Context, app *server.App) (map[string]any, error) {
-	tasks, err := app.Tasks.List(ctx, 500)
+	taskCounts, err := app.Store.CountTasksByStatus(ctx)
 	if err != nil {
 		return nil, err
 	}
-	jobs, err := app.Queue.List(ctx, 500)
+	queueSummary, err := app.Queue.Summary(ctx)
 	if err != nil {
 		return nil, err
 	}
-	byStatus := map[string]int{}
-	for _, task := range tasks {
-		byStatus[task.Status]++
-	}
-	queueSummary := queue.SummarizeJobs(jobs)
 	return map[string]any{
 		"ok":     true,
 		"health": app.Store.Health(ctx),
-		"tasks":  map[string]any{"total": len(tasks), "by_status": byStatus},
+		"tasks":  map[string]any{"total": taskCounts.Total, "by_status": taskCounts.ByStatus},
 		"queue": map[string]any{
 			"total":     queueSummary.Total,
 			"by_status": queueSummary.ByStatus,

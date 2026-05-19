@@ -43,6 +43,7 @@
 | Queue drain and optional worker | `POST /queue/drain`, CLI `queue drain`, opt-in worker config, live bounded drain | Done |
 | Frontend file-size governance | Dashboard panels extracted, `App.tsx` reduced to 240 lines | Done |
 | Queue and worker observability | `/status` and CLI `status` expose `queue.by_status` and `queue.worker`; frontend shows pending/running/failed job metrics | Done |
+| Database-backed status aggregation | `/status` and CLI `status` count task/job statuses with SQLite aggregates instead of bounded list scans | Done |
 
 ## Verification Evidence
 
@@ -61,6 +62,9 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 
 cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-status-observability.sqlite status
 # returned queue.by_status pending/running/success/failed and queue.worker settings
+
+cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-status-aggregate.sqlite status
+# returned aggregate-backed tasks.by_status and queue.by_status
 
 curl -sS -X POST http://127.0.0.1:18789/queue/dispatch
 # returned a success job with Python executor task/evidence ids

@@ -10,7 +10,7 @@ GET /ready
 GET /status
 ```
 
-`GET /status` includes task counts, queue counts by status, and queue worker settings:
+`GET /status` includes database-backed task counts, queue counts by status, and queue worker settings:
 
 ```json
 {

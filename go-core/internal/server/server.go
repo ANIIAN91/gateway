@@ -88,21 +88,16 @@ func (a *App) status(w http.ResponseWriter, r *http.Request) {
 		methodNotAllowed(w)
 		return
 	}
-	tasks, err := a.Tasks.List(r.Context(), 500)
+	taskCounts, err := a.Store.CountTasksByStatus(r.Context())
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, err)
 		return
 	}
-	jobs, err := a.Queue.List(r.Context(), 500)
+	queueSummary, err := a.Queue.Summary(r.Context())
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, err)
 		return
 	}
-	byStatus := map[string]int{}
-	for _, task := range tasks {
-		byStatus[task.Status]++
-	}
-	queueSummary := queue.SummarizeJobs(jobs)
 	writeJSON(w, http.StatusOK, map[string]any{
 		"ok": true,
 		"config": map[string]any{
@@ -111,8 +106,8 @@ func (a *App) status(w http.ResponseWriter, r *http.Request) {
 			"llm_model": a.Config.LLMModel,
 		},
 		"tasks": map[string]any{
-			"total":     len(tasks),
-			"by_status": byStatus,
+			"total":     taskCounts.Total,
+			"by_status": taskCounts.ByStatus,
 		},
 		"queue": map[string]any{
 			"total":     queueSummary.Total,

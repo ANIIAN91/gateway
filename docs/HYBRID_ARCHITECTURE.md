@@ -28,7 +28,7 @@ go run ./cmd/researchops-gateway --python-executor-url http://127.0.0.1:8000 exe
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite --queue-worker serve
 ```
 
-The `status` command and `GET /status` expose `queue.by_status` and `queue.worker`, so operators can inspect pending/running/success/failed jobs and worker settings before enabling autonomous drain behavior.
+The `status` command and `GET /status` expose database-backed `tasks.by_status`, `queue.by_status`, and `queue.worker`, so operators can inspect pending/running/success/failed jobs and worker settings before enabling autonomous drain behavior.
 
 Default HTTP address:
 

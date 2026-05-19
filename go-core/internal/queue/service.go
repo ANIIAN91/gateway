@@ -45,13 +45,19 @@ func (s *Service) List(ctx context.Context, limit int) ([]store.Job, error) {
 	return s.store.ListJobs(ctx, limit)
 }
 
-func SummarizeJobs(jobs []store.Job) StatusSummary {
-	byStatus := map[string]int{
-		StatusPending: 0,
-		StatusRunning: 0,
-		StatusSuccess: 0,
-		StatusFailed:  0,
+func (s *Service) Summary(ctx context.Context) (StatusSummary, error) {
+	counts, err := s.store.CountJobsByStatus(ctx)
+	if err != nil {
+		return StatusSummary{}, err
 	}
+	return StatusSummary{
+		Total:    counts.Total,
+		ByStatus: withKnownStatusKeys(counts.ByStatus),
+	}, nil
+}
+
+func SummarizeJobs(jobs []store.Job) StatusSummary {
+	byStatus := withKnownStatusKeys(nil)
 	for _, job := range jobs {
 		byStatus[job.Status]++
 	}
@@ -59,6 +65,18 @@ func SummarizeJobs(jobs []store.Job) StatusSummary {
 		Total:    len(jobs),
 		ByStatus: byStatus,
 	}
+}
+
+func withKnownStatusKeys(byStatus map[string]int) map[string]int {
+	if byStatus == nil {
+		byStatus = map[string]int{}
+	}
+	for _, status := range []string{StatusPending, StatusRunning, StatusSuccess, StatusFailed} {
+		if _, ok := byStatus[status]; !ok {
+			byStatus[status] = 0
+		}
+	}
+	return byStatus
 }
 
 func (s *Service) DispatchNext(ctx context.Context, runner Runner) (DispatchResult, error) {

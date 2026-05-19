@@ -23,10 +23,11 @@ Part 01 implementation.
 - Part 07 queue drain and opt-in worker implemented and live-verified.
 - Part 08 frontend dashboard view split completed.
 - Part 09 queue and worker observability implemented and verified.
+- Part 10 database-backed status aggregation implemented and verified.
 
 ## Current Work
 
-Part 09 commit preparation.
+Part 10 commit preparation.
 
 ## Blockers
 
@@ -34,11 +35,11 @@ None currently.
 
 ## Next Step
 
-Commit queue observability and start the next MAGI review pass.
+Commit database-backed status aggregation and start the next MAGI review pass.
 
 ## Status Sentence
 
-第九部分提升阶段，队列和 worker 可观测性已通过验证。
+第十部分提升阶段，状态计数已升级为数据库聚合。
 
 ## Last Update
 

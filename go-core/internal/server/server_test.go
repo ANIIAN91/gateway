@@ -232,7 +232,7 @@ func TestStatusIncludesQueueBreakdownAndWorkerConfig(t *testing.T) {
 	server := httptest.NewServer(app.Handler())
 	defer server.Close()
 
-	for i := 0; i < 2; i++ {
+	for i := 0; i < 505; i++ {
 		if _, err := app.Queue.Enqueue(ctx, nil, "backup-check", "python", ""); err != nil {
 			t.Fatal(err)
 		}
@@ -259,7 +259,7 @@ func TestStatusIncludesQueueBreakdownAndWorkerConfig(t *testing.T) {
 	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
 		t.Fatal(err)
 	}
-	if body.Queue.Total != 2 || body.Queue.ByStatus["pending"] != 2 {
+	if body.Queue.Total != 505 || body.Queue.ByStatus["pending"] != 505 {
 		t.Fatalf("unexpected queue status: %#v", body.Queue)
 	}
 	if body.Queue.ByStatus["running"] != 0 || body.Queue.ByStatus["failed"] != 0 {

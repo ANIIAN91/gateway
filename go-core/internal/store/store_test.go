@@ -34,6 +34,13 @@ func TestStoreTaskQueueAudit(t *testing.T) {
 	if updated.Status != "overdue" {
 		t.Fatalf("unexpected updated status: %s", updated.Status)
 	}
+	taskCounts, err := st.CountTasksByStatus(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if taskCounts.Total != 1 || taskCounts.ByStatus["overdue"] != 1 {
+		t.Fatalf("unexpected task counts: %#v", taskCounts)
+	}
 
 	job, err := st.EnqueueJob(ctx, &task.ID, "script", "python", `{"name":"check"}`)
 	if err != nil {
@@ -41,6 +48,13 @@ func TestStoreTaskQueueAudit(t *testing.T) {
 	}
 	if job.Status != "pending" || job.Executor != "python" {
 		t.Fatalf("unexpected job: %#v", job)
+	}
+	jobCounts, err := st.CountJobsByStatus(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if jobCounts.Total != 1 || jobCounts.ByStatus["pending"] != 1 {
+		t.Fatalf("unexpected job counts: %#v", jobCounts)
 	}
 
 	logs, err := st.ListAudit(ctx, 20)
