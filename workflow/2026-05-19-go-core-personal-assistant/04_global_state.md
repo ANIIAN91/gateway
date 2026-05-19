@@ -19,10 +19,11 @@ Part 01 implementation.
 - React/Vite frontend implemented and built successfully.
 - Part 04 dispatch bridge implemented and live-verified.
 - Part 05 executor capabilities bridge implemented and live-verified.
+- Part 06 store job persistence split completed.
 
 ## Current Work
 
-Part 05 commit preparation.
+Part 06 commit preparation.
 
 ## Blockers
 
@@ -30,11 +31,11 @@ None currently.
 
 ## Next Step
 
-Commit capabilities bridge and start the next MAGI review pass.
+Commit store split and start the next MAGI review pass.
 
 ## Status Sentence
 
-第五部分提升阶段，Go 已能代理 Python 执行器能力清单。
+第六部分提升阶段，Go store 文件大小风险已降低。
 
 ## Last Update
 

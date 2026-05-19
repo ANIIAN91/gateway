@@ -39,6 +39,7 @@
 | Go queue dispatch to Python executor | `POST /queue/dispatch`, CLI `queue dispatch`, live dispatch success | Done |
 | User-provided LLM base URL/model/key | Used via local process environment; not committed; live `/llm/chat` returned `API_OK` | Done |
 | Go executor capabilities proxy | `GET /executor/capabilities`, CLI `executor capabilities`, frontend Queue selector | Done |
+| File-size governance | `go-core/internal/store/jobs.go` split, `store.go` reduced to 402 lines | Done |
 
 ## Verification Evidence
 
