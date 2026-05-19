@@ -75,6 +75,7 @@
 | Post-window completion audit | Current evidence reviewed; goal remains open pending user acceptance | Done |
 | User review packet | `docs/REVIEW_PACKET.md` provides the concrete acceptance handoff | Done |
 | Quick review status | `make review-status` prints branch, commit, worktree, ready/status summary, and acceptance command | Done |
+| Acceptance decision guidance | `docs/REVIEW_PACKET.md` states accept / request-changes / credentialed LLM paths | Done |
 
 ## Verification Evidence
 
@@ -195,6 +196,12 @@ make review-status PYTHON=.venv/bin/python
 
 make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
 # passed after adding review-status
+
+docs/REVIEW_PACKET.md
+# includes explicit acceptance decision options
+
+make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after adding acceptance decision guidance
 ```
 
 ## Residual Scope Notes

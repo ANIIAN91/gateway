@@ -66,6 +66,16 @@ Do not commit `.env`.
 - Final workflow output: `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`
 - Post-window completion audit: `workflow/2026-05-19-go-core-personal-assistant/part_39/implementation.md`
 
+## Acceptance Decision
+
+After running the checks above, choose one:
+
+- Accept: reply that the project is accepted.
+- Request changes: list concrete issues or missing behavior.
+- Run credentialed LLM acceptance: provide or configure runtime LLM settings through the ignored `.env` or shell environment, then run the optional LLM provider acceptance path.
+
+The active workflow goal should be marked complete only after an explicit accept decision.
+
 ## Known Scope Limits
 
 - Telegram live behavior requires credentials and is not exercised by automated tests.
