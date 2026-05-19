@@ -57,10 +57,11 @@ Part 01 implementation.
 - Part 41 quick review-status command added for user acceptance preflight.
 - Part 42 review packet acceptance decision guidance added.
 - Part 43 Telegram frontend settings/status surface implemented after user identified the missing UI.
+- Part 44 Telegram bot settings UI clarified and live frontend smoke coverage added.
 
 ## Current Work
 
-Part 43 Telegram frontend settings/status commit preparation.
+Part 44 Telegram bot settings UI verification and commit preparation.
 
 ## Blockers
 
@@ -68,11 +69,11 @@ None currently.
 
 ## Next Step
 
-Commit the Telegram frontend settings/status surface, then wait for user acceptance before marking the goal complete.
+Run final checks, commit the Telegram bot settings UI clarification, then wait for user acceptance before marking the goal complete.
 
 ## Status Sentence
 
-第四十三部分提升阶段，Telegram 前端设置/状态面板已实现，目标仍待用户验收。
+第四十四部分提升阶段，Telegram Bot 设置入口已明确化并加入实时前端 smoke 校验，目标仍待用户验收。
 
 ## Last Update
 

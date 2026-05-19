@@ -19,7 +19,7 @@ const nav = [
   { id: "queue" as const, label: "Queue", icon: ListChecks },
   { id: "audit" as const, label: "Audit", icon: ShieldCheck },
   { id: "llm" as const, label: "LLM", icon: Bot },
-  { id: "telegram" as const, label: "Telegram", icon: MessageCircle },
+  { id: "telegram" as const, label: "Telegram Bot", icon: MessageCircle },
 ];
 
 export default function App() {

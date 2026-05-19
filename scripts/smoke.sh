@@ -115,6 +115,56 @@ if [ "$frontend_status" != "200" ]; then
   exit 1
 fi
 
+"$PYTHON" - "$FRONTEND_URL" <<'PY'
+from html.parser import HTMLParser
+from urllib.error import URLError
+from urllib.parse import urljoin
+from urllib.request import urlopen
+import sys
+
+base = sys.argv[1].rstrip("/") + "/"
+
+
+class ScriptParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.scripts = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag != "script":
+            return
+        values = dict(attrs)
+        src = values.get("src")
+        if src:
+            self.scripts.append(src)
+
+
+def fetch(url):
+    with urlopen(url, timeout=5) as response:
+        return response.read().decode("utf-8", errors="replace")
+
+
+urls = [urljoin(base, "src/App.tsx")]
+try:
+    html = fetch(base)
+    parser = ScriptParser()
+    parser.feed(html)
+    urls.extend(urljoin(base, src) for src in parser.scripts)
+except URLError:
+    pass
+
+for url in urls:
+    try:
+        content = fetch(url)
+    except Exception:
+        continue
+    if "Telegram" in content and ("TelegramPanel" in content or "telegram" in content):
+        raise SystemExit(0)
+
+print("frontend Telegram tab marker not found", file=sys.stderr)
+raise SystemExit(1)
+PY
+
 if [ "$CHECK_LLM" = "1" ]; then
   llm="$(curl -fsS --max-time 20 -X POST "$GO_URL/llm/chat" \
     -H 'Content-Type: application/json' \

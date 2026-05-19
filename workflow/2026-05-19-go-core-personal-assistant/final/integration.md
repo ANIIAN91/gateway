@@ -65,3 +65,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 41 review status: `make review-status` summarizes current review state without printing secrets; full acceptance passed.
 - Part 42 acceptance decision guidance: review packet now defines accept, request-changes, and credentialed LLM acceptance paths; full acceptance passed.
 - Part 43 Telegram UI: frontend now has a Telegram tab backed by non-secret `/status.telegram` fields; full acceptance passed.
+- Part 44 Telegram settings UI: frontend tab and panel now explicitly expose Telegram Bot settings, and smoke asserts the live frontend includes Telegram markers.
