@@ -1,4 +1,4 @@
-.PHONY: install init test test-go test-frontend test-all doctor verify smoke serve python-serve go-serve go-start go-status frontend-dev frontend-build daemon command health docker
+.PHONY: install init test test-go test-frontend test-all doctor verify smoke serve python-serve go-serve go-start go-stop go-status frontend-dev frontend-build daemon command health docker
 
 PYTHON ?= python
 GO ?= go
@@ -44,6 +44,9 @@ go-serve:
 
 go-start:
 	GO=$(GO) GO_URL=$(GO_URL) GO_CORE_DB=$(GO_CORE_DB) ./scripts/start-go-core.sh
+
+go-stop:
+	GO_URL=$(GO_URL) ./scripts/stop-go-core.sh
 
 go-status:
 	cd go-core && $(GO) run ./cmd/researchops-gateway --db $(GO_CORE_DB) status

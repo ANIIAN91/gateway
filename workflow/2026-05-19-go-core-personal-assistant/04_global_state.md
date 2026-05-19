@@ -46,10 +46,11 @@ Part 01 implementation.
 - Part 30 LLM empty request validation implemented and targeted tests passed.
 - Part 31 Go core background startup script implemented and doctor checked.
 - Part 32 doctor Git executable-bit check implemented and doctor passed.
+- Part 33 Go core background stop helper implemented; stop/start/smoke passed.
 
 ## Current Work
 
-Part 32 full verification and commit preparation.
+Part 33 full verification and commit preparation.
 
 ## Blockers
 
@@ -57,11 +58,11 @@ None currently.
 
 ## Next Step
 
-Run full verification for Part 32, commit the doctor hardening, and continue the MAGI review pass.
+Run full verification for Part 33, commit the stop helper, and continue the MAGI review pass.
 
 ## Status Sentence
 
-第三十二部分提升阶段，脚本可执行位检查已固化，正在做全量验证和提交。
+第三十三部分提升阶段，Go core 本地启动/停止闭环已打通，正在做全量验证和提交。
 
 ## Last Update
 

@@ -22,6 +22,12 @@ make go-start
 tail -f logs/go-core.log
 ```
 
+Stop the background Go core:
+
+```bash
+make go-stop
+```
+
 Start the frontend console:
 
 ```bash
@@ -112,6 +118,7 @@ make verify PYTHON=.venv/bin/python
 make go-status
 make go-serve
 make go-start
+make go-stop
 make frontend-dev
 make python-serve PYTHON=.venv/bin/python
 make doctor PYTHON=.venv/bin/python

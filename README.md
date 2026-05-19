@@ -65,6 +65,12 @@ go run ./cmd/researchops-gateway --db ../data/gateway.sqlite serve
 make go-start
 ```
 
+停止后台 Go core：
+
+```bash
+make go-stop
+```
+
 访问：
 
 - `GET /health`
