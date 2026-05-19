@@ -105,6 +105,7 @@ make go-status
 make go-serve
 make frontend-dev
 make python-serve PYTHON=.venv/bin/python
+make doctor PYTHON=.venv/bin/python
 make smoke CHECK_LLM=1
 ```
 

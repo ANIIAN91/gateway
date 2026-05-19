@@ -35,10 +35,11 @@ Part 01 implementation.
 - Part 19 repeatable smoke command implemented and verified.
 - Part 20 structured smoke assertions implemented and verified.
 - Part 21 exact frontend and LLM smoke endpoint assertions implemented and verified.
+- Part 22 local doctor command implemented and verified.
 
 ## Current Work
 
-Part 21 commit preparation.
+Part 22 commit preparation.
 
 ## Blockers
 
@@ -46,11 +47,11 @@ None currently.
 
 ## Next Step
 
-Commit exact smoke endpoint assertions and continue the MAGI review pass.
+Commit local doctor command and continue the MAGI review pass.
 
 ## Status Sentence
 
-第二十一部分提升阶段，前端和 LLM smoke 断言已收紧。
+第二十二部分提升阶段，本地 doctor 检查已添加并通过验证。
 
 ## Last Update
 

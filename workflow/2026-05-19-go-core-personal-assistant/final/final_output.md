@@ -55,6 +55,7 @@
 | Repeatable smoke command | `scripts/smoke.sh` and `make smoke` added; `CHECK_LLM=1` verifies LLM when configured | Done |
 | Structured smoke assertions | `scripts/smoke.sh` validates JSON paths and exact `ok=true` values instead of key grep | Done |
 | Exact smoke endpoint assertions | Frontend HTTP status must be 200 and LLM JSON message must equal `API_OK` | Done |
+| Local doctor command | `scripts/doctor.sh` and `make doctor` check tools, structure, branch, script permissions, and obvious tracked keys | Done |
 
 ## Verification Evidence
 
@@ -91,6 +92,9 @@ curl -sS -X POST http://127.0.0.1:18789/llm/chat ...
 
 make smoke CHECK_LLM=1 PYTHON=.venv/bin/python
 # smoke ok
+
+make doctor PYTHON=.venv/bin/python
+# doctor ok
 
 curl -sS -X POST http://127.0.0.1:18789/queue/dispatch
 # returned a success job with Python executor task/evidence ids

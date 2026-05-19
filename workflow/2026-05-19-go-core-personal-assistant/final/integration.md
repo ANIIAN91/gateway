@@ -43,3 +43,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 19 smoke command: `make smoke CHECK_LLM=1 PYTHON=.venv/bin/python` returned `smoke ok`.
 - Part 20 smoke assertions: smoke script now parses JSON paths and exact values.
 - Part 21 smoke endpoint assertions: frontend HTTP code and LLM JSON message are asserted exactly.
+- Part 22 doctor command: `make doctor PYTHON=.venv/bin/python` returned `doctor ok`.

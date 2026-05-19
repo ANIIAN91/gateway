@@ -234,6 +234,7 @@ make test-all PYTHON=.venv/bin/python
 make go-status
 make go-serve
 make frontend-dev
+make doctor PYTHON=.venv/bin/python
 make smoke CHECK_LLM=1
 ```
 
