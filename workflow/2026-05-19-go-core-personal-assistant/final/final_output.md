@@ -51,6 +51,7 @@
 | Operator runbook | `docs/RUNBOOK.md` covers local startup, validation, queue operations, worker settings, and LLM checks | Done |
 | Docker scope clarity | README and runbook state current Compose starts the Python API / executor, not the full hybrid stack | Done |
 | Live smoke | Current local Go core, Python executor, frontend, queue drain, and LLM endpoint verified | Done |
+| Acceptance refresh | `docs/ACCEPTANCE.md` includes Makefile, runbook, Docker scope, and live smoke items | Done |
 
 ## Verification Evidence
 

@@ -75,3 +75,7 @@
 - [x] React + TypeScript + Vite 前端已添加到 `frontend/`
 - [x] 前端 overview 使用 `/status` 聚合任务/队列指标
 - [x] 前端构建通过：`npm run build`
+- [x] Makefile 提供混合架构验证入口：`make test-all PYTHON=.venv/bin/python`
+- [x] `docs/RUNBOOK.md` 提供本地启动、验收检查、队列操作、worker 与 LLM 配置说明
+- [x] README / RUNBOOK 已澄清当前 Docker Compose 仅启动 Python 兼容 API / executor
+- [x] 当前本地 Go core、Python executor、frontend、queue drain、LLM endpoint 已完成 live smoke

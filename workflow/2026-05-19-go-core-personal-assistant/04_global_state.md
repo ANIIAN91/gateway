@@ -31,10 +31,11 @@ Part 01 implementation.
 - Part 15 operator runbook added.
 - Part 16 Docker scope clarified in docs.
 - Part 17 live acceptance smoke passed on current services.
+- Part 18 acceptance checklist refreshed.
 
 ## Current Work
 
-Part 17 commit preparation.
+Part 18 commit preparation.
 
 ## Blockers
 
@@ -42,11 +43,11 @@ None currently.
 
 ## Next Step
 
-Commit live smoke record and continue the MAGI review pass.
+Commit acceptance checklist refresh and continue the MAGI review pass.
 
 ## Status Sentence
 
-第十七部分提升阶段，最新运行栈 smoke 验证已通过。
+第十八部分提升阶段，验收清单已同步最新运行面。
 
 ## Last Update
 
