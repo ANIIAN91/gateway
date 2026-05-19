@@ -227,6 +227,15 @@ cd go-core && go test ./...
 cd frontend && npm run build
 ```
 
+也可以用 Makefile 统一执行：
+
+```bash
+make test-all PYTHON=.venv/bin/python
+make go-status
+make go-serve
+make frontend-dev
+```
+
 ## 安全边界
 
 默认不做自动付款、自动删文件、读取密钥、修改 SSH/防火墙、发送正式邮件等高风险动作。高风险任务只提醒和等待人工确认。

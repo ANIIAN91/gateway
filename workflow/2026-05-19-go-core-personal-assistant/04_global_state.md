@@ -27,10 +27,11 @@ Part 01 implementation.
 - Part 11 shared status payload builder implemented and verified.
 - Part 12 frontend aggregate status metrics implemented and verified.
 - Part 13 queue drain limit parsing fixed and verified.
+- Part 14 hybrid Makefile commands implemented and verified.
 
 ## Current Work
 
-Part 13 commit preparation.
+Part 14 commit preparation.
 
 ## Blockers
 
@@ -38,11 +39,11 @@ None currently.
 
 ## Next Step
 
-Commit queue drain limit fix and start the next MAGI review pass.
+Commit hybrid Makefile commands and start the next MAGI review pass.
 
 ## Status Sentence
 
-第十三部分提升阶段，queue drain limit 边界已修复。
+第十四部分提升阶段，混合架构 Makefile 命令已通过验证。
 
 ## Last Update
 

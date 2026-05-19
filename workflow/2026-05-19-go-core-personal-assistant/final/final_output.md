@@ -47,6 +47,7 @@
 | Shared status payload | HTTP, CLI, and Telegram status flows use `server.App.Status` | Done |
 | Frontend aggregate metrics | Overview task/queue metrics use typed `/status` counts with list fallback | Done |
 | Queue drain limit fix | `/queue/drain` distinguishes absent limit from explicit limit and caps oversized batches at 100 | Done |
+| Hybrid Makefile | `make test-all`, `make go-serve`, `make go-status`, and frontend targets added | Done |
 
 ## Verification Evidence
 
@@ -71,6 +72,9 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-status-aggr
 
 cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-shared-status.sqlite status
 # returned health plus shared task/queue status payload
+
+make test-all PYTHON=.venv/bin/python
+# ran Python tests, Go tests, and frontend build successfully
 
 curl -sS -X POST http://127.0.0.1:18789/queue/dispatch
 # returned a success job with Python executor task/evidence ids
