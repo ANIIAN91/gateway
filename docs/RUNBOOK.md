@@ -109,6 +109,8 @@ make doctor PYTHON=.venv/bin/python
 make smoke CHECK_LLM=1
 ```
 
+`make doctor` defaults to `EXPECTED_BRANCH=feature/go-core-personal-assistant`; override it when checking a review branch.
+
 ## Docker Scope
 
 Current `docker compose up --build` starts the Python compatibility API / executor container and mounts `./data`. The Go core and frontend are operated with the local commands above until a dedicated container deployment is added.

@@ -22,6 +22,7 @@ require_command curl
 require_command go
 require_command npm
 require_command "${PYTHON:-python}"
+EXPECTED_BRANCH="${EXPECTED_BRANCH:-feature/go-core-personal-assistant}"
 
 require_path go-core/go.mod
 require_path frontend/package.json
@@ -35,8 +36,8 @@ if [ ! -x scripts/smoke.sh ]; then
 fi
 
 branch="$(git branch --show-current)"
-if [ "$branch" != "feature/go-core-personal-assistant" ]; then
-  echo "unexpected branch: $branch" >&2
+if [ "$branch" != "$EXPECTED_BRANCH" ]; then
+  echo "unexpected branch: $branch (expected $EXPECTED_BRANCH)" >&2
   exit 1
 fi
 

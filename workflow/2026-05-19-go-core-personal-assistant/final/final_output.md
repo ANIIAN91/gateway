@@ -56,6 +56,7 @@
 | Structured smoke assertions | `scripts/smoke.sh` validates JSON paths and exact `ok=true` values instead of key grep | Done |
 | Exact smoke endpoint assertions | Frontend HTTP status must be 200 and LLM JSON message must equal `API_OK` | Done |
 | Local doctor command | `scripts/doctor.sh` and `make doctor` check tools, structure, branch, script permissions, and obvious tracked keys | Done |
+| Configurable doctor branch | `EXPECTED_BRANCH` lets `make doctor` validate non-default review branches | Done |
 
 ## Verification Evidence
 

@@ -6,6 +6,7 @@ NPM ?= npm
 GO_URL ?= http://127.0.0.1:18789
 FRONTEND_URL ?= http://127.0.0.1:5173
 CHECK_LLM ?= 0
+EXPECTED_BRANCH ?= feature/go-core-personal-assistant
 
 install:
 	$(PYTHON) -m pip install -e ".[dev]"
@@ -25,7 +26,7 @@ test-frontend:
 test-all: test test-go test-frontend
 
 doctor:
-	PYTHON=$(PYTHON) ./scripts/doctor.sh
+	PYTHON=$(PYTHON) EXPECTED_BRANCH=$(EXPECTED_BRANCH) ./scripts/doctor.sh
 
 smoke:
 	PYTHON=$(PYTHON) GO_URL=$(GO_URL) FRONTEND_URL=$(FRONTEND_URL) CHECK_LLM=$(CHECK_LLM) ./scripts/smoke.sh
