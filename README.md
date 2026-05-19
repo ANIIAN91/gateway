@@ -234,6 +234,7 @@ make test-all PYTHON=.venv/bin/python
 make go-status
 make go-serve
 make frontend-dev
+make smoke CHECK_LLM=1
 ```
 
 本地启动、验收检查和队列操作可以按 [RUNBOOK](docs/RUNBOOK.md) 执行。

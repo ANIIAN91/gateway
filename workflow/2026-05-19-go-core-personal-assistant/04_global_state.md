@@ -32,10 +32,11 @@ Part 01 implementation.
 - Part 16 Docker scope clarified in docs.
 - Part 17 live acceptance smoke passed on current services.
 - Part 18 acceptance checklist refreshed.
+- Part 19 repeatable smoke command implemented and verified.
 
 ## Current Work
 
-Part 18 commit preparation.
+Part 19 commit preparation.
 
 ## Blockers
 
@@ -43,11 +44,11 @@ None currently.
 
 ## Next Step
 
-Commit acceptance checklist refresh and continue the MAGI review pass.
+Commit repeatable smoke command and continue the MAGI review pass.
 
 ## Status Sentence
 
-第十八部分提升阶段，验收清单已同步最新运行面。
+第十九部分提升阶段，live smoke 已固化为可重复命令。
 
 ## Last Update
 

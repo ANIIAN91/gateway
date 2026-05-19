@@ -52,6 +52,7 @@
 | Docker scope clarity | README and runbook state current Compose starts the Python API / executor, not the full hybrid stack | Done |
 | Live smoke | Current local Go core, Python executor, frontend, queue drain, and LLM endpoint verified | Done |
 | Acceptance refresh | `docs/ACCEPTANCE.md` includes Makefile, runbook, Docker scope, and live smoke items | Done |
+| Repeatable smoke command | `scripts/smoke.sh` and `make smoke` added; `CHECK_LLM=1` verifies LLM when configured | Done |
 
 ## Verification Evidence
 
@@ -85,6 +86,9 @@ curl -sS http://127.0.0.1:18789/status
 
 curl -sS -X POST http://127.0.0.1:18789/llm/chat ...
 # returned API_OK
+
+make smoke CHECK_LLM=1 PYTHON=.venv/bin/python
+# smoke ok
 
 curl -sS -X POST http://127.0.0.1:18789/queue/dispatch
 # returned a success job with Python executor task/evidence ids

@@ -1,8 +1,11 @@
-.PHONY: install init test test-go test-frontend test-all serve python-serve go-serve go-status frontend-dev frontend-build daemon command health docker
+.PHONY: install init test test-go test-frontend test-all smoke serve python-serve go-serve go-status frontend-dev frontend-build daemon command health docker
 
 PYTHON ?= python
 GO ?= go
 NPM ?= npm
+GO_URL ?= http://127.0.0.1:18789
+FRONTEND_URL ?= http://127.0.0.1:5173
+CHECK_LLM ?= 0
 
 install:
 	$(PYTHON) -m pip install -e ".[dev]"
@@ -20,6 +23,9 @@ test-frontend:
 	cd frontend && $(NPM) run build
 
 test-all: test test-go test-frontend
+
+smoke:
+	PYTHON=$(PYTHON) GO_URL=$(GO_URL) FRONTEND_URL=$(FRONTEND_URL) CHECK_LLM=$(CHECK_LLM) ./scripts/smoke.sh
 
 serve: python-serve
 
