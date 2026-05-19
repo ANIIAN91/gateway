@@ -102,6 +102,15 @@ export RESEARCHOPS_LLM_API_KEY=...
 export RESEARCHOPS_LLM_MODEL=gpt-4o-mini
 ```
 
+`make go-start` also loads the ignored local `.env` file before starting Go core:
+
+```bash
+cp .env.example .env
+# Fill RESEARCHOPS_LLM_BASE_URL, RESEARCHOPS_LLM_API_KEY, and RESEARCHOPS_LLM_MODEL.
+make go-stop
+make go-start
+```
+
 Quick check:
 
 ```bash

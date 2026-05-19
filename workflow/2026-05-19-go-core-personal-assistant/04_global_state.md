@@ -48,10 +48,11 @@ Part 01 implementation.
 - Part 32 doctor Git executable-bit check implemented and doctor passed.
 - Part 33 Go core background stop helper implemented; stop/start/smoke passed.
 - Part 34 smoke now asserts empty LLM requests return HTTP 400 without requiring credentials.
+- Part 35 Go core startup now loads ignored `.env` configuration without printing secrets.
 
 ## Current Work
 
-Part 34 full verification and commit preparation.
+Part 35 full verification and commit preparation.
 
 ## Blockers
 
@@ -59,11 +60,11 @@ None currently.
 
 ## Next Step
 
-Run full verification for Part 34, commit the smoke assertion, and continue the MAGI review pass.
+Run full verification for Part 35, commit `.env` startup support, and continue the MAGI review pass.
 
 ## Status Sentence
 
-第三十四部分提升阶段，LLM 空请求 live smoke 断言已加入，正在做全量验证和提交。
+第三十五部分提升阶段，Go core 后台启动已支持 `.env` 配置注入，正在做全量验证和提交。
 
 ## Last Update
 

@@ -2,9 +2,18 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ENV_FILE="${ENV_FILE:-$ROOT/.env}"
+
+if [ -f "$ENV_FILE" ]; then
+  set -a
+  # shellcheck disable=SC1090
+  . "$ENV_FILE"
+  set +a
+fi
+
 GO="${GO:-go}"
 GO_CORE_DB="${GO_CORE_DB:-../data/gateway.sqlite}"
-GO_URL="${GO_URL:-http://127.0.0.1:18789}"
+GO_URL="${GO_URL:-http://${RESEARCHOPS_GO_ADDR:-127.0.0.1:18789}}"
 LOG_DIR="${LOG_DIR:-$ROOT/logs}"
 PID_FILE="${GO_CORE_PID_FILE:-$LOG_DIR/go-core.pid}"
 LOG_FILE="${GO_CORE_LOG_FILE:-$LOG_DIR/go-core.log}"

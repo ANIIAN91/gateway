@@ -68,6 +68,7 @@
 | Script executable-bit guard | `make doctor` checks operational scripts are executable and tracked as `100755` | Done |
 | Go core background stop | `scripts/stop-go-core.sh` and `make go-stop` complete the local process lifecycle | Done |
 | LLM invalid-input smoke | `make smoke` asserts empty `/llm/chat` returns HTTP 400 without needing API credentials | Done |
+| `.env` startup loading | `scripts/start-go-core.sh` loads ignored local `.env` before starting Go core | Done |
 
 ## Verification Evidence
 
@@ -149,6 +150,12 @@ make verify PYTHON=.venv/bin/python
 
 make smoke CHECK_LLM=0 PYTHON=.venv/bin/python
 # smoke ok, including empty LLM request HTTP 400
+
+make verify PYTHON=.venv/bin/python
+# doctor ok, Python tests passed, Go tests passed, frontend build passed
+
+ENV_FILE=<temp nonsecret env> scripts/start-go-core.sh
+# go core already ready
 
 make verify PYTHON=.venv/bin/python
 # doctor ok, Python tests passed, Go tests passed, frontend build passed
