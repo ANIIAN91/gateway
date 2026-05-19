@@ -65,6 +65,7 @@
 | Mid-goal audit | Objective mapped to artifacts; goal remains active pending user acceptance | Done |
 | LLM empty request validation | `internal/llm` rejects empty/blank messages and `/llm/chat` returns HTTP 400 for invalid input | Done |
 | Go core background startup | `scripts/start-go-core.sh` and `make go-start` provide log/PID/readiness handoff without secret arguments | Done |
+| Script executable-bit guard | `make doctor` checks operational scripts are executable and tracked as `100755` | Done |
 
 ## Verification Evidence
 
@@ -128,6 +129,12 @@ make verify PYTHON=.venv/bin/python
 
 make go-start
 # go core already ready
+
+make verify PYTHON=.venv/bin/python
+# doctor ok, Python tests passed, Go tests passed, frontend build passed
+
+git ls-files -s scripts/doctor.sh scripts/smoke.sh scripts/start-go-core.sh
+# scripts tracked as 100755
 
 make verify PYTHON=.venv/bin/python
 # doctor ok, Python tests passed, Go tests passed, frontend build passed

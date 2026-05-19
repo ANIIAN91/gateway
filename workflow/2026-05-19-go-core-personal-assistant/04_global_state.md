@@ -45,10 +45,11 @@ Part 01 implementation.
 - Part 29 mid-goal completion audit recorded; goal remains active pending user acceptance.
 - Part 30 LLM empty request validation implemented and targeted tests passed.
 - Part 31 Go core background startup script implemented and doctor checked.
+- Part 32 doctor Git executable-bit check implemented and doctor passed.
 
 ## Current Work
 
-Part 31 full verification and commit preparation.
+Part 32 full verification and commit preparation.
 
 ## Blockers
 
@@ -56,11 +57,11 @@ None currently.
 
 ## Next Step
 
-Run full verification for Part 31, commit the startup helper, and continue the MAGI review pass.
+Run full verification for Part 32, commit the doctor hardening, and continue the MAGI review pass.
 
 ## Status Sentence
 
-第三十一部分提升阶段，Go core 后台启动路径已固化，正在做全量验证和提交。
+第三十二部分提升阶段，脚本可执行位检查已固化，正在做全量验证和提交。
 
 ## Last Update
 

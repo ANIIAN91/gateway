@@ -10,11 +10,21 @@ require_command() {
 }
 
 require_path() {
-  local path="$1"
-  if [ ! -e "$path" ]; then
-    echo "missing path: $path" >&2
-    exit 1
-  fi
+	local path="$1"
+	if [ ! -e "$path" ]; then
+		echo "missing path: $path" >&2
+		exit 1
+	fi
+}
+
+require_tracked_executable() {
+	local path="$1"
+	local mode
+	mode="$(git ls-files -s -- "$path" | awk '{print $1}')"
+	if [ "$mode" != "100755" ]; then
+		echo "$path is not tracked as executable in Git (mode: ${mode:-untracked})" >&2
+		exit 1
+	fi
 }
 
 require_command git
@@ -31,14 +41,13 @@ require_path scripts/smoke.sh
 require_path scripts/start-go-core.sh
 require_path docs/RUNBOOK.md
 
-if [ ! -x scripts/smoke.sh ]; then
-	echo "scripts/smoke.sh is not executable" >&2
-	exit 1
-fi
-if [ ! -x scripts/start-go-core.sh ]; then
-	echo "scripts/start-go-core.sh is not executable" >&2
-	exit 1
-fi
+for script in scripts/doctor.sh scripts/smoke.sh scripts/start-go-core.sh; do
+	if [ ! -x "$script" ]; then
+		echo "$script is not executable" >&2
+		exit 1
+	fi
+	require_tracked_executable "$script"
+done
 
 branch="$(git branch --show-current)"
 if [ "$branch" != "$EXPECTED_BRANCH" ]; then
