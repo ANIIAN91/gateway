@@ -47,10 +47,11 @@ Part 01 implementation.
 - Part 31 Go core background startup script implemented and doctor checked.
 - Part 32 doctor Git executable-bit check implemented and doctor passed.
 - Part 33 Go core background stop helper implemented; stop/start/smoke passed.
+- Part 34 smoke now asserts empty LLM requests return HTTP 400 without requiring credentials.
 
 ## Current Work
 
-Part 33 full verification and commit preparation.
+Part 34 full verification and commit preparation.
 
 ## Blockers
 
@@ -58,11 +59,11 @@ None currently.
 
 ## Next Step
 
-Run full verification for Part 33, commit the stop helper, and continue the MAGI review pass.
+Run full verification for Part 34, commit the smoke assertion, and continue the MAGI review pass.
 
 ## Status Sentence
 
-第三十三部分提升阶段，Go core 本地启动/停止闭环已打通，正在做全量验证和提交。
+第三十四部分提升阶段，LLM 空请求 live smoke 断言已加入，正在做全量验证和提交。
 
 ## Last Update
 

@@ -55,3 +55,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 31 local startup: `make go-start` starts or detects Go core readiness with log/PID handoff; doctor and full `make verify` passed.
 - Part 32 doctor hardening: operational scripts must be executable in both the worktree and Git index; full `make verify` passed.
 - Part 33 local stop/start loop: `make go-stop`, `make go-start`, non-LLM smoke, doctor, and full `make verify` passed.
+- Part 34 smoke hardening: non-LLM smoke now asserts empty `/llm/chat` returns HTTP 400; full `make verify` passed.

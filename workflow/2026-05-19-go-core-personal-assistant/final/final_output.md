@@ -67,6 +67,7 @@
 | Go core background startup | `scripts/start-go-core.sh` and `make go-start` provide log/PID/readiness handoff without secret arguments | Done |
 | Script executable-bit guard | `make doctor` checks operational scripts are executable and tracked as `100755` | Done |
 | Go core background stop | `scripts/stop-go-core.sh` and `make go-stop` complete the local process lifecycle | Done |
+| LLM invalid-input smoke | `make smoke` asserts empty `/llm/chat` returns HTTP 400 without needing API credentials | Done |
 
 ## Verification Evidence
 
@@ -142,6 +143,12 @@ make verify PYTHON=.venv/bin/python
 
 make go-stop && make go-start && make smoke CHECK_LLM=0 PYTHON=.venv/bin/python
 # smoke ok after restart
+
+make verify PYTHON=.venv/bin/python
+# doctor ok, Python tests passed, Go tests passed, frontend build passed
+
+make smoke CHECK_LLM=0 PYTHON=.venv/bin/python
+# smoke ok, including empty LLM request HTTP 400
 
 make verify PYTHON=.venv/bin/python
 # doctor ok, Python tests passed, Go tests passed, frontend build passed

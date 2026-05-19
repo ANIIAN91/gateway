@@ -90,6 +90,18 @@ if [ "$(json_array_length "$capabilities" "capabilities")" -lt 1 ]; then
   exit 1
 fi
 
+llm_empty_file="$(mktemp)"
+llm_empty_status="$(curl -sS --max-time 5 -o "$llm_empty_file" -w '%{http_code}' -X POST "$GO_URL/llm/chat" \
+  -H 'Content-Type: application/json' \
+  -d '{}')"
+llm_empty="$(cat "$llm_empty_file")"
+rm -f "$llm_empty_file"
+if [ "$llm_empty_status" != "400" ]; then
+  echo "expected empty LLM request HTTP 400, got $llm_empty_status: $llm_empty" >&2
+  exit 1
+fi
+require_json_path "$llm_empty" "error"
+
 if [ "$pending" = "0" ]; then
   drain="$(curl -fsS --max-time 5 -X POST "$GO_URL/queue/drain?limit=200")"
   require_json_path "$drain" "dispatched"
