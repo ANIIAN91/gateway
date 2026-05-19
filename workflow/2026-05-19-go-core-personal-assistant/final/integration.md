@@ -1,0 +1,26 @@
+# Integration
+
+## Integrated Artifacts
+
+- Git workflow: initialized repository, baseline commit, feature branch.
+- Go core: `go-core/`.
+- Python executor backend: `src/researchops_gateway/api.py`.
+- Frontend console: `frontend/`.
+- Documentation: README, API, Telegram, acceptance, hybrid architecture.
+- Workflow record: `workflow/2026-05-19-go-core-personal-assistant/`.
+
+## Verification Commands
+
+```bash
+.venv/bin/python -m pytest -q
+cd go-core && go test ./...
+cd frontend && npm run build
+cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli.sqlite status
+```
+
+## Results
+
+- Python: 15 passed.
+- Go: all package tests passed.
+- Frontend: production build passed.
+- Go CLI status: returned healthy SQLite readiness with empty task/queue counts.

@@ -1,0 +1,307 @@
+package server
+
+import (
+	"context"
+	"encoding/json"
+	"errors"
+	"net/http"
+	"strconv"
+	"strings"
+
+	"researchops-gateway-go/internal/config"
+	"researchops-gateway-go/internal/llm"
+	"researchops-gateway-go/internal/queue"
+	"researchops-gateway-go/internal/scheduler"
+	"researchops-gateway-go/internal/state"
+	"researchops-gateway-go/internal/store"
+	"researchops-gateway-go/internal/tasks"
+)
+
+type App struct {
+	Config    config.Config
+	Store     *store.Store
+	Tasks     *tasks.Service
+	Queue     *queue.Service
+	Scheduler *scheduler.Service
+	LLM       llm.Client
+}
+
+func New(cfg config.Config, st *store.Store) *App {
+	taskService := tasks.NewService(st)
+	return &App{
+		Config:    cfg,
+		Store:     st,
+		Tasks:     taskService,
+		Queue:     queue.NewService(st),
+		Scheduler: scheduler.NewService(st, taskService),
+		LLM: llm.Client{
+			BaseURL: cfg.LLMBaseURL,
+			APIKey:  cfg.LLMAPIKey,
+			Model:   cfg.LLMModel,
+		},
+	}
+}
+
+func (a *App) Handler() http.Handler {
+	mux := http.NewServeMux()
+	mux.HandleFunc("/health", a.health)
+	mux.HandleFunc("/ready", a.ready)
+	mux.HandleFunc("/status", a.status)
+	mux.HandleFunc("/tasks", a.tasksRoot)
+	mux.HandleFunc("/tasks/", a.taskSubroutes)
+	mux.HandleFunc("/queue/jobs", a.jobsRoot)
+	mux.HandleFunc("/audit", a.auditRoot)
+	mux.HandleFunc("/scheduler/scan", a.schedulerScan)
+	mux.HandleFunc("/llm/chat", a.llmChat)
+	return withCORS(mux)
+}
+
+func (a *App) health(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		methodNotAllowed(w)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"ok": true, "name": a.Config.Name})
+}
+
+func (a *App) ready(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		methodNotAllowed(w)
+		return
+	}
+	health := a.Store.Health(r.Context())
+	status := http.StatusOK
+	if !health.OK {
+		status = http.StatusServiceUnavailable
+	}
+	writeJSON(w, status, map[string]any{"ok": health.OK, "checks": map[string]any{"database": health}})
+}
+
+func (a *App) status(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		methodNotAllowed(w)
+		return
+	}
+	tasks, err := a.Tasks.List(r.Context(), 500)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, err)
+		return
+	}
+	jobs, err := a.Queue.List(r.Context(), 500)
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, err)
+		return
+	}
+	byStatus := map[string]int{}
+	for _, task := range tasks {
+		byStatus[task.Status]++
+	}
+	writeJSON(w, http.StatusOK, map[string]any{
+		"ok": true,
+		"config": map[string]any{
+			"name":      a.Config.Name,
+			"timezone":  a.Config.Timezone,
+			"llm_model": a.Config.LLMModel,
+		},
+		"tasks": map[string]any{
+			"total":     len(tasks),
+			"by_status": byStatus,
+		},
+		"queue": map[string]any{"total": len(jobs)},
+	})
+}
+
+func (a *App) tasksRoot(w http.ResponseWriter, r *http.Request) {
+	switch r.Method {
+	case http.MethodGet:
+		limit := parseLimit(r)
+		tasks, err := a.Tasks.List(r.Context(), limit)
+		if err != nil {
+			writeError(w, http.StatusInternalServerError, err)
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"tasks": tasks})
+	case http.MethodPost:
+		var req struct {
+			Title string `json:"title"`
+			DueAt string `json:"due_at"`
+			Actor string `json:"actor"`
+		}
+		if err := readJSON(r, &req); err != nil {
+			writeError(w, http.StatusBadRequest, err)
+			return
+		}
+		task, err := a.Tasks.Create(r.Context(), req.Title, req.DueAt, req.Actor)
+		if err != nil {
+			writeError(w, http.StatusBadRequest, err)
+			return
+		}
+		writeJSON(w, http.StatusCreated, map[string]any{"task": task})
+	default:
+		methodNotAllowed(w)
+	}
+}
+
+func (a *App) taskSubroutes(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost || !strings.HasSuffix(r.URL.Path, "/transition") {
+		methodNotAllowed(w)
+		return
+	}
+	id := strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/tasks/"), "/transition")
+	id = strings.Trim(id, "/")
+	if id == "" {
+		writeError(w, http.StatusBadRequest, errors.New("task id is required"))
+		return
+	}
+	var req struct {
+		Status string `json:"status"`
+		Actor  string `json:"actor"`
+		Reason string `json:"reason"`
+	}
+	if err := readJSON(r, &req); err != nil {
+		writeError(w, http.StatusBadRequest, err)
+		return
+	}
+	if req.Status == "" {
+		req.Status = state.Active
+	}
+	task, err := a.Tasks.Transition(r.Context(), id, req.Status, req.Actor, req.Reason)
+	if err != nil {
+		writeError(w, http.StatusBadRequest, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"task": task})
+}
+
+func (a *App) jobsRoot(w http.ResponseWriter, r *http.Request) {
+	switch r.Method {
+	case http.MethodGet:
+		jobs, err := a.Queue.List(r.Context(), parseLimit(r))
+		if err != nil {
+			writeError(w, http.StatusInternalServerError, err)
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"jobs": jobs})
+	case http.MethodPost:
+		var req struct {
+			TaskID   string `json:"task_id"`
+			JobType  string `json:"job_type"`
+			Executor string `json:"executor"`
+			Input    string `json:"input"`
+		}
+		if err := readJSON(r, &req); err != nil {
+			writeError(w, http.StatusBadRequest, err)
+			return
+		}
+		var taskID *string
+		if req.TaskID != "" {
+			taskID = &req.TaskID
+		}
+		job, err := a.Queue.Enqueue(r.Context(), taskID, req.JobType, req.Executor, req.Input)
+		if err != nil {
+			writeError(w, http.StatusBadRequest, err)
+			return
+		}
+		writeJSON(w, http.StatusCreated, map[string]any{"job": job})
+	default:
+		methodNotAllowed(w)
+	}
+}
+
+func (a *App) auditRoot(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		methodNotAllowed(w)
+		return
+	}
+	logs, err := a.Store.ListAudit(r.Context(), parseLimit(r))
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"audit_logs": logs})
+}
+
+func (a *App) schedulerScan(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		methodNotAllowed(w)
+		return
+	}
+	result, err := a.Scheduler.ScanDue(r.Context())
+	if err != nil {
+		writeError(w, http.StatusInternalServerError, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, result)
+}
+
+func (a *App) llmChat(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		methodNotAllowed(w)
+		return
+	}
+	var req struct {
+		Prompt   string        `json:"prompt"`
+		Messages []llm.Message `json:"messages"`
+	}
+	if err := readJSON(r, &req); err != nil {
+		writeError(w, http.StatusBadRequest, err)
+		return
+	}
+	if len(req.Messages) == 0 && req.Prompt != "" {
+		req.Messages = []llm.Message{{Role: "user", Content: req.Prompt}}
+	}
+	content, err := a.LLM.Chat(r.Context(), req.Messages)
+	if err != nil {
+		writeError(w, http.StatusServiceUnavailable, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"message": content})
+}
+
+func readJSON(r *http.Request, out any) error {
+	defer r.Body.Close()
+	return json.NewDecoder(r.Body).Decode(out)
+}
+
+func writeJSON(w http.ResponseWriter, status int, value any) {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(value)
+}
+
+func writeError(w http.ResponseWriter, status int, err error) {
+	writeJSON(w, status, map[string]any{"error": err.Error()})
+}
+
+func methodNotAllowed(w http.ResponseWriter) {
+	writeError(w, http.StatusMethodNotAllowed, errors.New("method not allowed"))
+}
+
+func parseLimit(r *http.Request) int {
+	limit, _ := strconv.Atoi(r.URL.Query().Get("limit"))
+	if limit <= 0 {
+		return 200
+	}
+	return limit
+}
+
+func withCORS(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Access-Control-Allow-Origin", "*")
+		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
+		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+		if r.Method == http.MethodOptions {
+			w.WriteHeader(http.StatusNoContent)
+			return
+		}
+		next.ServeHTTP(w, r)
+	})
+}
+
+func OpenApp(ctx context.Context, cfg config.Config) (*App, func() error, error) {
+	st, err := store.Open(ctx, cfg.DBPath)
+	if err != nil {
+		return nil, nil, err
+	}
+	return New(cfg, st), st.Close, nil
+}

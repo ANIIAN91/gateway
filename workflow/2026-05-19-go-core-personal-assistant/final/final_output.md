@@ -1,0 +1,59 @@
+# Final Output
+
+## Concrete Deliverables
+
+1. Git repository initialized and feature branch used.
+2. Go always-on gateway core added.
+3. Python FastAPI retained as executor/tool backend.
+4. SQLite used as durable storage.
+5. CLI and Telegram Bot entry points present.
+6. OpenAI-compatible LLM client added.
+7. React + TypeScript + Vite frontend added with Tailwind and local shadcn/ui-style components.
+8. Tests/builds/docs/workflow records completed.
+
+## Prompt-To-Artifact Checklist
+
+| Requirement | Evidence | Status |
+|---|---|---|
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/*` | Done |
+| MAGI cycle: inspect, execute, improve | Goal, plan, state, part reviews and summaries | Done |
+| Initialize Git | `.git` exists, baseline commit `chore: baseline existing gateway` | Done |
+| New feature branch | `feature/go-core-personal-assistant` | Done |
+| Imitate OpenClaw for personal always-on assistant | Local-first gateway ideas captured in `02_global_research.md` and translated in `docs/HYBRID_ARCHITECTURE.md` | Done |
+| Move stable gateway core to Go | `go-core/cmd/researchops-gateway`, `go-core/internal/*` | Done |
+| Go owns API | `go-core/internal/server/server.go` | Done |
+| Go owns scheduler | `go-core/internal/scheduler/service.go` | Done |
+| Go owns state machine | `go-core/internal/state/state.go` | Done |
+| Go owns queue | `go-core/internal/queue/service.go`, SQLite `jobs` | Done |
+| Go owns audit logs | `go-core/internal/store/store.go`, `/audit` | Done |
+| Python remains automation executor/AI tool/script runtime | `/executor/capabilities`, `/executor/run`, `docs/HYBRID_ARCHITECTURE.md` | Done |
+| SQLite | Go store and Python store use SQLite schema | Done |
+| CLI | `go-core/cmd/researchops-gateway/main.go` | Done |
+| Telegram Bot | `go-core/internal/telegram/bot.go` | Done |
+| Add LLM, OpenAI compatible | `go-core/internal/llm/client.go` | Done |
+| Backend: Python FastAPI | Existing FastAPI retained and extended in `src/researchops_gateway/api.py` | Done |
+| Frontend: React + TypeScript + Vite | `frontend/package.json`, `frontend/src/*`, Vite build | Done |
+| UI: shadcn/ui + Tailwind CSS | `frontend/components.json`, `frontend/src/components/ui/*`, `frontend/src/styles.css` | Done |
+| Tests | Python 15 passed, Go tests passed, frontend build passed | Done |
+| Branch commit | `feat: add go core personal assistant` on `feature/go-core-personal-assistant` | Done |
+
+## Verification Evidence
+
+```bash
+.venv/bin/python -m pytest -q
+# 15 passed
+
+cd go-core && go test ./...
+# all packages passed
+
+cd frontend && npm run build
+# built successfully
+
+cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli.sqlite status
+# ok=true, database ok=true
+```
+
+## Residual Scope Notes
+
+- Live Telegram and LLM calls require credentials and are intentionally not exercised in automated tests.
+- This is a first personal-version vertical slice, not full OpenClaw parity.

@@ -1,0 +1,257 @@
+package main
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"flag"
+	"fmt"
+	"log"
+	"net/http"
+	"os"
+	"os/signal"
+	"strings"
+	"syscall"
+	"time"
+
+	"researchops-gateway-go/internal/config"
+	"researchops-gateway-go/internal/llm"
+	"researchops-gateway-go/internal/server"
+	"researchops-gateway-go/internal/telegram"
+)
+
+func main() {
+	if err := run(os.Args[1:]); err != nil {
+		log.Fatal(err)
+	}
+}
+
+func run(args []string) error {
+	cfg := config.FromEnv()
+	fs := flag.NewFlagSet("researchops-gateway", flag.ExitOnError)
+	fs.StringVar(&cfg.DBPath, "db", cfg.DBPath, "SQLite database path")
+	fs.StringVar(&cfg.Addr, "addr", cfg.Addr, "HTTP listen address")
+	fs.StringVar(&cfg.LLMBaseURL, "llm-base-url", cfg.LLMBaseURL, "OpenAI-compatible base URL")
+	fs.StringVar(&cfg.LLMModel, "llm-model", cfg.LLMModel, "OpenAI-compatible model")
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	rest := fs.Args()
+	if len(rest) == 0 {
+		usage()
+		return nil
+	}
+	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
+	defer stop()
+	app, closeFn, err := server.OpenApp(ctx, cfg)
+	if err != nil {
+		return err
+	}
+	defer closeFn()
+
+	switch rest[0] {
+	case "serve":
+		return serve(ctx, cfg, app)
+	case "status":
+		return printJSONResult(status(ctx, app))
+	case "tasks":
+		return tasksCommand(ctx, app, rest[1:])
+	case "queue":
+		return queueCommand(ctx, app, rest[1:])
+	case "audit":
+		logs, err := app.Store.ListAudit(ctx, 100)
+		if err != nil {
+			return err
+		}
+		return printJSON(map[string]any{"audit_logs": logs})
+	case "scan":
+		result, err := app.Scheduler.ScanDue(ctx)
+		if err != nil {
+			return err
+		}
+		return printJSON(result)
+	case "llm":
+		return llmCommand(ctx, app, rest[1:])
+	case "telegram":
+		return telegramCommand(ctx, cfg, app)
+	default:
+		usage()
+		return fmt.Errorf("unknown command: %s", rest[0])
+	}
+}
+
+func usage() {
+	fmt.Println(`Usage:
+  researchops-gateway [--db path] [--addr host:port] serve
+  researchops-gateway [--db path] status
+  researchops-gateway [--db path] tasks list
+  researchops-gateway [--db path] tasks add "title" [due_at]
+  researchops-gateway [--db path] tasks transition TASK_ID STATUS
+  researchops-gateway [--db path] queue add JOB_TYPE [INPUT]
+  researchops-gateway [--db path] queue list
+  researchops-gateway [--db path] audit
+  researchops-gateway [--db path] scan
+  researchops-gateway llm chat "prompt"
+  researchops-gateway [--db path] telegram`)
+}
+
+func serve(ctx context.Context, cfg config.Config, app *server.App) error {
+	if cfg.SchedulerEnabled {
+		go app.Scheduler.Run(ctx, 10*time.Minute)
+	}
+	srv := &http.Server{Addr: cfg.Addr, Handler: app.Handler()}
+	go func() {
+		<-ctx.Done()
+		shutdownCtx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+		defer cancel()
+		_ = srv.Shutdown(shutdownCtx)
+	}()
+	fmt.Printf("ResearchOps Go Gateway listening on http://%s\n", cfg.Addr)
+	err := srv.ListenAndServe()
+	if err == http.ErrServerClosed {
+		return nil
+	}
+	return err
+}
+
+func status(ctx context.Context, app *server.App) (map[string]any, error) {
+	tasks, err := app.Tasks.List(ctx, 500)
+	if err != nil {
+		return nil, err
+	}
+	jobs, err := app.Queue.List(ctx, 500)
+	if err != nil {
+		return nil, err
+	}
+	byStatus := map[string]int{}
+	for _, task := range tasks {
+		byStatus[task.Status]++
+	}
+	return map[string]any{
+		"ok":     true,
+		"health": app.Store.Health(ctx),
+		"tasks":  map[string]any{"total": len(tasks), "by_status": byStatus},
+		"queue":  map[string]any{"total": len(jobs)},
+	}, nil
+}
+
+func tasksCommand(ctx context.Context, app *server.App, args []string) error {
+	if len(args) == 0 || args[0] == "list" {
+		tasks, err := app.Tasks.List(ctx, 100)
+		if err != nil {
+			return err
+		}
+		return printJSON(map[string]any{"tasks": tasks})
+	}
+	switch args[0] {
+	case "add":
+		if len(args) < 2 {
+			return fmt.Errorf("task title is required")
+		}
+		dueAt := ""
+		if len(args) > 2 {
+			dueAt = args[2]
+		}
+		task, err := app.Tasks.Create(ctx, args[1], dueAt, "cli")
+		if err != nil {
+			return err
+		}
+		return printJSON(map[string]any{"task": task})
+	case "transition":
+		if len(args) < 3 {
+			return fmt.Errorf("task id and status are required")
+		}
+		task, err := app.Tasks.Transition(ctx, args[1], args[2], "cli", "manual CLI transition")
+		if err != nil {
+			return err
+		}
+		return printJSON(map[string]any{"task": task})
+	default:
+		return fmt.Errorf("unknown tasks command: %s", args[0])
+	}
+}
+
+func queueCommand(ctx context.Context, app *server.App, args []string) error {
+	if len(args) == 0 || args[0] == "list" {
+		jobs, err := app.Queue.List(ctx, 100)
+		if err != nil {
+			return err
+		}
+		return printJSON(map[string]any{"jobs": jobs})
+	}
+	if args[0] != "add" {
+		return fmt.Errorf("unknown queue command: %s", args[0])
+	}
+	if len(args) < 2 {
+		return fmt.Errorf("job type is required")
+	}
+	input := ""
+	if len(args) > 2 {
+		input = args[2]
+	}
+	job, err := app.Queue.Enqueue(ctx, nil, args[1], "python", input)
+	if err != nil {
+		return err
+	}
+	return printJSON(map[string]any{"job": job})
+}
+
+func llmCommand(ctx context.Context, app *server.App, args []string) error {
+	if len(args) < 2 || args[0] != "chat" {
+		return fmt.Errorf(`usage: researchops-gateway llm chat "prompt"`)
+	}
+	content, err := app.LLM.Chat(ctx, []llm.Message{{Role: "user", Content: strings.Join(args[1:], " ")}})
+	if err != nil {
+		return err
+	}
+	return printJSON(map[string]any{"message": content})
+}
+
+func telegramCommand(ctx context.Context, cfg config.Config, app *server.App) error {
+	bot := telegram.Bot{
+		Token:  cfg.TelegramToken,
+		ChatID: cfg.TelegramChatID,
+		Handler: func(ctx context.Context, text string) (string, error) {
+			switch {
+			case text == "/status":
+				var buf bytes.Buffer
+				value, err := status(ctx, app)
+				if err != nil {
+					return "", err
+				}
+				_ = json.NewEncoder(&buf).Encode(value)
+				return buf.String(), nil
+			case text == "/today" || text == "/tasks":
+				tasks, err := app.Tasks.List(ctx, 20)
+				if err != nil {
+					return "", err
+				}
+				lines := []string{"Tasks:"}
+				for _, task := range tasks {
+					lines = append(lines, "- "+task.Title+" ["+task.Status+"]")
+				}
+				return strings.Join(lines, "\n"), nil
+			default:
+				task, err := app.Tasks.Create(ctx, text, "", "telegram")
+				if err != nil {
+					return "", err
+				}
+				return "Added task: " + task.Title, nil
+			}
+		},
+	}
+	return bot.Run(ctx)
+}
+
+func printJSONResult(value any, err error) error {
+	if err != nil {
+		return err
+	}
+	return printJSON(value)
+}
+
+func printJSON(value any) error {
+	enc := json.NewEncoder(os.Stdout)
+	enc.SetIndent("", "  ")
+	return enc.Encode(value)
+}

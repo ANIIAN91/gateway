@@ -18,3 +18,18 @@ python -m researchops_gateway daemon
 ```
 
 没有 token 时，系统仍然可以用 CLI / FastAPI 运行，提醒输出到控制台。
+
+## Go Core Telegram
+
+Go 常驻核心也提供 Telegram 长轮询入口：
+
+```bash
+cd go-core
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite telegram
+```
+
+支持：
+
+- `/status`
+- `/tasks` 或 `/today`
+- 其他文本会创建为新任务

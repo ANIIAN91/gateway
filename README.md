@@ -6,6 +6,8 @@
 
 ## 已实现能力
 
+- Git 工作流：仓库已初始化，新增功能在 `feature/go-core-personal-assistant` 分支推进
+- Go 常驻核心：API、CLI、SQLite、状态机、队列、审计日志、调度扫描、Telegram Bot、OpenAI-compatible LLM client
 - SQLite 存储：`task_templates`、`task_instances`、`task_events`、`evidences`、`jobs`、`audit_logs`
 - 任务类型：自动执行型、自动验证型、人工确认型、推进型
 - 状态机：`scheduled`、`active`、`auto_running`、`auto_done`、`user_done`、`waiting_confirm`、`waiting_evidence`、`stale`、`risk`、`overdue`、`failed`、`snoozed`、`cancelled`
@@ -14,6 +16,8 @@
 - Executor：每日签到模拟、备份检查、服务健康检查、项目停滞检查
 - Scheduler：到期扫描、早间计划、晚间复盘、自动签到、备份检查、服务检查
 - FastAPI：命令接口、任务接口、事件、证据、审计日志
+- FastAPI executor backend：`/executor/capabilities`、`/executor/run`
+- React 控制台：`frontend/`，React + TypeScript + Vite + Tailwind + shadcn/ui-style components
 - Telegram Bot：可选入口，没有配置 token 时不影响本地运行
 - 文档与测试：包含设计文档、状态机文档、安全策略、验收清单和 pytest 测试
 
@@ -48,6 +52,13 @@ python -m researchops_gateway command "今日任务"
 python -m researchops_gateway serve --host 0.0.0.0 --port 8000
 ```
 
+Python FastAPI 当前作为兼容 API 和执行器/AI 工具后端保留。新的常驻网关核心在 Go 中：
+
+```bash
+cd go-core
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite serve
+```
+
 访问：
 
 - `GET /health`
@@ -57,6 +68,8 @@ python -m researchops_gateway serve --host 0.0.0.0 --port 8000
 - `GET /tasks/today`
 - `GET /audit`
 - `GET /evidences`
+- Python executor：`GET /executor/capabilities`、`POST /executor/run`
+- Go core：`GET /status`、`GET /queue/jobs`、`POST /queue/jobs`、`POST /scheduler/scan`、`POST /llm/chat`
 
 ## 启动常驻 Daemon
 
@@ -97,6 +110,37 @@ python -m researchops_gateway health
 
 CLI 会输出 JSON readiness 报告；如果检查失败会以非 0 状态退出。
 
+Go core 状态：
+
+```bash
+cd go-core
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite status
+```
+
+## LLM 配置
+
+Go core 使用 OpenAI-compatible Chat Completions：
+
+```bash
+export RESEARCHOPS_LLM_BASE_URL=https://api.openai.com/v1
+export RESEARCHOPS_LLM_API_KEY=你的key
+export RESEARCHOPS_LLM_MODEL=gpt-4o-mini
+```
+
+## 启动前端控制台
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+默认连接 Go core：`http://127.0.0.1:18789`。需要覆盖时设置：
+
+```bash
+VITE_GATEWAY_API_URL=http://127.0.0.1:18789 npm run dev
+```
+
 ## Docker 运行
 
 ```bash
@@ -131,6 +175,11 @@ docker compose up --build
 researchops_gateway_agent/
 ├─ config/
 ├─ docs/
+├─ go-core/
+│  ├─ cmd/researchops-gateway/
+│  └─ internal/
+├─ frontend/
+│  └─ src/
 ├─ skills/
 ├─ src/researchops_gateway/
 │  ├─ gateway/
@@ -150,6 +199,8 @@ researchops_gateway_agent/
 
 ```bash
 python -m pytest -q
+cd go-core && go test ./...
+cd frontend && npm run build
 ```
 
 ## 安全边界

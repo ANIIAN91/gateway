@@ -1,0 +1,55 @@
+const API_BASE = import.meta.env.VITE_GATEWAY_API_URL ?? "http://127.0.0.1:18789";
+
+export type Task = {
+  id: string;
+  title: string;
+  status: string;
+  due_at?: string;
+  created_at: string;
+};
+
+export type Job = {
+  id: string;
+  job_type: string;
+  status: string;
+  executor: string;
+  created_at: string;
+};
+
+export type AuditLog = {
+  id: string;
+  actor: string;
+  action: string;
+  target_type: string;
+  decision: string;
+  reason: string;
+  created_at: string;
+};
+
+async function request<T>(path: string, init?: RequestInit): Promise<T> {
+  const response = await fetch(`${API_BASE}${path}`, {
+    headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
+    ...init,
+  });
+  if (!response.ok) {
+    const text = await response.text();
+    throw new Error(text || response.statusText);
+  }
+  return response.json() as Promise<T>;
+}
+
+export const api = {
+  status: () => request<Record<string, unknown>>("/status"),
+  tasks: () => request<{ tasks: Task[] }>("/tasks"),
+  createTask: (title: string, dueAt: string) =>
+    request<{ task: Task }>("/tasks", { method: "POST", body: JSON.stringify({ title, due_at: dueAt }) }),
+  jobs: () => request<{ jobs: Job[] }>("/queue/jobs"),
+  enqueueJob: (jobType: string, input: string) =>
+    request<{ job: Job }>("/queue/jobs", {
+      method: "POST",
+      body: JSON.stringify({ job_type: jobType, executor: "python", input }),
+    }),
+  audit: () => request<{ audit_logs: AuditLog[] }>("/audit"),
+  scan: () => request<Record<string, unknown>>("/scheduler/scan", { method: "POST" }),
+  chat: (prompt: string) => request<{ message: string }>("/llm/chat", { method: "POST", body: JSON.stringify({ prompt }) }),
+};

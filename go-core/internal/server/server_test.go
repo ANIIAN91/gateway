@@ -1,0 +1,78 @@
+package server
+
+import (
+	"bytes"
+	"context"
+	"encoding/json"
+	"net/http"
+	"net/http/httptest"
+	"path/filepath"
+	"testing"
+
+	"researchops-gateway-go/internal/config"
+	"researchops-gateway-go/internal/store"
+)
+
+func TestAPIReadinessTasksQueueAudit(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := New(config.Config{Name: "Test Go Gateway", LLMModel: "mock"}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Get(server.URL + "/ready")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("ready status = %d", resp.StatusCode)
+	}
+
+	taskBody := bytes.NewBufferString(`{"title":"write migration plan","actor":"test"}`)
+	resp, err = http.Post(server.URL+"/tasks", "application/json", taskBody)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusCreated {
+		t.Fatalf("create task status = %d", resp.StatusCode)
+	}
+	var created struct {
+		Task store.Task `json:"task"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&created); err != nil {
+		t.Fatal(err)
+	}
+	if created.Task.Status != "waiting_confirm" {
+		t.Fatalf("unexpected task status: %s", created.Task.Status)
+	}
+
+	resp, err = http.Post(server.URL+"/queue/jobs", "application/json", bytes.NewBufferString(`{"job_type":"script","executor":"python"}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusCreated {
+		t.Fatalf("create job status = %d", resp.StatusCode)
+	}
+
+	resp, err = http.Get(server.URL + "/audit")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("audit status = %d", resp.StatusCode)
+	}
+	var audit struct {
+		Logs []store.AuditLog `json:"audit_logs"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&audit); err != nil {
+		t.Fatal(err)
+	}
+	if len(audit.Logs) < 2 {
+		t.Fatalf("expected audit logs, got %d", len(audit.Logs))
+	}
+}

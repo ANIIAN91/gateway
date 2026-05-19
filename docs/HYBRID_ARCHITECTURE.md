@@ -1,0 +1,96 @@
+# Hybrid Architecture
+
+## Direction
+
+ResearchOps Gateway is evolving from a Python-only MVP into a personal always-on assistant with a Go core and Python executor layer.
+
+## Responsibilities
+
+| Layer | Owns | Does not own |
+|---|---|---|
+| Go gateway core | HTTP API, scheduler, state machine, queue/jobs, audit logs, SQLite access, CLI, Telegram Bot, OpenAI-compatible LLM client | Local shell automation internals |
+| Python FastAPI executor | Existing automation, AI tools, scripts, policy-checked local checks | New stable gateway state machine |
+| React frontend | Status/tasks/queue/audit/LLM control surface | Direct tool execution |
+| SQLite | Durable task/job/evidence/audit store | Business logic |
+
+## Go Core Commands
+
+From `go-core/`:
+
+```bash
+go test ./...
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite status
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite tasks add "写迁移计划"
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite queue add script '{"name":"backup-check"}'
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite serve
+```
+
+Default HTTP address:
+
+```text
+127.0.0.1:18789
+```
+
+## Python Executor Commands
+
+```bash
+.venv/bin/python -m pytest -q
+.venv/bin/python -m researchops_gateway serve --host 127.0.0.1 --port 8000
+```
+
+Executor endpoints:
+
+```text
+GET  /executor/capabilities
+POST /executor/run
+```
+
+## LLM Configuration
+
+The Go core uses an OpenAI-compatible chat completions endpoint:
+
+```bash
+export RESEARCHOPS_LLM_BASE_URL="https://api.openai.com/v1"
+export RESEARCHOPS_LLM_API_KEY="..."
+export RESEARCHOPS_LLM_MODEL="gpt-4o-mini"
+```
+
+Tests mock the HTTP endpoint and do not require a live key.
+
+## Telegram
+
+The Go core can run a Telegram long-polling entry point:
+
+```bash
+export RESEARCHOPS_TELEGRAM_TOKEN="..."
+export RESEARCHOPS_TELEGRAM_CHAT_ID="..."
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite telegram
+```
+
+Messages from the configured chat can add tasks. `/status` and `/tasks` return summaries.
+
+## Frontend Console
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+The console reads from:
+
+```text
+VITE_GATEWAY_API_URL=http://127.0.0.1:18789
+```
+
+Implemented views:
+
+- Overview
+- Tasks
+- Queue
+- Audit
+- LLM
+
+## Migration Rule
+
+Move stable infrastructure into Go first. Keep risky execution and script automation in Python until there is a dedicated sandbox and approval model.

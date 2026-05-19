@@ -1,9 +1,10 @@
 from __future__ import annotations
 
+from dataclasses import asdict
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from researchops_gateway.cli import build_services
 from researchops_gateway.health import build_readiness_report
@@ -24,11 +25,17 @@ class DoneRequest(BaseModel):
     actor: str = "api"
 
 
+class ExecutorRunRequest(BaseModel):
+    job_type: str
+    input: dict[str, Any] = Field(default_factory=dict)
+
+
 def create_app(config_path: str | None = None) -> FastAPI:
     services = build_services(config_path)
     gateway = services["gateway"]
     task_service = services["task_service"]
     storage = services["storage"]
+    executor = services["executor"]
 
     app = FastAPI(title="ResearchOps Gateway Agent", version="0.1.0")
     app.state.services = services
@@ -90,6 +97,39 @@ def create_app(config_path: str | None = None) -> FastAPI:
     @app.get("/review/evening")
     def evening_review() -> dict[str, Any]:
         return {"text": task_service.evening_review()}
+
+    @app.get("/executor/capabilities")
+    def executor_capabilities() -> dict[str, Any]:
+        return {
+            "executor": "python-local",
+            "capabilities": [
+                {"job_type": "daily-checkin", "description": "Run the daily check-in automation."},
+                {"job_type": "backup-check", "description": "Check whether a backup path exists."},
+                {"job_type": "server-health-check", "description": "Check configured or provided HTTP URLs."},
+                {"job_type": "project-review", "description": "Check whether a project path has recent activity."},
+            ],
+        }
+
+    @app.post("/executor/run")
+    def executor_run(req: ExecutorRunRequest) -> dict[str, Any]:
+        try:
+            if req.job_type == "daily-checkin":
+                result = executor.run_daily_checkin()
+            elif req.job_type == "backup-check":
+                result = executor.run_backup_check(path=req.input.get("path"))
+            elif req.job_type == "server-health-check":
+                urls = req.input.get("urls")
+                result = executor.run_service_health_check(urls=urls if isinstance(urls, list) else None)
+            elif req.job_type == "project-review":
+                result = executor.run_project_review(
+                    path=req.input.get("path"),
+                    stale_days=req.input.get("stale_days"),
+                )
+            else:
+                raise ValueError(f"Unsupported executor job_type: {req.job_type}")
+        except Exception as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+        return {"result": asdict(result)}
 
     return app
 

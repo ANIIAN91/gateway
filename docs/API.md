@@ -2,6 +2,16 @@
 
 ## Health
 
+Go core:
+
+```http
+GET /health
+GET /ready
+GET /status
+```
+
+Python FastAPI compatibility backend:
+
 ```http
 GET /health
 ```
@@ -44,6 +54,35 @@ GET /evidences
 GET /audit
 GET /tasks/{task_id}/events
 ```
+
+Go core also exposes:
+
+```http
+GET /audit
+GET /queue/jobs
+POST /queue/jobs
+{"job_type":"script","executor":"python","input":"{}"}
+POST /scheduler/scan
+POST /llm/chat
+{"prompt":"summarize today's tasks"}
+```
+
+## Python Executor Backend
+
+Python FastAPI remains the automation/tool backend. It runs controlled local executor capabilities and records resulting tasks, jobs, evidence, and audit logs.
+
+```http
+GET /executor/capabilities
+POST /executor/run
+{"job_type":"backup-check","input":{"path":"data/backups"}}
+```
+
+Supported `job_type` values:
+
+- `daily-checkin`
+- `backup-check`
+- `server-health-check`
+- `project-review`
 
 ## Plan / Review
 

@@ -55,3 +55,18 @@
 - [x] `/health` 提供轻量活性检查
 - [x] `/ready` 检查 SQLite 连接和核心表
 - [x] README 引用的 `.env.example` 已提供
+
+## Go 常驻核心演进
+
+- [x] 已初始化 Git 并创建功能分支
+- [x] Go core 可以编译并通过测试：`go test ./...`
+- [x] Go core 提供 `/health`、`/ready`、`/status`
+- [x] Go core 提供 SQLite 任务创建/列表
+- [x] Go core 提供队列 jobs 与 audit logs
+- [x] Go core 提供集中状态机
+- [x] Go core 提供 scheduler due scan
+- [x] Go core 提供 Telegram Bot 入口
+- [x] Go core 提供 OpenAI-compatible LLM client
+- [x] Python FastAPI 提供 executor backend：`/executor/capabilities`、`/executor/run`
+- [x] React + TypeScript + Vite 前端已添加到 `frontend/`
+- [x] 前端构建通过：`npm run build`
