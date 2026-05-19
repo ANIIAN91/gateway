@@ -82,6 +82,8 @@
 - [x] Makefile 提供一条验收入口：`make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python`
 - [x] Makefile 提供快速验收状态入口：`make review-status PYTHON=.venv/bin/python`
 - [x] Makefile 提供本地环境 doctor 入口：`make doctor PYTHON=.venv/bin/python`
+- [x] Makefile 提供工作流完整性入口：`make workflow-doctor`
+- [x] `make doctor` 会检查工作流 Part 连续性、交接文件完整性和文件规模约束
 - [x] `docs/REVIEW_PACKET.md` 提供用户验收交接步骤
 - [x] `docs/RUNBOOK.md` 提供本地启动、验收检查、队列操作、worker 与 LLM 配置说明
 - [x] README / RUNBOOK 已澄清当前 Docker Compose 仅启动 Python 兼容 API / executor

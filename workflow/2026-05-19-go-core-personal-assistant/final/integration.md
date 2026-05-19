@@ -66,3 +66,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 42 acceptance decision guidance: review packet now defines accept, request-changes, and credentialed LLM acceptance paths; full acceptance passed.
 - Part 43 Telegram UI: frontend now has a Telegram tab backed by non-secret `/status.telegram` fields; full acceptance passed.
 - Part 44 Telegram settings UI: frontend tab and panel now explicitly expose Telegram Bot settings, and smoke asserts the live frontend includes Telegram markers.
+- Part 45 workflow integrity: `scripts/workflow-doctor.sh` checks workflow files, Part continuity, handoff files, and file-size limits; `make doctor` now includes it and full acceptance passed with live services running.

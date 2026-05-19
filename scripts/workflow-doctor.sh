@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+WORKFLOW_DIR="${WORKFLOW_DIR:-workflow/2026-05-19-go-core-personal-assistant}"
+LINE_LIMIT="${WORKFLOW_LINE_LIMIT:-600}"
+
+fail() {
+	echo "workflow doctor: $*" >&2
+	exit 1
+}
+
+require_file() {
+	local path="$1"
+	if [ ! -s "$path" ]; then
+		fail "missing or empty file: $path"
+	fi
+}
+
+require_file "$WORKFLOW_DIR/00_goal.md"
+require_file "$WORKFLOW_DIR/01_global_plan.md"
+require_file "$WORKFLOW_DIR/02_global_research.md"
+require_file "$WORKFLOW_DIR/03_outline.md"
+require_file "$WORKFLOW_DIR/04_global_state.md"
+require_file "$WORKFLOW_DIR/05_change_log.md"
+require_file "$WORKFLOW_DIR/06_global_review.md"
+require_file "$WORKFLOW_DIR/07_architecture_rules.md"
+require_file "$WORKFLOW_DIR/08_file_size_audit.md"
+require_file "$WORKFLOW_DIR/final/integration.md"
+require_file "$WORKFLOW_DIR/final/final_review.md"
+require_file "$WORKFLOW_DIR/final/final_output.md"
+
+shopt -s nullglob
+parts=("$WORKFLOW_DIR"/part_[0-9][0-9])
+if [ "${#parts[@]}" -eq 0 ]; then
+	fail "no part directories found under $WORKFLOW_DIR"
+fi
+
+expected=1
+latest=0
+for part in "${parts[@]}"; do
+	base="${part##*/}"
+	number="${base#part_}"
+	expected_label="$(printf "%02d" "$expected")"
+	if [ "$number" != "$expected_label" ]; then
+		fail "non-contiguous part directory: got $base, expected part_$expected_label"
+	fi
+	for name in contract.md task.md implementation.md review.md summary.md; do
+		require_file "$part/$name"
+	done
+	latest=$expected
+	expected=$((expected + 1))
+done
+
+latest_two_digit="$(printf "%02d" "$latest")"
+if ! grep -Eq "(Part ${latest}|Part ${latest_two_digit}|part_${latest_two_digit})" "$WORKFLOW_DIR/04_global_state.md"; then
+	fail "global state does not mention latest part: part_$latest_two_digit"
+fi
+
+while IFS= read -r file; do
+	count="$(wc -l < "$file")"
+	if [ "$count" -gt "$LINE_LIMIT" ]; then
+		fail "workflow file exceeds ${LINE_LIMIT} lines: $file ($count)"
+	fi
+done < <(find "$WORKFLOW_DIR" -type f -name '*.md' | sort)
+
+while IFS= read -r file; do
+	case "$file" in
+		docs/ORIGINAL_PLAN.md|frontend/package-lock.json)
+			continue
+			;;
+	esac
+	count="$(wc -l < "$file")"
+	if [ "$count" -gt "$LINE_LIMIT" ]; then
+		fail "tracked file exceeds ${LINE_LIMIT} lines without exception: $file ($count)"
+	fi
+done < <(git ls-files)
+
+echo "workflow doctor ok"

@@ -41,9 +41,10 @@ require_path scripts/smoke.sh
 require_path scripts/start-go-core.sh
 require_path scripts/stop-go-core.sh
 require_path scripts/review-status.sh
+require_path scripts/workflow-doctor.sh
 require_path docs/RUNBOOK.md
 
-for script in scripts/doctor.sh scripts/smoke.sh scripts/start-go-core.sh scripts/stop-go-core.sh scripts/review-status.sh; do
+for script in scripts/doctor.sh scripts/smoke.sh scripts/start-go-core.sh scripts/stop-go-core.sh scripts/review-status.sh scripts/workflow-doctor.sh; do
 	if [ ! -x "$script" ]; then
 		echo "$script is not executable" >&2
 		exit 1
@@ -66,5 +67,7 @@ if git ls-files | grep -E '(^|/)(node_modules|dist|__pycache__|\.pytest_cache)(/
   echo "generated or runtime artifact is tracked" >&2
   exit 1
 fi
+
+./scripts/workflow-doctor.sh
 
 echo "doctor ok"

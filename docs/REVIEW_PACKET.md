@@ -10,6 +10,16 @@
 
 ## What To Run
 
+The live acceptance path expects the Go core, Python executor, and frontend to be running. If they are not already up, start them first:
+
+```bash
+make go-start
+make python-serve PYTHON=.venv/bin/python
+make frontend-dev
+```
+
+`python-serve` and `frontend-dev` are foreground commands, so run them in separate terminals or keep existing local service processes running.
+
 Run the no-secret acceptance path:
 
 ```bash
@@ -19,6 +29,7 @@ make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
 This runs:
 
 - `make doctor`
+- workflow integrity checks for Part continuity, required handoff files, and file-size governance
 - Python tests
 - Go tests
 - frontend production build

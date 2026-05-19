@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 01 implementation.
+Part 45 workflow integrity hardening.
 
 ## Completed Work
 
@@ -58,10 +58,11 @@ Part 01 implementation.
 - Part 42 review packet acceptance decision guidance added.
 - Part 43 Telegram frontend settings/status surface implemented after user identified the missing UI.
 - Part 44 Telegram bot settings UI clarified and live frontend smoke coverage added.
+- Part 45 workflow integrity doctor added and wired into the normal doctor gate.
 
 ## Current Work
 
-Part 44 Telegram bot settings UI verification and commit preparation.
+Part 45 workflow integrity gate verification and commit preparation.
 
 ## Blockers
 
@@ -69,12 +70,12 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the Telegram bot settings UI clarification, then wait for user acceptance before marking the goal complete.
+Run final checks, commit the workflow integrity gate, then wait for user acceptance before marking the goal complete.
 
 ## Status Sentence
 
-第四十四部分提升阶段，Telegram Bot 设置入口已明确化并加入实时前端 smoke 校验，目标仍待用户验收。
+第四十五部分提升阶段，工作流完整性已纳入自动 doctor 门禁，目标仍待用户验收。
 
 ## Last Update
 
-2026-05-19
+2026-05-20

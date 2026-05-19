@@ -1,4 +1,4 @@
-.PHONY: install init test test-go test-frontend test-all doctor verify smoke acceptance review-status serve python-serve go-serve go-start go-stop go-status frontend-dev frontend-build daemon command health docker
+.PHONY: install init test test-go test-frontend test-all doctor workflow-doctor verify smoke acceptance review-status serve python-serve go-serve go-start go-stop go-status frontend-dev frontend-build daemon command health docker
 
 PYTHON ?= python
 GO ?= go
@@ -28,6 +28,9 @@ test-all: test test-go test-frontend
 
 doctor:
 	PYTHON=$(PYTHON) EXPECTED_BRANCH=$(EXPECTED_BRANCH) ./scripts/doctor.sh
+
+workflow-doctor:
+	./scripts/workflow-doctor.sh
 
 verify: doctor test-all
 
