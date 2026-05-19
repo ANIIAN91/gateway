@@ -1,0 +1,33 @@
+app:
+  name: ResearchOps Gateway Agent
+  timezone: Asia/Shanghai
+  db_path: data/gateway.sqlite
+  log_dir: logs
+
+telegram:
+  enabled: false
+  token: ""
+  chat_id: ""
+
+scheduler:
+  enabled: true
+  due_scan_minutes: 10
+  morning_plan_hour: 8
+  morning_plan_minute: 0
+  evening_review_hour: 22
+  evening_review_minute: 0
+  daily_checkin_hour: 8
+  daily_checkin_minute: 5
+  backup_check_hour: 23
+  backup_check_minute: 30
+
+executor:
+  daily_checkin_simulate_success: true
+  backup_check_path: data/backups
+  service_urls: []
+  project_review_path: .
+  project_stale_days: 3
+
+security:
+  default_deny_risk_level: critical
+  require_confirmation_from_risk_level: high

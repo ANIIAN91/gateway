@@ -1,0 +1,57 @@
+# ACCEPTANCE
+
+## 基础能力
+
+- [x] 程序可以常驻运行：`python -m researchops_gateway daemon`
+- [x] CLI 可以输出 readiness：`python -m researchops_gateway health`
+- [x] Telegram 可以接收用户消息：配置 token 后可用
+- [x] Telegram 可以主动发送提醒：通过 `TelegramNotifier`
+- [x] SQLite 可以保存任务
+- [x] 可以添加任务
+- [x] 可以查看今日任务
+- [x] 可以手动完成任务
+- [x] 可以取消任务
+- [x] 可以延后提醒
+
+## 状态机能力
+
+- [x] 支持 scheduled / active / auto_running / auto_done / user_done
+- [x] 支持 waiting_confirm / waiting_evidence / risk / overdue / failed
+- [x] 所有状态变化都有事件记录
+
+## 自动任务能力
+
+- [x] 自动签到成功后自动完成
+- [x] 自动任务失败后提醒用户
+- [x] 自动完成保存 evidence
+- [x] 自动任务不需要用户手动打勾
+
+## 人工确认能力
+
+- [x] 信用卡还款任务必须用户确认
+- [x] 用户未确认时不标记完成
+- [x] 到期前持续提醒
+- [x] 到期后升级为 overdue
+- [x] 用户可以延后提醒
+
+## 主动通知能力
+
+- [x] 早间计划
+- [x] 晚间复盘
+- [x] 高风险任务优先提醒
+- [x] 自动失败任务提醒
+- [x] 停滞项目提醒
+
+## 安全能力
+
+- [x] 高风险动作需要确认
+- [x] 极高风险默认禁止
+- [x] 所有执行写入审计日志
+- [x] 可以查看任务完成原因
+- [x] 可以查看自动完成证据
+
+## 运行可观测性
+
+- [x] `/health` 提供轻量活性检查
+- [x] `/ready` 检查 SQLite 连接和核心表
+- [x] README 引用的 `.env.example` 已提供

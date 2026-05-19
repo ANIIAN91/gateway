@@ -1,0 +1,38 @@
+examples:
+  - title: 每日签到
+    task_type: auto
+    completion_mode: auto
+    risk_level: low
+    repeat_rule: "daily@08:00"
+    auto_complete_on_success: true
+    requires_user_confirmation: false
+    evidence_required: true
+
+  - title: 信用卡还款
+    task_type: user_confirm
+    completion_mode: user_confirm
+    risk_level: high
+    due_rule: "monthly"
+    remind_policy: "due-7,due-3,due-1,due-day,overdue-daily"
+    auto_complete_on_success: false
+    requires_user_confirmation: true
+    evidence_required: false
+
+  - title: 服务器备份检查
+    task_type: evidence
+    completion_mode: evidence
+    risk_level: medium
+    repeat_rule: "daily@23:30"
+    auto_complete_on_success: true
+    requires_user_confirmation: false
+    evidence_required: true
+
+  - title: BoxInst 论文推进
+    task_type: progress
+    completion_mode: progress
+    risk_level: medium
+    repeat_rule: "daily@22:00"
+    remind_policy: "stale-3,stale-7,stale-14"
+    auto_complete_on_success: false
+    requires_user_confirmation: false
+    evidence_required: false

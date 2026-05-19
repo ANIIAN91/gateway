@@ -1,0 +1,21 @@
+services:
+  researchops-gateway:
+    build: .
+    container_name: researchops-gateway
+    restart: unless-stopped
+    environment:
+      RESEARCHOPS_CONFIG: /app/config/app.yaml
+      RESEARCHOPS_DB_PATH: /app/data/gateway.sqlite
+      RESEARCHOPS_TIMEZONE: Asia/Shanghai
+      RESEARCHOPS_TELEGRAM_TOKEN: ${RESEARCHOPS_TELEGRAM_TOKEN:-}
+      RESEARCHOPS_TELEGRAM_CHAT_ID: ${RESEARCHOPS_TELEGRAM_CHAT_ID:-}
+      DAILY_CHECKIN_SIMULATE_SUCCESS: ${DAILY_CHECKIN_SIMULATE_SUCCESS:-true}
+      BACKUP_CHECK_PATH: /app/data/backups
+      PROJECT_REVIEW_PATH: /app
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config:/app/config:ro
+      - ./skills:/app/skills:ro
+    ports:
+      - "8000:8000"

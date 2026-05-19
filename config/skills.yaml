@@ -1,0 +1,25 @@
+skills:
+  daily-checkin:
+    enabled: true
+    risk_level: low
+    requires_confirmation: false
+  backup-check:
+    enabled: true
+    risk_level: medium
+    requires_confirmation: false
+  server-health-check:
+    enabled: true
+    risk_level: medium
+    requires_confirmation: false
+  project-review:
+    enabled: true
+    risk_level: medium
+    requires_confirmation: false
+  daily-plan:
+    enabled: true
+    risk_level: low
+    requires_confirmation: false
+  evening-review:
+    enabled: true
+    risk_level: low
+    requires_confirmation: false
