@@ -38,6 +38,7 @@ queue = data.get("queue", {})
 queue_by_status = queue.get("by_status", {})
 worker = queue.get("worker", {})
 tasks = data.get("tasks", {})
+telegram = data.get("telegram", {})
 status_ok = str(data.get("ok") is True).lower()
 print("status_ok: " + status_ok)
 print("tasks_total: " + str(tasks.get("total", 0)))
@@ -50,6 +51,10 @@ print(
 )
 queue_worker_enabled = str(worker.get("enabled") is True).lower()
 print("queue_worker_enabled: " + queue_worker_enabled)
+telegram_token_configured = str(telegram.get("bot_token_configured") is True).lower()
+telegram_chat_configured = str(telegram.get("chat_id_configured") is True).lower()
+print("telegram_bot_token_configured: " + telegram_token_configured)
+print("telegram_chat_id_configured: " + telegram_chat_configured)
 '
 
 printf 'acceptance_command: make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python\n'

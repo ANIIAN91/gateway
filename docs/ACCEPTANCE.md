@@ -74,6 +74,7 @@
 - [x] Python FastAPI 提供 executor backend：`/executor/capabilities`、`/executor/run`
 - [x] React + TypeScript + Vite 前端已添加到 `frontend/`
 - [x] 前端 overview 使用 `/status` 聚合任务/队列指标
+- [x] 前端提供 Telegram 配置状态页，不在浏览器保存 bot token
 - [x] 前端构建通过：`npm run build`
 - [x] Makefile 提供混合架构验证入口：`make test-all PYTHON=.venv/bin/python`
 - [x] Makefile 提供离线预检 + 测试构建入口：`make verify PYTHON=.venv/bin/python`

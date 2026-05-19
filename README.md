@@ -17,7 +17,7 @@
 - Scheduler：到期扫描、早间计划、晚间复盘、自动签到、备份检查、服务检查
 - FastAPI：命令接口、任务接口、事件、证据、审计日志
 - FastAPI executor backend：`/executor/capabilities`、`/executor/run`
-- React 控制台：`frontend/`，React + TypeScript + Vite + Tailwind + shadcn/ui-style components，overview 使用 `/status` 聚合指标
+- React 控制台：`frontend/`，React + TypeScript + Vite + Tailwind + shadcn/ui-style components，overview 使用 `/status` 聚合指标，并提供 Telegram 配置状态页
 - Telegram Bot：可选入口，没有配置 token 时不影响本地运行
 - 文档与测试：包含设计文档、状态机文档、安全策略、验收清单和 pytest 测试
 

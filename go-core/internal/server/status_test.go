@@ -121,3 +121,47 @@ func TestHTTPStatusKeepsConfigAndOmitsHealth(t *testing.T) {
 		t.Fatalf("did not expect health in HTTP status: %#v", raw)
 	}
 }
+
+func TestStatusIncludesTelegramConfigurationWithoutSecrets(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := New(config.Config{Name: "Test Go Gateway", TelegramToken: "test-token", TelegramChatID: "123456"}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Get(server.URL + "/status")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("status code = %d", resp.StatusCode)
+	}
+	var body struct {
+		Telegram map[string]json.RawMessage `json:"telegram"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	var tokenConfigured bool
+	if err := json.Unmarshal(body.Telegram["bot_token_configured"], &tokenConfigured); err != nil {
+		t.Fatal(err)
+	}
+	var chatConfigured bool
+	if err := json.Unmarshal(body.Telegram["chat_id_configured"], &chatConfigured); err != nil {
+		t.Fatal(err)
+	}
+	if !tokenConfigured || !chatConfigured {
+		t.Fatalf("unexpected telegram status: %#v", body.Telegram)
+	}
+	if _, ok := body.Telegram["token"]; ok {
+		t.Fatalf("telegram token must not be exposed: %#v", body.Telegram)
+	}
+	if _, ok := body.Telegram["chat_id"]; ok {
+		t.Fatalf("telegram chat id must not be exposed: %#v", body.Telegram)
+	}
+}

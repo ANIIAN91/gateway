@@ -56,6 +56,10 @@ export type StatusPayload = {
       batch_size: number;
     };
   };
+  telegram: {
+    bot_token_configured: boolean;
+    chat_id_configured: boolean;
+  };
 };
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {

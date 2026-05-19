@@ -37,6 +37,7 @@ Expected high-level state:
 - `ok=true`
 - queue has no pending/running/failed jobs
 - queue worker is disabled unless explicitly enabled
+- Telegram status shows whether bot token and chat filter are configured
 
 ## Optional LLM Provider Acceptance
 
@@ -63,6 +64,7 @@ Do not commit `.env`.
 - Architecture summary: `docs/HYBRID_ARCHITECTURE.md`
 - Operator runbook: `docs/RUNBOOK.md`
 - Acceptance checklist: `docs/ACCEPTANCE.md`
+- Frontend Telegram tab: `http://127.0.0.1:5173/`
 - Final workflow output: `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`
 - Post-window completion audit: `workflow/2026-05-19-go-core-personal-assistant/part_39/implementation.md`
 

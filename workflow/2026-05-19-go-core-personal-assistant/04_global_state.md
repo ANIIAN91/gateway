@@ -56,10 +56,11 @@ Part 01 implementation.
 - Part 40 user review packet added to make acceptance steps explicit.
 - Part 41 quick review-status command added for user acceptance preflight.
 - Part 42 review packet acceptance decision guidance added.
+- Part 43 Telegram frontend settings/status surface implemented after user identified the missing UI.
 
 ## Current Work
 
-Part 42 acceptance decision guidance commit preparation.
+Part 43 Telegram frontend settings/status commit preparation.
 
 ## Blockers
 
@@ -67,11 +68,11 @@ None currently.
 
 ## Next Step
 
-Commit the acceptance decision guidance, then wait for user acceptance before marking the goal complete.
+Commit the Telegram frontend settings/status surface, then wait for user acceptance before marking the goal complete.
 
 ## Status Sentence
 
-第四十二部分提升阶段，验收决策说明已补充，目标仍待用户验收。
+第四十三部分提升阶段，Telegram 前端设置/状态面板已实现，目标仍待用户验收。
 
 ## Last Update
 

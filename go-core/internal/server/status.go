@@ -12,11 +12,12 @@ type StatusOptions struct {
 }
 
 type StatusPayload struct {
-	OK     bool               `json:"ok"`
-	Health *store.Health      `json:"health,omitempty"`
-	Config *StatusConfig      `json:"config,omitempty"`
-	Tasks  store.StatusCounts `json:"tasks"`
-	Queue  QueueStatus        `json:"queue"`
+	OK       bool               `json:"ok"`
+	Health   *store.Health      `json:"health,omitempty"`
+	Config   *StatusConfig      `json:"config,omitempty"`
+	Tasks    store.StatusCounts `json:"tasks"`
+	Queue    QueueStatus        `json:"queue"`
+	Telegram TelegramStatus     `json:"telegram"`
 }
 
 type StatusConfig struct {
@@ -35,6 +36,11 @@ type QueueWorkerStatus struct {
 	Enabled         bool `json:"enabled"`
 	IntervalSeconds int  `json:"interval_seconds"`
 	BatchSize       int  `json:"batch_size"`
+}
+
+type TelegramStatus struct {
+	BotTokenConfigured bool `json:"bot_token_configured"`
+	ChatIDConfigured   bool `json:"chat_id_configured"`
 }
 
 func (a *App) Status(ctx context.Context, opts StatusOptions) (StatusPayload, error) {
@@ -57,6 +63,10 @@ func (a *App) Status(ctx context.Context, opts StatusOptions) (StatusPayload, er
 				IntervalSeconds: a.Config.QueueWorkerIntervalSeconds,
 				BatchSize:       a.Config.QueueWorkerBatchSize,
 			},
+		},
+		Telegram: TelegramStatus{
+			BotTokenConfigured: a.Config.TelegramToken != "",
+			ChatIDConfigured:   a.Config.TelegramChatID != "",
 		},
 	}
 	if opts.IncludeHealth {

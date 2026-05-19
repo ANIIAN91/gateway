@@ -76,6 +76,7 @@
 | User review packet | `docs/REVIEW_PACKET.md` provides the concrete acceptance handoff | Done |
 | Quick review status | `make review-status` prints branch, commit, worktree, ready/status summary, and acceptance command | Done |
 | Acceptance decision guidance | `docs/REVIEW_PACKET.md` states accept / request-changes / credentialed LLM paths | Done |
+| Telegram frontend settings/status | Frontend Telegram tab shows runtime config status without storing bot token | Done |
 
 ## Verification Evidence
 
@@ -202,6 +203,12 @@ docs/REVIEW_PACKET.md
 
 make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
 # passed after adding acceptance decision guidance
+
+curl -fsS --max-time 5 http://127.0.0.1:18789/status
+# includes telegram.bot_token_configured and telegram.chat_id_configured
+
+make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after adding Telegram frontend status panel
 ```
 
 ## Residual Scope Notes

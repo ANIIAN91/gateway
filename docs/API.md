@@ -20,7 +20,8 @@ GET /status
     "total": 3,
     "by_status": {"pending": 1, "running": 0, "success": 1, "failed": 1},
     "worker": {"enabled": false, "interval_seconds": 60, "batch_size": 5}
-  }
+  },
+  "telegram": {"bot_token_configured": false, "chat_id_configured": false}
 }
 ```
 

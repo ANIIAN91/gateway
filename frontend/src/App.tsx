@@ -1,4 +1,4 @@
-import { Activity, Bot, ClipboardList, Database, ListChecks, RefreshCw, ShieldCheck } from "lucide-react";
+import { Activity, Bot, ClipboardList, Database, ListChecks, MessageCircle, RefreshCw, ShieldCheck } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { api, type AuditLog, type Capability, type Job, type StatusPayload, type Task } from "./api";
@@ -6,11 +6,12 @@ import { AuditPanel } from "./components/dashboard/AuditPanel";
 import { LLMPanel } from "./components/dashboard/LLMPanel";
 import { OverviewPanel } from "./components/dashboard/OverviewPanel";
 import { QueuePanel } from "./components/dashboard/QueuePanel";
+import { TelegramPanel } from "./components/dashboard/TelegramPanel";
 import { TasksPanel } from "./components/dashboard/TasksPanel";
 import { Badge } from "./components/ui/badge";
 import { Button } from "./components/ui/button";
 
-type Tab = "overview" | "tasks" | "queue" | "audit" | "llm";
+type Tab = "overview" | "tasks" | "queue" | "audit" | "llm" | "telegram";
 
 const nav = [
   { id: "overview" as const, label: "Overview", icon: Activity },
@@ -18,6 +19,7 @@ const nav = [
   { id: "queue" as const, label: "Queue", icon: ListChecks },
   { id: "audit" as const, label: "Audit", icon: ShieldCheck },
   { id: "llm" as const, label: "LLM", icon: Bot },
+  { id: "telegram" as const, label: "Telegram", icon: MessageCircle },
 ];
 
 export default function App() {
@@ -226,6 +228,7 @@ export default function App() {
           {tab === "llm" ? (
             <LLMPanel prompt={prompt} reply={llmReply} onPrompt={setPrompt} onSend={sendPrompt} busy={busy} />
           ) : null}
+          {tab === "telegram" ? <TelegramPanel status={status} /> : null}
         </div>
       </main>
     </div>
