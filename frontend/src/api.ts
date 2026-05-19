@@ -31,6 +31,33 @@ export type Capability = {
   description: string;
 };
 
+export type StatusCounts = {
+  total: number;
+  by_status: Record<string, number>;
+};
+
+export type StatusPayload = {
+  ok: boolean;
+  health?: {
+    ok: boolean;
+    missing_tables: string[];
+    error?: string;
+  };
+  config?: {
+    name: string;
+    timezone: string;
+    llm_model: string;
+  };
+  tasks: StatusCounts;
+  queue: StatusCounts & {
+    worker: {
+      enabled: boolean;
+      interval_seconds: number;
+      batch_size: number;
+    };
+  };
+};
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, {
     headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
@@ -44,7 +71,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  status: () => request<Record<string, unknown>>("/status"),
+  status: () => request<StatusPayload>("/status"),
   tasks: () => request<{ tasks: Task[] }>("/tasks"),
   createTask: (title: string, dueAt: string) =>
     request<{ task: Task }>("/tasks", { method: "POST", body: JSON.stringify({ title, due_at: dueAt }) }),

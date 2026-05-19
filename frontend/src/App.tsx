@@ -1,7 +1,7 @@
 import { Activity, Bot, ClipboardList, Database, ListChecks, RefreshCw, ShieldCheck } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
-import { api, type AuditLog, type Capability, type Job, type Task } from "./api";
+import { api, type AuditLog, type Capability, type Job, type StatusPayload, type Task } from "./api";
 import { AuditPanel } from "./components/dashboard/AuditPanel";
 import { LLMPanel } from "./components/dashboard/LLMPanel";
 import { OverviewPanel } from "./components/dashboard/OverviewPanel";
@@ -22,7 +22,7 @@ const nav = [
 
 export default function App() {
   const [tab, setTab] = useState<Tab>("overview");
-  const [status, setStatus] = useState<Record<string, unknown> | null>(null);
+  const [status, setStatus] = useState<StatusPayload | null>(null);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
   const [audit, setAudit] = useState<AuditLog[]>([]);

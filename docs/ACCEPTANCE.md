@@ -73,4 +73,5 @@
 - [x] Go core 提供 OpenAI-compatible LLM client
 - [x] Python FastAPI 提供 executor backend：`/executor/capabilities`、`/executor/run`
 - [x] React + TypeScript + Vite 前端已添加到 `frontend/`
+- [x] 前端 overview 使用 `/status` 聚合任务/队列指标
 - [x] 前端构建通过：`npm run build`

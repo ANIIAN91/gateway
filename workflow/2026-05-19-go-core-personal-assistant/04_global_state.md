@@ -25,10 +25,11 @@ Part 01 implementation.
 - Part 09 queue and worker observability implemented and verified.
 - Part 10 database-backed status aggregation implemented and verified.
 - Part 11 shared status payload builder implemented and verified.
+- Part 12 frontend aggregate status metrics implemented and verified.
 
 ## Current Work
 
-Part 11 commit preparation.
+Part 12 commit preparation.
 
 ## Blockers
 
@@ -36,11 +37,11 @@ None currently.
 
 ## Next Step
 
-Commit shared status payload builder and start the next MAGI review pass.
+Commit frontend aggregate metrics and start the next MAGI review pass.
 
 ## Status Sentence
 
-第十一部分提升阶段，状态响应构建已收敛到 server App。
+第十二部分提升阶段，前端 overview 已使用 `/status` 聚合指标。
 
 ## Last Update
 

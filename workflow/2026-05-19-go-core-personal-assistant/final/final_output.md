@@ -45,6 +45,7 @@
 | Queue and worker observability | `/status` and CLI `status` expose `queue.by_status` and `queue.worker`; frontend shows pending/running/failed job metrics | Done |
 | Database-backed status aggregation | `/status` and CLI `status` count task/job statuses with SQLite aggregates instead of bounded list scans | Done |
 | Shared status payload | HTTP, CLI, and Telegram status flows use `server.App.Status` | Done |
+| Frontend aggregate metrics | Overview task/queue metrics use typed `/status` counts with list fallback | Done |
 
 ## Verification Evidence
 

@@ -33,3 +33,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 09 queue observability: CLI status returned `queue.by_status` and `queue.worker`.
 - Part 10 status aggregation: task and queue status counts now use SQLite aggregates.
 - Part 11 shared status payload: HTTP, CLI, and Telegram status flows now use `App.Status`.
+- Part 12 frontend metrics: overview now reads aggregate task/queue counts from `/status`.
