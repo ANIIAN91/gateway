@@ -42,3 +42,27 @@ func TestRunCallsPythonExecutor(t *testing.T) {
 		t.Fatalf("unexpected request: %s %#v", sawJobType, sawInput)
 	}
 }
+
+func TestCapabilitiesCallsPythonExecutor(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/executor/capabilities" {
+			t.Fatalf("unexpected path: %s", r.URL.Path)
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"executor": "python-local",
+			"capabilities": []any{
+				map[string]string{"job_type": "backup-check", "description": "Check backups"},
+			},
+		})
+	}))
+	defer server.Close()
+
+	client := Client{BaseURL: server.URL, HTTPClient: server.Client()}
+	got, err := client.Capabilities(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got.Executor != "python-local" || got.Capabilities[0].JobType != "backup-check" {
+		t.Fatalf("unexpected capabilities: %#v", got)
+	}
+}

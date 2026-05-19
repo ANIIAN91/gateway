@@ -63,6 +63,7 @@ GET /queue/jobs
 POST /queue/jobs
 {"job_type":"script","executor":"python","input":"{}"}
 POST /queue/dispatch
+GET /executor/capabilities
 POST /scheduler/scan
 POST /llm/chat
 {"prompt":"summarize today's tasks"}

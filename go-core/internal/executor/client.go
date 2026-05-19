@@ -19,9 +19,47 @@ type Result struct {
 	Data       map[string]any `json:"data,omitempty"`
 }
 
+type Capability struct {
+	JobType     string `json:"job_type"`
+	Description string `json:"description"`
+}
+
+type Capabilities struct {
+	Executor     string       `json:"executor"`
+	Capabilities []Capability `json:"capabilities"`
+}
+
 type Client struct {
 	BaseURL    string
 	HTTPClient *http.Client
+}
+
+func (c Client) Capabilities(ctx context.Context) (Capabilities, error) {
+	base := strings.TrimRight(c.BaseURL, "/")
+	if base == "" {
+		base = "http://127.0.0.1:8000"
+	}
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, base+"/executor/capabilities", nil)
+	if err != nil {
+		return Capabilities{}, err
+	}
+	client := c.HTTPClient
+	if client == nil {
+		client = &http.Client{Timeout: 30 * time.Second}
+	}
+	resp, err := client.Do(req)
+	if err != nil {
+		return Capabilities{}, err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return Capabilities{}, fmt.Errorf("python executor capabilities failed: %s", resp.Status)
+	}
+	var decoded Capabilities
+	if err := json.NewDecoder(resp.Body).Decode(&decoded); err != nil {
+		return Capabilities{}, err
+	}
+	return decoded, nil
 }
 
 func (c Client) Run(ctx context.Context, jobType string, input string) (Result, error) {

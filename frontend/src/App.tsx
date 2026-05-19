@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
-import { api, type AuditLog, type Job, type Task } from "./api";
+import { api, type AuditLog, type Capability, type Job, type Task } from "./api";
 import { Badge } from "./components/ui/badge";
 import { Button } from "./components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "./components/ui/card";
@@ -34,6 +34,7 @@ export default function App() {
   const [tasks, setTasks] = useState<Task[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
   const [audit, setAudit] = useState<AuditLog[]>([]);
+  const [capabilities, setCapabilities] = useState<Capability[]>([]);
   const [taskTitle, setTaskTitle] = useState("");
   const [taskDue, setTaskDue] = useState("");
   const [jobType, setJobType] = useState("script");
@@ -55,10 +56,12 @@ export default function App() {
         api.jobs(),
         api.audit(),
       ]);
+      const capabilityData = await api.capabilities().catch(() => ({ capabilities: [] as Capability[] }));
       setStatus(statusData);
       setTasks(taskData.tasks ?? []);
       setJobs(jobData.jobs ?? []);
       setAudit(auditData.audit_logs ?? []);
+      setCapabilities(capabilityData.capabilities ?? []);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Request failed");
     } finally {
@@ -203,6 +206,7 @@ export default function App() {
           {tab === "queue" ? (
             <QueuePanel
               jobs={jobs}
+              capabilities={capabilities}
               jobType={jobType}
               input={jobInput}
               onJobType={setJobType}
@@ -321,6 +325,7 @@ function TasksPanel(props: {
 
 function QueuePanel(props: {
   jobs: Job[];
+  capabilities: Capability[];
   jobType: string;
   input: string;
   onJobType: (value: string) => void;
@@ -336,7 +341,23 @@ function QueuePanel(props: {
       </CardHeader>
       <CardContent className="grid gap-4">
         <div className="grid gap-2 md:grid-cols-[220px_1fr_auto]">
-          <Input value={props.jobType} onChange={(event) => props.onJobType(event.target.value)} />
+          <div className="grid gap-2">
+            <select
+              className="h-9 w-full rounded-md border border-neutral-300 bg-white px-3 text-sm text-neutral-950 outline-none transition-colors focus:border-neutral-950 focus:ring-2 focus:ring-neutral-200"
+              value={props.jobType}
+              onChange={(event) => props.onJobType(event.target.value)}
+            >
+              <option value={props.jobType}>{props.jobType}</option>
+              {props.capabilities
+                .filter((capability) => capability.job_type !== props.jobType)
+                .map((capability) => (
+                  <option key={capability.job_type} value={capability.job_type}>
+                    {capability.job_type}
+                  </option>
+                ))}
+            </select>
+            <Input value={props.jobType} onChange={(event) => props.onJobType(event.target.value)} />
+          </div>
           <Input value={props.input} onChange={(event) => props.onInput(event.target.value)} />
           <Button onClick={props.onAdd} disabled={props.busy}>
             <Plus className="h-4 w-4" aria-hidden="true" />

@@ -18,10 +18,11 @@ Part 01 implementation.
 - Python FastAPI executor backend implemented and tested.
 - React/Vite frontend implemented and built successfully.
 - Part 04 dispatch bridge implemented and live-verified.
+- Part 05 executor capabilities bridge implemented and live-verified.
 
 ## Current Work
 
-Part 04 commit preparation.
+Part 05 commit preparation.
 
 ## Blockers
 
@@ -29,11 +30,11 @@ None currently.
 
 ## Next Step
 
-Commit dispatch bridge and start the next MAGI review pass.
+Commit capabilities bridge and start the next MAGI review pass.
 
 ## Status Sentence
 
-第四部分提升阶段，Go 队列到 Python 执行器的桥接已验证。
+第五部分提升阶段，Go 已能代理 Python 执行器能力清单。
 
 ## Last Update
 

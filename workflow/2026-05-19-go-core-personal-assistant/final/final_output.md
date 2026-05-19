@@ -38,6 +38,7 @@
 | Branch commit | `feat: add go core personal assistant` on `feature/go-core-personal-assistant` | Done |
 | Go queue dispatch to Python executor | `POST /queue/dispatch`, CLI `queue dispatch`, live dispatch success | Done |
 | User-provided LLM base URL/model/key | Used via local process environment; not committed; live `/llm/chat` returned `API_OK` | Done |
+| Go executor capabilities proxy | `GET /executor/capabilities`, CLI `executor capabilities`, frontend Queue selector | Done |
 
 ## Verification Evidence
 
@@ -59,6 +60,9 @@ curl -sS -X POST http://127.0.0.1:18789/queue/dispatch
 
 curl -sS -X POST http://127.0.0.1:18789/llm/chat -H 'Content-Type: application/json' -d '{"prompt":"Reply exactly: API_OK"}'
 # returned API_OK
+
+curl -sS http://127.0.0.1:18789/executor/capabilities
+# returned Python executor capabilities
 ```
 
 ## Residual Scope Notes

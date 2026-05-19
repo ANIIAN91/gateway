@@ -54,6 +54,7 @@ func (a *App) Handler() http.Handler {
 	mux.HandleFunc("/tasks/", a.taskSubroutes)
 	mux.HandleFunc("/queue/jobs", a.jobsRoot)
 	mux.HandleFunc("/queue/dispatch", a.queueDispatch)
+	mux.HandleFunc("/executor/capabilities", a.executorCapabilities)
 	mux.HandleFunc("/audit", a.auditRoot)
 	mux.HandleFunc("/scheduler/scan", a.schedulerScan)
 	mux.HandleFunc("/llm/chat", a.llmChat)
@@ -227,6 +228,19 @@ func (a *App) queueDispatch(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, result)
+}
+
+func (a *App) executorCapabilities(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		methodNotAllowed(w)
+		return
+	}
+	capabilities, err := a.Executor.Capabilities(r.Context())
+	if err != nil {
+		writeError(w, http.StatusBadGateway, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, capabilities)
 }
 
 func (a *App) auditRoot(w http.ResponseWriter, r *http.Request) {

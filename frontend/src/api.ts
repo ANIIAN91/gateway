@@ -26,6 +26,11 @@ export type AuditLog = {
   created_at: string;
 };
 
+export type Capability = {
+  job_type: string;
+  description: string;
+};
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, {
     headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
@@ -50,6 +55,7 @@ export const api = {
       body: JSON.stringify({ job_type: jobType, executor: "python", input }),
     }),
   dispatchQueue: () => request<{ job: Job; result: Record<string, unknown> }>("/queue/dispatch", { method: "POST" }),
+  capabilities: () => request<{ executor: string; capabilities: Capability[] }>("/executor/capabilities"),
   audit: () => request<{ audit_logs: AuditLog[] }>("/audit"),
   scan: () => request<Record<string, unknown>>("/scheduler/scan", { method: "POST" }),
   chat: (prompt: string) => request<{ message: string }>("/llm/chat", { method: "POST", body: JSON.stringify({ prompt }) }),

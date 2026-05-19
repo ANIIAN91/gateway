@@ -121,3 +121,46 @@ func TestQueueDispatchCallsPythonExecutor(t *testing.T) {
 		t.Fatalf("unexpected job status: %s", body.Job.Status)
 	}
 }
+
+func TestExecutorCapabilitiesProxy(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	executorServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"executor": "python-local",
+			"capabilities": []any{
+				map[string]string{"job_type": "backup-check", "description": "Check backups"},
+			},
+		})
+	}))
+	defer executorServer.Close()
+
+	app := New(config.Config{Name: "Test Go Gateway", PythonExecutorURL: executorServer.URL}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Get(server.URL + "/executor/capabilities")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("capabilities status = %d", resp.StatusCode)
+	}
+	var body struct {
+		Executor     string `json:"executor"`
+		Capabilities []struct {
+			JobType string `json:"job_type"`
+		} `json:"capabilities"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	if body.Executor != "python-local" || body.Capabilities[0].JobType != "backup-check" {
+		t.Fatalf("unexpected capabilities: %#v", body)
+	}
+}

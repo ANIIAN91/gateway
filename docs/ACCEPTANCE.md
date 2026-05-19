@@ -64,6 +64,7 @@
 - [x] Go core 提供 SQLite 任务创建/列表
 - [x] Go core 提供队列 jobs 与 audit logs
 - [x] Go core 可以将 pending Python job 派发到 Python FastAPI executor
+- [x] Go core 可以代理 Python executor capabilities
 - [x] Go core 提供集中状态机
 - [x] Go core 提供 scheduler due scan
 - [x] Go core 提供 Telegram Bot 入口

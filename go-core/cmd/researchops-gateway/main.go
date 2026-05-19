@@ -59,6 +59,8 @@ func run(args []string) error {
 		return tasksCommand(ctx, app, rest[1:])
 	case "queue":
 		return queueCommand(ctx, app, rest[1:])
+	case "executor":
+		return executorCommand(ctx, app, rest[1:])
 	case "audit":
 		logs, err := app.Store.ListAudit(ctx, 100)
 		if err != nil {
@@ -91,6 +93,7 @@ func usage() {
   researchops-gateway [--db path] queue add JOB_TYPE [INPUT]
   researchops-gateway [--db path] queue dispatch
   researchops-gateway [--db path] queue list
+  researchops-gateway [--python-executor-url url] executor capabilities
   researchops-gateway [--db path] audit
   researchops-gateway [--db path] scan
   researchops-gateway llm chat "prompt"
@@ -203,6 +206,17 @@ func queueCommand(ctx context.Context, app *server.App, args []string) error {
 		return err
 	}
 	return printJSON(map[string]any{"job": job})
+}
+
+func executorCommand(ctx context.Context, app *server.App, args []string) error {
+	if len(args) == 0 || args[0] != "capabilities" {
+		return fmt.Errorf("usage: researchops-gateway executor capabilities")
+	}
+	capabilities, err := app.Executor.Capabilities(ctx)
+	if err != nil {
+		return err
+	}
+	return printJSON(capabilities)
 }
 
 func llmCommand(ctx context.Context, app *server.App, args []string) error {

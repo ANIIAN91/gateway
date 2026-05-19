@@ -26,3 +26,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Go CLI status: returned healthy SQLite readiness with empty task/queue counts.
 - Part 04 dispatch bridge: live CLI/API dispatch returned success and Python task/evidence ids.
 - Part 04 LLM live check: `/llm/chat` returned `API_OK` using local process environment credentials.
+- Part 05 capabilities bridge: live `GET /executor/capabilities` through Go returned Python capabilities.
