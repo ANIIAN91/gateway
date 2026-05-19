@@ -17,6 +17,7 @@ import (
 
 	"researchops-gateway-go/internal/config"
 	"researchops-gateway-go/internal/llm"
+	"researchops-gateway-go/internal/queue"
 	"researchops-gateway-go/internal/server"
 	"researchops-gateway-go/internal/telegram"
 )
@@ -139,11 +140,20 @@ func status(ctx context.Context, app *server.App) (map[string]any, error) {
 	for _, task := range tasks {
 		byStatus[task.Status]++
 	}
+	queueSummary := queue.SummarizeJobs(jobs)
 	return map[string]any{
 		"ok":     true,
 		"health": app.Store.Health(ctx),
 		"tasks":  map[string]any{"total": len(tasks), "by_status": byStatus},
-		"queue":  map[string]any{"total": len(jobs)},
+		"queue": map[string]any{
+			"total":     queueSummary.Total,
+			"by_status": queueSummary.ByStatus,
+			"worker": map[string]any{
+				"enabled":          app.Config.QueueWorkerEnabled,
+				"interval_seconds": app.Config.QueueWorkerIntervalSeconds,
+				"batch_size":       app.Config.QueueWorkerBatchSize,
+			},
+		},
 	}, nil
 }
 

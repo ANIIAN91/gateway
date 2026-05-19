@@ -214,3 +214,58 @@ func TestQueueDrainDispatchesBatch(t *testing.T) {
 		t.Fatalf("unexpected drain body: %#v", body)
 	}
 }
+
+func TestStatusIncludesQueueBreakdownAndWorkerConfig(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := New(config.Config{
+		Name:                       "Test Go Gateway",
+		QueueWorkerEnabled:         true,
+		QueueWorkerIntervalSeconds: 7,
+		QueueWorkerBatchSize:       3,
+	}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	for i := 0; i < 2; i++ {
+		if _, err := app.Queue.Enqueue(ctx, nil, "backup-check", "python", ""); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	resp, err := http.Get(server.URL + "/status")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("status code = %d", resp.StatusCode)
+	}
+	var body struct {
+		Queue struct {
+			Total    int            `json:"total"`
+			ByStatus map[string]int `json:"by_status"`
+			Worker   struct {
+				Enabled         bool `json:"enabled"`
+				IntervalSeconds int  `json:"interval_seconds"`
+				BatchSize       int  `json:"batch_size"`
+			} `json:"worker"`
+		} `json:"queue"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	if body.Queue.Total != 2 || body.Queue.ByStatus["pending"] != 2 {
+		t.Fatalf("unexpected queue status: %#v", body.Queue)
+	}
+	if body.Queue.ByStatus["running"] != 0 || body.Queue.ByStatus["failed"] != 0 {
+		t.Fatalf("expected zero-value status keys: %#v", body.Queue.ByStatus)
+	}
+	if !body.Queue.Worker.Enabled || body.Queue.Worker.IntervalSeconds != 7 || body.Queue.Worker.BatchSize != 3 {
+		t.Fatalf("unexpected worker config: %#v", body.Queue.Worker)
+	}
+}

@@ -30,3 +30,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 06 store split: `store.go` reduced to 402 lines and tests remained green.
 - Part 07 queue drain: live bounded drain consumed two of three pending Python jobs.
 - Part 08 frontend split: `App.tsx` reduced to 240 lines and frontend build passed.
+- Part 09 queue observability: CLI status returned `queue.by_status` and `queue.worker`.

@@ -14,6 +14,13 @@ import (
 
 var ErrNoPendingJobs = errors.New("no pending jobs")
 
+const (
+	StatusPending = "pending"
+	StatusRunning = "running"
+	StatusSuccess = "success"
+	StatusFailed  = "failed"
+)
+
 type Service struct {
 	store *store.Store
 }
@@ -36,6 +43,22 @@ func (s *Service) Enqueue(ctx context.Context, taskID *string, jobType, executor
 
 func (s *Service) List(ctx context.Context, limit int) ([]store.Job, error) {
 	return s.store.ListJobs(ctx, limit)
+}
+
+func SummarizeJobs(jobs []store.Job) StatusSummary {
+	byStatus := map[string]int{
+		StatusPending: 0,
+		StatusRunning: 0,
+		StatusSuccess: 0,
+		StatusFailed:  0,
+	}
+	for _, job := range jobs {
+		byStatus[job.Status]++
+	}
+	return StatusSummary{
+		Total:    len(jobs),
+		ByStatus: byStatus,
+	}
 }
 
 func (s *Service) DispatchNext(ctx context.Context, runner Runner) (DispatchResult, error) {
@@ -126,6 +149,11 @@ type DrainResult struct {
 	Attempted  int              `json:"attempted"`
 	Dispatched []DispatchResult `json:"dispatched"`
 	Errors     []string         `json:"errors,omitempty"`
+}
+
+type StatusSummary struct {
+	Total    int            `json:"total"`
+	ByStatus map[string]int `json:"by_status"`
 }
 
 func marshalResult(result executor.Result) string {

@@ -42,6 +42,7 @@
 | File-size governance | `go-core/internal/store/jobs.go` split, `store.go` reduced to 402 lines | Done |
 | Queue drain and optional worker | `POST /queue/drain`, CLI `queue drain`, opt-in worker config, live bounded drain | Done |
 | Frontend file-size governance | Dashboard panels extracted, `App.tsx` reduced to 240 lines | Done |
+| Queue and worker observability | `/status` and CLI `status` expose `queue.by_status` and `queue.worker`; frontend shows pending/running/failed job metrics | Done |
 
 ## Verification Evidence
 
@@ -57,6 +58,9 @@ cd frontend && npm run build
 
 cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli.sqlite status
 # ok=true, database ok=true
+
+cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-status-observability.sqlite status
+# returned queue.by_status pending/running/success/failed and queue.worker settings
 
 curl -sS -X POST http://127.0.0.1:18789/queue/dispatch
 # returned a success job with Python executor task/evidence ids

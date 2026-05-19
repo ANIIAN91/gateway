@@ -1,6 +1,6 @@
 import { RefreshCw } from "lucide-react";
 
-import type { AuditLog, Job } from "../../api";
+import type { Job } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
@@ -10,24 +10,28 @@ export function OverviewPanel({
   status,
   counts,
   jobs,
-  audit,
   onScan,
   busy,
 }: {
   status: Record<string, unknown> | null;
   counts: Record<string, number>;
   jobs: Job[];
-  audit: AuditLog[];
   onScan: () => void;
   busy: boolean;
 }) {
+  const jobCounts = jobs.reduce<Record<string, number>>((acc, job) => {
+    acc[job.status] = (acc[job.status] ?? 0) + 1;
+    return acc;
+  }, {});
+
   return (
     <div className="grid gap-4">
-      <div className="grid gap-3 md:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
         <Metric label="Open Tasks" value={String(Object.values(counts).reduce((sum, value) => sum + value, 0))} tone="info" />
         <Metric label="Risk" value={String((counts.risk ?? 0) + (counts.overdue ?? 0) + (counts.failed ?? 0))} tone="risk" />
-        <Metric label="Queued Jobs" value={String(jobs.length)} tone="warn" />
-        <Metric label="Audit Logs" value={String(audit.length)} tone="ok" />
+        <Metric label="Pending Jobs" value={String(jobCounts.pending ?? 0)} tone="warn" />
+        <Metric label="Running Jobs" value={String(jobCounts.running ?? 0)} tone="info" />
+        <Metric label="Failed Jobs" value={String(jobCounts.failed ?? 0)} tone="risk" />
       </div>
       <Card>
         <CardHeader className="flex flex-row items-center justify-between gap-3">

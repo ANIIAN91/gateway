@@ -102,6 +102,7 @@ func (a *App) status(w http.ResponseWriter, r *http.Request) {
 	for _, task := range tasks {
 		byStatus[task.Status]++
 	}
+	queueSummary := queue.SummarizeJobs(jobs)
 	writeJSON(w, http.StatusOK, map[string]any{
 		"ok": true,
 		"config": map[string]any{
@@ -113,7 +114,15 @@ func (a *App) status(w http.ResponseWriter, r *http.Request) {
 			"total":     len(tasks),
 			"by_status": byStatus,
 		},
-		"queue": map[string]any{"total": len(jobs)},
+		"queue": map[string]any{
+			"total":     queueSummary.Total,
+			"by_status": queueSummary.ByStatus,
+			"worker": map[string]any{
+				"enabled":          a.Config.QueueWorkerEnabled,
+				"interval_seconds": a.Config.QueueWorkerIntervalSeconds,
+				"batch_size":       a.Config.QueueWorkerBatchSize,
+			},
+		},
 	})
 }
 

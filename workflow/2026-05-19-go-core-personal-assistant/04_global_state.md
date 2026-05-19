@@ -22,10 +22,11 @@ Part 01 implementation.
 - Part 06 store job persistence split completed.
 - Part 07 queue drain and opt-in worker implemented and live-verified.
 - Part 08 frontend dashboard view split completed.
+- Part 09 queue and worker observability implemented and verified.
 
 ## Current Work
 
-Part 08 commit preparation.
+Part 09 commit preparation.
 
 ## Blockers
 
@@ -33,11 +34,11 @@ None currently.
 
 ## Next Step
 
-Commit frontend split and start the next MAGI review pass.
+Commit queue observability and start the next MAGI review pass.
 
 ## Status Sentence
 
-第八部分提升阶段，前端视图已拆分并通过构建。
+第九部分提升阶段，队列和 worker 可观测性已通过验证。
 
 ## Last Update
 

@@ -100,6 +100,27 @@ func TestDrainStopsWhenNoPendingJobs(t *testing.T) {
 	}
 }
 
+func TestSummarizeJobsIncludesKnownStatuses(t *testing.T) {
+	summary := SummarizeJobs([]store.Job{
+		{Status: StatusPending},
+		{Status: StatusPending},
+		{Status: StatusFailed},
+		{Status: "custom"},
+	})
+	if summary.Total != 4 {
+		t.Fatalf("unexpected total: %d", summary.Total)
+	}
+	if summary.ByStatus[StatusPending] != 2 || summary.ByStatus[StatusFailed] != 1 || summary.ByStatus["custom"] != 1 {
+		t.Fatalf("unexpected status summary: %#v", summary.ByStatus)
+	}
+	if _, ok := summary.ByStatus[StatusRunning]; !ok {
+		t.Fatalf("expected running status key in summary: %#v", summary.ByStatus)
+	}
+	if _, ok := summary.ByStatus[StatusSuccess]; !ok {
+		t.Fatalf("expected success status key in summary: %#v", summary.ByStatus)
+	}
+}
+
 type fakeRunner struct {
 	result executor.Result
 	err    error

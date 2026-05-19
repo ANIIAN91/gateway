@@ -10,6 +10,20 @@ GET /ready
 GET /status
 ```
 
+`GET /status` includes task counts, queue counts by status, and queue worker settings:
+
+```json
+{
+  "ok": true,
+  "tasks": {"total": 2, "by_status": {"waiting_confirm": 2}},
+  "queue": {
+    "total": 3,
+    "by_status": {"pending": 1, "running": 0, "success": 1, "failed": 1},
+    "worker": {"enabled": false, "interval_seconds": 60, "batch_size": 5}
+  }
+}
+```
+
 Python FastAPI compatibility backend:
 
 ```http

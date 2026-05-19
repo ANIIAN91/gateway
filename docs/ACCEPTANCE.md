@@ -65,6 +65,7 @@
 - [x] Go core 提供队列 jobs 与 audit logs
 - [x] Go core 可以将 pending Python job 派发到 Python FastAPI executor
 - [x] Go core 可以批量 drain pending Python jobs
+- [x] Go core `/status` 和 CLI `status` 展示队列状态分布与 queue worker 配置
 - [x] Go core 可以代理 Python executor capabilities
 - [x] Go core 提供集中状态机
 - [x] Go core 提供 scheduler due scan
