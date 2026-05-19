@@ -38,10 +38,11 @@ Part 01 implementation.
 - Part 22 local doctor command implemented and verified.
 - Part 23 configurable doctor branch check implemented and verified.
 - Part 24 generated-artifact doctor check implemented and verified.
+- Part 25 unified offline verify target implemented and verified.
 
 ## Current Work
 
-Part 24 commit preparation.
+Part 25 commit preparation.
 
 ## Blockers
 
@@ -49,11 +50,11 @@ None currently.
 
 ## Next Step
 
-Commit generated-artifact doctor check and continue the MAGI review pass.
+Commit unified offline verify target and continue the MAGI review pass.
 
 ## Status Sentence
 
-第二十四部分提升阶段，生成物跟踪检查已加入 doctor。
+第二十五部分提升阶段，统一离线 verify 目标已通过验证。
 
 ## Last Update
 

@@ -76,6 +76,7 @@
 - [x] 前端 overview 使用 `/status` 聚合任务/队列指标
 - [x] 前端构建通过：`npm run build`
 - [x] Makefile 提供混合架构验证入口：`make test-all PYTHON=.venv/bin/python`
+- [x] Makefile 提供离线预检 + 测试构建入口：`make verify PYTHON=.venv/bin/python`
 - [x] Makefile 提供结构化 JSON 断言的 live smoke 入口：`make smoke CHECK_LLM=1`
 - [x] Makefile 提供本地环境 doctor 入口：`make doctor PYTHON=.venv/bin/python`
 - [x] `docs/RUNBOOK.md` 提供本地启动、验收检查、队列操作、worker 与 LLM 配置说明

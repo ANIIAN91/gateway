@@ -1,4 +1,4 @@
-.PHONY: install init test test-go test-frontend test-all doctor smoke serve python-serve go-serve go-status frontend-dev frontend-build daemon command health docker
+.PHONY: install init test test-go test-frontend test-all doctor verify smoke serve python-serve go-serve go-status frontend-dev frontend-build daemon command health docker
 
 PYTHON ?= python
 GO ?= go
@@ -27,6 +27,8 @@ test-all: test test-go test-frontend
 
 doctor:
 	PYTHON=$(PYTHON) EXPECTED_BRANCH=$(EXPECTED_BRANCH) ./scripts/doctor.sh
+
+verify: doctor test-all
 
 smoke:
 	PYTHON=$(PYTHON) GO_URL=$(GO_URL) FRONTEND_URL=$(FRONTEND_URL) CHECK_LLM=$(CHECK_LLM) ./scripts/smoke.sh

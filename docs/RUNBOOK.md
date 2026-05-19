@@ -101,6 +101,7 @@ curl -sS -X POST http://127.0.0.1:18789/llm/chat \
 
 ```bash
 make test-all PYTHON=.venv/bin/python
+make verify PYTHON=.venv/bin/python
 make go-status
 make go-serve
 make frontend-dev

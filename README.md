@@ -231,6 +231,7 @@ cd frontend && npm run build
 
 ```bash
 make test-all PYTHON=.venv/bin/python
+make verify PYTHON=.venv/bin/python
 make go-status
 make go-serve
 make frontend-dev

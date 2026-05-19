@@ -58,6 +58,7 @@
 | Local doctor command | `scripts/doctor.sh` and `make doctor` check tools, structure, branch, script permissions, and obvious tracked keys | Done |
 | Configurable doctor branch | `EXPECTED_BRANCH` lets `make doctor` validate non-default review branches | Done |
 | Doctor repository hygiene | `make doctor` now fails if common generated/runtime artifacts are tracked | Done |
+| Unified offline verify | `make verify` runs doctor plus Python, Go, and frontend verification without requiring live services | Done |
 
 ## Verification Evidence
 
@@ -97,6 +98,9 @@ make smoke CHECK_LLM=1 PYTHON=.venv/bin/python
 
 make doctor PYTHON=.venv/bin/python
 # doctor ok
+
+make verify PYTHON=.venv/bin/python
+# doctor ok, Python tests passed, Go tests passed, frontend build passed
 
 curl -sS -X POST http://127.0.0.1:18789/queue/dispatch
 # returned a success job with Python executor task/evidence ids

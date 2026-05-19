@@ -46,3 +46,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 22 doctor command: `make doctor PYTHON=.venv/bin/python` returned `doctor ok`.
 - Part 23 doctor branch check: `EXPECTED_BRANCH` is configurable and default doctor still passes.
 - Part 24 doctor hygiene: generated/runtime artifact tracking check added.
+- Part 25 verify target: `make verify PYTHON=.venv/bin/python` passed.
