@@ -51,10 +51,11 @@ Part 01 implementation.
 - Part 35 Go core startup now loads ignored `.env` configuration without printing secrets.
 - Part 36 Go core startup now aligns `RESEARCHOPS_DB_PATH` with repo-root `.env` semantics.
 - Part 37 pre-acceptance snapshot recorded: verify, non-LLM smoke, live status, and LLM runtime caveat.
+- Part 38 unified `make acceptance` target added and verified.
 
 ## Current Work
 
-Part 37 pre-acceptance snapshot commit preparation.
+Part 38 acceptance target commit preparation.
 
 ## Blockers
 
@@ -62,11 +63,11 @@ None currently.
 
 ## Next Step
 
-Commit the pre-acceptance snapshot and continue monitoring until user acceptance.
+Commit the acceptance target and continue monitoring until user acceptance.
 
 ## Status Sentence
 
-第三十七部分提升阶段，预验收快照已记录，目标仍待用户验收。
+第三十八部分提升阶段，验收入口已收束并通过，目标仍待用户验收。
 
 ## Last Update
 

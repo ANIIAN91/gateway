@@ -133,6 +133,7 @@ make frontend-dev
 make python-serve PYTHON=.venv/bin/python
 make doctor PYTHON=.venv/bin/python
 make smoke CHECK_LLM=1
+make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
 ```
 
 `make doctor` defaults to `EXPECTED_BRANCH=feature/go-core-personal-assistant`; override it when checking a review branch.

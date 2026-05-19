@@ -1,4 +1,4 @@
-.PHONY: install init test test-go test-frontend test-all doctor verify smoke serve python-serve go-serve go-start go-stop go-status frontend-dev frontend-build daemon command health docker
+.PHONY: install init test test-go test-frontend test-all doctor verify smoke acceptance serve python-serve go-serve go-start go-stop go-status frontend-dev frontend-build daemon command health docker
 
 PYTHON ?= python
 GO ?= go
@@ -33,6 +33,8 @@ verify: doctor test-all
 
 smoke:
 	PYTHON=$(PYTHON) GO_URL=$(GO_URL) FRONTEND_URL=$(FRONTEND_URL) CHECK_LLM=$(CHECK_LLM) ./scripts/smoke.sh
+
+acceptance: verify smoke
 
 serve: python-serve
 

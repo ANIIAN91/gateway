@@ -71,6 +71,7 @@
 | `.env` startup loading | `scripts/start-go-core.sh` loads ignored local `.env` before starting Go core | Done |
 | `.env` DB path alignment | `go-start` interprets `RESEARCHOPS_DB_PATH` as repository-root-relative when needed | Done |
 | Pre-acceptance snapshot | Full verify, non-LLM smoke, live status, and runtime LLM caveat recorded | Done |
+| Unified acceptance target | `make acceptance` runs `verify` and `smoke` | Done |
 
 ## Verification Evidence
 
@@ -173,6 +174,9 @@ make smoke CHECK_LLM=0 PYTHON=.venv/bin/python
 
 curl -fsS --max-time 5 http://127.0.0.1:18789/status
 # ok=true; queue pending/running/failed=0; worker disabled
+
+make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
+# doctor ok, Python tests passed, Go tests passed, frontend build passed, smoke ok
 ```
 
 ## Residual Scope Notes
