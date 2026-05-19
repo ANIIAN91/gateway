@@ -21,10 +21,11 @@ Part 01 implementation.
 - Part 05 executor capabilities bridge implemented and live-verified.
 - Part 06 store job persistence split completed.
 - Part 07 queue drain and opt-in worker implemented and live-verified.
+- Part 08 frontend dashboard view split completed.
 
 ## Current Work
 
-Part 07 commit preparation.
+Part 08 commit preparation.
 
 ## Blockers
 
@@ -32,11 +33,11 @@ None currently.
 
 ## Next Step
 
-Commit queue drain/worker and start the next MAGI review pass.
+Commit frontend split and start the next MAGI review pass.
 
 ## Status Sentence
 
-第七部分提升阶段，队列已支持批量 drain 和可选自动 worker。
+第八部分提升阶段，前端视图已拆分并通过构建。
 
 ## Last Update
 

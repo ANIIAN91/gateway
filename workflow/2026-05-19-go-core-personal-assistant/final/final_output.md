@@ -41,6 +41,7 @@
 | Go executor capabilities proxy | `GET /executor/capabilities`, CLI `executor capabilities`, frontend Queue selector | Done |
 | File-size governance | `go-core/internal/store/jobs.go` split, `store.go` reduced to 402 lines | Done |
 | Queue drain and optional worker | `POST /queue/drain`, CLI `queue drain`, opt-in worker config, live bounded drain | Done |
+| Frontend file-size governance | Dashboard panels extracted, `App.tsx` reduced to 240 lines | Done |
 
 ## Verification Evidence
 

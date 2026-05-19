@@ -10,7 +10,10 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - New Go and frontend files should be split before 500 lines.
 - `go-core/internal/store/store.go`: 402 lines after Part 06 split.
 - `go-core/internal/store/jobs.go`: 119 lines after Part 06 split.
-- `frontend/src/App.tsx`: 481 lines after Part 07; still below 600, split into view components before adding session/memory UI.
+- `frontend/src/App.tsx`: 240 lines after Part 08 split.
+- `frontend/src/components/dashboard/QueuePanel.tsx`: 80 lines.
+- `frontend/src/components/dashboard/OverviewPanel.tsx`: 62 lines.
+- `frontend/src/components/dashboard/TasksPanel.tsx`: 50 lines.
 - `go-core/internal/queue/service.go`: 137 lines after Part 07, below limit.
 - `go-core/internal/server/server.go`: 342 lines after Part 05, below limit.
 
