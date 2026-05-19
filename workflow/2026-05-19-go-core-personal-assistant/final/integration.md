@@ -52,3 +52,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 28 verification baseline: `make verify` and `make smoke CHECK_LLM=1` passed after the test split.
 - Part 29 audit: objective mapped to artifacts; remaining blocker is user acceptance, so active goal was not marked complete.
 - Part 30 LLM validation: empty requests and blank prompts fail locally with HTTP 400; targeted Go tests and full `make verify` passed.
+- Part 31 local startup: `make go-start` starts or detects Go core readiness with log/PID handoff; doctor and full `make verify` passed.

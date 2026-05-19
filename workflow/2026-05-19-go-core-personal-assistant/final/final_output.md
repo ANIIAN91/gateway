@@ -64,6 +64,7 @@
 | Post-split verification baseline | `make verify` and `make smoke CHECK_LLM=1` passed after server test split | Done |
 | Mid-goal audit | Objective mapped to artifacts; goal remains active pending user acceptance | Done |
 | LLM empty request validation | `internal/llm` rejects empty/blank messages and `/llm/chat` returns HTTP 400 for invalid input | Done |
+| Go core background startup | `scripts/start-go-core.sh` and `make go-start` provide log/PID/readiness handoff without secret arguments | Done |
 
 ## Verification Evidence
 
@@ -121,6 +122,12 @@ go run ./cmd/researchops-gateway --db /tmp/researchops-drain-1779197600.sqlite -
 
 cd go-core && go test ./internal/llm ./internal/server
 # passed
+
+make verify PYTHON=.venv/bin/python
+# doctor ok, Python tests passed, Go tests passed, frontend build passed
+
+make go-start
+# go core already ready
 
 make verify PYTHON=.venv/bin/python
 # doctor ok, Python tests passed, Go tests passed, frontend build passed

@@ -1,4 +1,4 @@
-.PHONY: install init test test-go test-frontend test-all doctor verify smoke serve python-serve go-serve go-status frontend-dev frontend-build daemon command health docker
+.PHONY: install init test test-go test-frontend test-all doctor verify smoke serve python-serve go-serve go-start go-status frontend-dev frontend-build daemon command health docker
 
 PYTHON ?= python
 GO ?= go
@@ -7,6 +7,7 @@ GO_URL ?= http://127.0.0.1:18789
 FRONTEND_URL ?= http://127.0.0.1:5173
 CHECK_LLM ?= 0
 EXPECTED_BRANCH ?= feature/go-core-personal-assistant
+GO_CORE_DB ?= ../data/gateway.sqlite
 
 install:
 	$(PYTHON) -m pip install -e ".[dev]"
@@ -39,10 +40,13 @@ python-serve:
 	$(PYTHON) -m researchops_gateway serve --host 0.0.0.0 --port 8000
 
 go-serve:
-	cd go-core && $(GO) run ./cmd/researchops-gateway --db ../data/gateway.sqlite serve
+	cd go-core && $(GO) run ./cmd/researchops-gateway --db $(GO_CORE_DB) serve
+
+go-start:
+	GO=$(GO) GO_URL=$(GO_URL) GO_CORE_DB=$(GO_CORE_DB) ./scripts/start-go-core.sh
 
 go-status:
-	cd go-core && $(GO) run ./cmd/researchops-gateway --db ../data/gateway.sqlite status
+	cd go-core && $(GO) run ./cmd/researchops-gateway --db $(GO_CORE_DB) status
 
 frontend-dev:
 	cd frontend && $(NPM) run dev

@@ -59,6 +59,12 @@ cd go-core
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite serve
 ```
 
+本地验收时也可以后台启动 Go core：
+
+```bash
+make go-start
+```
+
 访问：
 
 - `GET /health`

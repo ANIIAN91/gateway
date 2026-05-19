@@ -15,6 +15,13 @@ cd go-core
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite serve
 ```
 
+Or start the Go core in the background for local acceptance checks:
+
+```bash
+make go-start
+tail -f logs/go-core.log
+```
+
 Start the frontend console:
 
 ```bash
@@ -104,6 +111,7 @@ make test-all PYTHON=.venv/bin/python
 make verify PYTHON=.venv/bin/python
 make go-status
 make go-serve
+make go-start
 make frontend-dev
 make python-serve PYTHON=.venv/bin/python
 make doctor PYTHON=.venv/bin/python

@@ -28,11 +28,16 @@ require_path go-core/go.mod
 require_path frontend/package.json
 require_path pyproject.toml
 require_path scripts/smoke.sh
+require_path scripts/start-go-core.sh
 require_path docs/RUNBOOK.md
 
 if [ ! -x scripts/smoke.sh ]; then
-  echo "scripts/smoke.sh is not executable" >&2
-  exit 1
+	echo "scripts/smoke.sh is not executable" >&2
+	exit 1
+fi
+if [ ! -x scripts/start-go-core.sh ]; then
+	echo "scripts/start-go-core.sh is not executable" >&2
+	exit 1
 fi
 
 branch="$(git branch --show-current)"
