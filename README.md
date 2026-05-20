@@ -17,7 +17,7 @@
 - Scheduler：到期扫描、早间计划、晚间复盘、自动签到、备份检查、服务检查
 - FastAPI：命令接口、任务接口、事件、证据、审计日志
 - FastAPI executor backend：`/executor/capabilities`、`/executor/run`
-- React 控制台：`frontend/`，React + TypeScript + Vite + Tailwind + shadcn/ui-style components，Overview 使用 `/status` 聚合指标，并在 `/#agents` 管理 LLM、Telegram、S3 Backup Server、Bitwarden SSH Ops 等 Agent 全局设置
+- React 控制台：`frontend/`，React + TypeScript + Vite + Tailwind + shadcn/ui-style components；Overview 显示 Core Gateway Agent，`/#llm` 和 `/#telegram` 保存各自设置，`/#agents` 管理 Agent Registry / S3 Backup Server / Bitwarden SSH Ops，`/#commands` 集中本地检查命令
 - Telegram Bot：可选入口，没有配置 token 时不影响本地运行
 - 文档与测试：包含设计文档、状态机文档、安全策略、验收清单和 pytest 测试
 
@@ -188,16 +188,23 @@ make go-start
 
 `RESEARCHOPS_LLM_API_KEY` 也可以由兼容环境变量 `OPENAI_API_KEY` 提供。不要把真实 key 提交到仓库。
 
-## Agent 设置预检
+## Agent 与设置页面
 
-LLM、Telegram、S3/OSS backup target 和 Bitwarden SSH 运维入口属于 Agent 全局设置。前端 `/#agents` 可以保存 LLM base URL / API key / model、Telegram Bot Token / Chat ID、S3 Backup Server Agent 本地 `.env` 配置；Bitwarden SSH Ops Agent 当前提供本机 SSH agent readiness 预检，不执行远程 SSH 操作。
+前端 `/#llm` 保存 LLM base URL / API key / model，并提供 LLM Chat；`/#telegram` 保存 Telegram Bot Token / Chat ID；`/#agents` 管理 Agent Registry、自定义 Agent Profile、S3 Backup Server Agent 和 Bitwarden SSH Ops Agent；Overview 显示 Core Gateway Agent；`/#commands` 集中放置所有本地检查命令。
 
 ```bash
 make s3-check
 make bitwarden-check
 ```
 
-前端 `/#agents` 还可以创建、编辑、归档和恢复本地自定义 Agent Profile。Profile 只保存非密钥描述字段并出现在 `GET /agents`，归档是软停用，不删除记录，也不会自动执行远程操作。
+前端 `/#agents` 可以扫描现有 Agent、创建、编辑、归档和恢复本地自定义 Agent Profile。Profile 只保存 `name`、`kind`、`capability` 这类非密钥描述字段；创建后刷新 `GET /agents` 或点击 `Scan Agents` 即可被扫描到，归档是软停用，不删除记录，也不会自动执行远程操作。
+
+```bash
+curl -sS -X POST http://127.0.0.1:18789/agents \
+  -H 'Content-Type: application/json' \
+  -d '{"name":"Lab Server Ops","kind":"ops","capability":"ssh maintenance"}'
+curl -sS http://127.0.0.1:18789/agents
+```
 
 ## 启动前端控制台
 

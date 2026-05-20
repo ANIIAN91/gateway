@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 84 archived Agent diagnostics.
+Part 85 frontend Agent page ownership correction.
 
 ## Completed Work
 
@@ -98,10 +98,11 @@ Part 84 archived Agent diagnostics.
 - Part 82 custom Agent Profiles can now be edited through API, CLI, and the Agents UI while built-in Agents remain immutable.
 - Part 83 archived custom Agent Profiles can now be listed and restored through API, CLI, and the Agents UI.
 - Part 84 review-status now reports `agent_archived_profiles` and smoke validates `/agents/archived` shape.
+- Part 85 frontend page ownership now puts local commands on Command, LLM settings on LLM, Telegram settings on Telegram Bot, Core Gateway Agent on Overview, Agent scan/create lifecycle on Agents, and removes the standalone S3 Backup page.
 
 ## Current Work
 
-Part 84 archived Agent diagnostics.
+Part 85 frontend Agent page ownership correction.
 
 ## Blockers
 
@@ -109,11 +110,11 @@ None currently.
 
 ## Next Step
 
-Run full acceptance, commit archived Agent diagnostics, then run final handoff.
+Run render check, live acceptance, review status, secret scan, commit the page ownership correction, then run final handoff.
 
 ## Status Sentence
 
-第八十四部分执行阶段，已归档 Agent Profile 诊断已进入验收收口，目标仍待用户验收。
+第八十五部分执行阶段，前端页面归属已按用户反馈重组，目标仍待用户验收。
 
 ## Last Update
 

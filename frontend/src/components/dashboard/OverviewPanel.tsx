@@ -1,6 +1,6 @@
-import { RefreshCw } from "lucide-react";
+import { Bot, RefreshCw } from "lucide-react";
 
-import type { Job, StatusPayload } from "../../api";
+import type { AgentDescriptor, Job, StatusPayload } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
@@ -8,12 +8,14 @@ import type { Tone } from "./task-tone";
 
 export function OverviewPanel({
   status,
+  coreAgent,
   counts,
   jobs,
   onScan,
   busy,
 }: {
   status: StatusPayload | null;
+  coreAgent: AgentDescriptor | null;
   counts: Record<string, number>;
   jobs: Job[];
   onScan: () => void;
@@ -36,6 +38,7 @@ export function OverviewPanel({
         <Metric label="Running Jobs" value={String(jobCounts.running ?? 0)} tone="info" />
         <Metric label="Failed Jobs" value={String(jobCounts.failed ?? 0)} tone="risk" />
       </div>
+      <CoreGatewayAgentCard agent={coreAgent} />
       <Card>
         <CardHeader className="flex flex-row items-center justify-between gap-3">
           <CardTitle>Gateway Status</CardTitle>
@@ -50,6 +53,49 @@ export function OverviewPanel({
           </pre>
         </CardContent>
       </Card>
+    </div>
+  );
+}
+
+function CoreGatewayAgentCard({ agent }: { agent: AgentDescriptor | null }) {
+  const current = agent ?? {
+    id: "core-gateway",
+    name: "Core Gateway Agent",
+    kind: "core",
+    capability: "tasks / queue / audit",
+    status: "Active",
+    tone: "ok" as Tone,
+    ready: true,
+    configured: true,
+    available: true,
+    planned: false,
+  };
+
+  return (
+    <Card>
+      <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-neutral-100 text-neutral-700">
+            <Bot className="h-4 w-4" aria-hidden="true" />
+          </div>
+          <CardTitle>Core Gateway Agent</CardTitle>
+        </div>
+        <Badge tone={current.tone}>{current.status}</Badge>
+      </CardHeader>
+      <CardContent className="grid gap-3 sm:grid-cols-3">
+        <StatusCell label="Kind" value={current.kind} />
+        <StatusCell label="Capability" value={current.capability} />
+        <StatusCell label="Work Route" value={current.work_route || "/tasks / /queue / /audit"} />
+      </CardContent>
+    </Card>
+  );
+}
+
+function StatusCell({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="min-h-20 rounded-md border border-neutral-200 px-3 py-2">
+      <div className="text-sm text-neutral-500">{label}</div>
+      <div className="mt-1 break-words text-sm font-medium text-neutral-950">{value}</div>
     </div>
   );
 }

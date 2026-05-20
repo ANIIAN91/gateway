@@ -1,5 +1,5 @@
-import { Clipboard, Eye, EyeOff, Save, Send } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { Eye, EyeOff, Save, Send } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import type { LLMConfigPayload, LLMConfigResponse, LLMConfigView, StatusPayload } from "../../api";
 import { Badge } from "../ui/badge";
@@ -14,10 +14,13 @@ export function LLMPanel(props: {
   onPrompt: (value: string) => void;
   onSend: () => void;
   status: StatusPayload | null;
+  llmConfig: LLMConfigView | null;
+  onSaveConfig: (config: LLMConfigPayload) => Promise<LLMConfigResponse>;
   busy: boolean;
 }) {
   return (
     <div className="grid gap-4">
+      <LLMSettingsCard status={props.status} llmConfig={props.llmConfig} busy={props.busy} onSaveConfig={props.onSaveConfig} />
       <Card>
         <CardHeader>
           <CardTitle>LLM Chat</CardTitle>
@@ -57,8 +60,6 @@ export function LLMSettingsCard({
   const [showKey, setShowKey] = useState(false);
   const [loadedConfigKey, setLoadedConfigKey] = useState("");
   const [saveState, setSaveState] = useState<"idle" | "saved" | "failed">("idle");
-  const command = useMemo(() => buildRuntimeCommand(baseURL, model, apiKey), [baseURL, model, apiKey]);
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
   useEffect(() => {
     if (!llmConfig) return;
@@ -84,16 +85,6 @@ export function LLMSettingsCard({
       setSaveState("saved");
     } catch {
       setSaveState("failed");
-    }
-  }
-
-  async function copyRuntimeCommand() {
-    setCopyState("idle");
-    try {
-      await navigator.clipboard.writeText(command);
-      setCopyState("copied");
-    } catch {
-      setCopyState("failed");
     }
   }
 
@@ -139,20 +130,6 @@ export function LLMSettingsCard({
           </div>
         </div>
 
-        <div className="grid gap-1">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <span className="text-sm font-medium text-neutral-700">Local Check Command</span>
-            <div className="flex items-center gap-2">
-              {copyState === "copied" ? <span className="text-xs text-emerald-700">Copied</span> : null}
-              {copyState === "failed" ? <span className="text-xs text-rose-700">Copy failed</span> : null}
-              <Button type="button" variant="secondary" onClick={copyRuntimeCommand}>
-                <Clipboard className="h-4 w-4" aria-hidden="true" />
-                Copy
-              </Button>
-            </div>
-          </div>
-          <pre className="overflow-auto rounded-md bg-neutral-950 p-3 text-xs text-neutral-50">{command}</pre>
-        </div>
       </CardContent>
     </Card>
   );
@@ -174,22 +151,4 @@ function Field({ label, value, onChange, placeholder }: { label: string; value: 
       <Input value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} autoComplete="off" />
     </label>
   );
-}
-
-function buildRuntimeCommand(baseURL: string, model: string, apiKey: string) {
-  const lines = [
-    `export RESEARCHOPS_LLM_BASE_URL=${shellQuote(baseURL.trim() || "https://code.aniian.com")}`,
-    `export RESEARCHOPS_LLM_MODEL=${shellQuote(model.trim() || "gpt-5.5")}`,
-  ];
-  if (apiKey.trim()) {
-    lines.push(`export RESEARCHOPS_LLM_API_KEY=${shellQuote(apiKey.trim())}`);
-  }
-  lines.push("make llm-check");
-  lines.push("make local-stop");
-  lines.push("make acceptance-live CHECK_LLM=1 PYTHON=.venv/bin/python");
-  return lines.join("\n");
-}
-
-function shellQuote(value: string) {
-  return `'${value.replace(/'/g, "'\\''")}'`;
 }

@@ -17,37 +17,53 @@ try {
   assertRendered(App, "http://127.0.0.1:5173/", [
     "ResearchOps Gateway",
     "Agents",
+    "Core Gateway Agent",
   ]);
-  assertNotRendered(App, "http://127.0.0.1:5173/", ["Telegram Bot Settings"]);
+  assertNotRendered(App, "http://127.0.0.1:5173/", ["Telegram Bot Settings", "S3 Backup Evidence"]);
 
   assertRendered(App, "http://127.0.0.1:5173/#agents", [
-      "Agent Registry",
-      "Archived Agent Profiles",
-      "Create Agent Profile",
+    "Agent Registry",
+    "Scan Agents",
+    "Archived Agent Profiles",
+    "Create Agent Profile",
     "Add Agent",
-    "Core Gateway Agent",
     "S3 Backup Server Agent",
     "Bitwarden SSH Ops Agent",
-    "LLM Settings",
-    "LLM Runtime Config",
-    "Base URL",
-    "API Key",
-    "Telegram Bot Settings",
-    "Telegram Runtime Config",
-    "Allowed Chat ID",
     "Endpoint URL",
     "Save Config",
     "S3 Runtime Config",
-    "make s3-check",
-    "Bitwarden SSH Ops Agent",
     "SSH Agent Socket",
+  ]);
+  assertNotRendered(App, "http://127.0.0.1:5173/#agents", [
+    "Core Gateway Agent",
+    "LLM Settings",
+    "Telegram Bot Settings",
+    "LLM Local Check Command",
+    "Telegram Local Check Command",
+    "make s3-check",
     "make bitwarden-check",
   ]);
 
   assertRendered(App, "http://127.0.0.1:5173/?tab=agents", [
     "Agent Registry",
+    "Scan Agents",
     "S3 Backup Server Agent",
     "Save Config",
+  ]);
+
+  assertRendered(App, "http://127.0.0.1:5173/#llm", [
+    "LLM Settings",
+    "LLM Runtime Config",
+    "Base URL",
+    "API Key",
+    "Save Config",
+    "LLM Chat",
+  ]);
+  assertNotRendered(App, "http://127.0.0.1:5173/#llm", ["Local Check Command"]);
+
+  assertRendered(App, "http://127.0.0.1:5173/?tab=llm", [
+    "LLM Settings",
+    "LLM Chat",
   ]);
 
   assertRendered(App, "http://127.0.0.1:5173/#queue", [
@@ -58,30 +74,42 @@ try {
   ]);
 
   assertRendered(App, "http://127.0.0.1:5173/#telegram", [
-    "Telegram Runtime",
+    "Telegram Bot Settings",
+    "Telegram Runtime Config",
     "Bot Token",
-    "Chat Filter",
+    "Allowed Chat ID",
+    "Save Config",
   ]);
-  assertNotRendered(App, "http://127.0.0.1:5173/#telegram", ["Telegram Bot Settings"]);
+  assertNotRendered(App, "http://127.0.0.1:5173/#telegram", ["Local Check Command", "make telegram-check"]);
 
   assertRendered(App, "http://127.0.0.1:5173/?tab=telegram", [
-    "Telegram Runtime",
-    "Chat Filter",
+    "Telegram Bot Settings",
+    "Allowed Chat ID",
   ]);
-  assertNotRendered(App, "http://127.0.0.1:5173/?tab=telegram", ["Telegram Bot Settings"]);
+  assertNotRendered(App, "http://127.0.0.1:5173/?tab=telegram", ["Local Check Command"]);
 
-  assertRendered(App, "http://127.0.0.1:5173/#backup", [
-    "S3 Backup Evidence",
-    "Needs agent config",
-    "S3 Evidence Check Job",
-    "Enqueue Evidence Check",
-    "s3-backup-check",
+  assertRendered(App, "http://127.0.0.1:5173/#commands", [
+    "LLM Local Check Command",
+    "make llm-check",
+    "Telegram Local Check Command",
+    "make telegram-check",
+    "make telegram-bot",
+    "S3 Local Check Command",
+    "make s3-check",
+    "Bitwarden Local Check Command",
+    "make bitwarden-check",
+    "Acceptance Command",
+    "Agent Scan Command",
+    "/agents/archived",
   ]);
 
-  assertRendered(App, "http://127.0.0.1:5173/?tab=backup", [
-    "S3 Backup Evidence",
-    "Object Key",
+  assertRendered(App, "http://127.0.0.1:5173/?tab=commands", [
+    "Agent Scan Command",
+    "curl -sS http://127.0.0.1:18789/agents",
   ]);
+
+  assertRendered(App, "http://127.0.0.1:5173/#backup", ["Core Gateway Agent"]);
+  assertNotRendered(App, "http://127.0.0.1:5173/#backup", ["S3 Backup Evidence", "Enqueue Evidence Check"]);
 
   assertRenderedElement(
     React.createElement(AgentPanel, {
@@ -126,12 +154,10 @@ try {
           updated_at: "2026-05-20T00:00:00Z",
         },
       ],
-      llmConfig: null,
       s3Config: null,
       busy: false,
-      onSaveLLMConfig: async () => ({}),
-      onSaveTelegramConfig: async () => ({}),
       onSaveS3Config: async () => ({}),
+      onScanAgents: async () => undefined,
       onCreateAgent: async () => undefined,
       onUpdateAgent: async () => undefined,
       onArchiveAgent: async () => undefined,
@@ -158,12 +184,10 @@ try {
         },
       ],
       archivedProfiles: [],
-      llmConfig: null,
       s3Config: null,
       busy: false,
-      onSaveLLMConfig: async () => ({}),
-      onSaveTelegramConfig: async () => ({}),
       onSaveS3Config: async () => ({}),
+      onScanAgents: async () => undefined,
       onCreateAgent: async () => undefined,
       onUpdateAgent: async () => undefined,
       onArchiveAgent: async () => undefined,

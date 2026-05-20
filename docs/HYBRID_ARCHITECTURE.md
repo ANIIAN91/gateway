@@ -10,7 +10,7 @@ ResearchOps Gateway is evolving from a Python-only MVP into a personal always-on
 |---|---|---|
 | Go gateway core | HTTP API, scheduler, state machine, queue/jobs, audit logs, SQLite access, CLI, Telegram Bot, OpenAI-compatible LLM client, Agent Registry and redacted Agent preflights | Local shell automation internals |
 | Python FastAPI executor | Existing automation, AI tools, scripts, policy-checked local checks | New stable gateway state machine |
-| React frontend | Status/tasks/queue/audit/LLM control surface | Direct tool execution |
+| React frontend | Status/tasks/queue/audit/LLM/Telegram/Agent/Command control surface | Direct tool execution |
 | SQLite | Durable task/job/evidence/audit store | Business logic |
 
 ## Go Core Commands
@@ -120,7 +120,9 @@ Implemented views:
 - Audit
 - LLM
 - Telegram
-- S3 Backup
+- Command
+
+Overview shows Core Gateway Agent. The LLM and Telegram views own their respective settings forms. The Agents view owns registry scanning, custom profile lifecycle, S3 Backup Server Agent config, and Bitwarden SSH Ops readiness. The Command view owns local check command snippets.
 
 ## Migration Rule
 

@@ -74,6 +74,9 @@ while IFS= read -r file; do
 			continue
 			;;
 	esac
+	if [ ! -f "$file" ]; then
+		continue
+	fi
 	count="$(wc -l < "$file")"
 	if [ "$count" -gt "$LINE_LIMIT" ]; then
 		fail "tracked file exceeds ${LINE_LIMIT} lines without exception: $file ($count)"

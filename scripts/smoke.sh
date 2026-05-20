@@ -249,7 +249,8 @@ urls = [
     urljoin(base, "src/App.tsx"),
     urljoin(base, "src/components/dashboard/AgentPanel.tsx"),
     urljoin(base, "src/components/dashboard/OverviewPanel.tsx"),
-    urljoin(base, "src/components/dashboard/BackupPanel.tsx"),
+    urljoin(base, "src/components/dashboard/CommandPanel.tsx"),
+    urljoin(base, "src/components/dashboard/S3AgentSettingsCard.tsx"),
     urljoin(base, "src/components/dashboard/QueuePanel.tsx"),
     urljoin(base, "src/components/dashboard/LLMPanel.tsx"),
     urljoin(base, "src/components/dashboard/TelegramPanel.tsx"),
@@ -269,6 +270,8 @@ found_llm_panel = False
 found_llm_save_api = False
 found_panel = False
 found_telegram_save_api = False
+found_command_panel = False
+found_core_gateway_overview = False
 found_agent_tab = False
 found_agent_api = False
 found_agent_panel = False
@@ -279,7 +282,7 @@ found_agent_profile_archive = False
 found_agent_profile_restore = False
 found_s3_agent_config = False
 found_bitwarden_agent_config = False
-found_backup_panel = False
+found_s3_backup_page_route = False
 found_queue_cancel = False
 
 for url in urls:
@@ -291,19 +294,23 @@ for url in urls:
         found_tab = True
     if url.endswith("OverviewPanel.tsx") and "TelegramSettingsCard" in content:
         found_overview_duplicate = True
-    if "LLM Settings" in content and "LLM Runtime Config" in content and "Base URL" in content and "API Key" in content and "Save Config" in content and "make llm-check" in content:
+    if url.endswith("OverviewPanel.tsx") and "Core Gateway Agent" in content:
+        found_core_gateway_overview = True
+    if "LLM Settings" in content and "LLM Runtime Config" in content and "Base URL" in content and "API Key" in content and "Save Config" in content and "LLM Chat" in content:
         found_llm_panel = True
     if ("api.saveLLMConfig" in content and "api.llmConfig" in content) or ("saveLLMConfig" in content and "/agent/config/llm" in content):
         found_llm_save_api = True
-    if "Telegram Bot Settings" in content and "Telegram Runtime Config" in content and "Bot Token" in content and "Allowed Chat ID" in content and "Save Config" in content and "make telegram-check" in content and "make telegram-bot" in content:
+    if "Telegram Bot Settings" in content and "Telegram Runtime Config" in content and "Bot Token" in content and "Allowed Chat ID" in content and "Save Config" in content:
         found_panel = True
     if ("api.saveTelegramConfig" in content) or ("saveTelegramConfig" in content and "/agent/config/telegram" in content):
         found_telegram_save_api = True
+    if "LLM Local Check Command" in content and "make llm-check" in content and "Telegram Local Check Command" in content and "make telegram-check" in content and "S3 Local Check Command" in content and "make s3-check" in content and "Bitwarden Local Check Command" in content and "make bitwarden-check" in content and "Agent Scan Command" in content:
+        found_command_panel = True
     if "Agents" in content and "AgentPanel" in content:
         found_agent_tab = True
     if "api.agents" in content and "setAgents" in content:
         found_agent_api = True
-    if "Agent Registry" in content and "S3 Backup Server Agent" in content and "Bitwarden SSH Ops Agent" in content:
+    if "Agent Registry" in content and "Scan Agents" in content and "S3 Backup Server Agent" in content and "Bitwarden SSH Ops Agent" in content:
         found_agent_panel = True
     if "Create Agent Profile" in content and "Add Agent" in content:
         found_agent_profile_create = True
@@ -315,12 +322,12 @@ for url in urls:
         found_agent_profile_archive = True
     if ("api.archivedAgentProfiles" in content and "api.restoreAgent" in content) or ("Archived Agent Profiles" in content and "onRestoreAgent" in content and "Restore" in content):
         found_agent_profile_restore = True
-    if "S3 Backup Server Agent" in content and "Endpoint URL" in content and "Secret Access Key" in content and "Save Config" in content and "S3 Runtime Config" in content and "make s3-check" in content:
+    if "S3 Backup Server Agent" in content and "Endpoint URL" in content and "Secret Access Key" in content and "Save Config" in content and "S3 Runtime Config" in content:
         found_s3_agent_config = True
-    if "Bitwarden SSH Ops Agent" in content and "SSH Agent Socket" in content and "make bitwarden-check" in content:
+    if "Bitwarden SSH Ops Agent" in content and "SSH Agent Socket" in content:
         found_bitwarden_agent_config = True
-    if "S3 Backup Evidence" in content and "Enqueue Evidence Check" in content and "s3-backup-check" in content:
-        found_backup_panel = True
+    if "BackupPanel" in content or "S3 Backup Evidence" in content or "Enqueue Evidence Check" in content:
+        found_s3_backup_page_route = True
     if "XCircle" in content and "onCancel" in content and "canceled" in content:
         found_queue_cancel = True
 
@@ -330,17 +337,23 @@ if not found_tab:
 if found_overview_duplicate:
     print("frontend Overview still renders Telegram settings", file=sys.stderr)
     raise SystemExit(1)
+if not found_core_gateway_overview:
+    print("frontend Overview core gateway agent marker not found", file=sys.stderr)
+    raise SystemExit(1)
 if not found_llm_panel:
-    print("frontend LLM settings save/check marker not found", file=sys.stderr)
+    print("frontend LLM settings save marker not found", file=sys.stderr)
     raise SystemExit(1)
 if not found_llm_save_api:
     print("frontend LLM config save API marker not found", file=sys.stderr)
     raise SystemExit(1)
 if not found_panel:
-    print("frontend Telegram settings save/check marker not found", file=sys.stderr)
+    print("frontend Telegram settings save marker not found", file=sys.stderr)
     raise SystemExit(1)
 if not found_telegram_save_api:
     print("frontend Telegram config save API marker not found", file=sys.stderr)
+    raise SystemExit(1)
+if not found_command_panel:
+    print("frontend Command local check marker not found", file=sys.stderr)
     raise SystemExit(1)
 if not found_agent_tab:
     print("frontend Agents tab marker not found", file=sys.stderr)
@@ -372,8 +385,8 @@ if not found_s3_agent_config:
 if not found_bitwarden_agent_config:
     print("frontend Bitwarden SSH ops agent config marker not found", file=sys.stderr)
     raise SystemExit(1)
-if not found_backup_panel:
-    print("frontend S3 backup evidence check marker not found", file=sys.stderr)
+if found_s3_backup_page_route:
+    print("frontend S3 Backup page marker should be absent", file=sys.stderr)
     raise SystemExit(1)
 if not found_queue_cancel:
     print("frontend queue cancel marker not found", file=sys.stderr)

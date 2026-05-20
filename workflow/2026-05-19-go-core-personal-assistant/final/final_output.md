@@ -86,25 +86,26 @@
 | Local process ownership visibility | `make local-status` and `make review-status` show `*_managed` fields for Go core, Python executor, and frontend | Done |
 | Executor URL smoke match | `scripts/smoke.sh` compares `/status.config.python_executor_url` with `PYTHON_EXECUTOR_URL` | Done |
 | Frontend API base smoke match | Local Vite startup injects `VITE_GATEWAY_API_URL`, and smoke confirms the served API module contains the expected Go URL | Done |
-| Agent-owned Telegram settings visibility | `http://127.0.0.1:5173/#agents` renders the Telegram Bot Settings save form | Done |
-| Rendered Agent settings verification | `npm run render-check` renders `/`, `/#agents`, `/#telegram`, and `?tab=telegram`; Agents contains Telegram Bot Settings while Overview/Telegram do not | Done |
-| Agent global settings visibility | Frontend `/#agents` renders Agent Registry, LLM, Telegram, S3 Backup Server Agent, and Bitwarden SSH Ops Agent settings | Done |
+| Telegram settings visibility | `http://127.0.0.1:5173/#telegram` renders the Telegram Bot Settings save form | Done |
+| Rendered page ownership verification | `npm run render-check` renders `/`, `/#agents`, `/#llm`, `/#telegram`, `/#commands`, and legacy `#backup` fallback behavior | Done |
+| Agent global settings visibility | Frontend `/#agents` renders Agent Registry, Agent scan, S3 Backup Server Agent, and Bitwarden SSH Ops Agent settings | Done |
 | Backend Agent Registry | Go `GET /agents` returns redacted core, LLM, Telegram, S3 Backup Server, and Bitwarden SSH Ops descriptors | Done |
-| Agent-owned LLM/Telegram config save | `/agent/config/llm`, `/agent/config/telegram`, and `/#agents` save Base URL/API key/model and Bot Token/Chat ID without returning secrets | Done |
-| Telegram settings de-duplication | Overview and Telegram Bot pages no longer render `Telegram Bot Settings`; Agents remains the settings owner | Done |
+| LLM/Telegram config save | `/agent/config/llm` via `/#llm` and `/agent/config/telegram` via `/#telegram` save Base URL/API key/model and Bot Token/Chat ID without returning secrets | Done |
+| Settings page de-duplication | Overview and Agents do not duplicate LLM/Telegram settings; Command owns local check commands | Done |
 | Custom Agent Profiles | SQLite `agent_profiles`, `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile` provide non-secret registry entries | Done |
 | Custom Agent Profile edit | `POST /agents/{id}`, CLI `agents update`, and frontend custom-row edit action update profile descriptors without touching built-ins | Done |
 | Custom Agent Profile archive | `POST /agents/{id}/archive`, CLI `agents archive`, and frontend custom-row archive action disable custom profiles without deleting records | Done |
 | Custom Agent Profile restore | `GET /agents/archived`, `POST /agents/{id}/restore`, CLI `agents archived` / `agents restore`, and frontend Archived Agent Profiles panel restore custom profiles without duplicates | Done |
 | Archived Agent diagnostics | `make review-status` prints `agent_archived_profiles`; smoke validates `/agents/archived` list shape and secret hygiene | Done |
+| Agent scan action | Frontend `/#agents` reloads `GET /agents` and `GET /agents/archived` through `Scan Agents` | Done |
 | Custom Agent lifecycle render proof | `frontend/scripts/render-check.mjs` renders `AgentPanel` with custom, archived, and built-in rows to verify edit/archive/restore visibility is custom-only | Done |
 | Bitwarden SSH Ops preflight | `ops.bitwarden` and `make bitwarden-check` report local SSH agent readiness without returning `BW_SESSION` | Done |
 | Queue pending cancel | Go API/CLI and frontend Queue page can cancel pending jobs without deleting records | Done |
-| S3 backup settings ownership | S3/OSS config save lives under `S3 Backup Server Agent`; `#backup` is evidence-check only | Done |
+| S3 backup settings ownership | S3/OSS config save lives under `S3 Backup Server Agent`; standalone `#backup` page is removed | Done |
 | S3 backup config preflight | `make s3-check` reports redacted endpoint/bucket/credential flags and never prints the secret key | Done |
 | S3 backup evidence check | Python executor capability `s3-backup-check` performs read-only signed S3 HEAD/list checks and records sanitized evidence | Done |
-| Frontend S3 evidence enqueue | `#backup` can enqueue `s3-backup-check` with prefix/object key input | Done |
-| S3 evidence readiness gate | `#backup` disables evidence enqueue until S3 Backup Server Agent is ready | Done |
+| S3 evidence enqueue path | `s3-backup-check` remains available through CLI or Queue; no standalone S3 Backup page is exposed | Done |
+| S3 backup page removal | Legacy `#backup` falls back to Overview and does not render S3 Backup Evidence controls | Done |
 | Stale executor guard | Local stack startup and smoke reject ready Python executors missing `s3-backup-check` | Done |
 | LLM provider/model alignment | Go defaults, `.env.example`, docs, `make llm-check`, and runtime status use `https://code.aniian.com` / `gpt-5.5` without committing a key | Done |
 | Telegram preflight strictness | `telegram check` treats unrecognized token format as not ready and `make review-status` prints `telegram_next_step` | Done |
@@ -406,7 +407,7 @@ cd frontend && npm run build
 # frontend build passed after moving S3 config into Agents
 
 make frontend-render-check
-# frontend render check ok, including /#agents and evidence-only /#backup markers
+# frontend render check ok, including /#agents, /#llm, /#telegram, /#commands, and legacy #backup fallback markers
 
 make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 # passed after Part 74 Agent settings ownership correction

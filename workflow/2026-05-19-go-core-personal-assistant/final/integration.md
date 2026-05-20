@@ -95,7 +95,7 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 71 S3 backup evidence check: Python executor capability `s3-backup-check` performs read-only signed S3 HEAD/list evidence checks; smoke and local-start guard against stale executors missing the capability.
 - Part 72 frontend S3 evidence enqueue: S3 Backup Settings can enqueue `s3-backup-check` through the existing queue API without sending S3 credentials through the browser.
 - Part 73 frontend S3 config save: S3 Backup Settings can save S3/OSS config through Go `/config/s3`, persist ignored `.env`, update Go runtime status, and sync Python executor without returning credentials.
-- Part 74 Agent settings ownership: S3/OSS config save moved under `#agents` as `S3 Backup Server Agent`, `/agent/config/s3` became the canonical frontend path, and `#backup` now remains focused on evidence checks.
+- Part 74 Agent settings ownership: S3/OSS config save moved under `#agents` as `S3 Backup Server Agent`, and `/agent/config/s3` became the canonical frontend path.
 - Part 75 backend Agent Registry: Go `GET /agents` returns redacted descriptors for core, LLM, Telegram, S3 Backup Server, and planned Bitwarden SSH Ops agents; frontend Agents consumes it.
 - Part 76 queue safety controls: pending jobs can be canceled without deletion, and S3 Backup evidence enqueue is disabled until the S3 Backup Server Agent is ready.
 - Part 77 Bitwarden SSH Ops Agent preflight: Go `/status.ops.bitwarden`, `make bitwarden-check`, backend `/agents`, and frontend `/#agents` expose local SSH agent readiness without remote SSH execution or `BW_SESSION` leakage.
@@ -106,3 +106,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 82 custom Agent Profile edit: `POST /agents/{id}`, CLI `agents update`, and frontend custom-row edit action update profile descriptors without editing built-in Agents or adding execution powers.
 - Part 83 archived Agent Profile restore: `GET /agents/archived`, `POST /agents/{id}/restore`, CLI `agents archived` / `agents restore`, and frontend Archived Agent Profiles panel complete the reversible custom profile lifecycle.
 - Part 84 archived Agent diagnostics: review-status prints `agent_archived_profiles`, smoke validates `/agents/archived`, and empty profile lists serialize as arrays.
+- Part 85 frontend page ownership correction: `/#commands` owns local check commands, `/#llm` owns LLM Settings, `/#telegram` owns Telegram Bot Settings, Overview owns Core Gateway Agent, `/#agents` owns registry scan/custom lifecycle/S3/Bitwarden, and standalone S3 Backup page is removed.

@@ -1,34 +1,11 @@
-import { Clipboard, CloudUpload, Eye, EyeOff, Plus, Save } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { CloudUpload, Eye, EyeOff, Save } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import type { S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Input } from "../ui/input";
-
-export function BackupPanel({
-  status,
-  s3Config,
-  busy,
-  onQueueEvidenceCheck,
-}: {
-  status: StatusPayload | null;
-  s3Config: S3ConfigView | null;
-  busy: boolean;
-  onQueueEvidenceCheck: (input: string) => Promise<void>;
-}) {
-  return (
-    <div className="grid gap-4">
-      <S3BackupEvidenceCard
-        status={status}
-        s3Config={s3Config}
-        busy={busy}
-        onQueueEvidenceCheck={onQueueEvidenceCheck}
-      />
-    </div>
-  );
-}
 
 export function S3BackupAgentSettingsCard({
   status,
@@ -50,13 +27,8 @@ export function S3BackupAgentSettingsCard({
   const [accessKeyID, setAccessKeyID] = useState("");
   const [secretAccessKey, setSecretAccessKey] = useState("");
   const [showSecret, setShowSecret] = useState(false);
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const [saveState, setSaveState] = useState<"idle" | "saved" | "sync-failed" | "failed">("idle");
   const [loadedConfigKey, setLoadedConfigKey] = useState("");
-  const command = useMemo(
-    () => buildRuntimeCommand(endpoint, bucket, region, prefix, accessKeyID, secretAccessKey),
-    [endpoint, bucket, region, prefix, accessKeyID, secretAccessKey],
-  );
 
   useEffect(() => {
     if (!s3Config) return;
@@ -78,16 +50,6 @@ export function S3BackupAgentSettingsCard({
       setSaveState(response.python_executor_sync_error ? "sync-failed" : "saved");
     } catch {
       setSaveState("failed");
-    }
-  }
-
-  async function copyRuntimeCommand() {
-    setCopyState("idle");
-    try {
-      await navigator.clipboard.writeText(command);
-      setCopyState("copied");
-    } catch {
-      setCopyState("failed");
     }
   }
 
@@ -141,99 +103,11 @@ export function S3BackupAgentSettingsCard({
               </div>
             </label>
           </div>
-
-          <div className="grid gap-1">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <span className="text-sm font-medium text-neutral-700">Local Check Command</span>
-              <div className="flex items-center gap-2">
-                {copyState === "copied" ? <span className="text-xs text-emerald-700">Copied</span> : null}
-                {copyState === "failed" ? <span className="text-xs text-rose-700">Copy failed</span> : null}
-                <Button type="button" variant="secondary" onClick={copyRuntimeCommand}>
-                  <Clipboard className="h-4 w-4" aria-hidden="true" />
-                  Copy
-                </Button>
-              </div>
-            </div>
-            <pre className="overflow-auto rounded-md bg-neutral-950 p-3 text-xs text-neutral-50">{command}</pre>
-          </div>
         </div>
 
         <div className="flex items-start gap-2 rounded-md border border-sky-200 bg-sky-50 p-3 text-sm text-sky-900">
           <CloudUpload className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Saved credentials stay in the ignored .env file. Status responses return only readiness flags and non-secret target fields.</span>
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
-
-export function S3BackupEvidenceCard({
-  status,
-  s3Config,
-  busy = false,
-  onQueueEvidenceCheck,
-}: {
-  status: StatusPayload | null;
-  s3Config?: S3ConfigView | null;
-  busy?: boolean;
-  onQueueEvidenceCheck: (input: string) => Promise<void>;
-}) {
-  const s3 = status?.backup?.s3;
-  const ready = s3?.ready === true;
-  const [prefix, setPrefix] = useState("");
-  const [objectKey, setObjectKey] = useState("");
-  const [queueState, setQueueState] = useState<"idle" | "queued" | "failed">("idle");
-  const [loadedConfigKey, setLoadedConfigKey] = useState("");
-  const evidenceInput = useMemo(() => buildEvidenceInput(prefix, objectKey), [prefix, objectKey]);
-
-  useEffect(() => {
-    if (!s3Config) return;
-    const configKey = JSON.stringify(s3Config);
-    if (configKey === loadedConfigKey) return;
-    setPrefix(s3Config.prefix);
-    setLoadedConfigKey(configKey);
-  }, [s3Config, loadedConfigKey]);
-
-  async function queueEvidenceCheck() {
-    if (!ready) return;
-    setQueueState("idle");
-    try {
-      await onQueueEvidenceCheck(evidenceInput);
-      setQueueState("queued");
-    } catch {
-      setQueueState("failed");
-    }
-  }
-
-  return (
-    <Card>
-      <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <CardTitle>S3 Backup Evidence</CardTitle>
-        <Badge tone={ready ? "ok" : "warn"}>{ready ? "Ready" : "Needs agent config"}</Badge>
-      </CardHeader>
-      <CardContent className="grid gap-4">
-        <div className="grid gap-3 sm:grid-cols-2">
-          <StatusRow label="Endpoint" value={s3?.endpoint_host || "Missing"} tone={s3?.endpoint_configured ? "ok" : "warn"} />
-          <StatusRow label="Bucket" value={s3?.bucket_configured ? "Configured" : "Missing"} tone={s3?.bucket_configured ? "ok" : "warn"} />
-        </div>
-
-        <div className="grid gap-3 rounded-md border border-neutral-200 p-3">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <span className="text-sm font-medium text-neutral-700">S3 Evidence Check Job</span>
-            <div className="flex items-center gap-2">
-              {queueState === "queued" ? <span className="text-xs text-emerald-700">Queued</span> : null}
-              {queueState === "failed" ? <span className="text-xs text-rose-700">Queue failed</span> : null}
-              <Button type="button" onClick={queueEvidenceCheck} disabled={busy || !ready}>
-                <Plus className="h-4 w-4" aria-hidden="true" />
-                Enqueue Evidence Check
-              </Button>
-            </div>
-          </div>
-          <div className="grid gap-3 lg:grid-cols-2">
-            <Field label="Prefix" value={prefix} onChange={setPrefix} placeholder="Optional, e.g. daily/" />
-            <Field label="Object Key" value={objectKey} onChange={setObjectKey} placeholder="Optional, e.g. daily/backup.sqlite" />
-          </div>
-          <pre className="overflow-auto rounded-md bg-neutral-950 p-3 text-xs text-neutral-50">{`s3-backup-check ${evidenceInput}`}</pre>
         </div>
       </CardContent>
     </Card>
@@ -258,34 +132,6 @@ function StatusRow({ label, value, tone }: { label: string; value: string; tone:
   );
 }
 
-function buildRuntimeCommand(endpoint: string, bucket: string, region: string, prefix: string, accessKeyID: string, secretAccessKey: string) {
-  const lines = [
-    `export RESEARCHOPS_S3_ENDPOINT=${shellQuoteOrPlaceholder(endpoint, "https://s3.example.com")}`,
-    `export RESEARCHOPS_S3_BUCKET=${shellQuoteOrPlaceholder(bucket, "researchops-backups")}`,
-    `export RESEARCHOPS_S3_ACCESS_KEY_ID=${shellQuoteOrPlaceholder(accessKeyID, "access-key-id")}`,
-    `export RESEARCHOPS_S3_SECRET_ACCESS_KEY=${shellQuoteOrPlaceholder(secretAccessKey, "secret-access-key")}`,
-  ];
-  if (region.trim()) {
-    lines.push(`export RESEARCHOPS_S3_REGION=${shellQuote(region.trim())}`);
-  }
-  if (prefix.trim()) {
-    lines.push(`export RESEARCHOPS_S3_PREFIX=${shellQuote(prefix.trim())}`);
-  }
-  lines.push("make s3-check");
-  return lines.join("\n");
-}
-
-function buildEvidenceInput(prefix: string, objectKey: string) {
-  const payload: Record<string, string> = {};
-  if (prefix.trim()) {
-    payload.prefix = prefix.trim();
-  }
-  if (objectKey.trim()) {
-    payload.object_key = objectKey.trim();
-  }
-  return JSON.stringify(payload);
-}
-
 function buildSavePayload(endpoint: string, bucket: string, region: string, prefix: string, accessKeyID: string, secretAccessKey: string): S3ConfigPayload {
   const payload: S3ConfigPayload = {
     endpoint: endpoint.trim(),
@@ -300,12 +146,4 @@ function buildSavePayload(endpoint: string, bucket: string, region: string, pref
     payload.secret_access_key = secretAccessKey.trim();
   }
   return payload;
-}
-
-function shellQuoteOrPlaceholder(value: string, placeholder: string) {
-  return shellQuote(value.trim() || placeholder);
-}
-
-function shellQuote(value: string) {
-  return `'${value.replace(/'/g, "'\\''")}'`;
 }

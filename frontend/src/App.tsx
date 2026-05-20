@@ -1,10 +1,10 @@
-import { Activity, Bot, ClipboardList, CloudUpload, Database, ListChecks, MessageCircle, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
+import { Activity, Bot, ClipboardList, Database, ListChecks, MessageCircle, RefreshCw, ShieldCheck, Sparkles, Terminal } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { api, type AgentDescriptor, type AgentProfile, type AuditLog, type Capability, type CreateAgentPayload, type Job, type LLMConfigPayload, type LLMConfigResponse, type LLMConfigView, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task, type TelegramConfigPayload, type TelegramConfigResponse, type UpdateAgentPayload } from "./api";
 import { AgentPanel } from "./components/dashboard/AgentPanel";
 import { AuditPanel } from "./components/dashboard/AuditPanel";
-import { BackupPanel } from "./components/dashboard/BackupPanel";
+import { CommandPanel } from "./components/dashboard/CommandPanel";
 import { LLMPanel } from "./components/dashboard/LLMPanel";
 import { OverviewPanel } from "./components/dashboard/OverviewPanel";
 import { QueuePanel } from "./components/dashboard/QueuePanel";
@@ -13,9 +13,9 @@ import { TasksPanel } from "./components/dashboard/TasksPanel";
 import { Badge } from "./components/ui/badge";
 import { Button } from "./components/ui/button";
 
-type Tab = "overview" | "agents" | "tasks" | "queue" | "audit" | "llm" | "telegram" | "backup";
+type Tab = "overview" | "agents" | "tasks" | "queue" | "audit" | "llm" | "telegram" | "commands";
 
-const tabIDs: Tab[] = ["overview", "agents", "tasks", "queue", "audit", "llm", "telegram", "backup"];
+const tabIDs: Tab[] = ["overview", "agents", "tasks", "queue", "audit", "llm", "telegram", "commands"];
 
 const nav = [
   { id: "overview" as const, label: "Overview", icon: Activity },
@@ -25,7 +25,7 @@ const nav = [
   { id: "audit" as const, label: "Audit", icon: ShieldCheck },
   { id: "llm" as const, label: "LLM", icon: Sparkles },
   { id: "telegram" as const, label: "Telegram Bot", icon: MessageCircle },
-  { id: "backup" as const, label: "S3 Backup", icon: CloudUpload },
+  { id: "commands" as const, label: "Command", icon: Terminal },
 ];
 
 export default function App() {
@@ -133,25 +133,6 @@ export default function App() {
       await refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Enqueue failed");
-    } finally {
-      setBusy(false);
-    }
-  }
-
-  async function enqueueS3BackupCheck(input: string) {
-    if (status?.backup?.s3?.ready !== true) {
-      const err = new Error("S3 Backup Server Agent needs config before enqueue");
-      setError(err.message);
-      throw err;
-    }
-    setBusy(true);
-    setError("");
-    try {
-      await api.enqueueJob("s3-backup-check", input);
-      await refresh();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Enqueue S3 backup check failed");
-      throw err;
     } finally {
       setBusy(false);
     }
@@ -375,6 +356,7 @@ export default function App() {
           {tab === "overview" ? (
             <OverviewPanel
               status={status}
+              coreAgent={agents.find((agent) => agent.id === "core-gateway") ?? null}
               counts={counts}
               jobs={jobs}
               onScan={scanDue}
@@ -386,12 +368,10 @@ export default function App() {
               status={status}
               agents={agents}
               archivedProfiles={archivedAgentProfiles}
-              llmConfig={llmConfig}
               s3Config={s3Config}
               busy={busy}
-              onSaveLLMConfig={saveLLMConfig}
-              onSaveTelegramConfig={saveTelegramConfig}
               onSaveS3Config={saveS3Config}
+              onScanAgents={refresh}
               onCreateAgent={createAgent}
               onUpdateAgent={updateAgent}
               onArchiveAgent={archiveAgent}
@@ -426,17 +406,10 @@ export default function App() {
           ) : null}
           {tab === "audit" ? <AuditPanel logs={audit} /> : null}
           {tab === "llm" ? (
-            <LLMPanel status={status} prompt={prompt} reply={llmReply} onPrompt={setPrompt} onSend={sendPrompt} busy={busy} />
+            <LLMPanel status={status} llmConfig={llmConfig} prompt={prompt} reply={llmReply} onPrompt={setPrompt} onSend={sendPrompt} onSaveConfig={saveLLMConfig} busy={busy} />
           ) : null}
-          {tab === "telegram" ? <TelegramPanel status={status} /> : null}
-          {tab === "backup" ? (
-            <BackupPanel
-              status={status}
-              s3Config={s3Config}
-              busy={busy}
-              onQueueEvidenceCheck={enqueueS3BackupCheck}
-            />
-          ) : null}
+          {tab === "telegram" ? <TelegramPanel status={status} busy={busy} onSaveConfig={saveTelegramConfig} /> : null}
+          {tab === "commands" ? <CommandPanel status={status} /> : null}
         </div>
       </main>
     </div>

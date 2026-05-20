@@ -94,7 +94,7 @@ RESEARCHOPS_S3_SECRET_ACCESS_KEY=
 
 The local frontend saves S3/OSS values from the Agent global settings page at `http://127.0.0.1:5173/#agents` under `S3 Backup Server Agent`. The Go core accepts the update at `/agent/config/s3` and keeps `/config/s3` as a compatibility path. It writes `RESEARCHOPS_S3_*` values to the ignored `.env` when the service was started by the project scripts, updates runtime status, and syncs the Python executor for immediate `s3-backup-check` use. Read responses only return non-secret target fields plus credential-present flags.
 
-The same Agent global settings page saves LLM Runtime Agent and Telegram Interface Agent config through `/agent/config/llm` and `/agent/config/telegram`. LLM base URL and model are returned for editing; API keys and Telegram bot tokens are only reported as configured flags. Overview and the dedicated Telegram page no longer render the settings form, so settings have a single owner.
+The frontend `LLM` page saves LLM Runtime Agent config through `/agent/config/llm`; the `Telegram Bot` page saves Telegram Interface Agent config through `/agent/config/telegram`. LLM base URL and model are returned for editing; API keys and Telegram bot tokens are only reported as configured flags. Overview shows Core Gateway Agent, and the `Command` page centralizes local check commands.
 
 Check the redacted saved view:
 
@@ -114,9 +114,10 @@ Check the backend-owned Agent Registry:
 
 ```bash
 curl -sS http://127.0.0.1:18789/agents
+curl -sS http://127.0.0.1:18789/agents/archived
 ```
 
-The registry powers the frontend `Agents` page and should include `core-gateway`, `llm-runtime`, `telegram-interface`, `s3-backup-server`, and `bitwarden-ssh-ops` without credential fields.
+The registry powers the frontend `Agents` page and should include `core-gateway`, `llm-runtime`, `telegram-interface`, `s3-backup-server`, and `bitwarden-ssh-ops` without credential fields. The `Scan Agents` button reloads these registry endpoints and makes newly created profiles visible.
 
 Create a local custom Agent Profile without storing secrets:
 
@@ -126,7 +127,7 @@ curl -sS -X POST http://127.0.0.1:18789/agents \
   -d '{"name":"Lab Server Ops","kind":"ops","capability":"ssh maintenance"}'
 ```
 
-The frontend `Agents` page has the same `Create Agent Profile` form. Custom profiles appear in the Agent Registry with `custom=true`; they do not execute work until a later audited Agent operation is added.
+The frontend `Agents` page has the same `Create Agent Profile` form. A profile is scanned into the UI when `GET /agents` is refreshed, either by clicking `Scan Agents` or by reloading the page. Custom profiles appear in the Agent Registry with `custom=true`; they do not execute work until a later audited Agent operation is added.
 
 Update a custom Agent Profile's non-secret descriptor fields:
 
@@ -217,7 +218,7 @@ go run ./cmd/researchops-gateway --db ../data/gateway.sqlite queue add s3-backup
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite --python-executor-url http://127.0.0.1:8000 queue dispatch
 ```
 
-The frontend `Agents` page saves the local S3 config. The frontend `S3 Backup` page at `http://127.0.0.1:5173/#backup` enqueues the same `s3-backup-check` job; use Queue controls to dispatch it.
+The frontend `Agents` page saves the local S3 config. The standalone S3 Backup page was removed; enqueue `s3-backup-check` from the CLI or the generic Queue page when evidence inspection is needed.
 
 Drain a batch:
 
@@ -233,7 +234,7 @@ curl -sS -X POST 'http://127.0.0.1:18789/queue/jobs/<job-id>/cancel' \
   -d '{"reason":"manual cancel"}'
 ```
 
-Only `pending` jobs can be canceled. The Queue page exposes the same action for pending rows. The S3 Backup evidence page disables enqueue until the S3 Backup Server Agent is ready, so missing S3 credentials do not create more stale `s3-backup-check` jobs from that page.
+Only `pending` jobs can be canceled. The Queue page exposes the same action for pending rows. Check S3 Backup Server Agent readiness on `/#agents` before enqueuing `s3-backup-check` jobs.
 
 If `limit` is omitted, the Go core uses `RESEARCHOPS_QUEUE_WORKER_BATCH_SIZE`. Explicit oversized limits are capped at 100.
 
@@ -318,7 +319,7 @@ make review-status PYTHON=.venv/bin/python
 
 Use `make handoff-check` only after committing the current work. It runs live acceptance, prints review status, scans tracked files for secret-like values, and requires a clean worktree.
 
-`make frontend-render-check` uses Vite SSR to render `/`, `/#telegram`, and `?tab=telegram`; it confirms the Telegram Bot Settings card is present in rendered React output, not only in source files.
+`make frontend-render-check` uses Vite SSR to render `/`, `/#agents`, `/#llm`, `/#telegram`, `/#commands`, and legacy `#backup` fallback behavior; it confirms settings and local command blocks live on their intended pages.
 
 `make doctor` defaults to `EXPECTED_BRANCH=feature/go-core-personal-assistant`; override it when checking a review branch.
 

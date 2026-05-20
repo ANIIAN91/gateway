@@ -46,14 +46,14 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Custom Agent Profiles can be archived (`part_80`) | `POST /agents/{id}/archive`, CLI `agents archive`, frontend custom-row archive action, and Go tests disable profiles without deleting rows or affecting built-in Agents | Verified |
 | Custom Agent Profiles can be restored (`part_83`) | `GET /agents/archived`, `POST /agents/{id}/restore`, CLI `agents archived` / `agents restore`, frontend restore action, and Go tests restore archived profiles without mutating built-ins | Verified |
 | Archived Agent Profile diagnostics exist (`part_84`) | `make review-status` prints `agent_archived_profiles`, and smoke validates `/agents/archived` list shape and secret hygiene | Verified |
+| Frontend page ownership matches user correction (`part_85`) | Render/smoke checks cover Command page local checks, LLM settings on LLM, Telegram settings on Telegram Bot, Core Gateway Agent on Overview, Agent scan on Agents, and removed S3 Backup page | Verified |
 | Custom Agent lifecycle UI is render-verified (`part_81`-`part_83`) | `frontend/scripts/render-check.mjs` directly renders `AgentPanel` and verifies custom rows show edit/archive/restore while built-in rows do not | Verified |
 | Bitwarden SSH Ops Agent preflight is safe (`part_77`) | `ops.bitwarden`, `make bitwarden-check`, and `/agents` expose SSH agent readiness flags without returning `BW_SESSION` | Verified |
-| Part 74 preserves S3 ownership boundary | S3 config save is under `S3 Backup Server Agent`; `#backup` renders only S3 evidence enqueue controls | Verified |
+| Part 74/85 preserves S3 ownership boundary | S3 config save is under `S3 Backup Server Agent`; standalone S3 Backup page is removed | Verified |
 | S3 backup config preflight is safe | `make s3-check` reports endpoint/bucket/credential flags without printing secret values | Verified |
 | S3 backup config can be saved from UI | Frontend `Save Config` calls Go `/agent/config/s3`; Go writes ignored `.env`, updates runtime status, and syncs Python executor while read responses omit key values | Verified |
 | S3 backup evidence check exists | Python executor capability `s3-backup-check` performs signed read-only S3 HEAD/list checks with local credentials | Verified with local HTTP tests |
-| S3 backup evidence can be queued from frontend | `S3BackupEvidenceCard` renders `Enqueue Evidence Check` and calls the existing queue API with prefix/object key input only | Verified |
-| S3 evidence enqueue is readiness-gated | `S3BackupEvidenceCard` disables enqueue when S3 Backup Server Agent status is not ready | Verified |
+| S3 backup evidence can still be queued safely | `s3-backup-check` remains available through CLI or Queue after checking S3 Backup Server Agent readiness | Verified |
 | Stale Python executor guard exists | `start-local-stack.sh` fails if the ready Python executor lacks required `s3-backup-check` capability; smoke asserts capability presence | Verified |
 | Tests and no-secret acceptance pass | `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python` | Verified |
 | Secrets are not committed | `.env` ignored; secret grep scan returns no matches | Verified |

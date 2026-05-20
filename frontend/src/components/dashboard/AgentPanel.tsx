@@ -1,28 +1,24 @@
-import { Archive, Bot, CloudUpload, KeyRound, MessageCircle, Pencil, Plus, RotateCcw, Save, Sparkles, X } from "lucide-react";
+import { Archive, Bot, CloudUpload, KeyRound, MessageCircle, Pencil, Plus, RefreshCw, RotateCcw, Save, Sparkles, X } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useState } from "react";
 
-import type { AgentDescriptor, AgentProfile, CreateAgentPayload, LLMConfigPayload, LLMConfigResponse, LLMConfigView, S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload, TelegramConfigPayload, TelegramConfigResponse, UpdateAgentPayload } from "../../api";
+import type { AgentDescriptor, AgentProfile, CreateAgentPayload, S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload, UpdateAgentPayload } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Input } from "../ui/input";
-import { S3BackupAgentSettingsCard } from "./BackupPanel";
-import { LLMSettingsCard } from "./LLMPanel";
 import { BitwardenOpsSettingsCard } from "./OpsPanel";
-import { TelegramSettingsCard } from "./TelegramPanel";
+import { S3BackupAgentSettingsCard } from "./S3AgentSettingsCard";
 import type { Tone } from "./task-tone";
 
 export function AgentPanel({
   status,
   agents,
   archivedProfiles,
-  llmConfig,
   s3Config,
   busy,
-  onSaveLLMConfig,
-  onSaveTelegramConfig,
   onSaveS3Config,
+  onScanAgents,
   onCreateAgent,
   onUpdateAgent,
   onArchiveAgent,
@@ -31,24 +27,26 @@ export function AgentPanel({
   status: StatusPayload | null;
   agents: AgentDescriptor[];
   archivedProfiles: AgentProfile[];
-  llmConfig: LLMConfigView | null;
   s3Config: S3ConfigView | null;
   busy: boolean;
-  onSaveLLMConfig: (config: LLMConfigPayload) => Promise<LLMConfigResponse>;
-  onSaveTelegramConfig: (config: TelegramConfigPayload) => Promise<TelegramConfigResponse>;
   onSaveS3Config: (config: S3ConfigPayload) => Promise<S3ConfigResponse>;
+  onScanAgents: () => Promise<void> | void;
   onCreateAgent: (config: CreateAgentPayload) => Promise<void>;
   onUpdateAgent: (id: string, config: UpdateAgentPayload) => Promise<void>;
   onArchiveAgent: (id: string) => Promise<void>;
   onRestoreAgent: (id: string) => Promise<void>;
 }) {
-  const registry = agents.length > 0 ? agents : fallbackAgents;
+  const registry = (agents.length > 0 ? agents : fallbackAgents).filter((agent) => agent.id !== "core-gateway");
 
   return (
     <div className="grid gap-4">
       <Card>
-        <CardHeader>
+        <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <CardTitle>Agent Registry</CardTitle>
+          <Button type="button" variant="secondary" onClick={() => void onScanAgents()} disabled={busy}>
+            <RefreshCw className="h-4 w-4" aria-hidden="true" />
+            Scan Agents
+          </Button>
         </CardHeader>
         <CardContent className="grid gap-3">
           {registry.map((agent) => (
@@ -72,17 +70,6 @@ export function AgentPanel({
 
       <CreateAgentProfileCard busy={busy} onCreateAgent={onCreateAgent} />
       <ArchivedAgentProfilesCard profiles={archivedProfiles} busy={busy} onRestoreAgent={onRestoreAgent} />
-      <LLMSettingsCard
-        status={status}
-        llmConfig={llmConfig}
-        busy={busy}
-        onSaveConfig={onSaveLLMConfig}
-      />
-      <TelegramSettingsCard
-        status={status}
-        busy={busy}
-        onSaveConfig={onSaveTelegramConfig}
-      />
       <S3BackupAgentSettingsCard
         status={status}
         s3Config={s3Config}
@@ -187,18 +174,6 @@ function CreateAgentProfileCard({
 }
 
 const fallbackAgents: AgentDescriptor[] = [
-  {
-    id: "core-gateway",
-    name: "Core Gateway Agent",
-    kind: "core",
-    capability: "tasks / queue / audit",
-    status: "Active",
-    tone: "ok",
-    ready: true,
-    configured: true,
-    available: true,
-    planned: false,
-  },
   {
     id: "llm-runtime",
     name: "LLM Runtime Agent",

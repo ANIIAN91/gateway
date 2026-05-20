@@ -1,5 +1,4 @@
-import { Clipboard, KeyRound } from "lucide-react";
-import { useMemo, useState } from "react";
+import { KeyRound } from "lucide-react";
 
 import type { StatusPayload } from "../../api";
 import { Badge } from "../ui/badge";
@@ -9,18 +8,6 @@ import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 export function BitwardenOpsSettingsCard({ status }: { status: StatusPayload | null }) {
   const bitwarden = status?.ops?.bitwarden;
   const ready = bitwarden?.ready === true;
-  const command = useMemo(() => buildRuntimeCommand(bitwarden?.ssh_auth_sock_path ?? ""), [bitwarden?.ssh_auth_sock_path]);
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
-
-  async function copyRuntimeCommand() {
-    setCopyState("idle");
-    try {
-      await navigator.clipboard.writeText(command);
-      setCopyState("copied");
-    } catch {
-      setCopyState("failed");
-    }
-  }
 
   return (
     <Card>
@@ -42,21 +29,6 @@ export function BitwardenOpsSettingsCard({ status }: { status: StatusPayload | n
             <code className="overflow-auto rounded-md bg-neutral-100 px-3 py-2 text-xs text-neutral-800">
               {bitwarden?.ssh_auth_sock_path || "Missing"}
             </code>
-          </div>
-
-          <div className="grid gap-1">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <span className="text-sm font-medium text-neutral-700">Local Check Command</span>
-              <div className="flex items-center gap-2">
-                {copyState === "copied" ? <span className="text-xs text-emerald-700">Copied</span> : null}
-                {copyState === "failed" ? <span className="text-xs text-rose-700">Copy failed</span> : null}
-                <Button type="button" variant="secondary" onClick={copyRuntimeCommand}>
-                  <Clipboard className="h-4 w-4" aria-hidden="true" />
-                  Copy
-                </Button>
-              </div>
-            </div>
-            <pre className="overflow-auto rounded-md bg-neutral-950 p-3 text-xs text-neutral-50">{command}</pre>
           </div>
         </div>
 
@@ -85,17 +57,4 @@ function socketValue(bitwarden: BitwardenStatus) {
   if (!bitwarden.ssh_auth_sock_exists) return "Not found";
   if (!bitwarden.ssh_auth_sock_is_socket) return "Not socket";
   return "Socket";
-}
-
-function buildRuntimeCommand(sshAuthSock: string) {
-  const lines = [];
-  if (sshAuthSock.trim()) {
-    lines.push(`export SSH_AUTH_SOCK=${shellQuote(sshAuthSock.trim())}`);
-  }
-  lines.push("make bitwarden-check");
-  return lines.join("\n");
-}
-
-function shellQuote(value: string) {
-  return `'${value.replace(/'/g, "'\\''")}'`;
 }

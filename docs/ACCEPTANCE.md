@@ -87,23 +87,24 @@
 - [x] Python executor 提供 `s3-backup-check` 只读 S3/OSS 备份证据检查，不上传、不删除、不输出 secret
 - [x] React + TypeScript + Vite 前端已添加到 `frontend/`
 - [x] 前端 overview 使用 `/status` 聚合任务/队列指标
-- [x] 前端提供 Telegram Runtime 状态页，不在浏览器持久保存 bot token
-- [x] 前端 overview 不重复显示 Telegram Bot Settings，`/#telegram` 显示 runtime 状态，`/#agents` 作为全局 Agent 设置入口
-- [x] 前端渲染检查会实际渲染 `/`、`/#agents`、`/#telegram` 和 `?tab=telegram`，确认 Telegram Bot Settings 只在 Agents 设置面中出现
-- [x] 前端 `/#agents` 消费 Go `/agents`，提供 Agent Registry，并把 LLM、Telegram、S3 Backup Server Agent、Bitwarden SSH Ops Agent 作为全局 Agent 设置面管理
-- [x] 前端 `/#agents` 提供 LLM base URL、API key、model 和 Telegram Bot Token、Chat ID 的保存按钮；Overview 和 Telegram Bot 页不重复渲染 Telegram 设置表单
+- [x] 前端 `/#telegram` 提供 Telegram Bot Settings 和 Bot Token / Chat ID 保存按钮，不在状态响应中暴露 bot token
+- [x] 前端 `/#llm` 提供 LLM Settings、base URL、API key、model 保存按钮和 LLM Chat
+- [x] 前端 overview 显示 Core Gateway Agent，不重复显示 LLM / Telegram / S3 设置表单
+- [x] 前端 `/#commands` 集中展示 LLM、Telegram、S3、Bitwarden 等所有本地 Local Check Command
+- [x] 前端渲染检查会实际渲染 `/`、`/#agents`、`/#llm`、`/#telegram`、`/#commands`，并确认旧 `#backup` 不再渲染 S3 Backup 页面
+- [x] 前端 `/#agents` 消费 Go `/agents`，提供 Agent Registry，并把 S3 Backup Server Agent、Bitwarden SSH Ops Agent 作为 Agent 全局设置面管理
 - [x] 前端 `/#agents` 可以创建本地自定义 Agent Profile，新增条目进入 Agent Registry 但不会直接执行远程操作
+- [x] 前端 `/#agents` 可以点击 `Scan Agents` 刷新 `GET /agents` 和 `GET /agents/archived`，扫描新建和已归档 Agent Profile
 - [x] 前端 `/#agents` 对 custom Agent Profile 提供编辑操作，内置 Agent 不显示编辑按钮
 - [x] 前端 `/#agents` 对 custom Agent Profile 提供归档操作，内置 Agent 不显示归档按钮
 - [x] 前端 `/#agents` 显示 Archived Agent Profiles 面板并可恢复已归档 custom profile
 - [x] 前端 render check 直接渲染含 custom、archived 与内置条目的 Agent Registry，验证编辑/归档/恢复按钮只出现在 custom Agent Profile 行
 - [x] 前端 S3 Backup Server Agent 可以通过 `Save Config` 保存 S3/OSS 配置到本地后端，不把 key 暴露到状态响应或队列输入
-- [x] 前端 `/#backup` 只保留 S3 备份证据检查入口，可以直接 enqueue `s3-backup-check`，只提交 prefix/object key，不提交 S3 secret
-- [x] 前端 S3 备份证据检查在 S3 Backup Server Agent 未 ready 时不会继续 enqueue，Queue 页可取消 pending job
+- [x] 前端已删除独立 S3 Backup 页面；S3 配置留在 `/#agents` 的 S3 Backup Server Agent 下，证据检查通过 CLI 或 Queue enqueue
 - [x] Go core 提供 `telegram check` 脱敏预检，不联网即可确认 Telegram 配置状态
 - [x] Telegram 本地预检要求 token 格式可识别，并在 `make review-status` 给出下一步提示
 - [x] Makefile 提供 `.env` 感知的 `make telegram-check` 和 `make telegram-bot`
-- [x] 前端 Telegram 设置页生成的命令使用 `make telegram-check` / `make telegram-bot`
+- [x] 前端 Command 页提供 `make telegram-check` / `make telegram-bot`
 - [x] `make review-status` 展示 Go runtime Telegram 状态和本地 Telegram 预检状态
 - [x] Makefile 提供 `make s3-check` S3/OSS 备份配置脱敏预检
 - [x] `make review-status` 展示 Go runtime S3 状态和本地 S3 预检状态
@@ -112,7 +113,7 @@
 - [x] Go core 和 Makefile 提供 `llm check` / `make llm-check` 脱敏预检
 - [x] `make review-status` 展示本地 LLM 预检状态，不输出 API key
 - [x] Go core、`.env.example` 和文档默认 LLM provider 对齐到 `https://code.aniian.com` / `gpt-5.5`，密钥仍只从本地环境注入
-- [x] 前端 LLM 页展示 runtime model 和本地 `make llm-check` 命令
+- [x] 前端 LLM 页展示 runtime model；本地 `make llm-check` 命令集中在 Command 页
 - [x] 前端构建通过：`npm run build`
 - [x] 前端渲染检查通过：`npm run render-check`
 - [x] Makefile 提供混合架构验证入口：`make test-all PYTHON=.venv/bin/python`
