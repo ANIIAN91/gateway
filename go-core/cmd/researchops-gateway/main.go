@@ -116,6 +116,7 @@ func usage() {
   researchops-gateway [--db path] [--addr host:port] serve
   researchops-gateway [--db path] status
   researchops-gateway [--db path] agents list
+  researchops-gateway [--db path] agents preview [DIR]
   researchops-gateway [--db path] agents scan [DIR]
   researchops-gateway [--db path] agents archived
   researchops-gateway [--db path] agents add NAME [KIND] [CAPABILITY]
@@ -174,6 +175,13 @@ func agentsCommand(ctx context.Context, app *server.App, args []string) error {
 			return err
 		}
 		return printJSON(map[string]any{"agent_profiles": profiles})
+	}
+	if args[0] == "preview" {
+		dir := app.Config.AgentProfileDir
+		if len(args) > 1 {
+			dir = args[1]
+		}
+		return printJSON(app.PreviewAgentProfiles(dir))
 	}
 	if args[0] == "scan" {
 		dir := app.Config.AgentProfileDir

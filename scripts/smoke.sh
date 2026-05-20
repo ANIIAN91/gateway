@@ -327,7 +327,7 @@ for url in urls:
         found_panel = True
     if ("api.saveTelegramConfig" in content) or ("saveTelegramConfig" in content and "/agent/config/telegram" in content):
         found_telegram_save_api = True
-    if "LLM Local Check Command" in content and "make llm-check" in content and "Telegram Local Check Command" in content and "make telegram-check" in content and "S3 Local Check Command" in content and "make s3-check" in content and "Bitwarden Local Check Command" in content and "make bitwarden-check" in content and "Agent Scan Command" in content:
+    if "LLM Local Check Command" in content and "make llm-check" in content and "Telegram Local Check Command" in content and "make telegram-check" in content and "S3 Local Check Command" in content and "make s3-check" in content and "Bitwarden Local Check Command" in content and "make bitwarden-check" in content and "Agent Scan Command" in content and "agents preview" in content:
         found_command_panel = True
     if "Agents" in content and "AgentPanel" in content:
         found_agent_tab = True

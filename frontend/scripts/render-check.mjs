@@ -103,11 +103,14 @@ try {
     "make bitwarden-check",
     "Acceptance Command",
     "Agent Scan Command",
+    "/agents/scan",
+    "agents preview",
     "/agents/archived",
   ]);
 
   assertRendered(App, "http://127.0.0.1:5173/?tab=commands", [
     "Agent Scan Command",
+    "agents preview",
     "curl -sS http://127.0.0.1:18789/agents",
   ]);
 

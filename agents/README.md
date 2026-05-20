@@ -4,10 +4,11 @@ Put non-secret Agent profile JSON files in this directory, then click `Scan Agen
 
 ```bash
 cd go-core
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents preview
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents scan
 ```
 
-Preview without importing:
+Preview without importing through the running Go core:
 
 ```bash
 curl -sS http://127.0.0.1:18789/agents/scan

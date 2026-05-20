@@ -129,9 +129,12 @@ JSON
 curl -sS http://127.0.0.1:18789/agents/scan
 curl -sS -X POST http://127.0.0.1:18789/agents/scan
 curl -sS http://127.0.0.1:18789/agents
+cd go-core
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents preview ../agents
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents scan ../agents
 ```
 
-The scanner reads `*.json` from `RESEARCHOPS_AGENT_PROFILE_DIR`, defaulting to `../agents` for the Go process started from `go-core`. `GET /agents/scan` is a read-only preview and reports directory, file count, valid profile count, and parse errors. The `Scan Agents` button calls the import endpoint, then reloads `GET /agents` and `GET /agents/archived`. Profile files may only contain `id`, `name`, `kind`, and `capability`; unsupported fields are skipped so credentials do not become Agent Registry data.
+The scanner reads `*.json` from `RESEARCHOPS_AGENT_PROFILE_DIR`, defaulting to `../agents` for the Go process started from `go-core`. `GET /agents/scan` and CLI `agents preview` are read-only previews and report directory, file count, valid profile count, detected profiles, and parse errors. The `Scan Agents` button and CLI `agents scan` call the import path, then the frontend reloads `GET /agents` and `GET /agents/archived`. Profile files may only contain `id`, `name`, `kind`, and `capability`; unsupported fields are skipped so credentials do not become Agent Registry data.
 
 Create a local custom Agent Profile without storing secrets:
 

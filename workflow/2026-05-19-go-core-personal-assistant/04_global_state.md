@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 88 Agent scan preview profile list.
+Part 89 CLI Agent scan preview.
 
 ## Completed Work
 
@@ -102,10 +102,11 @@ Part 88 Agent scan preview profile list.
 - Part 86 Agent scan now imports local non-secret JSON profile files through `POST /agents/scan`, CLI `agents scan`, and the frontend `Scan Agents` button.
 - Part 87 Agent scan now has a non-mutating `GET /agents/scan` preview, frontend scan diagnostics, review-status scan fields, and smoke preview shape checks.
 - Part 88 Agent scan preview now renders detected profile rows in the Agents page before import.
+- Part 89 CLI Agent scan preview adds `agents preview [DIR]` as a non-mutating terminal path before `agents scan`.
 
 ## Current Work
 
-Part 88 Agent scan preview profile list.
+Part 89 CLI Agent scan preview.
 
 ## Blockers
 
@@ -113,11 +114,11 @@ None currently.
 
 ## Next Step
 
-Run frontend verification, workflow doctor, live acceptance, review status, secret scan, commit Agent scan preview profile list, then run final handoff.
+Run Go/frontend verification, workflow doctor, live acceptance, review status, secret scan, commit CLI Agent scan preview, then run final handoff.
 
 ## Status Sentence
 
-第八十八部分执行阶段，Agent 扫描预览清单正在收口，目标仍待用户验收。
+第八十九部分执行阶段，CLI Agent 扫描预览正在收口，目标仍待用户验收。
 
 ## Last Update
 

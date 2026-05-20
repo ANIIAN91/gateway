@@ -38,7 +38,15 @@ export function CommandPanel({ status }: { status: StatusPayload | null }) {
       {
         title: "Agent Scan Command",
         badge: "agents",
-        command: "curl -sS http://127.0.0.1:18789/agents\ncurl -sS http://127.0.0.1:18789/agents/archived",
+        command: [
+          "curl -sS http://127.0.0.1:18789/agents/scan",
+          "curl -sS -X POST http://127.0.0.1:18789/agents/scan",
+          "curl -sS http://127.0.0.1:18789/agents",
+          "curl -sS http://127.0.0.1:18789/agents/archived",
+          "cd go-core",
+          "go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents preview ../agents",
+          "go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents scan ../agents",
+        ].join("\n"),
       },
     ],
     [bitwardenSock, status],

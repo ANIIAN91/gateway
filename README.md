@@ -205,13 +205,17 @@ cat > agents/lab-server-ops.local.json <<'JSON'
 JSON
 curl -sS http://127.0.0.1:18789/agents/scan
 curl -sS -X POST http://127.0.0.1:18789/agents/scan
+cd go-core
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents preview ../agents
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents scan ../agents
+cd ..
 curl -sS -X POST http://127.0.0.1:18789/agents \
   -H 'Content-Type: application/json' \
   -d '{"name":"Lab Server Ops","kind":"ops","capability":"ssh maintenance"}'
 curl -sS http://127.0.0.1:18789/agents
 ```
 
-本地扫描目录默认是仓库根目录 `agents/`（Go 进程从 `go-core/` 启动时配置值是 `../agents`），也可以通过 `RESEARCHOPS_AGENT_PROFILE_DIR` 覆盖；`*.local.json` 已被 Git 忽略，适合放私有但仍不含密钥的本机 Agent 描述。
+本地扫描目录默认是仓库根目录 `agents/`（Go 进程从 `go-core/` 启动时配置值是 `../agents`），也可以通过 `RESEARCHOPS_AGENT_PROFILE_DIR` 覆盖；`GET /agents/scan` 和 CLI `agents preview` 都是只读预览，`POST /agents/scan` 和 CLI `agents scan` 才会导入；`*.local.json` 已被 Git 忽略，适合放私有但仍不含密钥的本机 Agent 描述。
 
 ## 启动前端控制台
 

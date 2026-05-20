@@ -80,7 +80,7 @@ Expected high-level state:
 - `bitwarden_next_step` appears when `SSH_AUTH_SOCK` / `RESEARCHOPS_SSH_AUTH_SOCK` is missing or not a socket
 - `GET /agents` returns the backend-owned Agent Registry, including `s3-backup-server` with `config_route=/agent/config/s3` and `bitwarden-ssh-ops` with `ssh operations preflight`
 - Custom Agent Profiles created through `POST /agents` or the frontend appear in `GET /agents` with `custom=true`
-- `GET /agents/scan` previews local non-secret `*.json` profile files from `RESEARCHOPS_AGENT_PROFILE_DIR` without importing them
+- `GET /agents/scan` and CLI `agents preview` preview local non-secret `*.json` profile files from `RESEARCHOPS_AGENT_PROFILE_DIR` without importing them
 - `POST /agents/scan` and CLI `agents scan` import local non-secret profile files from the same directory
 - The frontend `Scan Agents` button calls `POST /agents/scan`, then refreshes `GET /agents` and `GET /agents/archived`
 - `make review-status` prints `agent_scan_directory`, `agent_scan_files`, `agent_scan_valid_profiles`, and `agent_scan_errors`
