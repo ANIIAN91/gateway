@@ -2,7 +2,7 @@ import { Bot, CloudUpload, KeyRound, MessageCircle, Plus, Sparkles } from "lucid
 import type { LucideIcon } from "lucide-react";
 import { useState } from "react";
 
-import type { AgentDescriptor, CreateAgentPayload, S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload } from "../../api";
+import type { AgentDescriptor, CreateAgentPayload, LLMConfigPayload, LLMConfigResponse, LLMConfigView, S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload, TelegramConfigPayload, TelegramConfigResponse } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
@@ -16,15 +16,21 @@ import type { Tone } from "./task-tone";
 export function AgentPanel({
   status,
   agents,
+  llmConfig,
   s3Config,
   busy,
+  onSaveLLMConfig,
+  onSaveTelegramConfig,
   onSaveS3Config,
   onCreateAgent,
 }: {
   status: StatusPayload | null;
   agents: AgentDescriptor[];
+  llmConfig: LLMConfigView | null;
   s3Config: S3ConfigView | null;
   busy: boolean;
+  onSaveLLMConfig: (config: LLMConfigPayload) => Promise<LLMConfigResponse>;
+  onSaveTelegramConfig: (config: TelegramConfigPayload) => Promise<TelegramConfigResponse>;
   onSaveS3Config: (config: S3ConfigPayload) => Promise<S3ConfigResponse>;
   onCreateAgent: (config: CreateAgentPayload) => Promise<void>;
 }) {
@@ -51,8 +57,17 @@ export function AgentPanel({
       </Card>
 
       <CreateAgentProfileCard busy={busy} onCreateAgent={onCreateAgent} />
-      <LLMSettingsCard status={status} />
-      <TelegramSettingsCard status={status} />
+      <LLMSettingsCard
+        status={status}
+        llmConfig={llmConfig}
+        busy={busy}
+        onSaveConfig={onSaveLLMConfig}
+      />
+      <TelegramSettingsCard
+        status={status}
+        busy={busy}
+        onSaveConfig={onSaveTelegramConfig}
+      />
       <S3BackupAgentSettingsCard
         status={status}
         s3Config={s3Config}

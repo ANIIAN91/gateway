@@ -16,12 +16,8 @@ try {
   assertRendered(App, "http://127.0.0.1:5173/", [
     "ResearchOps Gateway",
     "Agents",
-    "Telegram Bot Settings",
-    "Bot Token",
-    "Allowed Chat ID",
-    "make telegram-check",
-    "make telegram-bot",
   ]);
+  assertNotRendered(App, "http://127.0.0.1:5173/", ["Telegram Bot Settings"]);
 
   assertRendered(App, "http://127.0.0.1:5173/#agents", [
     "Agent Registry",
@@ -31,7 +27,12 @@ try {
     "S3 Backup Server Agent",
     "Bitwarden SSH Ops Agent",
     "LLM Settings",
+    "LLM Runtime Config",
+    "Base URL",
+    "API Key",
     "Telegram Bot Settings",
+    "Telegram Runtime Config",
+    "Allowed Chat ID",
     "Endpoint URL",
     "Save Config",
     "S3 Runtime Config",
@@ -55,14 +56,17 @@ try {
   ]);
 
   assertRendered(App, "http://127.0.0.1:5173/#telegram", [
-    "Telegram Bot Settings",
-    "Local Check &amp; Start Command",
+    "Telegram Runtime",
+    "Bot Token",
+    "Chat Filter",
   ]);
+  assertNotRendered(App, "http://127.0.0.1:5173/#telegram", ["Telegram Bot Settings"]);
 
   assertRendered(App, "http://127.0.0.1:5173/?tab=telegram", [
-    "Telegram Bot Settings",
-    "Allowed Chat ID",
+    "Telegram Runtime",
+    "Chat Filter",
   ]);
+  assertNotRendered(App, "http://127.0.0.1:5173/?tab=telegram", ["Telegram Bot Settings"]);
 
   assertRendered(App, "http://127.0.0.1:5173/#backup", [
     "S3 Backup Evidence",
@@ -90,6 +94,17 @@ function assertRendered(App, url, expectedMarkers) {
   for (const marker of expectedMarkers) {
     if (!html.includes(marker)) {
       throw new Error(`missing rendered marker '${marker}' for ${url}`);
+    }
+  }
+}
+
+function assertNotRendered(App, url, blockedMarkers) {
+  setWindowURL(url);
+  const html = renderToString(React.createElement(App));
+
+  for (const marker of blockedMarkers) {
+    if (html.includes(marker)) {
+      throw new Error(`unexpected rendered marker '${marker}' for ${url}`);
     }
   }
 }

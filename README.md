@@ -190,7 +190,7 @@ make go-start
 
 ## Agent 设置预检
 
-S3/OSS backup target 和 Bitwarden SSH 运维入口属于 Agent 全局设置。S3 Backup Server Agent 可在前端 `/#agents` 保存本地 `.env` 配置；Bitwarden SSH Ops Agent 当前提供本机 SSH agent readiness 预检，不执行远程 SSH 操作。
+LLM、Telegram、S3/OSS backup target 和 Bitwarden SSH 运维入口属于 Agent 全局设置。前端 `/#agents` 可以保存 LLM base URL / API key / model、Telegram Bot Token / Chat ID、S3 Backup Server Agent 本地 `.env` 配置；Bitwarden SSH Ops Agent 当前提供本机 SSH agent readiness 预检，不执行远程 SSH 操作。
 
 ```bash
 make s3-check

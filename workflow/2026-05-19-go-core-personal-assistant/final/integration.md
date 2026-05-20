@@ -100,3 +100,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 76 queue safety controls: pending jobs can be canceled without deletion, and S3 Backup evidence enqueue is disabled until the S3 Backup Server Agent is ready.
 - Part 77 Bitwarden SSH Ops Agent preflight: Go `/status.ops.bitwarden`, `make bitwarden-check`, backend `/agents`, and frontend `/#agents` expose local SSH agent readiness without remote SSH execution or `BW_SESSION` leakage.
 - Part 78 custom Agent Profiles: SQLite `agent_profiles`, `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile` make the Agent Registry extensible without enabling execution.
+- Part 79 Agent config ownership: LLM and Telegram save controls moved under `/#agents`, `/agent/config/llm` and `/agent/config/telegram` persist ignored `.env` values, and duplicate Telegram settings were removed from Overview/Telegram pages.

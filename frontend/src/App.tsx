@@ -1,7 +1,7 @@
 import { Activity, Bot, ClipboardList, CloudUpload, Database, ListChecks, MessageCircle, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
-import { api, type AgentDescriptor, type AuditLog, type Capability, type CreateAgentPayload, type Job, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task } from "./api";
+import { api, type AgentDescriptor, type AuditLog, type Capability, type CreateAgentPayload, type Job, type LLMConfigPayload, type LLMConfigResponse, type LLMConfigView, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task, type TelegramConfigPayload, type TelegramConfigResponse } from "./api";
 import { AgentPanel } from "./components/dashboard/AgentPanel";
 import { AuditPanel } from "./components/dashboard/AuditPanel";
 import { BackupPanel } from "./components/dashboard/BackupPanel";
@@ -36,6 +36,7 @@ export default function App() {
   const [audit, setAudit] = useState<AuditLog[]>([]);
   const [capabilities, setCapabilities] = useState<Capability[]>([]);
   const [agents, setAgents] = useState<AgentDescriptor[]>([]);
+  const [llmConfig, setLlmConfig] = useState<LLMConfigView | null>(null);
   const [s3Config, setS3Config] = useState<S3ConfigView | null>(null);
   const [taskTitle, setTaskTitle] = useState("");
   const [taskDue, setTaskDue] = useState("");
@@ -52,11 +53,12 @@ export default function App() {
     setBusy(true);
     setError("");
     try {
-      const [statusData, taskData, jobData, auditData, s3ConfigData] = await Promise.all([
+      const [statusData, taskData, jobData, auditData, llmConfigData, s3ConfigData] = await Promise.all([
         api.status(),
         api.tasks(),
         api.jobs(),
         api.audit(),
+        api.llmConfig().catch(() => null),
         api.s3Config().catch(() => null),
       ]);
       const [capabilityData, agentData] = await Promise.all([
@@ -67,6 +69,7 @@ export default function App() {
       setTasks(taskData.tasks ?? []);
       setJobs(jobData.jobs ?? []);
       setAudit(auditData.audit_logs ?? []);
+      setLlmConfig(llmConfigData?.config ?? null);
       setS3Config(s3ConfigData?.config ?? null);
       setCapabilities(capabilityData.capabilities ?? []);
       setAgents(agentData.agents ?? []);
@@ -161,6 +164,37 @@ export default function App() {
       return saved;
     } catch (err) {
       setError(err instanceof Error ? err.message : "Save S3 config failed");
+      throw err;
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function saveLLMConfig(config: LLMConfigPayload): Promise<LLMConfigResponse> {
+    setBusy(true);
+    setError("");
+    try {
+      const saved = await api.saveLLMConfig(config);
+      setLlmConfig(saved.config);
+      await refresh();
+      return saved;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Save LLM config failed");
+      throw err;
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function saveTelegramConfig(config: TelegramConfigPayload): Promise<TelegramConfigResponse> {
+    setBusy(true);
+    setError("");
+    try {
+      const saved = await api.saveTelegramConfig(config);
+      await refresh();
+      return saved;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Save Telegram config failed");
       throw err;
     } finally {
       setBusy(false);
@@ -306,8 +340,11 @@ export default function App() {
             <AgentPanel
               status={status}
               agents={agents}
+              llmConfig={llmConfig}
               s3Config={s3Config}
               busy={busy}
+              onSaveLLMConfig={saveLLMConfig}
+              onSaveTelegramConfig={saveTelegramConfig}
               onSaveS3Config={saveS3Config}
               onCreateAgent={createAgent}
             />

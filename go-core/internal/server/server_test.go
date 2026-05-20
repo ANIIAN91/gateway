@@ -219,6 +219,121 @@ func TestS3ConfigEndpointPersistsAndRedactsSecrets(t *testing.T) {
 	}
 }
 
+func TestLLMConfigEndpointPersistsAndRedactsSecrets(t *testing.T) {
+	ctx := context.Background()
+	tempDir := t.TempDir()
+	st, err := store.Open(ctx, filepath.Join(tempDir, "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	envPath := filepath.Join(tempDir, ".env")
+	app := New(config.Config{Name: "Test Go Gateway", EnvFilePath: envPath}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Post(server.URL+"/agent/config/llm", "application/json", bytes.NewBufferString(`{
+		"base_url":"https://llm.example.test",
+		"model":"ops-model",
+		"api_key":"llm-secret"
+	}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("config status = %d", resp.StatusCode)
+	}
+	var body map[string]json.RawMessage
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := body["api_key"]; ok {
+		t.Fatalf("LLM API key must not be exposed at response root: %#v", body)
+	}
+	var llmStatus map[string]json.RawMessage
+	if err := json.Unmarshal(body["llm"], &llmStatus); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := llmStatus["api_key"]; ok {
+		t.Fatalf("LLM API key must not be exposed in status: %#v", llmStatus)
+	}
+	var ready bool
+	if err := json.Unmarshal(llmStatus["ready"], &ready); err != nil {
+		t.Fatal(err)
+	}
+	if !ready {
+		t.Fatalf("expected ready LLM config: %#v", llmStatus)
+	}
+	envContent, err := os.ReadFile(envPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Contains(envContent, []byte("RESEARCHOPS_LLM_API_KEY='llm-secret'")) {
+		t.Fatalf("env file was not updated with LLM config: %s", string(envContent))
+	}
+	if app.LLM.BaseURL != "https://llm.example.test" || app.LLM.Model != "ops-model" || app.LLM.APIKey != "llm-secret" {
+		t.Fatalf("runtime LLM client was not updated: %#v", app.LLM)
+	}
+}
+
+func TestTelegramConfigEndpointPersistsAndRedactsToken(t *testing.T) {
+	ctx := context.Background()
+	tempDir := t.TempDir()
+	st, err := store.Open(ctx, filepath.Join(tempDir, "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	envPath := filepath.Join(tempDir, ".env")
+	app := New(config.Config{Name: "Test Go Gateway", EnvFilePath: envPath}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Post(server.URL+"/agent/config/telegram", "application/json", bytes.NewBufferString(`{
+		"bot_token":"123456:token",
+		"chat_id":"999"
+	}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("config status = %d", resp.StatusCode)
+	}
+	var body map[string]json.RawMessage
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := body["bot_token"]; ok {
+		t.Fatalf("telegram token must not be exposed at response root: %#v", body)
+	}
+	var telegramStatus map[string]json.RawMessage
+	if err := json.Unmarshal(body["telegram"], &telegramStatus); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := telegramStatus["bot_token"]; ok {
+		t.Fatalf("telegram token must not be exposed in status: %#v", telegramStatus)
+	}
+	if _, ok := telegramStatus["chat_id"]; ok {
+		t.Fatalf("telegram chat id must not be exposed in status: %#v", telegramStatus)
+	}
+	var ready bool
+	if err := json.Unmarshal(telegramStatus["ready"], &ready); err != nil {
+		t.Fatal(err)
+	}
+	if !ready {
+		t.Fatalf("expected ready telegram config: %#v", telegramStatus)
+	}
+	envContent, err := os.ReadFile(envPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Contains(envContent, []byte("RESEARCHOPS_TELEGRAM_TOKEN='123456:token'")) {
+		t.Fatalf("env file was not updated with Telegram config: %s", string(envContent))
+	}
+}
+
 func TestS3ConfigEndpointRejectsRemoteBrowserOrigin(t *testing.T) {
 	ctx := context.Background()
 	tempDir := t.TempDir()
@@ -245,5 +360,36 @@ func TestS3ConfigEndpointRejectsRemoteBrowserOrigin(t *testing.T) {
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusForbidden {
 		t.Fatalf("expected forbidden remote origin, got %d", resp.StatusCode)
+	}
+}
+
+func TestAgentConfigEndpointsRejectRemoteBrowserOrigin(t *testing.T) {
+	ctx := context.Background()
+	tempDir := t.TempDir()
+	st, err := store.Open(ctx, filepath.Join(tempDir, "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := New(config.Config{Name: "Test Go Gateway"}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	for _, path := range []string{"/agent/config/llm", "/agent/config/telegram"} {
+		req, err := http.NewRequest(http.MethodPost, server.URL+path, bytes.NewBufferString(`{}`))
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Origin", "https://example.test")
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		_ = resp.Body.Close()
+		if resp.StatusCode != http.StatusForbidden {
+			t.Fatalf("expected forbidden remote origin for %s, got %d", path, resp.StatusCode)
+		}
 	}
 }

@@ -76,6 +76,12 @@ func TestAgentsRegistryReportsS3AgentFromExecutorCapability(t *testing.T) {
 	if !agents["llm-runtime"].Ready {
 		t.Fatalf("expected ready LLM agent: %#v", agents["llm-runtime"])
 	}
+	if agents["llm-runtime"].ConfigRoute != "/agent/config/llm" {
+		t.Fatalf("unexpected LLM config route: %#v", agents["llm-runtime"])
+	}
+	if agents["telegram-interface"].ConfigRoute != "/agent/config/telegram" {
+		t.Fatalf("unexpected Telegram config route: %#v", agents["telegram-interface"])
+	}
 	if agents["bitwarden-ssh-ops"].Status != "Needs SSH_AUTH_SOCK" || !agents["bitwarden-ssh-ops"].Planned {
 		t.Fatalf("unexpected Bitwarden agent: %#v", agents["bitwarden-ssh-ops"])
 	}

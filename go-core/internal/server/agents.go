@@ -162,16 +162,17 @@ func llmRuntimeAgent(baseURL string, apiKey string, model string) AgentDescripto
 		label = "Needs model"
 	}
 	return AgentDescriptor{
-		ID:         "llm-runtime",
-		Name:       "LLM Runtime Agent",
-		Kind:       "llm",
-		Capability: "llm/chat",
-		Status:     label,
-		Tone:       tone,
-		Ready:      ready,
-		Configured: configured,
-		Available:  true,
-		WorkRoute:  "/llm/chat",
+		ID:          "llm-runtime",
+		Name:        "LLM Runtime Agent",
+		Kind:        "llm",
+		Capability:  "llm/chat",
+		Status:      label,
+		Tone:        tone,
+		Ready:       ready,
+		Configured:  configured,
+		Available:   true,
+		ConfigRoute: "/agent/config/llm",
+		WorkRoute:   "/llm/chat",
 	}
 }
 
@@ -184,15 +185,16 @@ func telegramInterfaceAgent(status StatusPayload) AgentDescriptor {
 		tone = "ok"
 	}
 	return AgentDescriptor{
-		ID:         "telegram-interface",
-		Name:       "Telegram Interface Agent",
-		Kind:       "telegram",
-		Capability: "telegram polling",
-		Status:     label,
-		Tone:       tone,
-		Ready:      ready,
-		Configured: ready,
-		Available:  true,
+		ID:          "telegram-interface",
+		Name:        "Telegram Interface Agent",
+		Kind:        "telegram",
+		Capability:  "telegram polling",
+		Status:      label,
+		Tone:        tone,
+		Ready:       ready,
+		Configured:  ready,
+		Available:   true,
+		ConfigRoute: "/agent/config/telegram",
 	}
 }
 

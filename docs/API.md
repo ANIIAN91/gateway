@@ -103,6 +103,12 @@ GET /audit
 GET /agents
 POST /agents
 {"name":"Lab Server Ops","kind":"ops","capability":"ssh maintenance"}
+GET /agent/config/llm
+POST /agent/config/llm
+{"base_url":"https://code.aniian.com","model":"gpt-5.5","api_key":"..."}
+GET /agent/config/telegram
+POST /agent/config/telegram
+{"bot_token":"123456:ABC...","chat_id":"999"}
 GET /queue/jobs
 POST /queue/jobs
 {"job_type":"script","executor":"python","input":"{}"}
@@ -123,12 +129,16 @@ POST /agent/config/s3
 
 `/agent/config/s3` is the canonical local Agent settings path for the S3 Backup Server Agent. `/config/s3` remains available for compatibility. Read responses return endpoint, bucket, region, prefix, and readiness flags only; access key values and secret access keys are not returned.
 
+`/agent/config/llm` and `/agent/config/telegram` are the canonical local Agent settings paths for LLM Runtime Agent and Telegram Interface Agent. They write ignored `.env` values when `RESEARCHOPS_ENV_FILE` is configured and update Go runtime status. Read responses never return API keys or bot tokens.
+
 `GET /agents` returns a redacted Agent Registry used by the frontend:
 
 ```json
 {
   "agents": [
     {"id": "core-gateway", "name": "Core Gateway Agent", "status": "Active", "ready": true},
+    {"id": "llm-runtime", "name": "LLM Runtime Agent", "config_route": "/agent/config/llm"},
+    {"id": "telegram-interface", "name": "Telegram Interface Agent", "config_route": "/agent/config/telegram"},
     {"id": "s3-backup-server", "name": "S3 Backup Server Agent", "config_route": "/agent/config/s3", "job_type": "s3-backup-check"},
     {"id": "bitwarden-ssh-ops", "name": "Bitwarden SSH Ops Agent", "capability": "ssh operations preflight", "status": "Needs SSH_AUTH_SOCK", "planned": true}
   ]

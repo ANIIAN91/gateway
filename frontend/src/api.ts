@@ -126,6 +126,48 @@ export type S3ConfigView = {
   prefix: string;
 };
 
+export type LLMConfigView = {
+  base_url: string;
+  model: string;
+};
+
+export type LLMConfigPayload = {
+  base_url: string;
+  model: string;
+  api_key?: string;
+};
+
+export type LLMConfigResponse = {
+  config: LLMConfigView;
+  llm: {
+    base_url_configured: boolean;
+    base_url_host: string;
+    api_key_configured: boolean;
+    model_configured: boolean;
+    model: string;
+    ready: boolean;
+  };
+  env_file_configured: boolean;
+  env_file_updated: boolean;
+};
+
+export type TelegramConfigPayload = {
+  bot_token?: string;
+  chat_id?: string;
+};
+
+export type TelegramConfigResponse = {
+  telegram: {
+    bot_token_configured: boolean;
+    bot_token_format: string;
+    chat_id_configured: boolean;
+    chat_filter_enabled: boolean;
+    ready: boolean;
+  };
+  env_file_configured: boolean;
+  env_file_updated: boolean;
+};
+
 export type S3ConfigPayload = {
   endpoint: string;
   bucket: string;
@@ -178,6 +220,12 @@ export const api = {
   agents: () => request<AgentsResponse>("/agents"),
   createAgent: (agent: CreateAgentPayload) =>
     request<{ agent: AgentDescriptor }>("/agents", { method: "POST", body: JSON.stringify(agent) }),
+  llmConfig: () => request<LLMConfigResponse>("/agent/config/llm"),
+  saveLLMConfig: (config: LLMConfigPayload) =>
+    request<LLMConfigResponse>("/agent/config/llm", { method: "POST", body: JSON.stringify(config) }),
+  telegramConfig: () => request<TelegramConfigResponse>("/agent/config/telegram"),
+  saveTelegramConfig: (config: TelegramConfigPayload) =>
+    request<TelegramConfigResponse>("/agent/config/telegram", { method: "POST", body: JSON.stringify(config) }),
   s3Config: () => request<S3ConfigResponse>("/agent/config/s3"),
   saveS3Config: (config: S3ConfigPayload) =>
     request<S3ConfigResponse>("/agent/config/s3", { method: "POST", body: JSON.stringify(config) }),

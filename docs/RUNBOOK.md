@@ -94,6 +94,8 @@ RESEARCHOPS_S3_SECRET_ACCESS_KEY=
 
 The local frontend saves S3/OSS values from the Agent global settings page at `http://127.0.0.1:5173/#agents` under `S3 Backup Server Agent`. The Go core accepts the update at `/agent/config/s3` and keeps `/config/s3` as a compatibility path. It writes `RESEARCHOPS_S3_*` values to the ignored `.env` when the service was started by the project scripts, updates runtime status, and syncs the Python executor for immediate `s3-backup-check` use. Read responses only return non-secret target fields plus credential-present flags.
 
+The same Agent global settings page saves LLM Runtime Agent and Telegram Interface Agent config through `/agent/config/llm` and `/agent/config/telegram`. LLM base URL and model are returned for editing; API keys and Telegram bot tokens are only reported as configured flags. Overview and the dedicated Telegram page no longer render the settings form, so settings have a single owner.
+
 Check the redacted saved view:
 
 ```bash

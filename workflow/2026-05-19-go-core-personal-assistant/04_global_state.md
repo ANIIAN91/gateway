@@ -92,10 +92,11 @@ Part 73 frontend S3 backup config save path.
 - Part 76 queue safety controls add pending-only job cancel and prevent the S3 Backup evidence page from enqueueing checks before S3 Agent readiness.
 - Part 77 Bitwarden SSH Ops Agent now has local redacted readiness via `ops.bitwarden`, `make bitwarden-check`, backend Agent Registry status, and an Agents page settings card.
 - Part 78 Agent Registry now supports SQLite-backed custom Agent Profiles through `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile`.
+- Part 79 user review fix centralizes LLM and Telegram config saving under Agents, adds `/agent/config/llm` and `/agent/config/telegram`, and removes duplicate Telegram settings from Overview/Telegram pages.
 
 ## Current Work
 
-Part 78 custom Agent Profiles for extensible multi-Agent registry.
+Part 79 Agent-owned LLM/Telegram config save and Telegram settings de-duplication.
 
 ## Blockers
 
@@ -103,11 +104,11 @@ None currently.
 
 ## Next Step
 
-Run full acceptance, commit custom Agent Profiles, then run final handoff.
+Run full acceptance, commit Agent-owned LLM/Telegram config save, then run final handoff.
 
 ## Status Sentence
 
-第七十八部分执行阶段，自定义 Agent Profile 已进入实现，目标仍待用户验收。
+第七十九部分执行阶段，LLM/Telegram 配置保存与 Telegram 设置去重已进入实现，目标仍待用户验收。
 
 ## Last Update
 

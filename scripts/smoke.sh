@@ -151,6 +151,14 @@ if missing:
     print("missing agents: " + ", ".join(missing), file=sys.stderr)
     sys.exit(1)
 s3 = next(item for item in agents if item.get("id") == "s3-backup-server")
+llm = next(item for item in agents if item.get("id") == "llm-runtime")
+telegram = next(item for item in agents if item.get("id") == "telegram-interface")
+if llm.get("config_route") != "/agent/config/llm":
+    print("unexpected LLM agent descriptor: " + json.dumps(llm, separators=(",", ":")), file=sys.stderr)
+    sys.exit(1)
+if telegram.get("config_route") != "/agent/config/telegram":
+    print("unexpected Telegram agent descriptor: " + json.dumps(telegram, separators=(",", ":")), file=sys.stderr)
+    sys.exit(1)
 if s3.get("config_route") != "/agent/config/s3" or s3.get("job_type") != "s3-backup-check":
     print("unexpected S3 agent descriptor: " + json.dumps(s3, separators=(",", ":")), file=sys.stderr)
     sys.exit(1)
@@ -219,6 +227,7 @@ def fetch(url):
 
 
 urls = [
+    urljoin(base, "src/api.ts"),
     urljoin(base, "src/App.tsx"),
     urljoin(base, "src/components/dashboard/AgentPanel.tsx"),
     urljoin(base, "src/components/dashboard/OverviewPanel.tsx"),
@@ -237,9 +246,11 @@ except URLError:
     pass
 
 found_tab = False
-found_overview_entry = False
+found_overview_duplicate = False
 found_llm_panel = False
+found_llm_save_api = False
 found_panel = False
+found_telegram_save_api = False
 found_agent_tab = False
 found_agent_api = False
 found_agent_panel = False
@@ -257,12 +268,16 @@ for url in urls:
         continue
     if "Telegram" in content and ("TelegramPanel" in content or "telegram" in content):
         found_tab = True
-    if "TelegramSettingsCard" in content:
-        found_overview_entry = True
-    if "LLM Settings" in content and "Runtime Model" in content and "make llm-check" in content:
+    if url.endswith("OverviewPanel.tsx") and "TelegramSettingsCard" in content:
+        found_overview_duplicate = True
+    if "LLM Settings" in content and "LLM Runtime Config" in content and "Base URL" in content and "API Key" in content and "Save Config" in content and "make llm-check" in content:
         found_llm_panel = True
-    if "Telegram Bot Settings" in content and "Bot Token" in content and "Allowed Chat ID" in content and "make telegram-check" in content and "make telegram-bot" in content:
+    if ("api.saveLLMConfig" in content and "api.llmConfig" in content) or ("saveLLMConfig" in content and "/agent/config/llm" in content):
+        found_llm_save_api = True
+    if "Telegram Bot Settings" in content and "Telegram Runtime Config" in content and "Bot Token" in content and "Allowed Chat ID" in content and "Save Config" in content and "make telegram-check" in content and "make telegram-bot" in content:
         found_panel = True
+    if ("api.saveTelegramConfig" in content) or ("saveTelegramConfig" in content and "/agent/config/telegram" in content):
+        found_telegram_save_api = True
     if "Agents" in content and "AgentPanel" in content:
         found_agent_tab = True
     if "api.agents" in content and "setAgents" in content:
@@ -285,14 +300,20 @@ for url in urls:
 if not found_tab:
     print("frontend Telegram tab marker not found", file=sys.stderr)
     raise SystemExit(1)
-if not found_overview_entry:
-    print("frontend Telegram overview settings card marker not found", file=sys.stderr)
+if found_overview_duplicate:
+    print("frontend Overview still renders Telegram settings", file=sys.stderr)
     raise SystemExit(1)
 if not found_llm_panel:
-    print("frontend LLM settings/check marker not found", file=sys.stderr)
+    print("frontend LLM settings save/check marker not found", file=sys.stderr)
+    raise SystemExit(1)
+if not found_llm_save_api:
+    print("frontend LLM config save API marker not found", file=sys.stderr)
     raise SystemExit(1)
 if not found_panel:
-    print("frontend Telegram settings panel/check marker not found", file=sys.stderr)
+    print("frontend Telegram settings save/check marker not found", file=sys.stderr)
+    raise SystemExit(1)
+if not found_telegram_save_api:
+    print("frontend Telegram config save API marker not found", file=sys.stderr)
     raise SystemExit(1)
 if not found_agent_tab:
     print("frontend Agents tab marker not found", file=sys.stderr)

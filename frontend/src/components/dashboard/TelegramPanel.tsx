@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import { Clipboard, Eye, EyeOff, Terminal } from "lucide-react";
+import { Clipboard, Eye, EyeOff, Save, Terminal } from "lucide-react";
 
-import type { StatusPayload } from "../../api";
+import type { StatusPayload, TelegramConfigPayload, TelegramConfigResponse } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
@@ -10,12 +10,20 @@ import { Input } from "../ui/input";
 export function TelegramPanel({ status }: { status: StatusPayload | null }) {
   return (
     <div className="grid gap-4">
-      <TelegramSettingsCard status={status} />
+      <TelegramRuntimeCard status={status} />
     </div>
   );
 }
 
-export function TelegramSettingsCard({ status }: { status: StatusPayload | null }) {
+export function TelegramSettingsCard({
+  status,
+  busy = false,
+  onSaveConfig,
+}: {
+  status: StatusPayload | null;
+  busy?: boolean;
+  onSaveConfig: (config: TelegramConfigPayload) => Promise<TelegramConfigResponse>;
+}) {
   const telegram = status?.telegram;
   const tokenConfigured = telegram?.bot_token_configured === true;
   const chatConfigured = telegram?.chat_id_configured === true;
@@ -23,7 +31,27 @@ export function TelegramSettingsCard({ status }: { status: StatusPayload | null 
   const [chatID, setChatID] = useState("");
   const [showToken, setShowToken] = useState(false);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+  const [saveState, setSaveState] = useState<"idle" | "saved" | "failed">("idle");
   const runtimeCommand = useMemo(() => buildRuntimeCommand(botToken, chatID), [botToken, chatID]);
+
+  async function saveRuntimeConfig() {
+    setSaveState("idle");
+    try {
+      const payload: TelegramConfigPayload = {};
+      if (botToken.trim()) {
+        payload.bot_token = botToken.trim();
+      }
+      if (chatID.trim()) {
+        payload.chat_id = chatID.trim();
+      }
+      await onSaveConfig(payload);
+      setBotToken("");
+      setChatID("");
+      setSaveState("saved");
+    } catch {
+      setSaveState("failed");
+    }
+  }
 
   async function copyRuntimeCommand() {
     setCopyState("idle");
@@ -48,6 +76,17 @@ export function TelegramSettingsCard({ status }: { status: StatusPayload | null 
         </div>
 
         <div className="grid gap-3 rounded-md border border-neutral-200 p-3">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <span className="text-sm font-medium text-neutral-700">Telegram Runtime Config</span>
+            <div className="flex items-center gap-2">
+              {saveState === "saved" ? <span className="text-xs text-emerald-700">Saved</span> : null}
+              {saveState === "failed" ? <span className="text-xs text-rose-700">Save failed</span> : null}
+              <Button type="button" onClick={saveRuntimeConfig} disabled={busy || (!botToken.trim() && !chatID.trim())}>
+                <Save className="h-4 w-4" aria-hidden="true" />
+                Save Config
+              </Button>
+            </div>
+          </div>
           <div className="grid gap-3 md:grid-cols-[1fr_220px]">
             <label className="grid gap-1 text-sm">
               <span className="font-medium text-neutral-700">Bot Token</span>
@@ -93,6 +132,24 @@ export function TelegramSettingsCard({ status }: { status: StatusPayload | null 
           <Terminal className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>The gateway status API only returns configured flags. Token values are used for this local command and are not returned by /status.</span>
         </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function TelegramRuntimeCard({ status }: { status: StatusPayload | null }) {
+  const telegram = status?.telegram;
+  const tokenConfigured = telegram?.bot_token_configured === true;
+  const chatConfigured = telegram?.chat_id_configured === true;
+  return (
+    <Card>
+      <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <CardTitle>Telegram Runtime</CardTitle>
+        <Badge tone={tokenConfigured ? "ok" : "warn"}>{tokenConfigured ? "Configured" : "Needs token"}</Badge>
+      </CardHeader>
+      <CardContent className="grid gap-3 sm:grid-cols-2">
+        <StatusRow label="Bot Token" value={tokenConfigured ? "Configured" : "Missing"} tone={tokenConfigured ? "ok" : "warn"} />
+        <StatusRow label="Chat Filter" value={chatConfigured ? "Configured" : "Not set"} tone={chatConfigured ? "ok" : "warn"} />
       </CardContent>
     </Card>
   );

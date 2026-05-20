@@ -90,6 +90,8 @@
 | Rendered Telegram settings verification | `npm run render-check` renders `/`, `/#telegram`, and `?tab=telegram` and asserts Telegram Bot Settings markers | Done |
 | Agent global settings visibility | Frontend `/#agents` renders Agent Registry, LLM, Telegram, S3 Backup Server Agent, and Bitwarden SSH Ops Agent settings | Done |
 | Backend Agent Registry | Go `GET /agents` returns redacted core, LLM, Telegram, S3 Backup Server, and Bitwarden SSH Ops descriptors | Done |
+| Agent-owned LLM/Telegram config save | `/agent/config/llm`, `/agent/config/telegram`, and `/#agents` save Base URL/API key/model and Bot Token/Chat ID without returning secrets | Done |
+| Telegram settings de-duplication | Overview and Telegram Bot pages no longer render `Telegram Bot Settings`; Agents remains the settings owner | Done |
 | Custom Agent Profiles | SQLite `agent_profiles`, `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile` provide non-secret registry entries | Done |
 | Bitwarden SSH Ops preflight | `ops.bitwarden` and `make bitwarden-check` report local SSH agent readiness without returning `BW_SESSION` | Done |
 | Queue pending cancel | Go API/CLI and frontend Queue page can cancel pending jobs without deleting records | Done |
@@ -463,6 +465,21 @@ make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 
 make review-status PYTHON=.venv/bin/python
 # printed agent_custom_profiles=0 on the live DB before user-created profiles
+
+cd go-core && go test ./internal/server ./cmd/researchops-gateway
+# passed after adding LLM/Telegram Agent config save endpoints
+
+cd frontend && npm run build
+# passed after moving LLM/Telegram save controls under Agents
+
+make frontend-render-check
+# passed; Overview and Telegram pages no longer render Telegram Bot Settings
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after Part 79; smoke validated LLM/Telegram config routes and save markers
+
+make review-status PYTHON=.venv/bin/python
+# printed agent_llm_config_route=/agent/config/llm and agent_telegram_config_route=/agent/config/telegram
 ```
 
 ## Residual Scope Notes
