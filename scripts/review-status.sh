@@ -51,6 +51,7 @@ fi
 ready="$(curl -fsS --max-time 5 "$GO_URL/ready" 2>/dev/null || true)"
 status="$(curl -fsS --max-time 5 "$GO_URL/status" 2>/dev/null || true)"
 agents="$(curl -fsS --max-time 5 "$GO_URL/agents" 2>/dev/null || true)"
+archived_agents="$(curl -fsS --max-time 5 "$GO_URL/agents/archived" 2>/dev/null || true)"
 telegram_check="$(GO="${GO:-go}" "$ROOT/scripts/telegram-check.sh" 2>/dev/null || true)"
 llm_check="$(GO="${GO:-go}" "$ROOT/scripts/llm-check.sh" 2>/dev/null || true)"
 s3_check="$(GO="${GO:-go}" "$ROOT/scripts/s3-check.sh" 2>/dev/null || true)"
@@ -182,6 +183,19 @@ else
 	printf 'agent_s3_status: unknown\n'
 	printf 'agent_s3_config_route: unknown\n'
 	printf 'agent_bitwarden_status: unknown\n'
+fi
+
+if [ -n "$archived_agents" ]; then
+	printf '%s' "$archived_agents" | "$PYTHON" -c '
+import json
+import sys
+
+data = json.load(sys.stdin)
+profiles = data.get("agent_profiles") or []
+print("agent_archived_profiles: " + str(len(profiles)))
+'
+else
+	printf 'agent_archived_profiles: unknown\n'
 fi
 
 if [ -n "$telegram_check" ]; then

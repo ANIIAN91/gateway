@@ -96,6 +96,7 @@
 | Custom Agent Profile edit | `POST /agents/{id}`, CLI `agents update`, and frontend custom-row edit action update profile descriptors without touching built-ins | Done |
 | Custom Agent Profile archive | `POST /agents/{id}/archive`, CLI `agents archive`, and frontend custom-row archive action disable custom profiles without deleting records | Done |
 | Custom Agent Profile restore | `GET /agents/archived`, `POST /agents/{id}/restore`, CLI `agents archived` / `agents restore`, and frontend Archived Agent Profiles panel restore custom profiles without duplicates | Done |
+| Archived Agent diagnostics | `make review-status` prints `agent_archived_profiles`; smoke validates `/agents/archived` list shape and secret hygiene | Done |
 | Custom Agent lifecycle render proof | `frontend/scripts/render-check.mjs` renders `AgentPanel` with custom, archived, and built-in rows to verify edit/archive/restore visibility is custom-only | Done |
 | Bitwarden SSH Ops preflight | `ops.bitwarden` and `make bitwarden-check` report local SSH agent readiness without returning `BW_SESSION` | Done |
 | Queue pending cancel | Go API/CLI and frontend Queue page can cancel pending jobs without deleting records | Done |
@@ -540,6 +541,12 @@ cd frontend && npm run render-check
 go run ./cmd/researchops-gateway --db "$DB" agents archived
 go run ./cmd/researchops-gateway --db "$DB" agents restore "$ID" "cli restore test"
 # passed with a temp SQLite DB; archived profile is listed and then restored into active list output
+
+make smoke CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after adding /agents/archived shape check
+
+make review-status PYTHON=.venv/bin/python
+# printed agent_archived_profiles
 ```
 
 ## Residual Scope Notes

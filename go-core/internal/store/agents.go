@@ -61,7 +61,7 @@ FROM agent_profiles WHERE enabled = 1 ORDER BY created_at ASC LIMIT ?`, limit)
 		return nil, err
 	}
 	defer rows.Close()
-	var profiles []AgentProfile
+	profiles := []AgentProfile{}
 	for rows.Next() {
 		profile, err := scanAgentProfile(rows)
 		if err != nil {
@@ -82,7 +82,7 @@ FROM agent_profiles WHERE enabled = 0 ORDER BY updated_at DESC LIMIT ?`, limit)
 		return nil, err
 	}
 	defer rows.Close()
-	var profiles []AgentProfile
+	profiles := []AgentProfile{}
 	for rows.Next() {
 		profile, err := scanAgentProfile(rows)
 		if err != nil {

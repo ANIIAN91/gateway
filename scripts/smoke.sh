@@ -172,6 +172,24 @@ if "secret_access_key" in text or "access_key_id" in text or "api_key" in text o
     sys.exit(1)
 '
 
+archived_agents="$(curl -fsS --max-time 5 "$GO_URL/agents/archived")"
+printf '%s' "$archived_agents" | "$PYTHON" -c '
+import json
+import sys
+
+data = json.load(sys.stdin)
+profiles = data.get("agent_profiles")
+if profiles is None:
+    profiles = []
+if not isinstance(profiles, list):
+    print("expected agent_profiles list from /agents/archived", file=sys.stderr)
+    sys.exit(1)
+text = json.dumps(data)
+if "secret_access_key" in text or "access_key_id" in text or "api_key" in text or "bw_session" in text:
+    print("archived Agent profiles leaked secret-shaped field names", file=sys.stderr)
+    sys.exit(1)
+'
+
 llm_empty_file="$(mktemp)"
 llm_empty_status="$(curl -sS --max-time 5 -o "$llm_empty_file" -w '%{http_code}' -X POST "$GO_URL/llm/chat" \
   -H 'Content-Type: application/json' \

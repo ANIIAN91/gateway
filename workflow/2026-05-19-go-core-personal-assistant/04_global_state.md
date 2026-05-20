@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 83 archived Agent Profile restore.
+Part 84 archived Agent diagnostics.
 
 ## Completed Work
 
@@ -97,10 +97,11 @@ Part 83 archived Agent Profile restore.
 - Part 81 frontend render-check now directly renders `AgentPanel` with custom and built-in rows to prove archive visibility is custom-only.
 - Part 82 custom Agent Profiles can now be edited through API, CLI, and the Agents UI while built-in Agents remain immutable.
 - Part 83 archived custom Agent Profiles can now be listed and restored through API, CLI, and the Agents UI.
+- Part 84 review-status now reports `agent_archived_profiles` and smoke validates `/agents/archived` shape.
 
 ## Current Work
 
-Part 83 archived Agent Profile restore.
+Part 84 archived Agent diagnostics.
 
 ## Blockers
 
@@ -108,11 +109,11 @@ None currently.
 
 ## Next Step
 
-Run full acceptance, commit archived Agent Profile restore, then run final handoff.
+Run full acceptance, commit archived Agent diagnostics, then run final handoff.
 
 ## Status Sentence
 
-第八十三部分执行阶段，已归档 Agent Profile 恢复已进入验收收口，目标仍待用户验收。
+第八十四部分执行阶段，已归档 Agent Profile 诊断已进入验收收口，目标仍待用户验收。
 
 ## Last Update
 

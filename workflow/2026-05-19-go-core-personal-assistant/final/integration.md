@@ -105,3 +105,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 81 custom Agent archive render proof: frontend render-check now SSR-renders `AgentPanel` with custom and built-in rows to verify archive visibility is custom-only.
 - Part 82 custom Agent Profile edit: `POST /agents/{id}`, CLI `agents update`, and frontend custom-row edit action update profile descriptors without editing built-in Agents or adding execution powers.
 - Part 83 archived Agent Profile restore: `GET /agents/archived`, `POST /agents/{id}/restore`, CLI `agents archived` / `agents restore`, and frontend Archived Agent Profiles panel complete the reversible custom profile lifecycle.
+- Part 84 archived Agent diagnostics: review-status prints `agent_archived_profiles`, smoke validates `/agents/archived`, and empty profile lists serialize as arrays.

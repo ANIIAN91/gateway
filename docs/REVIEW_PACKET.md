@@ -84,7 +84,7 @@ Expected high-level state:
 - Custom Agent Profiles can be archived through `POST /agents/{id}/archive`, CLI `agents archive`, or the frontend archive action; built-in Agents are not archivable
 - Archived custom Agent Profiles can be listed through `GET /agents/archived` and restored through `POST /agents/{id}/restore`, CLI `agents restore`, or the frontend restore action
 - `GET /agents` returns config routes for LLM, Telegram, and S3 global Agent settings
-- `make review-status` prints `agents_total`, `agent_custom_profiles`, `agent_llm_config_route`, `agent_telegram_config_route`, `agent_s3_status`, `agent_s3_config_route`, and `agent_bitwarden_status`
+- `make review-status` prints `agents_total`, `agent_custom_profiles`, `agent_archived_profiles`, `agent_llm_config_route`, `agent_telegram_config_route`, `agent_s3_status`, `agent_s3_config_route`, and `agent_bitwarden_status`
 - `GET /agent/config/s3` returns only non-secret S3 target fields and credential-present booleans; `/config/s3` remains a compatibility path
 - `s3-backup-check` appears in executor capabilities after the Python executor is running
 - `final_user_acceptance_state=pending` remains expected until you explicitly accept the project

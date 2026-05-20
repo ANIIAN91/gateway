@@ -79,6 +79,7 @@
 - [x] Go core 支持编辑本地自定义 Agent Profile：`POST /agents/{id}` / CLI `agents update` 只更新 name/kind/capability，不影响内置 Agent
 - [x] Go core 支持归档本地自定义 Agent Profile：`POST /agents/{id}/archive` / CLI `agents archive` 仅禁用 custom profile，不删除记录、不影响内置 Agent
 - [x] Go core 支持查看和恢复已归档自定义 Agent Profile：`GET /agents/archived`、`POST /agents/{id}/restore` / CLI `agents archived`、`agents restore`
+- [x] `make review-status` 输出 `agent_archived_profiles`，便于验收时发现待恢复或误归档的 Agent Profile
 - [x] Go core `/status` 提供 S3/OSS 备份配置脱敏状态：`backup.s3`
 - [x] Go core `/status` 提供 Bitwarden SSH Ops Agent 本地脱敏预检状态：`ops.bitwarden`
 - [x] Go core 提供本地 `/agent/config/s3` Agent 配置保存端点，并兼容 `/config/s3`；可写入忽略提交的 `.env`、更新运行时状态并同步 Python executor，响应不返回 S3 key
