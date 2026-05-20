@@ -327,6 +327,7 @@ func (a *App) llmChat(w http.ResponseWriter, r *http.Request) {
 		Prompt        string        `json:"prompt"`
 		Messages      []llm.Message `json:"messages"`
 		IncludeMemory *bool         `json:"include_memory"`
+		MemoryScope   string        `json:"memory_scope"`
 	}
 	if err := readJSON(r, &req); err != nil {
 		writeError(w, http.StatusBadRequest, err)
@@ -340,7 +341,7 @@ func (a *App) llmChat(w http.ResponseWriter, r *http.Request) {
 	if includeMemory {
 		query := memoryQuery(req.Prompt, req.Messages)
 		if query != "" {
-			memoryMessages, memories, err := a.recallMemoryMessages(r.Context(), query)
+			memoryMessages, memories, err := a.recallMemoryMessages(r.Context(), query, req.MemoryScope)
 			if err != nil {
 				writeError(w, http.StatusInternalServerError, err)
 				return

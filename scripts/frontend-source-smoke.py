@@ -39,6 +39,7 @@ def frontend_sources(frontend_url):
         urljoin(base, "src/components/dashboard/AgentFileScanCard.tsx"),
         urljoin(base, "src/components/dashboard/AgentProfileCards.tsx"),
         urljoin(base, "src/components/dashboard/DashboardPrimitives.tsx"),
+        urljoin(base, "src/components/dashboard/MemoryScopeControls.tsx"),
         urljoin(base, "src/components/dashboard/MemoryPanel.tsx"),
         urljoin(base, "src/components/dashboard/OverviewPanel.tsx"),
         urljoin(base, "src/components/dashboard/CommandPanel.tsx"),
@@ -96,7 +97,7 @@ def check_frontend_markers(frontend_url):
             found["overview_duplicate"] = True
         if url.endswith("OverviewPanel.tsx") and "Core Gateway Agent" in content:
             found["core_gateway_overview"] = True
-        if all(marker in content for marker in ["LLM Settings", "LLM Runtime Config", "Base URL", "API Key", "LLM Chat", "DashboardConfigSection", "DashboardSettingsCard"]):
+        if all(marker in content for marker in ["LLM Settings", "LLM Runtime Config", "Base URL", "API Key", "LLM Chat", "Memory Scope", "DashboardConfigSection", "DashboardSettingsCard"]):
             found["llm_panel"] = True
         if ("api.saveLLMConfig" in content and "api.llmConfig" in content) or ("saveLLMConfig" in content and "/agent/config/llm" in content):
             found["llm_save_api"] = True
@@ -130,7 +131,7 @@ def check_frontend_markers(frontend_url):
             found["bitwarden_agent_config"] = True
         if all(marker in content for marker in ["DashboardTextField", "DashboardStatusRow", "DashboardStatusGrid", "DashboardSecretField", "DashboardInlineStateText", "DashboardConfigSection", "DashboardSettingsCard", "Save Config"]):
             found["dashboard_primitives"] = True
-        if "Memory Core" in content and "Memory Search" in content and "Remember" in content and "Agent Scope" in content and "memoryScopeOptions" in content:
+        if "Memory Core" in content and "Memory Search" in content and "Remember" in content and "AgentMemoryScopeButtons" in content:
             found["memory_panel"] = True
         if "api.memories" in content and "api.createMemory" in content and "api.searchMemories" in content:
             found["memory_api"] = True

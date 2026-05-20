@@ -347,6 +347,9 @@ export const api = {
     request<S3ConfigResponse>("/agent/config/s3", { method: "POST", body: JSON.stringify(config) }),
   audit: () => request<{ audit_logs: AuditLog[] }>("/audit"),
   scan: () => request<Record<string, unknown>>("/scheduler/scan", { method: "POST" }),
-  chat: (prompt: string, includeMemory = true) =>
-    request<ChatResponse>("/llm/chat", { method: "POST", body: JSON.stringify({ prompt, include_memory: includeMemory }) }),
+  chat: (prompt: string, includeMemory = true, memoryScope = "") => {
+    const body: { prompt: string; include_memory: boolean; memory_scope?: string } = { prompt, include_memory: includeMemory };
+    if (memoryScope.trim()) body.memory_scope = memoryScope.trim();
+    return request<ChatResponse>("/llm/chat", { method: "POST", body: JSON.stringify(body) });
+  },
 };

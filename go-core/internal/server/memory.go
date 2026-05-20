@@ -70,7 +70,7 @@ func (a *App) memorySubroutes(w http.ResponseWriter, r *http.Request) {
 			methodNotAllowed(w)
 			return
 		}
-		memories, contextText, err := a.memoryContext(r.Context(), r.URL.Query().Get("q"), parseLimit(r))
+		memories, contextText, err := a.memoryContext(r.Context(), r.URL.Query().Get("q"), r.URL.Query().Get("scope"), parseLimit(r))
 		if err != nil {
 			writeError(w, http.StatusInternalServerError, err)
 			return
@@ -103,11 +103,11 @@ func memoryFilterFromRequest(r *http.Request) store.MemoryFilter {
 	}
 }
 
-func (a *App) memoryContext(ctx context.Context, query string, limit int) ([]store.MemoryEntry, string, error) {
+func (a *App) memoryContext(ctx context.Context, query string, scope string, limit int) ([]store.MemoryEntry, string, error) {
 	if limit <= 0 || limit > 20 {
 		limit = 5
 	}
-	memories, err := a.Store.SearchMemories(ctx, store.MemoryFilter{Query: query, Limit: limit})
+	memories, err := a.Store.SearchMemories(ctx, store.MemoryFilter{Query: query, Scope: strings.TrimSpace(scope), Limit: limit})
 	if err != nil {
 		return nil, "", err
 	}
@@ -126,8 +126,8 @@ func (a *App) memoryContext(ctx context.Context, query string, limit int) ([]sto
 	return memories, strings.Join(lines, "\n"), nil
 }
 
-func (a *App) recallMemoryMessages(ctx context.Context, query string) ([]llm.Message, []store.MemoryEntry, error) {
-	memories, contextText, err := a.memoryContext(ctx, query, 5)
+func (a *App) recallMemoryMessages(ctx context.Context, query string, scope string) ([]llm.Message, []store.MemoryEntry, error) {
+	memories, contextText, err := a.memoryContext(ctx, query, scope, 5)
 	if err != nil || contextText == "" {
 		return nil, memories, err
 	}

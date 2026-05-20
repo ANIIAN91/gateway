@@ -1,4 +1,4 @@
-import { Bot, Globe2, Plus, Search } from "lucide-react";
+import { Plus, Search } from "lucide-react";
 import { useState } from "react";
 
 import type { AgentDescriptor, CreateMemoryPayload, MemoryEntry, MemorySearchFilters, StatusPayload } from "../../api";
@@ -7,6 +7,7 @@ import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Textarea } from "../ui/textarea";
 import { DashboardInlineStateText, DashboardTextField as Field } from "./DashboardPrimitives";
+import { AgentMemoryScopeButtons } from "./MemoryScopeControls";
 
 export function MemoryPanel({
   status,
@@ -32,7 +33,6 @@ export function MemoryPanel({
   const [searchScope, setSearchScope] = useState("");
   const [searchKind, setSearchKind] = useState("");
   const [state, setState] = useState<"idle" | "saved" | "searched" | "failed">("idle");
-  const scopeOptions = memoryScopeOptions(agents);
 
   function selectScope(nextScope: string) {
     setScope(nextScope);
@@ -82,26 +82,7 @@ export function MemoryPanel({
           </div>
         </CardHeader>
         <CardContent className="grid gap-3">
-          <div className="grid gap-2">
-            <span className="text-sm font-medium text-neutral-700">Agent Scope</span>
-            <div className="flex flex-wrap gap-2">
-              {scopeOptions.map((option) => {
-                const Icon = option.kind === "global" ? Globe2 : Bot;
-                return (
-                  <Button
-                    key={option.value}
-                    type="button"
-                    variant={scope === option.value ? "default" : "secondary"}
-                    className="max-w-full justify-start sm:max-w-64"
-                    onClick={() => selectScope(option.value)}
-                  >
-                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span className="truncate">{option.label}</span>
-                  </Button>
-                );
-              })}
-            </div>
-          </div>
+          <AgentMemoryScopeButtons agents={agents} value={scope} onChange={selectScope} />
           <div className="grid gap-3 lg:grid-cols-[150px_150px_1fr]">
             <Field label="Scope" value={scope} onChange={setScope} placeholder="global" />
             <Field label="Kind" value={kind} onChange={setKind} placeholder="note" />
@@ -170,17 +151,4 @@ function MemoryRow({ memory }: { memory: MemoryEntry }) {
 
 function splitTags(raw: string) {
   return raw.split(",").map((tag) => tag.trim()).filter(Boolean);
-}
-
-function memoryScopeOptions(agents: AgentDescriptor[]) {
-  const seen = new Set(["global"]);
-  return [
-    { value: "global", label: "Global", kind: "global" as const },
-    ...agents.flatMap((agent) => {
-      const value = `agent:${agent.id}`;
-      if (seen.has(value)) return [];
-      seen.add(value);
-      return [{ value, label: agent.name, kind: "agent" as const }];
-    }),
-  ];
 }

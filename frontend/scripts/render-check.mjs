@@ -93,6 +93,8 @@ try {
     "Show API key",
     "LLM Chat",
     "Use Memory",
+    "Memory Scope",
+    "All Memory",
   ]);
   assertNotRendered(App, "http://127.0.0.1:5173/#llm", ["Local Check Command"]);
 
@@ -260,12 +262,26 @@ try {
 
   assertRenderedElement(
     React.createElement(LLMPanel, {
+      agents: [
+        {
+          id: "s3-backup-server",
+          name: "S3 Backup Server Agent",
+          kind: "backup",
+          capability: "s3-backup-check",
+          status: "Needs config",
+          tone: "warn",
+          ready: false,
+          configured: false,
+          available: true,
+          planned: false,
+        },
+      ],
       prompt: "summarize s3 backup",
       reply: "ok",
       recalledMemories: [
         {
           id: "memory-1",
-          scope: "global",
+          scope: "agent:s3-backup-server",
           kind: "decision",
           title: "S3 Agent Ownership",
           content: "S3 backup server settings belong under the Agent page.",
@@ -276,7 +292,9 @@ try {
         },
       ],
       includeMemory: true,
+      memoryScope: "agent:s3-backup-server",
       onIncludeMemory: () => undefined,
+      onMemoryScope: () => undefined,
       onPrompt: () => undefined,
       onSend: () => undefined,
       status: null,
@@ -285,7 +303,7 @@ try {
       busy: false,
     }),
     "LLMPanel recalled memory",
-    ["Use Memory", "Recalled Memory", "S3 Agent Ownership"],
+    ["Use Memory", "Memory Scope", "S3 Backup Server Agent", "Recalled Memory", "S3 Agent Ownership", "agent:s3-backup-server"],
   );
 
   assertRenderedElement(

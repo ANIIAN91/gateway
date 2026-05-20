@@ -1,7 +1,7 @@
 import { Send } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import type { LLMConfigPayload, LLMConfigResponse, LLMConfigView, MemoryEntry, StatusPayload } from "../../api";
+import type { AgentDescriptor, LLMConfigPayload, LLMConfigResponse, LLMConfigView, MemoryEntry, StatusPayload } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
@@ -14,14 +14,18 @@ import {
   DashboardStatusRow as StatusRow,
   DashboardTextField as Field,
 } from "./DashboardPrimitives";
+import { AgentMemoryScopeButtons } from "./MemoryScopeControls";
 
 export function LLMPanel(props: {
+  agents: AgentDescriptor[];
   prompt: string;
   reply: string;
   recalledMemories: MemoryEntry[];
   includeMemory: boolean;
+  memoryScope: string;
   onPrompt: (value: string) => void;
   onIncludeMemory: (value: boolean) => void;
+  onMemoryScope: (value: string) => void;
   onSend: () => void;
   status: StatusPayload | null;
   llmConfig: LLMConfigView | null;
@@ -52,6 +56,15 @@ export function LLMPanel(props: {
               Send
             </Button>
           </div>
+          {props.includeMemory ? (
+            <AgentMemoryScopeButtons
+              agents={props.agents}
+              value={props.memoryScope}
+              onChange={props.onMemoryScope}
+              label="Memory Scope"
+              includeAll
+            />
+          ) : null}
           {props.reply ? <pre className="whitespace-pre-wrap rounded-md bg-neutral-950 p-3 text-sm text-neutral-50">{props.reply}</pre> : null}
           {props.recalledMemories.length > 0 ? <RecalledMemoryList memories={props.recalledMemories} /> : null}
         </CardContent>
@@ -72,6 +85,7 @@ function RecalledMemoryList({ memories }: { memories: MemoryEntry[] }) {
           <div key={memory.id} className="grid gap-1 rounded-md bg-neutral-50 px-3 py-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-medium text-neutral-950">{memory.title}</span>
+              <Badge tone="info">{memory.scope}</Badge>
               <Badge tone="info">{memory.kind}</Badge>
             </div>
             <div className="max-h-10 overflow-hidden text-xs text-neutral-600">{memory.content}</div>

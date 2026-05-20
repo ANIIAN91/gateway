@@ -158,6 +158,46 @@ func TestLLMChatCanDisableMemoryRecall(t *testing.T) {
 	}
 }
 
+func TestLLMChatCanScopeMemoryRecall(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	if _, err := st.CreateMemory(ctx, "global", "decision", "Global backup", "Global backup note should stay outside scoped recall.", nil, "test"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := st.CreateMemory(ctx, "agent:s3-backup-server", "decision", "S3 backup owner", "Keep S3 backup checks under the S3 Backup Server Agent.", nil, "test"); err != nil {
+		t.Fatal(err)
+	}
+	harness := newMemoryLLMChatHarness(t, st)
+
+	resp, err := http.Post(harness.server.URL+"/llm/chat", "application/json", bytes.NewBufferString(`{"prompt":"backup owner","memory_scope":"agent:s3-backup-server"}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("llm chat status = %d", resp.StatusCode)
+	}
+	if len(harness.request.Messages) < 2 || harness.request.Messages[0].Role != "system" {
+		t.Fatalf("expected scoped memory system message before user prompt: %#v", harness.request.Messages)
+	}
+	systemMessage := harness.request.Messages[0].Content
+	if !strings.Contains(systemMessage, "S3 Backup Server Agent") || strings.Contains(systemMessage, "Global backup note") {
+		t.Fatalf("unexpected scoped memory system message: %q", systemMessage)
+	}
+	var body struct {
+		Memories []store.MemoryEntry `json:"memories"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	if len(body.Memories) != 1 || body.Memories[0].Scope != "agent:s3-backup-server" {
+		t.Fatalf("expected only scoped recalled memory: %#v", body)
+	}
+}
+
 type memoryLLMChatHarness struct {
 	server  *httptest.Server
 	request struct {

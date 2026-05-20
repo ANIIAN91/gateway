@@ -301,6 +301,10 @@ Quick check:
 curl -sS -X POST http://127.0.0.1:18789/llm/chat \
   -H 'Content-Type: application/json' \
   -d '{"prompt":"Reply exactly: API_OK"}'
+
+curl -sS -X POST http://127.0.0.1:18789/llm/chat \
+  -H 'Content-Type: application/json' \
+  -d '{"prompt":"Use S3 backup memory","include_memory":true,"memory_scope":"agent:s3-backup-server"}'
 ```
 
 ## Make Targets

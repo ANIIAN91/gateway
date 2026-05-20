@@ -144,3 +144,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 120 Memory Agent scope shortcuts: the Memory page now derives Global and `agent:<id>` scope buttons from current Agent descriptors and fills create/search scopes together.
 - Part 121 Agent profile template command: the Command page now includes a copyable safe local Agent profile template plus scan preview/import/readback commands.
 - Part 122 Agent-scoped Memory command examples: the Command page now shows create/search examples using `agent:s3-backup-server` with the existing Memory API.
+- Part 123 LLM scoped memory recall: `/llm/chat` now accepts optional `memory_scope`, LLM Chat exposes shared Memory Scope controls, and omitted scope preserves existing all-memory recall.

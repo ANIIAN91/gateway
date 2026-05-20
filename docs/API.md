@@ -137,12 +137,12 @@ GET /executor/capabilities
 POST /scheduler/scan
 GET /memory
 GET /memory/search?q=s3
-GET /memory/context?q=s3
+GET /memory/context?q=s3&scope=agent:s3-backup-server
 GET /memory/{memory_id}
 POST /memory
 {"kind":"preference","title":"Shell style","content":"Prefer explicit Make targets for local checks.","tags":["ops"]}
 POST /llm/chat
-{"prompt":"summarize today's tasks","include_memory":true}
+{"prompt":"summarize today's tasks","include_memory":true,"memory_scope":"agent:s3-backup-server"}
 GET /agent/config/s3
 POST /agent/config/s3
 {"endpoint":"https://s3.example.com","bucket":"researchops-backups","region":"","prefix":"daily/"}
@@ -173,7 +173,7 @@ POST /agent/config/s3
 
 The registry includes only descriptors, readiness flags, routes, and job types. It does not return provider keys, Telegram tokens, S3 access key IDs, S3 secret keys, or Bitwarden session values.
 
-`/memory` is the local durable memory API inspired by OpenClaw's memory layer. Memory entries are persisted in SQLite with scope, kind, title, content, tags, and source fields. `GET /memory/search` performs local keyword recall, `GET /memory/context` returns a bounded context string plus matching memories, and `/llm/chat` includes relevant memory by default when a user prompt is present. Set `include_memory:false` in the chat request to disable recall for a specific call. The Memory Core Agent descriptor exposes `/memory` as its work route; it has no provider secrets and no remote execution capability.
+`/memory` is the local durable memory API inspired by OpenClaw's memory layer. Memory entries are persisted in SQLite with scope, kind, title, content, tags, and source fields. `GET /memory/search` performs local keyword recall, `GET /memory/context` returns a bounded context string plus matching memories, and `/llm/chat` includes relevant memory by default when a user prompt is present. Set `include_memory:false` in the chat request to disable recall for a specific call. Set `memory_scope` to values such as `global` or `agent:s3-backup-server` to restrict LLM recall to that scope; omit it for the existing all-scope recall behavior. The Memory Core Agent descriptor exposes `/memory` as its work route; it has no provider secrets and no remote execution capability.
 
 ## Python Executor Backend
 
