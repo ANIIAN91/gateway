@@ -278,6 +278,12 @@ ENV_FILE=/tmp/researchops-missing-env make telegram-check
 
 ENV_FILE=/tmp/researchops-missing-env RESEARCHOPS_TELEGRAM_TOKEN='123456:dummy' RESEARCHOPS_TELEGRAM_CHAT_ID='42' make telegram-check
 # returned ready=true without printing the token or chat id
+
+ENV_FILE=<temp env with empty Telegram values> RESEARCHOPS_TELEGRAM_TOKEN='123456:dummy' RESEARCHOPS_TELEGRAM_CHAT_ID='42' make telegram-check
+# explicit shell values won over empty .env values and returned ready=true
+
+make smoke CHECK_LLM=0 PYTHON=.venv/bin/python
+# smoke ok, including frontend generated Telegram command markers for make telegram-check and make telegram-bot
 ```
 
 ## Residual Scope Notes

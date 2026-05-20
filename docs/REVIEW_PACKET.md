@@ -86,6 +86,7 @@ Do not commit `.env`.
 - Acceptance checklist: `docs/ACCEPTANCE.md`
 - Frontend Telegram settings: `http://127.0.0.1:5173/#telegram`
 - Frontend overview: `http://127.0.0.1:5173/` shows a Telegram Bot status card with a Settings button
+- Frontend generated Telegram command uses `make telegram-check` and `make telegram-bot`
 - Telegram CLI preflight: `make telegram-check`
 - Telegram Bot foreground process: `make telegram-bot`
 - Final workflow output: `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`

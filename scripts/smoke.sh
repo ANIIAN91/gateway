@@ -173,7 +173,7 @@ for url in urls:
         found_tab = True
     if "Telegram Bot" in content and "onOpenTelegram" in content and "Settings" in content:
         found_overview_entry = True
-    if "Telegram Bot Settings" in content and "Bot Token" in content and "Allowed Chat ID" in content and "telegram check" in content:
+    if "Telegram Bot Settings" in content and "Bot Token" in content and "Allowed Chat ID" in content and "make telegram-check" in content and "make telegram-bot" in content:
         found_panel = True
 
 if not found_tab:

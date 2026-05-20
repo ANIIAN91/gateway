@@ -103,12 +103,12 @@ function StatusRow({ label, value, tone }: { label: string; value: string; tone:
 
 function buildRuntimeCommand(botToken: string, chatID: string) {
   const tokenValue = botToken.trim() ? shellQuote(botToken.trim()) : "'<bot-token>'";
-  const lines = ["cd go-core", `export RESEARCHOPS_TELEGRAM_TOKEN=${tokenValue}`];
+  const lines = [`export RESEARCHOPS_TELEGRAM_TOKEN=${tokenValue}`];
   if (chatID.trim()) {
     lines.push(`export RESEARCHOPS_TELEGRAM_CHAT_ID=${shellQuote(chatID.trim())}`);
   }
-  lines.push("go run ./cmd/researchops-gateway telegram check");
-  lines.push("go run ./cmd/researchops-gateway --db ../data/gateway.sqlite telegram");
+  lines.push("make telegram-check");
+  lines.push("make telegram-bot");
   return lines.join("\n");
 }
 

@@ -28,7 +28,7 @@ make telegram-check
 make telegram-bot
 ```
 
-`make telegram-check` 会加载仓库根目录 `.env`，然后运行 `telegram check`。它只检查本地环境配置，不联网、不输出 token。它会返回：
+`make telegram-check` 会加载仓库根目录 `.env`，然后运行 `telegram check`。如果当前 shell 已经导出了 `RESEARCHOPS_TELEGRAM_TOKEN` 或 `RESEARCHOPS_TELEGRAM_CHAT_ID`，这些显式导出值会优先于 `.env`，便于使用前端生成的一次性命令。它只检查本地环境配置，不联网、不输出 token。它会返回：
 
 - `bot_token_configured`
 - `bot_token_format`

@@ -13,8 +13,8 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/stop-local-stack.sh`: 64 lines after Part 46.
 - `scripts/local-stack-status.sh`: 86 lines after Part 53.
 - `scripts/review-status.sh`: 138 lines after Part 53.
-- `scripts/telegram-check.sh`: 17 lines after Part 56.
-- `scripts/telegram-bot.sh`: 22 lines after Part 56.
+- `scripts/telegram-check.sh`: 33 lines after Part 57.
+- `scripts/telegram-bot.sh`: 38 lines after Part 57.
 - `scripts/workflow-doctor.sh`: 78 lines after Part 45.
 - `scripts/smoke.sh`: 213 lines after Part 55.
 - `docs/RUNBOOK.md`: 197 lines after Part 56.
@@ -36,7 +36,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/server/server.go`: 347 lines after Part 13, below limit.
 - `go-core/internal/server/server_test.go`: 121 lines after Part 27.
 - `go-core/internal/server/queue_test.go`: 195 lines after Part 27.
-- `frontend/src/components/dashboard/TelegramPanel.tsx`: 117 lines after Part 55.
+- `frontend/src/components/dashboard/TelegramPanel.tsx`: 117 lines after Part 57.
 - `go-core/internal/server/status_test.go`: 207 lines after Part 49.
 
 ## Exceptions

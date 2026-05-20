@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 56 project-level Telegram Make targets.
+Part 57 Telegram frontend command alignment.
 
 ## Completed Work
 
@@ -70,10 +70,11 @@ Part 56 project-level Telegram Make targets.
 - Part 54 frontend overview now shows a Telegram Bot status/settings entry and supports direct `#telegram` deep links.
 - Part 55 Go core now has a redacted `telegram check` local preflight and the frontend generated command runs it before long polling.
 - Part 56 Makefile now provides `.env`-aware `telegram-check` and `telegram-bot` targets, and acceptance runs the preflight.
+- Part 57 frontend Telegram generated commands now use the project-level Make targets, and explicit shell token/chat exports override empty `.env` values.
 
 ## Current Work
 
-Part 56 project-level Telegram Make targets and commit preparation.
+Part 57 Telegram frontend command alignment and commit preparation.
 
 ## Blockers
 
@@ -81,11 +82,11 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the project-level Telegram targets, then continue acceptance hardening.
+Run final checks, commit the frontend command alignment, then continue acceptance hardening.
 
 ## Status Sentence
 
-第五十六部分执行阶段，Telegram Bot 预检和启动已具备 `.env` 感知 Make 入口，目标仍待用户验收。
+第五十七部分执行阶段，前端 Telegram 生成命令已对齐项目级 Make 入口并保留显式环境变量优先级，目标仍待用户验收。
 
 ## Last Update
 
