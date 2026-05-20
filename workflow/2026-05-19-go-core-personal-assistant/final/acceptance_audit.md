@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 64
+- Latest committed Part at this audit: Part 65
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -18,7 +18,8 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 | Requirement | Evidence | Current Status |
 |---|---|---|
-| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_64/*`; `make workflow-doctor` | Verified |
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_65/*`; `make workflow-doctor` | Verified |
+| Keep final acceptance audit current | `scripts/workflow-doctor.sh` requires `final/acceptance_audit.md` to mention the latest Part | Verified |
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
 | Initialize Git and use a feature branch | `git status --short --branch` reports `feature/go-core-personal-assistant` | Verified |
 | Go owns stable gateway core | `go-core/internal/*`, `go-core/cmd/researchops-gateway`, Go tests | Verified |

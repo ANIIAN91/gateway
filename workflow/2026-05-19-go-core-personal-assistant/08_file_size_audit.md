@@ -16,7 +16,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/llm-check.sh`: 39 lines after Part 59.
 - `scripts/telegram-check.sh`: 33 lines after Part 57.
 - `scripts/telegram-bot.sh`: 38 lines after Part 57.
-- `scripts/workflow-doctor.sh`: 79 lines after Part 64.
+- `scripts/workflow-doctor.sh`: 83 lines after Part 65.
 - `scripts/smoke.sh`: 220 lines after Part 61.
 - `docs/RUNBOOK.md`: 215 lines after Part 63.
 - `docs/TELEGRAM_SETUP.md`: 45 lines after Part 63.
@@ -48,7 +48,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/server/queue_test.go`: 195 lines after Part 27.
 - `frontend/src/components/dashboard/TelegramPanel.tsx`: 123 lines after Part 61.
 - `go-core/internal/server/status_test.go`: 207 lines after Part 49.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 48 lines after Part 64.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 49 lines after Part 65.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions

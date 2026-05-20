@@ -57,6 +57,10 @@ if ! grep -Eq "(Part ${latest}|Part ${latest_two_digit}|part_${latest_two_digit}
 	fail "global state does not mention latest part: part_$latest_two_digit"
 fi
 
+if ! grep -Eq "(Part ${latest}|Part ${latest_two_digit}|part_${latest_two_digit})" "$WORKFLOW_DIR/final/acceptance_audit.md"; then
+	fail "acceptance audit does not mention latest part: part_$latest_two_digit"
+fi
+
 while IFS= read -r file; do
 	count="$(wc -l < "$file")"
 	if [ "$count" -gt "$LINE_LIMIT" ]; then

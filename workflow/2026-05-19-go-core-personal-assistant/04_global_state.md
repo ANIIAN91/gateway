@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 64 final acceptance audit matrix.
+Part 65 acceptance audit freshness gate.
 
 ## Completed Work
 
@@ -78,10 +78,11 @@ Part 64 final acceptance audit matrix.
 - Part 62 Go/default docs now align LLM provider defaults to code.aniian.com / gpt-5.5, and status diagnostics show the runtime model.
 - Part 63 Telegram local preflight now treats unrecognized token formats as not ready and review-status prints a redacted next step.
 - Part 64 final acceptance audit matrix now separates engineering readiness from explicit user acceptance, and workflow doctor requires it.
+- Part 65 workflow doctor now requires the final acceptance audit to mention the latest Part, preventing silent audit drift.
 
 ## Current Work
 
-Part 64 final acceptance audit matrix and verification.
+Part 65 acceptance audit freshness gate and verification.
 
 ## Blockers
 
@@ -89,11 +90,11 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the final acceptance audit matrix, then continue acceptance hardening.
+Run final checks, commit the acceptance audit freshness gate, then continue acceptance hardening.
 
 ## Status Sentence
 
-第六十四部分执行阶段，最终验收审计矩阵已区分工程就绪和用户验收状态，目标仍待用户验收。
+第六十五部分执行阶段，最终验收审计已纳入最新 Part 防漂移检查，目标仍待用户验收。
 
 ## Last Update
 

@@ -86,3 +86,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 62 LLM provider alignment: Go defaults, `.env.example`, docs, config tests, and status diagnostics now use `https://code.aniian.com` / `gpt-5.5` without storing API keys.
 - Part 63 Telegram preflight strictness: malformed token formats no longer report `ready: true`, and review-status prints a safe `telegram_next_step` when local Telegram setup is incomplete.
 - Part 64 final acceptance audit: `final/acceptance_audit.md` maps requirements to evidence, states pending user acceptance explicitly, and workflow doctor now requires the audit file.
+- Part 65 acceptance audit freshness: workflow doctor now requires `final/acceptance_audit.md` to mention the latest Part so the final audit cannot silently lag behind continued work.

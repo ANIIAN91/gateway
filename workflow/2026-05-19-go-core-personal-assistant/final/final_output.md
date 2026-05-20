@@ -90,6 +90,7 @@
 | LLM provider/model alignment | Go defaults, `.env.example`, docs, `make llm-check`, and runtime status use `https://code.aniian.com` / `gpt-5.5` without committing a key | Done |
 | Telegram preflight strictness | `telegram check` treats unrecognized token format as not ready and `make review-status` prints `telegram_next_step` | Done |
 | Final acceptance audit | `final/acceptance_audit.md` maps requirements to evidence and explicitly marks user acceptance as pending | Done |
+| Acceptance audit freshness gate | `make workflow-doctor` requires `final/acceptance_audit.md` to mention the latest Part | Done |
 
 ## Verification Evidence
 
@@ -333,6 +334,9 @@ make review-status PYTHON=.venv/bin/python
 
 make workflow-doctor
 # workflow doctor ok, including required final acceptance audit
+
+make workflow-doctor
+# workflow doctor ok, including latest-Part acceptance audit freshness
 ```
 
 ## Residual Scope Notes
