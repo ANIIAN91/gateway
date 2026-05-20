@@ -37,7 +37,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `tests/test_executor_api.py`: 130 lines after Part 73.
 - `go-core/internal/store/store.go`: 429 lines after Part 101.
 - `go-core/internal/store/memory.go`: 270 lines after Part 102.
-- `go-core/internal/store/memory_test.go`: 63 lines after Part 102.
+- `go-core/internal/store/memory_test.go`: 71 lines after Part 105.
 - `go-core/internal/store/aggregates.go`: 35 lines after Part 10.
 - `go-core/internal/store/jobs.go`: 119 lines after Part 06 split.
 - `go-core/cmd/researchops-gateway/main.go`: 453 lines after Part 101.
@@ -76,7 +76,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/queue/service.go`: 186 lines after Part 13, below limit.
 - `go-core/internal/server/status.go`: 121 lines after Part 101.
 - `go-core/internal/server/memory.go`: 162 lines after Part 102.
-- `go-core/internal/server/memory_test.go`: 145 lines after Part 102.
+- `go-core/internal/server/memory_test.go`: 197 lines after Part 105.
 - `go-core/internal/server/s3_config.go`: 175 lines after Part 73.
 - `scripts/start-go-core.sh`: 112 lines after Part 101.
 - `go-core/internal/server/server.go`: 422 lines after Part 101, below limit.
@@ -90,7 +90,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/smoke.sh`: 500 lines after Part 101.
 - `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 92 lines after Part 101.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 133 lines after Part 101.
-- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 492 lines after Part 104.
+- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 501 lines after Part 105.
 - `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 125 lines after Part 101.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 

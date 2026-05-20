@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 104 Memory scope/kind UI controls.
+Part 105 memory recall/filter hardening.
 
 ## Completed Work
 
@@ -118,10 +118,11 @@ Part 104 Memory scope/kind UI controls.
 - Part 102 memory title and LLM context truncation now preserve UTF-8 for Chinese and other multibyte text.
 - Part 103 LLM Chat now exposes a `Use Memory` per-request toggle and renders recalled memory entries returned by `/llm/chat`.
 - Part 104 Memory page now creates scoped memories and searches with optional scope/kind filters.
+- Part 105 memory search now normalizes kind filters, and tests prove `include_memory:false` suppresses LLM memory injection.
 
 ## Current Work
 
-Part 104 Memory scope/kind UI controls.
+Part 105 memory recall/filter hardening.
 
 ## Blockers
 
@@ -129,11 +130,11 @@ None currently.
 
 ## Next Step
 
-Run workflow doctor, full handoff, commit Part 104, and continue the MAGI review loop.
+Run workflow doctor, full handoff, commit Part 105, and continue the MAGI review loop.
 
 ## Status Sentence
 
-第一百零四部分执行阶段，Memory 页面已暴露 scope/kind 控制，目标仍待用户验收。
+第一百零五部分执行阶段，记忆过滤和 LLM 召回关闭路径已补强，目标仍待用户验收。
 
 ## Last Update
 

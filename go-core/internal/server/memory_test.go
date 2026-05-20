@@ -143,3 +143,55 @@ func TestLLMChatInjectsRelevantMemory(t *testing.T) {
 		t.Fatalf("expected recalled memory in response: %#v", body)
 	}
 }
+
+func TestLLMChatCanDisableMemoryRecall(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	if _, err := st.CreateMemory(ctx, "global", "preference", "Shell style", "Prefer Make targets for local checks.", nil, "test"); err != nil {
+		t.Fatal(err)
+	}
+
+	var llmRequest struct {
+		Model    string        `json:"model"`
+		Messages []llm.Message `json:"messages"`
+	}
+	llmServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if err := json.NewDecoder(r.Body).Decode(&llmRequest); err != nil {
+			t.Fatal(err)
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"choices": []any{map[string]any{
+				"message": map[string]string{"role": "assistant", "content": "ok"},
+			}},
+		})
+	}))
+	defer llmServer.Close()
+
+	app := New(config.Config{Name: "Test Go Gateway", LLMBaseURL: llmServer.URL, LLMAPIKey: "test-key", LLMModel: "test-model"}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Post(server.URL+"/llm/chat", "application/json", bytes.NewBufferString(`{"prompt":"Make local checks","include_memory":false}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("llm chat status = %d", resp.StatusCode)
+	}
+	if len(llmRequest.Messages) != 1 || llmRequest.Messages[0].Role != "user" {
+		t.Fatalf("expected no memory system message when disabled: %#v", llmRequest.Messages)
+	}
+	var body struct {
+		Memories []store.MemoryEntry `json:"memories"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	if len(body.Memories) != 0 {
+		t.Fatalf("expected no recalled memories when disabled: %#v", body)
+	}
+}

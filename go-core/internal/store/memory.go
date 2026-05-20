@@ -92,7 +92,7 @@ func (s *Store) SearchMemories(ctx context.Context, filter MemoryFilter) ([]Memo
 	}
 	if kind := strings.TrimSpace(filter.Kind); kind != "" {
 		clauses = append(clauses, "kind = ?")
-		args = append(args, kind)
+		args = append(args, normalizeMemoryKind(kind))
 	}
 	if query := strings.TrimSpace(filter.Query); query != "" {
 		searchClauses := []string{}

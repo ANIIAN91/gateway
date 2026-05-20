@@ -32,6 +32,14 @@ func TestMemoryCreateSearchAndStats(t *testing.T) {
 		t.Fatalf("expected memory search hit: %#v", results)
 	}
 
+	filtered, err := st.SearchMemories(ctx, MemoryFilter{Query: "make targets", Scope: "global", Kind: "Preference", Limit: 10})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(filtered) != 1 || filtered[0].ID != memory.ID {
+		t.Fatalf("expected normalized kind filter hit: %#v", filtered)
+	}
+
 	stats, err := st.MemoryStats(ctx)
 	if err != nil {
 		t.Fatal(err)

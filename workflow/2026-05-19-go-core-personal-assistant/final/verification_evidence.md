@@ -481,6 +481,15 @@ make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 
 make secret-scan
 # secret scan ok
+
+cd go-core && go test ./internal/store ./internal/server
+# passed after Part 105 memory opt-out/filter hardening
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after Part 105; includes Python tests, Go tests, frontend build/render-check, local preflights, and smoke
+
+make secret-scan
+# secret scan ok
 ```
 
 ## Residual Scope Notes
