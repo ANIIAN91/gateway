@@ -66,6 +66,15 @@ func (a *App) agentsRoot(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *App) agentSubroutes(w http.ResponseWriter, r *http.Request) {
+	if r.Method == http.MethodGet && strings.Trim(r.URL.Path, "/") == "agents/archived" {
+		profiles, err := a.Store.ListArchivedAgentProfiles(r.Context(), parseLimit(r))
+		if err != nil {
+			writeError(w, http.StatusInternalServerError, err)
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"agent_profiles": profiles})
+		return
+	}
 	if r.Method != http.MethodPost {
 		methodNotAllowed(w)
 		return
@@ -74,26 +83,34 @@ func (a *App) agentSubroutes(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusForbidden, errors.New("agent profile writes are limited to the local console origin"))
 		return
 	}
-	id, archive := profileIDFromAgentPath(r.URL.Path)
+	id, action := profileIDFromAgentPath(r.URL.Path)
 	if id == "" {
 		writeError(w, http.StatusBadRequest, errors.New("agent profile id is required"))
 		return
 	}
-	if archive {
+	if action == "archive" {
 		a.archiveAgentProfile(w, r, id)
+		return
+	}
+	if action == "restore" {
+		a.restoreAgentProfile(w, r, id)
 		return
 	}
 	a.updateAgentProfile(w, r, id)
 }
 
-func profileIDFromAgentPath(path string) (string, bool) {
+func profileIDFromAgentPath(path string) (string, string) {
 	raw := strings.Trim(strings.TrimPrefix(path, "/agents/"), "/")
-	archive := strings.HasSuffix(raw, "/archive")
-	if archive {
+	action := "update"
+	if strings.HasSuffix(raw, "/archive") {
 		raw = strings.TrimSuffix(raw, "/archive")
+		action = "archive"
+	} else if strings.HasSuffix(raw, "/restore") {
+		raw = strings.TrimSuffix(raw, "/restore")
+		action = "restore"
 	}
 	raw = strings.Trim(strings.TrimPrefix(raw, "custom-"), "/")
-	return raw, archive
+	return raw, action
 }
 
 func (a *App) archiveAgentProfile(w http.ResponseWriter, r *http.Request, id string) {
@@ -123,6 +140,22 @@ func (a *App) updateAgentProfile(w http.ResponseWriter, r *http.Request, id stri
 		return
 	}
 	profile, err := a.Store.UpdateAgentProfile(r.Context(), id, req.Name, req.Kind, req.Capability)
+	if err != nil {
+		writeError(w, http.StatusNotFound, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"agent": customAgentDescriptor(profile)})
+}
+
+func (a *App) restoreAgentProfile(w http.ResponseWriter, r *http.Request, id string) {
+	var req struct {
+		Reason string `json:"reason"`
+	}
+	if err := readJSON(r, &req); err != nil {
+		writeError(w, http.StatusBadRequest, err)
+		return
+	}
+	profile, err := a.Store.RestoreAgentProfile(r.Context(), id, req.Reason)
 	if err != nil {
 		writeError(w, http.StatusNotFound, err)
 		return

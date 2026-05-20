@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 82
+- Latest committed Part at this audit: Part 83
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -18,7 +18,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 | Requirement | Evidence | Current Status |
 |---|---|---|
-| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_82/*`; `make workflow-doctor` | Verified |
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_83/*`; `make workflow-doctor` | Verified |
 | Keep final acceptance audit current | `scripts/workflow-doctor.sh` requires `final/acceptance_audit.md` to mention the latest Part | Verified |
 | Make final audit discoverable from terminal status | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state` | Verified |
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
@@ -44,7 +44,8 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Custom Agent Profiles are supported (`part_78`) | SQLite `agent_profiles`, `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile` create non-secret non-executing registry entries | Verified |
 | Custom Agent Profiles can be edited (`part_82`) | `POST /agents/{id}`, CLI `agents update`, frontend custom-row edit action, and Go tests update descriptors without mutating built-in Agents | Verified |
 | Custom Agent Profiles can be archived (`part_80`) | `POST /agents/{id}/archive`, CLI `agents archive`, frontend custom-row archive action, and Go tests disable profiles without deleting rows or affecting built-in Agents | Verified |
-| Custom Agent edit/archive UI is render-verified (`part_81`, `part_82`) | `frontend/scripts/render-check.mjs` directly renders `AgentPanel` and verifies custom rows show edit/archive while built-in rows do not | Verified |
+| Custom Agent Profiles can be restored (`part_83`) | `GET /agents/archived`, `POST /agents/{id}/restore`, CLI `agents archived` / `agents restore`, frontend restore action, and Go tests restore archived profiles without mutating built-ins | Verified |
+| Custom Agent lifecycle UI is render-verified (`part_81`-`part_83`) | `frontend/scripts/render-check.mjs` directly renders `AgentPanel` and verifies custom rows show edit/archive/restore while built-in rows do not | Verified |
 | Bitwarden SSH Ops Agent preflight is safe (`part_77`) | `ops.bitwarden`, `make bitwarden-check`, and `/agents` expose SSH agent readiness flags without returning `BW_SESSION` | Verified |
 | Part 74 preserves S3 ownership boundary | S3 config save is under `S3 Backup Server Agent`; `#backup` renders only S3 evidence enqueue controls | Verified |
 | S3 backup config preflight is safe | `make s3-check` reports endpoint/bucket/credential flags without printing secret values | Verified |

@@ -48,6 +48,18 @@ export type AgentDescriptor = {
   job_type?: string;
 };
 
+export type AgentProfile = {
+  id: string;
+  name: string;
+  kind: string;
+  capability: string;
+  status: string;
+  tone: "ok" | "warn" | "risk" | "info";
+  enabled: boolean;
+  created_at: string;
+  updated_at: string;
+};
+
 export type AgentsResponse = {
   agents: AgentDescriptor[];
   executor?: string;
@@ -220,6 +232,7 @@ export const api = {
   drainQueue: () => request<{ attempted: number; dispatched: Array<{ job: Job }> }>("/queue/drain", { method: "POST" }),
   capabilities: () => request<{ executor: string; capabilities: Capability[] }>("/executor/capabilities"),
   agents: () => request<AgentsResponse>("/agents"),
+  archivedAgentProfiles: () => request<{ agent_profiles: AgentProfile[] }>("/agents/archived"),
   createAgent: (agent: CreateAgentPayload) =>
     request<{ agent: AgentDescriptor }>("/agents", { method: "POST", body: JSON.stringify(agent) }),
   updateAgent: (id: string, agent: UpdateAgentPayload) =>
@@ -229,6 +242,11 @@ export const api = {
     }),
   archiveAgent: (id: string, reason: string) =>
     request<{ agent_profile: unknown }>(`/agents/${encodeURIComponent(id)}/archive`, {
+      method: "POST",
+      body: JSON.stringify({ reason }),
+    }),
+  restoreAgent: (id: string, reason: string) =>
+    request<{ agent: AgentDescriptor }>(`/agents/${encodeURIComponent(id)}/restore`, {
       method: "POST",
       body: JSON.stringify({ reason }),
     }),

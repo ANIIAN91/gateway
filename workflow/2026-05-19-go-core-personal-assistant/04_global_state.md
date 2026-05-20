@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 82 custom Agent Profile edit.
+Part 83 archived Agent Profile restore.
 
 ## Completed Work
 
@@ -96,10 +96,11 @@ Part 82 custom Agent Profile edit.
 - Part 80 custom Agent Profiles can now be archived through API, CLI, and the Agents UI without deleting their audit trail or affecting built-in Agents.
 - Part 81 frontend render-check now directly renders `AgentPanel` with custom and built-in rows to prove archive visibility is custom-only.
 - Part 82 custom Agent Profiles can now be edited through API, CLI, and the Agents UI while built-in Agents remain immutable.
+- Part 83 archived custom Agent Profiles can now be listed and restored through API, CLI, and the Agents UI.
 
 ## Current Work
 
-Part 82 custom Agent Profile edit.
+Part 83 archived Agent Profile restore.
 
 ## Blockers
 
@@ -107,11 +108,11 @@ None currently.
 
 ## Next Step
 
-Run full acceptance, commit custom Agent Profile edit, then run final handoff.
+Run full acceptance, commit archived Agent Profile restore, then run final handoff.
 
 ## Status Sentence
 
-第八十二部分执行阶段，自定义 Agent Profile 编辑已进入验收收口，目标仍待用户验收。
+第八十三部分执行阶段，已归档 Agent Profile 恢复已进入验收收口，目标仍待用户验收。
 
 ## Last Update
 

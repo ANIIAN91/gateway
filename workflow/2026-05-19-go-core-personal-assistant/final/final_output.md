@@ -95,7 +95,8 @@
 | Custom Agent Profiles | SQLite `agent_profiles`, `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile` provide non-secret registry entries | Done |
 | Custom Agent Profile edit | `POST /agents/{id}`, CLI `agents update`, and frontend custom-row edit action update profile descriptors without touching built-ins | Done |
 | Custom Agent Profile archive | `POST /agents/{id}/archive`, CLI `agents archive`, and frontend custom-row archive action disable custom profiles without deleting records | Done |
-| Custom Agent edit/archive render proof | `frontend/scripts/render-check.mjs` renders `AgentPanel` with custom and built-in rows to verify edit/archive visibility is custom-only | Done |
+| Custom Agent Profile restore | `GET /agents/archived`, `POST /agents/{id}/restore`, CLI `agents archived` / `agents restore`, and frontend Archived Agent Profiles panel restore custom profiles without duplicates | Done |
+| Custom Agent lifecycle render proof | `frontend/scripts/render-check.mjs` renders `AgentPanel` with custom, archived, and built-in rows to verify edit/archive/restore visibility is custom-only | Done |
 | Bitwarden SSH Ops preflight | `ops.bitwarden` and `make bitwarden-check` report local SSH agent readiness without returning `BW_SESSION` | Done |
 | Queue pending cancel | Go API/CLI and frontend Queue page can cancel pending jobs without deleting records | Done |
 | S3 backup settings ownership | S3/OSS config save lives under `S3 Backup Server Agent`; `#backup` is evidence-check only | Done |
@@ -526,6 +527,19 @@ go run ./cmd/researchops-gateway --db "$DB" agents add "CLI Edit Probe" custom "
 go run ./cmd/researchops-gateway --db "$DB" agents update "$ID" "CLI Edited Probe" ops "updated capability"
 go run ./cmd/researchops-gateway --db "$DB" agents archive "$ID" "cli lifecycle test"
 # passed with a temp SQLite DB; edited profile appears before archive and is hidden after archive
+
+cd go-core && go test ./...
+# passed after adding archived custom Agent profile restore
+
+cd frontend && npm run build
+# passed after adding Archived Agent Profiles UI
+
+cd frontend && npm run render-check
+# passed with restore marker for archived custom profiles
+
+go run ./cmd/researchops-gateway --db "$DB" agents archived
+go run ./cmd/researchops-gateway --db "$DB" agents restore "$ID" "cli restore test"
+# passed with a temp SQLite DB; archived profile is listed and then restored into active list output
 ```
 
 ## Residual Scope Notes

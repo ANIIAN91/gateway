@@ -115,9 +115,11 @@ func usage() {
   researchops-gateway [--db path] [--addr host:port] serve
   researchops-gateway [--db path] status
   researchops-gateway [--db path] agents list
+  researchops-gateway [--db path] agents archived
   researchops-gateway [--db path] agents add NAME [KIND] [CAPABILITY]
   researchops-gateway [--db path] agents update ID NAME [KIND] [CAPABILITY]
   researchops-gateway [--db path] agents archive ID [REASON]
+  researchops-gateway [--db path] agents restore ID [REASON]
   researchops-gateway [--db path] tasks list
   researchops-gateway [--db path] tasks add "title" [due_at]
   researchops-gateway [--db path] tasks transition TASK_ID STATUS
@@ -171,6 +173,13 @@ func agentsCommand(ctx context.Context, app *server.App, args []string) error {
 		}
 		return printJSON(map[string]any{"agent_profiles": profiles})
 	}
+	if args[0] == "archived" {
+		profiles, err := app.Store.ListArchivedAgentProfiles(ctx, 200)
+		if err != nil {
+			return err
+		}
+		return printJSON(map[string]any{"agent_profiles": profiles})
+	}
 	if args[0] == "archive" {
 		if len(args) < 2 {
 			return fmt.Errorf("agent profile id is required")
@@ -180,6 +189,20 @@ func agentsCommand(ctx context.Context, app *server.App, args []string) error {
 			reason = strings.Join(args[2:], " ")
 		}
 		profile, err := app.Store.ArchiveAgentProfile(ctx, strings.TrimPrefix(args[1], "custom-"), reason)
+		if err != nil {
+			return err
+		}
+		return printJSON(map[string]any{"agent_profile": profile})
+	}
+	if args[0] == "restore" {
+		if len(args) < 2 {
+			return fmt.Errorf("agent profile id is required")
+		}
+		reason := "manual CLI restore"
+		if len(args) > 2 {
+			reason = strings.Join(args[2:], " ")
+		}
+		profile, err := app.Store.RestoreAgentProfile(ctx, strings.TrimPrefix(args[1], "custom-"), reason)
 		if err != nil {
 			return err
 		}

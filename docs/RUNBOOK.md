@@ -144,7 +144,16 @@ curl -sS -X POST http://127.0.0.1:18789/agents/custom-<profile-id>/archive \
   -d '{"reason":"no longer needed"}'
 ```
 
-Built-in Agents are not editable or archivable. The frontend shows edit/archive actions only for custom profiles.
+List and restore archived custom Agent Profiles:
+
+```bash
+curl -sS http://127.0.0.1:18789/agents/archived
+curl -sS -X POST http://127.0.0.1:18789/agents/custom-<profile-id>/restore \
+  -H 'Content-Type: application/json' \
+  -d '{"reason":"restore archived profile"}'
+```
+
+Built-in Agents are not editable, archivable, or restorable. The frontend shows edit/archive/restore actions only for custom profiles.
 
 Start the frontend console:
 
@@ -284,8 +293,10 @@ make frontend-render-check
 make verify PYTHON=.venv/bin/python
 make go-status
 cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents list
+cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents archived
 cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents update <profile-id> "Renamed Ops" ops "ssh maintenance updated"
 cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents archive <profile-id>
+cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents restore <profile-id>
 make go-serve
 make go-start
 make go-stop

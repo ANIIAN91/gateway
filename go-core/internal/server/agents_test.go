@@ -183,6 +183,37 @@ func TestAgentsRegistryCreatesCustomAgentProfile(t *testing.T) {
 	if _, ok := byAgentID(afterArchive.Agents)[created.Agent.ID]; ok {
 		t.Fatalf("archived custom agent should be hidden: %#v", afterArchive.Agents)
 	}
+	resp, err = http.Get(server.URL + "/agents/archived")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var archived struct {
+		AgentProfiles []store.AgentProfile `json:"agent_profiles"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&archived); err != nil {
+		t.Fatal(err)
+	}
+	if len(archived.AgentProfiles) != 1 || archived.AgentProfiles[0].ID == "" || archived.AgentProfiles[0].Enabled {
+		t.Fatalf("unexpected archived profiles: %#v", archived.AgentProfiles)
+	}
+	resp, err = http.Post(server.URL+"/agents/"+created.Agent.ID+"/restore", "application/json", bytes.NewBufferString(`{"reason":"undo"}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("restore status = %d", resp.StatusCode)
+	}
+	resp, err = http.Get(server.URL + "/agents")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var afterRestore AgentsResponse
+	if err := json.NewDecoder(resp.Body).Decode(&afterRestore); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := byAgentID(afterRestore.Agents)[created.Agent.ID]; !ok {
+		t.Fatalf("restored custom agent should be active: %#v", afterRestore.Agents)
+	}
 }
 
 func TestAgentsArchiveRejectsBuiltInAgent(t *testing.T) {
@@ -227,6 +258,27 @@ func TestAgentsUpdateRejectsBuiltInAgent(t *testing.T) {
 	}
 }
 
+func TestAgentsRestoreRejectsBuiltInAgent(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := New(config.Config{Name: "Test Go Gateway"}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Post(server.URL+"/agents/core-gateway/restore", "application/json", bytes.NewBufferString(`{"reason":"no"}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusNotFound {
+		t.Fatalf("expected built-in restore to be rejected, got %d", resp.StatusCode)
+	}
+}
+
 func TestAgentsProfileWritesRejectRemoteBrowserOrigin(t *testing.T) {
 	ctx := context.Background()
 	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
@@ -239,7 +291,7 @@ func TestAgentsProfileWritesRejectRemoteBrowserOrigin(t *testing.T) {
 	server := httptest.NewServer(app.Handler())
 	defer server.Close()
 
-	for _, path := range []string{"/agents", "/agents/custom-test", "/agents/custom-test/archive"} {
+	for _, path := range []string{"/agents", "/agents/custom-test", "/agents/custom-test/archive", "/agents/custom-test/restore"} {
 		req, err := http.NewRequest(http.MethodPost, server.URL+path, bytes.NewBufferString(`{"name":"x"}`))
 		if err != nil {
 			t.Fatal(err)

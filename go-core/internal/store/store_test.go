@@ -115,4 +115,25 @@ func TestStoreAgentProfiles(t *testing.T) {
 	if len(profiles) != 0 {
 		t.Fatalf("archived profiles should be hidden from active list: %#v", profiles)
 	}
+	archivedProfiles, err := st.ListArchivedAgentProfiles(ctx, 20)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(archivedProfiles) != 1 || archivedProfiles[0].ID != profile.ID {
+		t.Fatalf("unexpected archived profiles: %#v", archivedProfiles)
+	}
+	restored, err := st.RestoreAgentProfile(ctx, profile.ID, "test restore")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !restored.Enabled || restored.Status != "Profiled" {
+		t.Fatalf("unexpected restored profile: %#v", restored)
+	}
+	profiles, err = st.ListAgentProfiles(ctx, 20)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(profiles) != 1 || profiles[0].ID != profile.ID {
+		t.Fatalf("restored profile should be active: %#v", profiles)
+	}
 }

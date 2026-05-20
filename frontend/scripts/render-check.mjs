@@ -21,8 +21,9 @@ try {
   assertNotRendered(App, "http://127.0.0.1:5173/", ["Telegram Bot Settings"]);
 
   assertRendered(App, "http://127.0.0.1:5173/#agents", [
-    "Agent Registry",
-    "Create Agent Profile",
+      "Agent Registry",
+      "Archived Agent Profiles",
+      "Create Agent Profile",
     "Add Agent",
     "Core Gateway Agent",
     "S3 Backup Server Agent",
@@ -112,6 +113,19 @@ try {
           custom: true,
         },
       ],
+      archivedProfiles: [
+        {
+          id: "archived-lab-server-ops",
+          name: "Old Lab Server Ops",
+          kind: "ops",
+          capability: "old ssh maintenance",
+          status: "Archived",
+          tone: "info",
+          enabled: false,
+          created_at: "2026-05-20T00:00:00Z",
+          updated_at: "2026-05-20T00:00:00Z",
+        },
+      ],
       llmConfig: null,
       s3Config: null,
       busy: false,
@@ -121,9 +135,10 @@ try {
       onCreateAgent: async () => undefined,
       onUpdateAgent: async () => undefined,
       onArchiveAgent: async () => undefined,
+      onRestoreAgent: async () => undefined,
     }),
     "AgentPanel custom archive row",
-    ["Edit Lab Server Ops", "Archive Lab Server Ops"],
+    ["Edit Lab Server Ops", "Archive Lab Server Ops", "Restore Old Lab Server Ops"],
   );
   assertNotRenderedElement(
     React.createElement(AgentPanel, {
@@ -142,6 +157,7 @@ try {
           planned: false,
         },
       ],
+      archivedProfiles: [],
       llmConfig: null,
       s3Config: null,
       busy: false,
@@ -151,6 +167,7 @@ try {
       onCreateAgent: async () => undefined,
       onUpdateAgent: async () => undefined,
       onArchiveAgent: async () => undefined,
+      onRestoreAgent: async () => undefined,
     }),
     "AgentPanel built-in archive row",
     ["Edit Core Gateway Agent", "Archive Core Gateway Agent"],

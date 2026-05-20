@@ -30,7 +30,7 @@ go run ./cmd/researchops-gateway --db ../data/gateway.sqlite --queue-worker serv
 
 The `status` command and `GET /status` expose database-backed `tasks.by_status`, `queue.by_status`, and `queue.worker`, so operators can inspect pending/running/success/failed jobs and worker settings before enabling autonomous drain behavior.
 
-`GET /agents` exposes redacted Agent descriptors. `POST /agents` persists custom Agent Profiles in SQLite for registry visibility only, `POST /agents/{agent_id}` edits their non-secret descriptor fields, and `POST /agents/{agent_id}/archive` soft-disables custom profiles without deleting rows. LLM, Telegram, and S3 runtime config saves live under `/agent/config/llm`, `/agent/config/telegram`, and `/agent/config/s3`. `GET /status` also includes `backup.s3` and `ops.bitwarden` readiness blocks for global Agent settings such as S3 Backup Server and Bitwarden SSH Ops.
+`GET /agents` exposes redacted Agent descriptors. `POST /agents` persists custom Agent Profiles in SQLite for registry visibility only, `POST /agents/{agent_id}` edits their non-secret descriptor fields, `GET /agents/archived` lists soft-disabled profiles, and `POST /agents/{agent_id}/archive` / `POST /agents/{agent_id}/restore` controls their active lifecycle without deleting rows. LLM, Telegram, and S3 runtime config saves live under `/agent/config/llm`, `/agent/config/telegram`, and `/agent/config/s3`. `GET /status` also includes `backup.s3` and `ops.bitwarden` readiness blocks for global Agent settings such as S3 Backup Server and Bitwarden SSH Ops.
 
 Default HTTP address:
 

@@ -82,6 +82,7 @@ Expected high-level state:
 - Custom Agent Profiles created through `POST /agents` or the frontend appear in `GET /agents` with `custom=true`
 - Custom Agent Profiles can be edited through `POST /agents/{id}`, CLI `agents update`, or the frontend edit action; built-in Agents are not editable
 - Custom Agent Profiles can be archived through `POST /agents/{id}/archive`, CLI `agents archive`, or the frontend archive action; built-in Agents are not archivable
+- Archived custom Agent Profiles can be listed through `GET /agents/archived` and restored through `POST /agents/{id}/restore`, CLI `agents restore`, or the frontend restore action
 - `GET /agents` returns config routes for LLM, Telegram, and S3 global Agent settings
 - `make review-status` prints `agents_total`, `agent_custom_profiles`, `agent_llm_config_route`, `agent_telegram_config_route`, `agent_s3_status`, `agent_s3_config_route`, and `agent_bitwarden_status`
 - `GET /agent/config/s3` returns only non-secret S3 target fields and credential-present booleans; `/config/s3` remains a compatibility path
@@ -127,7 +128,7 @@ Do not commit `.env`.
 - Frontend Agents page consumes `GET /agents` for the registry, with a static fallback only for first render/loading
 - Frontend Overview and Telegram Bot pages do not duplicate the Telegram Bot Settings form
 - Frontend Agents page includes `Create Agent Profile`; created profiles are registry descriptors only and do not execute work
-- Frontend custom Agent rows include edit and archive icon buttons; built-in Agent rows do not
+- Frontend custom Agent rows include edit and archive icon buttons; archived custom rows include restore; built-in Agent rows do not
 - Frontend S3 Backup Server Agent can save S3/OSS config through the local Go `/agent/config/s3` endpoint, which writes ignored `.env` values and syncs the Python executor without returning keys
 - Frontend S3 Backup panel can enqueue `s3-backup-check` without manually editing Queue JSON
 - Frontend S3 Backup panel disables evidence enqueue until the S3 Backup Server Agent is ready

@@ -78,6 +78,7 @@
 - [x] Go core 支持本地自定义 Agent Profile：`POST /agents` 写入 SQLite，`GET /agents` 合并返回，且不包含 secret 字段
 - [x] Go core 支持编辑本地自定义 Agent Profile：`POST /agents/{id}` / CLI `agents update` 只更新 name/kind/capability，不影响内置 Agent
 - [x] Go core 支持归档本地自定义 Agent Profile：`POST /agents/{id}/archive` / CLI `agents archive` 仅禁用 custom profile，不删除记录、不影响内置 Agent
+- [x] Go core 支持查看和恢复已归档自定义 Agent Profile：`GET /agents/archived`、`POST /agents/{id}/restore` / CLI `agents archived`、`agents restore`
 - [x] Go core `/status` 提供 S3/OSS 备份配置脱敏状态：`backup.s3`
 - [x] Go core `/status` 提供 Bitwarden SSH Ops Agent 本地脱敏预检状态：`ops.bitwarden`
 - [x] Go core 提供本地 `/agent/config/s3` Agent 配置保存端点，并兼容 `/config/s3`；可写入忽略提交的 `.env`、更新运行时状态并同步 Python executor，响应不返回 S3 key
@@ -93,7 +94,8 @@
 - [x] 前端 `/#agents` 可以创建本地自定义 Agent Profile，新增条目进入 Agent Registry 但不会直接执行远程操作
 - [x] 前端 `/#agents` 对 custom Agent Profile 提供编辑操作，内置 Agent 不显示编辑按钮
 - [x] 前端 `/#agents` 对 custom Agent Profile 提供归档操作，内置 Agent 不显示归档按钮
-- [x] 前端 render check 直接渲染含 custom 与内置条目的 Agent Registry，验证编辑/归档按钮只出现在 custom Agent Profile 行
+- [x] 前端 `/#agents` 显示 Archived Agent Profiles 面板并可恢复已归档 custom profile
+- [x] 前端 render check 直接渲染含 custom、archived 与内置条目的 Agent Registry，验证编辑/归档/恢复按钮只出现在 custom Agent Profile 行
 - [x] 前端 S3 Backup Server Agent 可以通过 `Save Config` 保存 S3/OSS 配置到本地后端，不把 key 暴露到状态响应或队列输入
 - [x] 前端 `/#backup` 只保留 S3 备份证据检查入口，可以直接 enqueue `s3-backup-check`，只提交 prefix/object key，不提交 S3 secret
 - [x] 前端 S3 备份证据检查在 S3 Backup Server Agent 未 ready 时不会继续 enqueue，Queue 页可取消 pending job

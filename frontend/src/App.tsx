@@ -1,7 +1,7 @@
 import { Activity, Bot, ClipboardList, CloudUpload, Database, ListChecks, MessageCircle, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
-import { api, type AgentDescriptor, type AuditLog, type Capability, type CreateAgentPayload, type Job, type LLMConfigPayload, type LLMConfigResponse, type LLMConfigView, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task, type TelegramConfigPayload, type TelegramConfigResponse, type UpdateAgentPayload } from "./api";
+import { api, type AgentDescriptor, type AgentProfile, type AuditLog, type Capability, type CreateAgentPayload, type Job, type LLMConfigPayload, type LLMConfigResponse, type LLMConfigView, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task, type TelegramConfigPayload, type TelegramConfigResponse, type UpdateAgentPayload } from "./api";
 import { AgentPanel } from "./components/dashboard/AgentPanel";
 import { AuditPanel } from "./components/dashboard/AuditPanel";
 import { BackupPanel } from "./components/dashboard/BackupPanel";
@@ -36,6 +36,7 @@ export default function App() {
   const [audit, setAudit] = useState<AuditLog[]>([]);
   const [capabilities, setCapabilities] = useState<Capability[]>([]);
   const [agents, setAgents] = useState<AgentDescriptor[]>([]);
+  const [archivedAgentProfiles, setArchivedAgentProfiles] = useState<AgentProfile[]>([]);
   const [llmConfig, setLlmConfig] = useState<LLMConfigView | null>(null);
   const [s3Config, setS3Config] = useState<S3ConfigView | null>(null);
   const [taskTitle, setTaskTitle] = useState("");
@@ -65,6 +66,7 @@ export default function App() {
         api.capabilities().catch(() => ({ capabilities: [] as Capability[] })),
         api.agents().catch(() => ({ agents: [] as AgentDescriptor[] })),
       ]);
+      const archivedAgentData = await api.archivedAgentProfiles().catch(() => ({ agent_profiles: [] as AgentProfile[] }));
       setStatus(statusData);
       setTasks(taskData.tasks ?? []);
       setJobs(jobData.jobs ?? []);
@@ -73,6 +75,7 @@ export default function App() {
       setS3Config(s3ConfigData?.config ?? null);
       setCapabilities(capabilityData.capabilities ?? []);
       setAgents(agentData.agents ?? []);
+      setArchivedAgentProfiles(archivedAgentData.agent_profiles ?? []);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Request failed");
     } finally {
@@ -243,6 +246,20 @@ export default function App() {
     }
   }
 
+  async function restoreAgent(id: string) {
+    setBusy(true);
+    setError("");
+    try {
+      await api.restoreAgent(id, "manual restore from console");
+      await refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Restore agent failed");
+      throw err;
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function dispatchQueue() {
     setBusy(true);
     setError("");
@@ -368,6 +385,7 @@ export default function App() {
             <AgentPanel
               status={status}
               agents={agents}
+              archivedProfiles={archivedAgentProfiles}
               llmConfig={llmConfig}
               s3Config={s3Config}
               busy={busy}
@@ -377,6 +395,7 @@ export default function App() {
               onCreateAgent={createAgent}
               onUpdateAgent={updateAgent}
               onArchiveAgent={archiveAgent}
+              onRestoreAgent={restoreAgent}
             />
           ) : null}
           {tab === "tasks" ? (

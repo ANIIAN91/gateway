@@ -197,7 +197,7 @@ make s3-check
 make bitwarden-check
 ```
 
-前端 `/#agents` 还可以创建、编辑和归档本地自定义 Agent Profile。Profile 只保存非密钥描述字段并出现在 `GET /agents`，归档是软停用，不删除记录，也不会自动执行远程操作。
+前端 `/#agents` 还可以创建、编辑、归档和恢复本地自定义 Agent Profile。Profile 只保存非密钥描述字段并出现在 `GET /agents`，归档是软停用，不删除记录，也不会自动执行远程操作。
 
 ## 启动前端控制台
 

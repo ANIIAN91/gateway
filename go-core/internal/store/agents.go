@@ -72,6 +72,27 @@ FROM agent_profiles WHERE enabled = 1 ORDER BY created_at ASC LIMIT ?`, limit)
 	return profiles, rows.Err()
 }
 
+func (s *Store) ListArchivedAgentProfiles(ctx context.Context, limit int) ([]AgentProfile, error) {
+	if limit <= 0 || limit > 500 {
+		limit = 200
+	}
+	rows, err := s.db.QueryContext(ctx, `SELECT id,name,kind,capability,status,tone,enabled,created_at,updated_at
+FROM agent_profiles WHERE enabled = 0 ORDER BY updated_at DESC LIMIT ?`, limit)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var profiles []AgentProfile
+	for rows.Next() {
+		profile, err := scanAgentProfile(rows)
+		if err != nil {
+			return nil, err
+		}
+		profiles = append(profiles, profile)
+	}
+	return profiles, rows.Err()
+}
+
 func (s *Store) UpdateAgentProfile(ctx context.Context, id string, name string, kind string, capability string) (AgentProfile, error) {
 	id = strings.TrimSpace(id)
 	name = strings.TrimSpace(name)
@@ -134,6 +155,35 @@ SET enabled = 0, status = ?, tone = ?, updated_at = ? WHERE id = ? AND enabled =
 		reason = "manual archive"
 	}
 	if _, err := s.AddAudit(ctx, "go-core", "archive_agent_profile", "agent_profile", &id, "allow", reason); err != nil {
+		return AgentProfile{}, err
+	}
+	return s.GetAgentProfile(ctx, id)
+}
+
+func (s *Store) RestoreAgentProfile(ctx context.Context, id string, reason string) (AgentProfile, error) {
+	id = strings.TrimSpace(id)
+	if id == "" {
+		return AgentProfile{}, errors.New("agent profile id is required")
+	}
+	now := Now()
+	result, err := s.db.ExecContext(ctx, `UPDATE agent_profiles
+SET enabled = 1, status = ?, tone = ?, updated_at = ? WHERE id = ? AND enabled = 0`,
+		"Profiled", "info", now, id,
+	)
+	if err != nil {
+		return AgentProfile{}, err
+	}
+	affected, err := result.RowsAffected()
+	if err != nil {
+		return AgentProfile{}, err
+	}
+	if affected == 0 {
+		return AgentProfile{}, errors.New("agent profile not found")
+	}
+	if strings.TrimSpace(reason) == "" {
+		reason = "manual restore"
+	}
+	if _, err := s.AddAudit(ctx, "go-core", "restore_agent_profile", "agent_profile", &id, "allow", reason); err != nil {
 		return AgentProfile{}, err
 	}
 	return s.GetAgentProfile(ctx, id)

@@ -1,8 +1,8 @@
-import { Archive, Bot, CloudUpload, KeyRound, MessageCircle, Pencil, Plus, Save, Sparkles, X } from "lucide-react";
+import { Archive, Bot, CloudUpload, KeyRound, MessageCircle, Pencil, Plus, RotateCcw, Save, Sparkles, X } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useState } from "react";
 
-import type { AgentDescriptor, CreateAgentPayload, LLMConfigPayload, LLMConfigResponse, LLMConfigView, S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload, TelegramConfigPayload, TelegramConfigResponse, UpdateAgentPayload } from "../../api";
+import type { AgentDescriptor, AgentProfile, CreateAgentPayload, LLMConfigPayload, LLMConfigResponse, LLMConfigView, S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload, TelegramConfigPayload, TelegramConfigResponse, UpdateAgentPayload } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
@@ -16,6 +16,7 @@ import type { Tone } from "./task-tone";
 export function AgentPanel({
   status,
   agents,
+  archivedProfiles,
   llmConfig,
   s3Config,
   busy,
@@ -25,9 +26,11 @@ export function AgentPanel({
   onCreateAgent,
   onUpdateAgent,
   onArchiveAgent,
+  onRestoreAgent,
 }: {
   status: StatusPayload | null;
   agents: AgentDescriptor[];
+  archivedProfiles: AgentProfile[];
   llmConfig: LLMConfigView | null;
   s3Config: S3ConfigView | null;
   busy: boolean;
@@ -37,6 +40,7 @@ export function AgentPanel({
   onCreateAgent: (config: CreateAgentPayload) => Promise<void>;
   onUpdateAgent: (id: string, config: UpdateAgentPayload) => Promise<void>;
   onArchiveAgent: (id: string) => Promise<void>;
+  onRestoreAgent: (id: string) => Promise<void>;
 }) {
   const registry = agents.length > 0 ? agents : fallbackAgents;
 
@@ -67,6 +71,7 @@ export function AgentPanel({
       </Card>
 
       <CreateAgentProfileCard busy={busy} onCreateAgent={onCreateAgent} />
+      <ArchivedAgentProfilesCard profiles={archivedProfiles} busy={busy} onRestoreAgent={onRestoreAgent} />
       <LLMSettingsCard
         status={status}
         llmConfig={llmConfig}
@@ -86,6 +91,43 @@ export function AgentPanel({
       />
       <BitwardenOpsSettingsCard status={status} />
     </div>
+  );
+}
+
+function ArchivedAgentProfilesCard({
+  profiles,
+  busy,
+  onRestoreAgent,
+}: {
+  profiles: AgentProfile[];
+  busy: boolean;
+  onRestoreAgent: (id: string) => Promise<void>;
+}) {
+  return (
+    <Card>
+      <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <CardTitle>Archived Agent Profiles</CardTitle>
+        <Badge tone={profiles.length > 0 ? "info" : "ok"}>{profiles.length}</Badge>
+      </CardHeader>
+      <CardContent className="grid gap-3">
+        {profiles.length === 0 ? (
+          <div className="rounded-md border border-neutral-200 px-3 py-3 text-sm text-neutral-500">No archived profiles</div>
+        ) : (
+          profiles.map((profile) => (
+            <div key={profile.id} className="grid min-h-16 gap-3 rounded-md border border-neutral-200 px-3 py-3 sm:grid-cols-[1fr_auto_auto] sm:items-center">
+              <div className="min-w-0">
+                <div className="font-medium text-neutral-950">{profile.name}</div>
+                <div className="truncate text-sm text-neutral-500">{profile.kind} / {profile.capability}</div>
+              </div>
+              <Badge tone={profile.tone}>{profile.status}</Badge>
+              <Button type="button" variant="secondary" size="icon" onClick={() => void onRestoreAgent(profile.id)} disabled={busy} aria-label={`Restore ${profile.name}`}>
+                <RotateCcw className="h-4 w-4" aria-hidden="true" />
+              </Button>
+            </div>
+          ))
+        )}
+      </CardContent>
+    </Card>
   );
 }
 
