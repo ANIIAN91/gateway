@@ -60,6 +60,19 @@ export function CommandPanel({ status }: { status: StatusPayload | null }) {
           "go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents scan ../agents",
         ].join("\n"),
       },
+      {
+        title: "Agent Profile Template Command",
+        badge: "profile",
+        command: [
+          "mkdir -p agents",
+          "cat > agents/lab-server-ops.local.json <<'JSON'",
+          "{\"id\":\"lab-server-ops\",\"name\":\"Lab Server Ops\",\"kind\":\"ops\",\"capability\":\"ssh maintenance\"}",
+          "JSON",
+          "curl -sS http://127.0.0.1:18789/agents/scan",
+          "curl -sS -X POST http://127.0.0.1:18789/agents/scan",
+          "curl -sS http://127.0.0.1:18789/agents",
+        ].join("\n"),
+      },
     ],
     [bitwardenSock, status],
   );

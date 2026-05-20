@@ -138,6 +138,8 @@ try {
     "Memory Command",
     "/memory/search",
     "Agent Scan Command",
+    "Agent Profile Template Command",
+    "lab-server-ops.local.json",
     "/agents/scan",
     "agents preview",
     "/agents/archived",

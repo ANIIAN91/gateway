@@ -116,6 +116,7 @@
 | Part 118 dashboard status-grid simplification | LLM, Telegram Bot, S3, and Bitwarden settings share status-row grid layout while preserving per-panel status semantics | Done |
 | Part 119 Agent usage entry points | Built-in Agent rows open Memory, LLM, Telegram Bot, or Command workflows while custom Agent Profiles remain non-executing | Done |
 | Part 120 Memory Agent scope shortcuts | Memory page exposes Global and Agent-derived scope shortcuts for creating and searching `agent:<id>` memories without changing backend contracts | Done |
+| Part 121 Agent profile template command | Command page exposes a safe local `*.local.json` profile template plus scan preview/import/readback commands | Done |
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |
