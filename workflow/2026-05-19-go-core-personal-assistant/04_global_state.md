@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 103 LLM memory recall UI control.
+Part 104 Memory scope/kind UI controls.
 
 ## Completed Work
 
@@ -117,10 +117,11 @@ Part 103 LLM memory recall UI control.
 - Part 101 OpenClaw-inspired Memory Core Agent adds local SQLite memories, search/context APIs, CLI/UI, and bounded LLM recall.
 - Part 102 memory title and LLM context truncation now preserve UTF-8 for Chinese and other multibyte text.
 - Part 103 LLM Chat now exposes a `Use Memory` per-request toggle and renders recalled memory entries returned by `/llm/chat`.
+- Part 104 Memory page now creates scoped memories and searches with optional scope/kind filters.
 
 ## Current Work
 
-Part 103 LLM memory recall UI control.
+Part 104 Memory scope/kind UI controls.
 
 ## Blockers
 
@@ -128,11 +129,11 @@ None currently.
 
 ## Next Step
 
-Run workflow doctor, full handoff, commit Part 103, and continue the MAGI review loop.
+Run workflow doctor, full handoff, commit Part 104, and continue the MAGI review loop.
 
 ## Status Sentence
 
-第一百零三部分执行阶段，LLM 记忆召回已在 Web UI 中可控可见，目标仍待用户验收。
+第一百零四部分执行阶段，Memory 页面已暴露 scope/kind 控制，目标仍待用户验收。
 
 ## Last Update
 

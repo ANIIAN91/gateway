@@ -62,6 +62,8 @@ try {
     "Memory Search",
     "Remember",
     "Content",
+    "Scope Filter",
+    "Kind Filter",
     "Tags",
   ]);
 

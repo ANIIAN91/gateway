@@ -125,3 +125,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 101 OpenClaw-inspired memory system: local SQLite memories, Memory Core Agent, `/memory` API, CLI/UI, and bounded default LLM recall are now integrated without external memory services.
 - Part 102 memory UTF-8 hardening: memory title derivation and LLM context compaction now preserve Chinese/multibyte text instead of byte-slicing it.
 - Part 103 LLM memory recall UI: the LLM page now has a per-request `Use Memory` toggle and displays recalled memories returned by `/llm/chat`.
+- Part 104 Memory scope/kind UI controls: the Memory page now creates scoped entries and searches with optional scope/kind filters using the existing backend contract.

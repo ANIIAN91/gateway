@@ -1,7 +1,7 @@
 import { Plus, Search } from "lucide-react";
 import { useState } from "react";
 
-import type { CreateMemoryPayload, MemoryEntry, StatusPayload } from "../../api";
+import type { CreateMemoryPayload, MemoryEntry, MemorySearchFilters, StatusPayload } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
@@ -19,13 +19,16 @@ export function MemoryPanel({
   memories: MemoryEntry[];
   busy: boolean;
   onCreateMemory: (memory: CreateMemoryPayload) => Promise<void>;
-  onSearchMemories: (query: string) => Promise<void>;
+  onSearchMemories: (query: string, filters?: MemorySearchFilters) => Promise<void>;
 }) {
+  const [scope, setScope] = useState("global");
   const [kind, setKind] = useState("note");
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [tags, setTags] = useState("");
   const [query, setQuery] = useState("");
+  const [searchScope, setSearchScope] = useState("");
+  const [searchKind, setSearchKind] = useState("");
   const [state, setState] = useState<"idle" | "saved" | "searched" | "failed">("idle");
 
   async function createMemory() {
@@ -33,7 +36,7 @@ export function MemoryPanel({
     setState("idle");
     try {
       await onCreateMemory({
-        scope: "global",
+        scope: scope.trim() || "global",
         kind: kind.trim() || "note",
         title: title.trim(),
         content: content.trim(),
@@ -52,7 +55,7 @@ export function MemoryPanel({
   async function searchMemories() {
     setState("idle");
     try {
-      await onSearchMemories(query);
+      await onSearchMemories(query, { scope: searchScope, kind: searchKind });
       setState("searched");
     } catch {
       setState("failed");
@@ -71,7 +74,8 @@ export function MemoryPanel({
           </div>
         </CardHeader>
         <CardContent className="grid gap-3">
-          <div className="grid gap-3 lg:grid-cols-[150px_1fr]">
+          <div className="grid gap-3 lg:grid-cols-[150px_150px_1fr]">
+            <Field label="Scope" value={scope} onChange={setScope} placeholder="global" />
             <Field label="Kind" value={kind} onChange={setKind} placeholder="note" />
             <Field label="Title" value={title} onChange={setTitle} placeholder="Deployment preference" />
           </div>
@@ -99,8 +103,10 @@ export function MemoryPanel({
           {state === "searched" ? <span className="text-xs text-emerald-700">Searched</span> : null}
         </CardHeader>
         <CardContent className="grid gap-3">
-          <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
+          <div className="grid gap-3 lg:grid-cols-[1fr_150px_150px_auto] lg:items-end">
             <Field label="Query" value={query} onChange={setQuery} placeholder="s3 backup agent" />
+            <Field label="Scope Filter" value={searchScope} onChange={setSearchScope} placeholder="global" />
+            <Field label="Kind Filter" value={searchKind} onChange={setSearchKind} placeholder="decision" />
             <Button type="button" variant="secondary" onClick={() => void searchMemories()} disabled={busy}>
               <Search className="h-4 w-4" aria-hidden="true" />
               Search

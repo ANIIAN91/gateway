@@ -469,6 +469,18 @@ make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 
 make secret-scan
 # secret scan ok
+
+cd frontend && npm run build
+# passed after Part 104 Memory scope/kind UI controls
+
+cd frontend && npm run render-check
+# passed; checks Memory scope/kind filter controls
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after Part 104; includes Python tests, Go tests, frontend build/render-check, local preflights, and smoke
+
+make secret-scan
+# secret scan ok
 ```
 
 ## Residual Scope Notes

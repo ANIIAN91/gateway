@@ -82,6 +82,11 @@ export type CreateMemoryPayload = {
   source?: string;
 };
 
+export type MemorySearchFilters = {
+  scope?: string;
+  kind?: string;
+};
+
 export type ChatResponse = {
   message: string;
   memories: MemoryEntry[];
@@ -324,7 +329,13 @@ export const api = {
   memories: () => request<{ memories: MemoryEntry[] }>("/memory"),
   createMemory: (memory: CreateMemoryPayload) =>
     request<{ memory: MemoryEntry }>("/memory", { method: "POST", body: JSON.stringify(memory) }),
-  searchMemories: (query: string) => request<{ memories: MemoryEntry[] }>(`/memory/search?q=${encodeURIComponent(query)}`),
+  searchMemories: (query: string, filters: MemorySearchFilters = {}) => {
+    const params = new URLSearchParams();
+    params.set("q", query);
+    if (filters.scope?.trim()) params.set("scope", filters.scope.trim());
+    if (filters.kind?.trim()) params.set("kind", filters.kind.trim());
+    return request<{ memories: MemoryEntry[] }>(`/memory/search?${params.toString()}`);
+  },
   llmConfig: () => request<LLMConfigResponse>("/agent/config/llm"),
   saveLLMConfig: (config: LLMConfigPayload) =>
     request<LLMConfigResponse>("/agent/config/llm", { method: "POST", body: JSON.stringify(config) }),

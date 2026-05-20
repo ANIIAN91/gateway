@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 
-import { api, type AgentDescriptor, type AgentProfile, type AgentScanPreviewResponse, type AgentScanResponse, type AuditLog, type Capability, type CreateAgentPayload, type CreateMemoryPayload, type Job, type LLMConfigPayload, type LLMConfigResponse, type LLMConfigView, type MemoryEntry, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task, type TelegramConfigPayload, type TelegramConfigResponse, type UpdateAgentPayload } from "../api";
+import { api, type AgentDescriptor, type AgentProfile, type AgentScanPreviewResponse, type AgentScanResponse, type AuditLog, type Capability, type CreateAgentPayload, type CreateMemoryPayload, type Job, type LLMConfigPayload, type LLMConfigResponse, type LLMConfigView, type MemoryEntry, type MemorySearchFilters, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task, type TelegramConfigPayload, type TelegramConfigResponse, type UpdateAgentPayload } from "../api";
 
 export function useGatewayDashboard() {
   const [status, setStatus] = useState<StatusPayload | null>(null);
@@ -174,9 +174,9 @@ export function useGatewayDashboard() {
     });
   }
 
-  async function searchMemories(query: string) {
+  async function searchMemories(query: string, filters?: MemorySearchFilters) {
     await runDashboardAction("Search memories failed", async () => {
-      const result = await api.searchMemories(query);
+      const result = await api.searchMemories(query, filters);
       setMemories(result.memories ?? []);
     });
   }
