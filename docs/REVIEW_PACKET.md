@@ -58,7 +58,7 @@ Expected high-level state:
 - queue has no pending/running/failed jobs
 - queue worker is disabled unless explicitly enabled
 - Telegram status shows whether bot token and chat filter are configured
-- `cd go-core && go run ./cmd/researchops-gateway telegram check` shows a redacted local Telegram config preflight
+- `make telegram-check` shows a redacted local Telegram config preflight after loading `.env`
 
 ## Optional LLM Provider Acceptance
 
@@ -86,7 +86,8 @@ Do not commit `.env`.
 - Acceptance checklist: `docs/ACCEPTANCE.md`
 - Frontend Telegram settings: `http://127.0.0.1:5173/#telegram`
 - Frontend overview: `http://127.0.0.1:5173/` shows a Telegram Bot status card with a Settings button
-- Telegram CLI preflight: `cd go-core && go run ./cmd/researchops-gateway telegram check`
+- Telegram CLI preflight: `make telegram-check`
+- Telegram Bot foreground process: `make telegram-bot`
 - Final workflow output: `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`
 - Post-window completion audit: `workflow/2026-05-19-go-core-personal-assistant/part_39/implementation.md`
 

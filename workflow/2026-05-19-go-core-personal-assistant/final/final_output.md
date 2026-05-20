@@ -272,6 +272,12 @@ cd go-core && go run ./cmd/researchops-gateway telegram check
 
 cd go-core && RESEARCHOPS_TELEGRAM_TOKEN='123456:dummy' RESEARCHOPS_TELEGRAM_CHAT_ID='42' go run ./cmd/researchops-gateway telegram check
 # returned ready=true without printing the token or chat id
+
+ENV_FILE=/tmp/researchops-missing-env make telegram-check
+# returned ready=false without requiring .env
+
+ENV_FILE=/tmp/researchops-missing-env RESEARCHOPS_TELEGRAM_TOKEN='123456:dummy' RESEARCHOPS_TELEGRAM_CHAT_ID='42' make telegram-check
+# returned ready=true without printing the token or chat id
 ```
 
 ## Residual Scope Notes

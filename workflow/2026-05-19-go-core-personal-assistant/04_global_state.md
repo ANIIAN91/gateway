@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 55 Telegram local preflight.
+Part 56 project-level Telegram Make targets.
 
 ## Completed Work
 
@@ -69,10 +69,11 @@ Part 55 Telegram local preflight.
 - Part 53 local-status and review-status now report whether Go core's configured Python executor URL matches the expected acceptance URL.
 - Part 54 frontend overview now shows a Telegram Bot status/settings entry and supports direct `#telegram` deep links.
 - Part 55 Go core now has a redacted `telegram check` local preflight and the frontend generated command runs it before long polling.
+- Part 56 Makefile now provides `.env`-aware `telegram-check` and `telegram-bot` targets, and acceptance runs the preflight.
 
 ## Current Work
 
-Part 55 Telegram local preflight and commit preparation.
+Part 56 project-level Telegram Make targets and commit preparation.
 
 ## Blockers
 
@@ -80,11 +81,11 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the Telegram preflight, then continue acceptance hardening.
+Run final checks, commit the project-level Telegram targets, then continue acceptance hardening.
 
 ## Status Sentence
 
-第五十五部分执行阶段，Telegram Bot 已具备脱敏本地预检命令，目标仍待用户验收。
+第五十六部分执行阶段，Telegram Bot 预检和启动已具备 `.env` 感知 Make 入口，目标仍待用户验收。
 
 ## Last Update
 

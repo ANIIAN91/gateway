@@ -24,12 +24,11 @@ python -m researchops_gateway daemon
 Go 常驻核心也提供 Telegram 长轮询入口：
 
 ```bash
-cd go-core
-go run ./cmd/researchops-gateway telegram check
-go run ./cmd/researchops-gateway --db ../data/gateway.sqlite telegram
+make telegram-check
+make telegram-bot
 ```
 
-`telegram check` 只检查本地环境配置，不联网、不输出 token。它会返回：
+`make telegram-check` 会加载仓库根目录 `.env`，然后运行 `telegram check`。它只检查本地环境配置，不联网、不输出 token。它会返回：
 
 - `bot_token_configured`
 - `bot_token_format`

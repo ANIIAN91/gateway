@@ -61,6 +61,18 @@ Stop the background Go core:
 make go-stop
 ```
 
+Check Telegram Bot configuration without starting long polling:
+
+```bash
+make telegram-check
+```
+
+Start the Telegram Bot long-polling process in the foreground using the same `.env` loading behavior:
+
+```bash
+make telegram-bot
+```
+
 Start the frontend console:
 
 ```bash

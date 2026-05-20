@@ -119,8 +119,8 @@ python -m researchops_gateway daemon
 Go core 可以先做脱敏预检：
 
 ```bash
-cd go-core
-go run ./cmd/researchops-gateway telegram check
+make telegram-check
+make telegram-bot
 ```
 
 ## 运行健康检查
