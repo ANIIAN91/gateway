@@ -57,7 +57,8 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/server/agents.go`: 451 lines after Part 87.
 - `go-core/internal/server/agents_test.go`: 191 lines after Part 94.
 - `go-core/internal/server/agents_profiles_test.go`: 362 lines after Part 94.
-- `frontend/src/App.tsx`: 462 lines after Part 87.
+- `frontend/src/App.tsx`: 222 lines after Part 97.
+- `frontend/src/hooks/useGatewayDashboard.ts`: 332 lines after Part 97.
 - `frontend/src/api.ts`: 301 lines after Part 91.
 - `frontend/src/components/dashboard/QueuePanel.tsx`: 80 lines.
 - `frontend/src/components/dashboard/OverviewPanel.tsx`: 115 lines after Part 85.

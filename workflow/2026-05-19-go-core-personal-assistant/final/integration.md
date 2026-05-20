@@ -118,3 +118,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 94 Agent test split: `agents_test.go` now focuses on built-in registry runtime status while `agents_profiles_test.go` owns custom profile lifecycle, scan, and write-safety tests.
 - Part 95 final test evidence wording: final handoff files now avoid stale exact Python test counts, and workflow doctor rejects stale exact-count wording in current final files.
 - Part 96 final line-count evidence wording: final handoff files now avoid stale exact line counts, and `08_file_size_audit.md` owns current file-size numbers.
+- Part 97 frontend dashboard hook split: `App.tsx` now owns shell/navigation composition while `useGatewayDashboard` owns API state and mutations.

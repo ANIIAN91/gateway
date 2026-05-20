@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 96 final line-count evidence wording guard.
+Part 97 frontend dashboard hook split.
 
 ## Completed Work
 
@@ -110,10 +110,11 @@ Part 96 final line-count evidence wording guard.
 - Part 94 Agent server tests are split by built-in registry behavior vs custom profile lifecycle/scan/write safety.
 - Part 95 final handoff files now use count-agnostic Python test wording, and workflow doctor rejects stale `Python 19 passed` in current final files.
 - Part 96 final handoff files now avoid stale exact line-count claims and defer current counts to `08_file_size_audit.md`.
+- Part 97 frontend dashboard API state and action handlers are split from `App.tsx` into `useGatewayDashboard`.
 
 ## Current Work
 
-Part 96 final line-count evidence wording guard.
+Part 97 frontend dashboard hook split.
 
 ## Blockers
 
@@ -121,11 +122,11 @@ None currently.
 
 ## Next Step
 
-Verify the final line-count wording guard, commit, and run final handoff.
+Verify the frontend dashboard hook split, commit, and run final handoff.
 
 ## Status Sentence
 
-第九十六部分执行阶段，最终验收证据正在去除易漂移的行数表述，目标仍待用户验收。
+第九十七部分执行阶段，前端 App shell 与数据编排正在拆分以保持低耦合，目标仍待用户验收。
 
 ## Last Update
 
