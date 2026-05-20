@@ -10,12 +10,13 @@ type ConfigStatus struct {
 
 func CheckConfig(token string, chatID string) ConfigStatus {
 	tokenConfigured := token != ""
+	format := tokenFormat(token)
 	return ConfigStatus{
 		BotTokenConfigured: tokenConfigured,
-		BotTokenFormat:     tokenFormat(token),
+		BotTokenFormat:     format,
 		ChatIDConfigured:   chatID != "",
 		ChatFilterEnabled:  chatID != "",
-		Ready:              tokenConfigured,
+		Ready:              tokenConfigured && format == "looks_valid",
 	}
 }
 

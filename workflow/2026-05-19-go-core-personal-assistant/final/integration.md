@@ -84,3 +84,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 60 frontend LLM settings: the LLM tab now shows runtime model and a copyable local check/credentialed acceptance command, with smoke coverage for the markers.
 - Part 61 root Telegram settings: the Overview page now directly renders the same full Telegram Bot Settings card as the dedicated tab, with smoke coverage for the reusable card marker.
 - Part 62 LLM provider alignment: Go defaults, `.env.example`, docs, config tests, and status diagnostics now use `https://code.aniian.com` / `gpt-5.5` without storing API keys.
+- Part 63 Telegram preflight strictness: malformed token formats no longer report `ready: true`, and review-status prints a safe `telegram_next_step` when local Telegram setup is incomplete.

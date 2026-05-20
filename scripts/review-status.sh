@@ -147,13 +147,22 @@ data = json.load(sys.stdin)
 print("telegram_local_ready: " + str(data.get("ready") is True).lower())
 print("telegram_local_bot_token_configured: " + str(data.get("bot_token_configured") is True).lower())
 print("telegram_local_chat_filter_enabled: " + str(data.get("chat_filter_enabled") is True).lower())
-print("telegram_local_token_format: " + str(data.get("bot_token_format", "unknown")))
+token_format = str(data.get("bot_token_format", "unknown"))
+print("telegram_local_token_format: " + token_format)
+if data.get("ready") is not True:
+    if token_format == "missing":
+        print("telegram_next_step: set RESEARCHOPS_TELEGRAM_TOKEN in ignored .env or the shell, then run make telegram-check")
+    elif token_format == "unrecognized":
+        print("telegram_next_step: verify the BotFather token format, then run make telegram-check")
+    else:
+        print("telegram_next_step: run make telegram-check")
 '
 else
 	printf 'telegram_local_ready: unknown\n'
 	printf 'telegram_local_bot_token_configured: unknown\n'
 	printf 'telegram_local_chat_filter_enabled: unknown\n'
 	printf 'telegram_local_token_format: unknown\n'
+	printf 'telegram_next_step: run make telegram-check\n'
 fi
 
 if [ -n "$llm_check" ]; then

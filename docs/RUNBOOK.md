@@ -67,6 +67,8 @@ Check Telegram Bot configuration without starting long polling:
 make telegram-check
 ```
 
+The check is local and redacted. `ready=true` requires a token that looks like `数字:密钥`; `RESEARCHOPS_TELEGRAM_CHAT_ID` is optional but recommended as a chat filter.
+
 Start the Telegram Bot long-polling process in the foreground using the same `.env` loading behavior:
 
 ```bash

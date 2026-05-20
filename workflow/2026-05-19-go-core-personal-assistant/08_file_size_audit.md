@@ -12,13 +12,14 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/start-local-stack.sh`: 103 lines after Part 52.
 - `scripts/stop-local-stack.sh`: 64 lines after Part 46.
 - `scripts/local-stack-status.sh`: 87 lines after Part 62.
-- `scripts/review-status.sh`: 181 lines after Part 62.
+- `scripts/review-status.sh`: 190 lines after Part 63.
 - `scripts/llm-check.sh`: 39 lines after Part 59.
 - `scripts/telegram-check.sh`: 33 lines after Part 57.
 - `scripts/telegram-bot.sh`: 38 lines after Part 57.
 - `scripts/workflow-doctor.sh`: 78 lines after Part 45.
 - `scripts/smoke.sh`: 220 lines after Part 61.
-- `docs/RUNBOOK.md`: 213 lines after Part 62.
+- `docs/RUNBOOK.md`: 215 lines after Part 63.
+- `docs/TELEGRAM_SETUP.md`: 45 lines after Part 63.
 - New Go and frontend files should be split before 500 lines.
 - `go-core/internal/store/store.go`: 402 lines after Part 06 split.
 - `go-core/internal/store/aggregates.go`: 35 lines after Part 10.
@@ -27,8 +28,8 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/config/config.go`: 74 lines after Part 62.
 - `go-core/internal/config/config_test.go`: 37 lines after Part 62.
 - `go-core/internal/llm/client.go`: 114 lines after Part 62.
-- `go-core/internal/telegram/status.go`: 36 lines after Part 55.
-- `go-core/internal/telegram/status_test.go`: 36 lines after Part 55.
+- `go-core/internal/telegram/status.go`: 37 lines after Part 63.
+- `go-core/internal/telegram/status_test.go`: 36 lines after Part 63.
 - `go-core/internal/llm/status.go`: 43 lines after Part 59.
 - `go-core/internal/llm/status_test.go`: 36 lines after Part 59.
 - `frontend/src/App.tsx`: 289 lines after Part 61.

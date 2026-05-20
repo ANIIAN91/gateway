@@ -30,7 +30,7 @@ func TestCheckConfigUnrecognizedTokenFormat(t *testing.T) {
 	if status.BotTokenFormat != "unrecognized" {
 		t.Fatalf("unexpected token format: %#v", status)
 	}
-	if !status.Ready {
-		t.Fatalf("configured token should be ready for local startup: %#v", status)
+	if status.Ready {
+		t.Fatalf("unrecognized token should not be ready: %#v", status)
 	}
 }

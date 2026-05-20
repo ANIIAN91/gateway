@@ -78,6 +78,7 @@
 - [x] 前端提供 Telegram 配置状态页，不在浏览器保存 bot token
 - [x] 前端 overview 直接显示完整 Telegram Bot Settings 卡片，`/#telegram` 仍可直达设置页
 - [x] Go core 提供 `telegram check` 脱敏预检，不联网即可确认 Telegram 配置状态
+- [x] Telegram 本地预检要求 token 格式可识别，并在 `make review-status` 给出下一步提示
 - [x] Makefile 提供 `.env` 感知的 `make telegram-check` 和 `make telegram-bot`
 - [x] 前端 Telegram 设置页生成的命令使用 `make telegram-check` / `make telegram-bot`
 - [x] `make review-status` 展示 Go runtime Telegram 状态和本地 Telegram 预检状态

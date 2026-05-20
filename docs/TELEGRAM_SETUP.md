@@ -36,6 +36,8 @@ make telegram-bot
 - `chat_filter_enabled`
 - `ready`
 
+`ready=true` 需要 token 存在并且本地格式看起来像 `数字:密钥`。`chat_id` 是可选过滤器；设置后 bot 只处理该 chat。
+
 支持：
 
 - `/status`

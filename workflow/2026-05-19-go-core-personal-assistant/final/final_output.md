@@ -88,6 +88,7 @@
 | Frontend API base smoke match | Local Vite startup injects `VITE_GATEWAY_API_URL`, and smoke confirms the served API module contains the expected Go URL | Done |
 | Root Telegram settings visibility | `http://127.0.0.1:5173/` renders the full Telegram Bot Settings card via `TelegramSettingsCard` | Done |
 | LLM provider/model alignment | Go defaults, `.env.example`, docs, `make llm-check`, and runtime status use `https://code.aniian.com` / `gpt-5.5` without committing a key | Done |
+| Telegram preflight strictness | `telegram check` treats unrecognized token format as not ready and `make review-status` prints `telegram_next_step` | Done |
 
 ## Verification Evidence
 
@@ -322,6 +323,12 @@ make llm-check
 
 make go-stop && make go-start
 # restarted Go core so runtime /status reports llm_model=gpt-5.5
+
+cd go-core && go test ./internal/telegram
+# Telegram config tests passed, including unrecognized token ready=false
+
+make review-status PYTHON=.venv/bin/python
+# prints telegram_next_step when local Telegram token is missing
 ```
 
 ## Residual Scope Notes

@@ -59,6 +59,7 @@ Expected high-level state:
 - queue worker is disabled unless explicitly enabled
 - Telegram status shows whether bot token and chat filter are configured
 - `telegram_local_ready` shows the `.env`/shell Telegram preflight result
+- `telegram_next_step` appears when the token is missing or malformed
 - `make telegram-check` shows a redacted local Telegram config preflight after loading `.env`
 - `llm_local_ready` shows the `.env`/shell LLM preflight result without printing the API key
 
