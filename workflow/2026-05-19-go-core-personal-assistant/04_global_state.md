@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 52 frontend API base alignment hardening.
+Part 53 executor URL match diagnostics.
 
 ## Completed Work
 
@@ -66,10 +66,11 @@ Part 52 frontend API base alignment hardening.
 - Part 50 local-status and review-status now show whether ready services are managed by local stack pid files.
 - Part 51 smoke now verifies Go core's configured Python executor URL equals the expected acceptance URL.
 - Part 52 local stack frontend startup now injects the current Go URL and smoke verifies the served frontend API base marker.
+- Part 53 local-status and review-status now report whether Go core's configured Python executor URL matches the expected acceptance URL.
 
 ## Current Work
 
-Part 52 frontend API base verification and commit preparation.
+Part 53 executor URL match diagnostics and commit preparation.
 
 ## Blockers
 
@@ -77,11 +78,11 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the frontend API base hardening, then wait for user acceptance before marking the goal complete.
+Run final checks, commit the executor URL match diagnostics, then continue the Telegram settings visibility response.
 
 ## Status Sentence
 
-第五十二部分提升阶段，前端 dev server 的 API base 已跟随本地栈 Go URL 并纳入 smoke，目标仍待用户验收。
+第五十三部分提升阶段，验收状态命令已显示 Go core executor URL 是否匹配期望，目标仍待用户验收。
 
 ## Last Update
 

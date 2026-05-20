@@ -59,7 +59,7 @@ local-stop:
 	GO_URL=$(GO_URL) PYTHON_EXECUTOR_URL=$(PYTHON_EXECUTOR_URL) FRONTEND_URL=$(FRONTEND_URL) ./scripts/stop-local-stack.sh
 
 local-status:
-	GO_URL=$(GO_URL) PYTHON_EXECUTOR_URL=$(PYTHON_EXECUTOR_URL) FRONTEND_URL=$(FRONTEND_URL) ./scripts/local-stack-status.sh
+	PYTHON=$(PYTHON) GO_URL=$(GO_URL) PYTHON_EXECUTOR_URL=$(PYTHON_EXECUTOR_URL) FRONTEND_URL=$(FRONTEND_URL) ./scripts/local-stack-status.sh
 
 serve: python-serve
 

@@ -11,6 +11,11 @@ PYTHON_EXECUTOR_PID_FILE="${PYTHON_EXECUTOR_PID_FILE:-$LOG_DIR/python-executor.p
 FRONTEND_URL="${FRONTEND_URL:-http://127.0.0.1:5173}"
 FRONTEND_PID_FILE="${FRONTEND_PID_FILE:-$LOG_DIR/frontend.pid}"
 PYTHON="${PYTHON:-python}"
+if ! command -v "$PYTHON" >/dev/null 2>&1; then
+	if [ -x "$ROOT/.venv/bin/python" ]; then
+		PYTHON="$ROOT/.venv/bin/python"
+	fi
+fi
 
 print_process_status() {
 	local label="$1"
@@ -87,6 +92,7 @@ if [ -n "$status" ]; then
 import json
 import sys
 
+expected_python_executor_url = sys.argv[1]
 data = json.load(sys.stdin)
 queue = data.get("queue", {})
 queue_by_status = queue.get("by_status", {})
@@ -96,7 +102,12 @@ telegram = data.get("telegram", {})
 config = data.get("config", {})
 status_ok = str(data.get("ok") is True).lower()
 print("status_ok: " + status_ok)
-print("go_config_python_executor_url: " + str(config.get("python_executor_url", "")))
+go_config_python_executor_url = str(config.get("python_executor_url", ""))
+print("go_config_python_executor_url: " + str(go_config_python_executor_url or "unknown"))
+if not go_config_python_executor_url:
+    print("go_config_python_executor_matches_expected: unknown")
+else:
+    print("go_config_python_executor_matches_expected: " + str(go_config_python_executor_url == expected_python_executor_url).lower())
 print("tasks_total: " + str(tasks.get("total", 0)))
 print(
     "queue: "
@@ -111,10 +122,11 @@ telegram_token_configured = str(telegram.get("bot_token_configured") is True).lo
 telegram_chat_configured = str(telegram.get("chat_id_configured") is True).lower()
 print("telegram_bot_token_configured: " + telegram_token_configured)
 print("telegram_chat_id_configured: " + telegram_chat_configured)
-'
+' "$PYTHON_EXECUTOR_URL"
 else
 	printf 'status_ok: false\n'
 	printf 'go_config_python_executor_url: unknown\n'
+	printf 'go_config_python_executor_matches_expected: unknown\n'
 	printf 'tasks_total: unknown\n'
 	printf 'queue: pending=unknown running=unknown success=unknown failed=unknown\n'
 	printf 'queue_worker_enabled: unknown\n'

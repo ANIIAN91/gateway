@@ -88,7 +88,7 @@
 - [x] `make local-status` / `make review-status` 会显示服务是否由本地栈 pid 文件管理
 - [x] 本地栈启动 frontend 时会把 `VITE_GATEWAY_API_URL` 指向当前 Go URL，smoke 会验证前端 API base
 - [x] Makefile 提供快速验收状态入口：`make review-status PYTHON=.venv/bin/python`
-- [x] `make review-status` 展示 Go core 实际配置的 Python executor URL
+- [x] `make local-status` / `make review-status` 展示 Go core 实际配置的 Python executor URL 及其是否匹配验收期望
 - [x] Makefile 提供本地环境 doctor 入口：`make doctor PYTHON=.venv/bin/python`
 - [x] Makefile 提供工作流完整性入口：`make workflow-doctor`
 - [x] `make doctor` 会检查工作流 Part 连续性、交接文件完整性和文件规模约束

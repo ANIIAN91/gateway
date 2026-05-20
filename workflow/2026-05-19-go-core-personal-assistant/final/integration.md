@@ -74,3 +74,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 50 process ownership diagnostics: local-status and review-status report whether ready services are managed by local stack pid files.
 - Part 51 smoke hardening: smoke now fails when Go core's configured executor URL differs from the expected `PYTHON_EXECUTOR_URL`.
 - Part 52 frontend API base alignment: local stack and `frontend-dev` inject `VITE_GATEWAY_API_URL`, and smoke verifies the served frontend API module contains the expected Go URL.
+- Part 53 status diagnostics: local-status and review-status now print `go_config_python_executor_matches_expected` and fall back to `.venv/bin/python` when plain `python` is unavailable.

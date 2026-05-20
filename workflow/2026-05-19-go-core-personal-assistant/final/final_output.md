@@ -254,6 +254,12 @@ PYTHON_EXECUTOR_URL=http://127.0.0.1:18080 ./scripts/smoke.sh
 
 make local-start GO_PORT=18792 PYTHON_EXECUTOR_PORT=18082 FRONTEND_PORT=15175 PYTHON=.venv/bin/python
 # served /src/api.ts contained VITE_GATEWAY_API_URL http://127.0.0.1:18792 and smoke passed
+
+make local-status
+# prints go_config_python_executor_matches_expected: true
+
+PYTHON_EXECUTOR_URL=http://127.0.0.1:18080 make review-status PYTHON=.venv/bin/python
+# prints go_config_python_executor_matches_expected: false
 ```
 
 ## Residual Scope Notes

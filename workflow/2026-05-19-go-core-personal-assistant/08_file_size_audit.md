@@ -11,8 +11,8 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/doctor.sh`: 76 lines after Part 46.
 - `scripts/start-local-stack.sh`: 103 lines after Part 52.
 - `scripts/stop-local-stack.sh`: 64 lines after Part 46.
-- `scripts/local-stack-status.sh`: 56 lines after Part 50.
-- `scripts/review-status.sh`: 126 lines after Part 50.
+- `scripts/local-stack-status.sh`: 86 lines after Part 53.
+- `scripts/review-status.sh`: 138 lines after Part 53.
 - `scripts/workflow-doctor.sh`: 78 lines after Part 45.
 - `scripts/smoke.sh`: 194 lines after Part 52.
 - `docs/RUNBOOK.md`: 185 lines after Part 52.

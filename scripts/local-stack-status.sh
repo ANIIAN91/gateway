@@ -10,6 +10,12 @@ PYTHON_EXECUTOR_URL="${PYTHON_EXECUTOR_URL:-http://127.0.0.1:8000}"
 PYTHON_EXECUTOR_PID_FILE="${PYTHON_EXECUTOR_PID_FILE:-$LOG_DIR/python-executor.pid}"
 FRONTEND_URL="${FRONTEND_URL:-http://127.0.0.1:5173}"
 FRONTEND_PID_FILE="${FRONTEND_PID_FILE:-$LOG_DIR/frontend.pid}"
+PYTHON="${PYTHON:-python}"
+if ! command -v "$PYTHON" >/dev/null 2>&1; then
+	if [ -x "$ROOT/.venv/bin/python" ]; then
+		PYTHON="$ROOT/.venv/bin/python"
+	fi
+fi
 
 print_status() {
 	local label="$1"
@@ -45,11 +51,35 @@ print_process_status() {
 	fi
 }
 
+print_go_executor_config() {
+	local status
+	status="$(curl -fsS --max-time 3 "$GO_URL/status" 2>/dev/null || true)"
+	if [ -z "$status" ]; then
+		printf 'go_config_python_executor_url: unknown\n'
+		printf 'go_config_python_executor_matches_expected: unknown\n'
+		return
+	fi
+	printf '%s' "$status" | "$PYTHON" -c '
+import json
+import sys
+
+expected = sys.argv[1]
+data = json.load(sys.stdin)
+actual = data.get("config", {}).get("python_executor_url", "")
+print("go_config_python_executor_url: " + str(actual or "unknown"))
+if not actual:
+    print("go_config_python_executor_matches_expected: unknown")
+else:
+    print("go_config_python_executor_matches_expected: " + str(actual == expected).lower())
+' "$PYTHON_EXECUTOR_URL"
+}
+
 printf 'go_url: %s\n' "$GO_URL"
 printf 'python_executor_url: %s\n' "$PYTHON_EXECUTOR_URL"
 printf 'frontend_url: %s\n' "$FRONTEND_URL"
 print_status "go" "$GO_URL/ready"
 print_process_status "go" "$GO_CORE_PID_FILE"
+print_go_executor_config
 print_status "python_executor" "$PYTHON_EXECUTOR_URL/health"
 print_process_status "python_executor" "$PYTHON_EXECUTOR_PID_FILE"
 print_status "frontend" "$FRONTEND_URL/"
