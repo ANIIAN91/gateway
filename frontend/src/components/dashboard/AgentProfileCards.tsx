@@ -6,7 +6,7 @@ import type { AgentProfile, CreateAgentPayload, UpdateAgentPayload } from "../..
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { Input } from "../ui/input";
+import { DashboardTextField as Field } from "./DashboardPrimitives";
 import type { Tone } from "./task-tone";
 
 export function ArchivedAgentProfilesCard({
@@ -196,14 +196,5 @@ export function AgentRow({
         </div>
       ) : null}
     </div>
-  );
-}
-
-function Field({ label, value, onChange, placeholder }: { label: string; value: string; onChange: (value: string) => void; placeholder: string }) {
-  return (
-    <label className="grid gap-1 text-sm">
-      <span className="font-medium text-neutral-700">{label}</span>
-      <Input value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} autoComplete="off" />
-    </label>
   );
 }

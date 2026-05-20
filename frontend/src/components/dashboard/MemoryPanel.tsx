@@ -5,8 +5,8 @@ import type { CreateMemoryPayload, MemoryEntry, MemorySearchFilters, StatusPaylo
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
+import { DashboardTextField as Field } from "./DashboardPrimitives";
 
 export function MemoryPanel({
   status,
@@ -138,15 +138,6 @@ function MemoryRow({ memory }: { memory: MemoryEntry }) {
       <div className="whitespace-pre-wrap text-sm text-neutral-700">{memory.content}</div>
       {memory.tags.length > 0 ? <div className="text-xs text-neutral-500">{memory.tags.join(", ")}</div> : null}
     </div>
-  );
-}
-
-function Field({ label, value, onChange, placeholder }: { label: string; value: string; onChange: (value: string) => void; placeholder: string }) {
-  return (
-    <label className="grid gap-1 text-sm">
-      <span className="font-medium text-neutral-700">{label}</span>
-      <Input value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} autoComplete="off" />
-    </label>
   );
 }
 

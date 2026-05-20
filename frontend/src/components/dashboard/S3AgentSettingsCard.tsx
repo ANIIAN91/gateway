@@ -6,6 +6,7 @@ import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Input } from "../ui/input";
+import { DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
 
 export function S3BackupAgentSettingsCard({
   status,
@@ -111,24 +112,6 @@ export function S3BackupAgentSettingsCard({
         </div>
       </CardContent>
     </Card>
-  );
-}
-
-function Field({ label, value, onChange, placeholder }: { label: string; value: string; onChange: (value: string) => void; placeholder: string }) {
-  return (
-    <label className="grid gap-1 text-sm">
-      <span className="font-medium text-neutral-700">{label}</span>
-      <Input value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} autoComplete="off" />
-    </label>
-  );
-}
-
-function StatusRow({ label, value, tone }: { label: string; value: string; tone: "ok" | "warn" }) {
-  return (
-    <div className="flex min-h-16 items-center justify-between gap-3 rounded-md border border-neutral-200 px-3 py-2">
-      <span className="text-sm text-neutral-500">{label}</span>
-      <Badge tone={tone}>{value}</Badge>
-    </div>
   );
 }
 

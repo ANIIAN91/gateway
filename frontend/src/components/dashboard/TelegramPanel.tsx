@@ -6,6 +6,7 @@ import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Input } from "../ui/input";
+import { DashboardStatusRow as StatusRow } from "./DashboardPrimitives";
 
 export function TelegramPanel({
   status,
@@ -67,8 +68,8 @@ export function TelegramSettingsCard({
       </CardHeader>
       <CardContent className="grid gap-4">
         <div className="grid gap-3 sm:grid-cols-2">
-          <StatusRow label="Bot Token" value={tokenConfigured ? "Configured" : "Missing"} tone={tokenConfigured ? "ok" : "warn"} />
-          <StatusRow label="Chat Filter" value={chatConfigured ? "Configured" : "Not set"} tone={chatConfigured ? "ok" : "warn"} />
+          <StatusRow label="Bot Token" value={tokenConfigured ? "Configured" : "Missing"} tone={tokenConfigured ? "ok" : "warn"} tall />
+          <StatusRow label="Chat Filter" value={chatConfigured ? "Configured" : "Not set"} tone={chatConfigured ? "ok" : "warn"} tall />
         </div>
 
         <div className="grid gap-3 rounded-md border border-neutral-200 p-3">
@@ -109,14 +110,5 @@ export function TelegramSettingsCard({
         </div>
       </CardContent>
     </Card>
-  );
-}
-
-function StatusRow({ label, value, tone }: { label: string; value: string; tone: "ok" | "warn" }) {
-  return (
-    <div className="flex min-h-20 items-center justify-between gap-3 rounded-md border border-neutral-200 px-3 py-2">
-      <span className="text-sm text-neutral-500">{label}</span>
-      <Badge tone={tone}>{value}</Badge>
-    </div>
   );
 }

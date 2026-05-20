@@ -2,8 +2,8 @@ import { KeyRound } from "lucide-react";
 
 import type { StatusPayload } from "../../api";
 import { Badge } from "../ui/badge";
-import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
+import { DashboardStatusRow as StatusRow } from "./DashboardPrimitives";
 
 export function BitwardenOpsSettingsCard({ status }: { status: StatusPayload | null }) {
   const bitwarden = status?.ops?.bitwarden;
@@ -42,15 +42,6 @@ export function BitwardenOpsSettingsCard({ status }: { status: StatusPayload | n
 }
 
 type BitwardenStatus = StatusPayload["ops"]["bitwarden"] | undefined;
-
-function StatusRow({ label, value, tone }: { label: string; value: string; tone: "ok" | "warn" }) {
-  return (
-    <div className="flex min-h-16 items-center justify-between gap-3 rounded-md border border-neutral-200 px-3 py-2">
-      <span className="text-sm text-neutral-500">{label}</span>
-      <Badge tone={tone}>{value}</Badge>
-    </div>
-  );
-}
 
 function socketValue(bitwarden: BitwardenStatus) {
   if (!bitwarden?.ssh_auth_sock_configured) return "Missing";

@@ -131,3 +131,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 107 final verification evidence compaction: `verification_evidence.md` now centers on current handoff evidence, recent MAGI evidence, and residual scope notes.
 - Part 108 smoke frontend source check split: frontend source-marker checks moved from `scripts/smoke.sh` to `scripts/frontend-source-smoke.py`.
 - Part 109 frontend source smoke target: `make frontend-source-smoke` runs the helper directly, and doctor checks the helper executable bit.
+- Part 110 dashboard primitive simplification: Memory, Agent Profile, LLM, Telegram, S3, and Bitwarden panels now share text-field/status-row primitives without changing routes, labels, or secret handling.

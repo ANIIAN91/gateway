@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 109 frontend source smoke target.
+Part 110 dashboard primitive simplification.
 
 ## Completed Work
 
@@ -123,10 +123,11 @@ Part 109 frontend source smoke target.
 - Part 107 final verification evidence is condensed around current handoff evidence, recent MAGI evidence, and residual scope notes.
 - Part 108 frontend source-marker smoke checks are split from `scripts/smoke.sh` into `scripts/frontend-source-smoke.py`.
 - Part 109 `make frontend-source-smoke` runs the helper directly, and doctor checks its tracked executable bit.
+- Part 110 frontend dashboard text-field and status-row helpers are shared across Memory, Agent Profile, LLM, Telegram, S3, and Bitwarden panels.
 
 ## Current Work
 
-Part 109 frontend source smoke target.
+Part 110 dashboard primitive simplification.
 
 ## Blockers
 
@@ -134,11 +135,11 @@ None currently.
 
 ## Next Step
 
-Run workflow doctor, full handoff, commit Part 109, and continue the MAGI review loop.
+Run full no-secret acceptance, commit Part 110, and continue the MAGI review loop.
 
 ## Status Sentence
 
-第一百零九部分执行阶段，frontend source smoke 已成为一等验证入口，目标仍待用户验收。
+第一百一十部分执行阶段，dashboard 重复字段/状态行已抽为共享小组件，目标仍待用户验收。
 
 ## Last Update
 
