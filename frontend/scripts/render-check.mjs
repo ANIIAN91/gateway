@@ -15,16 +15,31 @@ try {
 
   assertRendered(App, "http://127.0.0.1:5173/", [
     "ResearchOps Gateway",
+    "Agents",
     "Telegram Bot Settings",
     "Bot Token",
     "Allowed Chat ID",
     "make telegram-check",
     "make telegram-bot",
-    "S3 Backup Settings",
+  ]);
+
+  assertRendered(App, "http://127.0.0.1:5173/#agents", [
+    "Agent Registry",
+    "Core Gateway Agent",
+    "S3 Backup Server Agent",
+    "Bitwarden SSH Ops Agent",
+    "LLM Settings",
+    "Telegram Bot Settings",
     "Endpoint URL",
     "Save Config",
-    "Enqueue Evidence Check",
+    "S3 Runtime Config",
     "make s3-check",
+  ]);
+
+  assertRendered(App, "http://127.0.0.1:5173/?tab=agents", [
+    "Agent Registry",
+    "S3 Backup Server Agent",
+    "Save Config",
   ]);
 
   assertRendered(App, "http://127.0.0.1:5173/#telegram", [
@@ -38,20 +53,16 @@ try {
   ]);
 
   assertRendered(App, "http://127.0.0.1:5173/#backup", [
-    "S3 Backup Settings",
-    "Endpoint URL",
-    "Bucket",
-    "Secret Access Key",
-    "S3 Runtime Config",
-    "Save Config",
+    "S3 Backup Evidence",
+    "Needs agent config",
     "S3 Evidence Check Job",
+    "Enqueue Evidence Check",
     "s3-backup-check",
-    "make s3-check",
   ]);
 
   assertRendered(App, "http://127.0.0.1:5173/?tab=backup", [
-    "S3 Backup Settings",
-    "Local Check Command",
+    "S3 Backup Evidence",
+    "Object Key",
   ]);
 
   console.log("frontend render check ok");

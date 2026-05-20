@@ -151,7 +151,7 @@ func TestS3ConfigEndpointPersistsAndRedactsSecrets(t *testing.T) {
 	server := httptest.NewServer(app.Handler())
 	defer server.Close()
 
-	resp, err := http.Post(server.URL+"/config/s3", "application/json", bytes.NewBufferString(`{
+	resp, err := http.Post(server.URL+"/agent/config/s3", "application/json", bytes.NewBufferString(`{
 		"endpoint":"https://s3.example.test",
 		"bucket":"researchops",
 		"region":"us-test-1",
@@ -232,7 +232,7 @@ func TestS3ConfigEndpointRejectsRemoteBrowserOrigin(t *testing.T) {
 	server := httptest.NewServer(app.Handler())
 	defer server.Close()
 
-	req, err := http.NewRequest(http.MethodPost, server.URL+"/config/s3", bytes.NewBufferString(`{"bucket":"researchops"}`))
+	req, err := http.NewRequest(http.MethodPost, server.URL+"/agent/config/s3", bytes.NewBufferString(`{"bucket":"researchops"}`))
 	if err != nil {
 		t.Fatal(err)
 	}

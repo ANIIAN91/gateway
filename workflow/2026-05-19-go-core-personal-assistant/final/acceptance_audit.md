@@ -36,11 +36,12 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Frontend exposes Telegram settings on `/` | `OverviewPanel` renders `TelegramSettingsCard`; smoke checks marker | Verified |
 | Frontend rendered output exposes Telegram settings | `npm run render-check` renders `/`, `/#telegram`, and `?tab=telegram` and asserts Telegram Bot settings markers | Verified |
 | Frontend exposes LLM settings/check path | `LLMPanel` shows runtime model and `make llm-check`; smoke checks marker | Verified |
-| Frontend exposes S3 backup settings path | `BackupPanel` and Overview render S3 Backup Settings; `make s3-check` is generated in the UI | Verified |
+| Frontend exposes Agent global settings path | `AgentPanel` renders Agent Registry plus LLM, Telegram, and S3 Backup Server Agent settings on `/#agents` | Verified |
+| Part 74 preserves S3 ownership boundary | S3 config save is under `S3 Backup Server Agent`; `#backup` renders only S3 evidence enqueue controls | Verified |
 | S3 backup config preflight is safe | `make s3-check` reports endpoint/bucket/credential flags without printing secret values | Verified |
-| S3 backup config can be saved from UI | Frontend `Save Config` calls Go `/config/s3`; Go writes ignored `.env`, updates runtime status, and syncs Python executor while read responses omit key values | Verified |
+| S3 backup config can be saved from UI | Frontend `Save Config` calls Go `/agent/config/s3`; Go writes ignored `.env`, updates runtime status, and syncs Python executor while read responses omit key values | Verified |
 | S3 backup evidence check exists | Python executor capability `s3-backup-check` performs signed read-only S3 HEAD/list checks with local credentials | Verified with local HTTP tests |
-| S3 backup evidence can be queued from frontend | `S3BackupSettingsCard` renders `Enqueue Evidence Check` and calls the existing queue API with prefix/object key input only | Verified |
+| S3 backup evidence can be queued from frontend | `S3BackupEvidenceCard` renders `Enqueue Evidence Check` and calls the existing queue API with prefix/object key input only | Verified |
 | Stale Python executor guard exists | `start-local-stack.sh` fails if the ready Python executor lacks required `s3-backup-check` capability; smoke asserts capability presence | Verified |
 | Tests and no-secret acceptance pass | `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python` | Verified |
 | Secrets are not committed | `.env` ignored; secret grep scan returns no matches | Verified |

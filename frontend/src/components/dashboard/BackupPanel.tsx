@@ -11,40 +11,35 @@ export function BackupPanel({
   status,
   s3Config,
   busy,
-  onSaveConfig,
   onQueueEvidenceCheck,
 }: {
   status: StatusPayload | null;
   s3Config: S3ConfigView | null;
   busy: boolean;
-  onSaveConfig: (config: S3ConfigPayload) => Promise<S3ConfigResponse>;
   onQueueEvidenceCheck: (input: string) => Promise<void>;
 }) {
   return (
     <div className="grid gap-4">
-      <S3BackupSettingsCard
+      <S3BackupEvidenceCard
         status={status}
         s3Config={s3Config}
         busy={busy}
-        onSaveConfig={onSaveConfig}
         onQueueEvidenceCheck={onQueueEvidenceCheck}
       />
     </div>
   );
 }
 
-export function S3BackupSettingsCard({
+export function S3BackupAgentSettingsCard({
   status,
   s3Config,
   busy = false,
   onSaveConfig,
-  onQueueEvidenceCheck,
 }: {
   status: StatusPayload | null;
   s3Config?: S3ConfigView | null;
   busy?: boolean;
-  onSaveConfig?: (config: S3ConfigPayload) => Promise<S3ConfigResponse>;
-  onQueueEvidenceCheck?: (input: string) => Promise<void>;
+  onSaveConfig: (config: S3ConfigPayload) => Promise<S3ConfigResponse>;
 }) {
   const s3 = status?.backup?.s3;
   const ready = s3?.ready === true;
@@ -52,19 +47,16 @@ export function S3BackupSettingsCard({
   const [bucket, setBucket] = useState("");
   const [region, setRegion] = useState("");
   const [prefix, setPrefix] = useState("");
-  const [objectKey, setObjectKey] = useState("");
   const [accessKeyID, setAccessKeyID] = useState("");
   const [secretAccessKey, setSecretAccessKey] = useState("");
   const [showSecret, setShowSecret] = useState(false);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
   const [saveState, setSaveState] = useState<"idle" | "saved" | "sync-failed" | "failed">("idle");
-  const [queueState, setQueueState] = useState<"idle" | "queued" | "failed">("idle");
   const [loadedConfigKey, setLoadedConfigKey] = useState("");
   const command = useMemo(
     () => buildRuntimeCommand(endpoint, bucket, region, prefix, accessKeyID, secretAccessKey),
     [endpoint, bucket, region, prefix, accessKeyID, secretAccessKey],
   );
-  const evidenceInput = useMemo(() => buildEvidenceInput(prefix, objectKey), [prefix, objectKey]);
 
   useEffect(() => {
     if (!s3Config) return;
@@ -78,7 +70,6 @@ export function S3BackupSettingsCard({
   }, [s3Config, loadedConfigKey]);
 
   async function saveRuntimeConfig() {
-    if (!onSaveConfig) return;
     setSaveState("idle");
     try {
       const response = await onSaveConfig(buildSavePayload(endpoint, bucket, region, prefix, accessKeyID, secretAccessKey));
@@ -100,21 +91,10 @@ export function S3BackupSettingsCard({
     }
   }
 
-  async function queueEvidenceCheck() {
-    if (!onQueueEvidenceCheck) return;
-    setQueueState("idle");
-    try {
-      await onQueueEvidenceCheck(evidenceInput);
-      setQueueState("queued");
-    } catch {
-      setQueueState("failed");
-    }
-  }
-
   return (
     <Card>
       <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <CardTitle>S3 Backup Settings</CardTitle>
+        <CardTitle>S3 Backup Server Agent</CardTitle>
         <Badge tone={ready ? "ok" : "warn"}>{ready ? "Ready" : "Needs config"}</Badge>
       </CardHeader>
       <CardContent className="grid gap-4">
@@ -132,7 +112,7 @@ export function S3BackupSettingsCard({
               {saveState === "saved" ? <span className="text-xs text-emerald-700">Saved</span> : null}
               {saveState === "sync-failed" ? <span className="text-xs text-amber-700">Saved, executor sync failed</span> : null}
               {saveState === "failed" ? <span className="text-xs text-rose-700">Save failed</span> : null}
-              <Button type="button" onClick={saveRuntimeConfig} disabled={busy || !onSaveConfig}>
+              <Button type="button" onClick={saveRuntimeConfig} disabled={busy}>
                 <Save className="h-4 w-4" aria-hidden="true" />
                 Save Config
               </Button>
@@ -144,7 +124,6 @@ export function S3BackupSettingsCard({
             <Field label="Bucket" value={bucket} onChange={setBucket} placeholder="researchops-backups" />
             <Field label="Region" value={region} onChange={setRegion} placeholder="Optional" />
             <Field label="Prefix" value={prefix} onChange={setPrefix} placeholder="Optional, e.g. daily/" />
-            <Field label="Object Key" value={objectKey} onChange={setObjectKey} placeholder="Optional, e.g. daily/backup.sqlite" />
             <Field label="Access Key ID" value={accessKeyID} onChange={setAccessKeyID} placeholder={s3?.access_key_id_configured ? "Keep current if blank" : "Access key id"} />
             <label className="grid gap-1 text-sm">
               <span className="font-medium text-neutral-700">Secret Access Key</span>
@@ -161,21 +140,6 @@ export function S3BackupSettingsCard({
                 </Button>
               </div>
             </label>
-          </div>
-
-          <div className="grid gap-2 rounded-md border border-neutral-200 p-3">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <span className="text-sm font-medium text-neutral-700">S3 Evidence Check Job</span>
-              <div className="flex items-center gap-2">
-                {queueState === "queued" ? <span className="text-xs text-emerald-700">Queued</span> : null}
-                {queueState === "failed" ? <span className="text-xs text-rose-700">Queue failed</span> : null}
-                <Button type="button" onClick={queueEvidenceCheck} disabled={busy || !onQueueEvidenceCheck}>
-                  <Plus className="h-4 w-4" aria-hidden="true" />
-                  Enqueue Evidence Check
-                </Button>
-              </div>
-            </div>
-            <pre className="overflow-auto rounded-md bg-neutral-950 p-3 text-xs text-neutral-50">{`s3-backup-check ${evidenceInput}`}</pre>
           </div>
 
           <div className="grid gap-1">
@@ -196,7 +160,79 @@ export function S3BackupSettingsCard({
 
         <div className="flex items-start gap-2 rounded-md border border-sky-200 bg-sky-50 p-3 text-sm text-sky-900">
           <CloudUpload className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>The gateway status API returns only S3 readiness flags and non-secret target fields. Saved credentials stay in the ignored .env file and are synced to the local executor.</span>
+          <span>Saved credentials stay in the ignored .env file. Status responses return only readiness flags and non-secret target fields.</span>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+export function S3BackupEvidenceCard({
+  status,
+  s3Config,
+  busy = false,
+  onQueueEvidenceCheck,
+}: {
+  status: StatusPayload | null;
+  s3Config?: S3ConfigView | null;
+  busy?: boolean;
+  onQueueEvidenceCheck: (input: string) => Promise<void>;
+}) {
+  const s3 = status?.backup?.s3;
+  const ready = s3?.ready === true;
+  const [prefix, setPrefix] = useState("");
+  const [objectKey, setObjectKey] = useState("");
+  const [queueState, setQueueState] = useState<"idle" | "queued" | "failed">("idle");
+  const [loadedConfigKey, setLoadedConfigKey] = useState("");
+  const evidenceInput = useMemo(() => buildEvidenceInput(prefix, objectKey), [prefix, objectKey]);
+
+  useEffect(() => {
+    if (!s3Config) return;
+    const configKey = JSON.stringify(s3Config);
+    if (configKey === loadedConfigKey) return;
+    setPrefix(s3Config.prefix);
+    setLoadedConfigKey(configKey);
+  }, [s3Config, loadedConfigKey]);
+
+  async function queueEvidenceCheck() {
+    setQueueState("idle");
+    try {
+      await onQueueEvidenceCheck(evidenceInput);
+      setQueueState("queued");
+    } catch {
+      setQueueState("failed");
+    }
+  }
+
+  return (
+    <Card>
+      <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <CardTitle>S3 Backup Evidence</CardTitle>
+        <Badge tone={ready ? "ok" : "warn"}>{ready ? "Ready" : "Needs agent config"}</Badge>
+      </CardHeader>
+      <CardContent className="grid gap-4">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <StatusRow label="Endpoint" value={s3?.endpoint_host || "Missing"} tone={s3?.endpoint_configured ? "ok" : "warn"} />
+          <StatusRow label="Bucket" value={s3?.bucket_configured ? "Configured" : "Missing"} tone={s3?.bucket_configured ? "ok" : "warn"} />
+        </div>
+
+        <div className="grid gap-3 rounded-md border border-neutral-200 p-3">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <span className="text-sm font-medium text-neutral-700">S3 Evidence Check Job</span>
+            <div className="flex items-center gap-2">
+              {queueState === "queued" ? <span className="text-xs text-emerald-700">Queued</span> : null}
+              {queueState === "failed" ? <span className="text-xs text-rose-700">Queue failed</span> : null}
+              <Button type="button" onClick={queueEvidenceCheck} disabled={busy}>
+                <Plus className="h-4 w-4" aria-hidden="true" />
+                Enqueue Evidence Check
+              </Button>
+            </div>
+          </div>
+          <div className="grid gap-3 lg:grid-cols-2">
+            <Field label="Prefix" value={prefix} onChange={setPrefix} placeholder="Optional, e.g. daily/" />
+            <Field label="Object Key" value={objectKey} onChange={setObjectKey} placeholder="Optional, e.g. daily/backup.sqlite" />
+          </div>
+          <pre className="overflow-auto rounded-md bg-neutral-950 p-3 text-xs text-neutral-50">{`s3-backup-check ${evidenceInput}`}</pre>
         </div>
       </CardContent>
     </Card>

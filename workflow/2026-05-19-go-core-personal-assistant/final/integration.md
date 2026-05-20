@@ -95,3 +95,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 71 S3 backup evidence check: Python executor capability `s3-backup-check` performs read-only signed S3 HEAD/list evidence checks; smoke and local-start guard against stale executors missing the capability.
 - Part 72 frontend S3 evidence enqueue: S3 Backup Settings can enqueue `s3-backup-check` through the existing queue API without sending S3 credentials through the browser.
 - Part 73 frontend S3 config save: S3 Backup Settings can save S3/OSS config through Go `/config/s3`, persist ignored `.env`, update Go runtime status, and sync Python executor without returning credentials.
+- Part 74 Agent settings ownership: S3/OSS config save moved under `#agents` as `S3 Backup Server Agent`, `/agent/config/s3` became the canonical frontend path, and `#backup` now remains focused on evidence checks.

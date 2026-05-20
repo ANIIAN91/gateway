@@ -1,7 +1,8 @@
-import { Activity, Bot, ClipboardList, CloudUpload, Database, ListChecks, MessageCircle, RefreshCw, ShieldCheck } from "lucide-react";
+import { Activity, Bot, ClipboardList, CloudUpload, Database, ListChecks, MessageCircle, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { api, type AuditLog, type Capability, type Job, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task } from "./api";
+import { AgentPanel } from "./components/dashboard/AgentPanel";
 import { AuditPanel } from "./components/dashboard/AuditPanel";
 import { BackupPanel } from "./components/dashboard/BackupPanel";
 import { LLMPanel } from "./components/dashboard/LLMPanel";
@@ -12,16 +13,17 @@ import { TasksPanel } from "./components/dashboard/TasksPanel";
 import { Badge } from "./components/ui/badge";
 import { Button } from "./components/ui/button";
 
-type Tab = "overview" | "tasks" | "queue" | "audit" | "llm" | "telegram" | "backup";
+type Tab = "overview" | "agents" | "tasks" | "queue" | "audit" | "llm" | "telegram" | "backup";
 
-const tabIDs: Tab[] = ["overview", "tasks", "queue", "audit", "llm", "telegram", "backup"];
+const tabIDs: Tab[] = ["overview", "agents", "tasks", "queue", "audit", "llm", "telegram", "backup"];
 
 const nav = [
   { id: "overview" as const, label: "Overview", icon: Activity },
+  { id: "agents" as const, label: "Agents", icon: Bot },
   { id: "tasks" as const, label: "Tasks", icon: ClipboardList },
   { id: "queue" as const, label: "Queue", icon: ListChecks },
   { id: "audit" as const, label: "Audit", icon: ShieldCheck },
-  { id: "llm" as const, label: "LLM", icon: Bot },
+  { id: "llm" as const, label: "LLM", icon: Sparkles },
   { id: "telegram" as const, label: "Telegram Bot", icon: MessageCircle },
   { id: "backup" as const, label: "S3 Backup", icon: CloudUpload },
 ];
@@ -261,9 +263,15 @@ export default function App() {
               jobs={jobs}
               onScan={scanDue}
               busy={busy}
+            />
+          ) : null}
+          {tab === "agents" ? (
+            <AgentPanel
+              status={status}
+              capabilities={capabilities}
               s3Config={s3Config}
+              busy={busy}
               onSaveS3Config={saveS3Config}
-              onQueueS3BackupCheck={enqueueS3BackupCheck}
             />
           ) : null}
           {tab === "tasks" ? (
@@ -301,7 +309,6 @@ export default function App() {
               status={status}
               s3Config={s3Config}
               busy={busy}
-              onSaveConfig={saveS3Config}
               onQueueEvidenceCheck={enqueueS3BackupCheck}
             />
           ) : null}

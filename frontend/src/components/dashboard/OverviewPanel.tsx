@@ -1,10 +1,9 @@
 import { RefreshCw } from "lucide-react";
 
-import type { Job, S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload } from "../../api";
+import type { Job, StatusPayload } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { S3BackupSettingsCard } from "./BackupPanel";
 import { TelegramSettingsCard } from "./TelegramPanel";
 import type { Tone } from "./task-tone";
 
@@ -14,18 +13,12 @@ export function OverviewPanel({
   jobs,
   onScan,
   busy,
-  s3Config,
-  onSaveS3Config,
-  onQueueS3BackupCheck,
 }: {
   status: StatusPayload | null;
   counts: Record<string, number>;
   jobs: Job[];
   onScan: () => void;
   busy: boolean;
-  s3Config: S3ConfigView | null;
-  onSaveS3Config: (config: S3ConfigPayload) => Promise<S3ConfigResponse>;
-  onQueueS3BackupCheck: (input: string) => Promise<void>;
 }) {
   const fallbackJobCounts = jobs.reduce<Record<string, number>>((acc, job) => {
     acc[job.status] = (acc[job.status] ?? 0) + 1;
@@ -45,13 +38,6 @@ export function OverviewPanel({
         <Metric label="Failed Jobs" value={String(jobCounts.failed ?? 0)} tone="risk" />
       </div>
       <TelegramSettingsCard status={status} />
-      <S3BackupSettingsCard
-        status={status}
-        s3Config={s3Config}
-        busy={busy}
-        onSaveConfig={onSaveS3Config}
-        onQueueEvidenceCheck={onQueueS3BackupCheck}
-      />
       <Card>
         <CardHeader className="flex flex-row items-center justify-between gap-3">
           <CardTitle>Gateway Status</CardTitle>

@@ -90,7 +90,7 @@ require_json_path "$status" "backup.s3.endpoint_configured"
 require_json_path "$status" "backup.s3.bucket_configured"
 pending="$(json_path "$status" "queue.by_status.pending")"
 
-s3_config="$(curl -fsS --max-time 5 "$GO_URL/config/s3")"
+s3_config="$(curl -fsS --max-time 5 "$GO_URL/agent/config/s3")"
 require_json_path "$s3_config" "config.endpoint"
 require_json_path "$s3_config" "s3.ready"
 printf '%s' "$s3_config" | "$PYTHON" -c '
@@ -187,6 +187,7 @@ def fetch(url):
 
 urls = [
     urljoin(base, "src/App.tsx"),
+    urljoin(base, "src/components/dashboard/AgentPanel.tsx"),
     urljoin(base, "src/components/dashboard/OverviewPanel.tsx"),
     urljoin(base, "src/components/dashboard/BackupPanel.tsx"),
     urljoin(base, "src/components/dashboard/LLMPanel.tsx"),
@@ -204,7 +205,9 @@ found_tab = False
 found_overview_entry = False
 found_llm_panel = False
 found_panel = False
-found_backup_entry = False
+found_agent_tab = False
+found_agent_panel = False
+found_s3_agent_config = False
 found_backup_panel = False
 
 for url in urls:
@@ -220,9 +223,13 @@ for url in urls:
         found_llm_panel = True
     if "Telegram Bot Settings" in content and "Bot Token" in content and "Allowed Chat ID" in content and "make telegram-check" in content and "make telegram-bot" in content:
         found_panel = True
-    if "S3BackupSettingsCard" in content:
-        found_backup_entry = True
-    if "S3 Backup Settings" in content and "Endpoint URL" in content and "Secret Access Key" in content and "Save Config" in content and "Enqueue Evidence Check" in content and "s3-backup-check" in content and "make s3-check" in content:
+    if "Agents" in content and "AgentPanel" in content:
+        found_agent_tab = True
+    if "Agent Registry" in content and "S3 Backup Server Agent" in content and "Bitwarden SSH Ops Agent" in content:
+        found_agent_panel = True
+    if "S3 Backup Server Agent" in content and "Endpoint URL" in content and "Secret Access Key" in content and "Save Config" in content and "S3 Runtime Config" in content and "make s3-check" in content:
+        found_s3_agent_config = True
+    if "S3 Backup Evidence" in content and "Enqueue Evidence Check" in content and "s3-backup-check" in content:
         found_backup_panel = True
 
 if not found_tab:
@@ -237,11 +244,17 @@ if not found_llm_panel:
 if not found_panel:
     print("frontend Telegram settings panel/check marker not found", file=sys.stderr)
     raise SystemExit(1)
-if not found_backup_entry:
-    print("frontend S3 backup overview settings card marker not found", file=sys.stderr)
+if not found_agent_tab:
+    print("frontend Agents tab marker not found", file=sys.stderr)
+    raise SystemExit(1)
+if not found_agent_panel:
+    print("frontend Agent registry marker not found", file=sys.stderr)
+    raise SystemExit(1)
+if not found_s3_agent_config:
+    print("frontend S3 backup server agent config marker not found", file=sys.stderr)
     raise SystemExit(1)
 if not found_backup_panel:
-    print("frontend S3 backup settings panel/check marker not found", file=sys.stderr)
+    print("frontend S3 backup evidence check marker not found", file=sys.stderr)
     raise SystemExit(1)
 PY
 

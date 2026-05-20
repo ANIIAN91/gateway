@@ -87,10 +87,11 @@ Part 73 frontend S3 backup config save path.
 - Part 71 Python executor now provides read-only `s3-backup-check` evidence checking and local stack startup guards against stale executors missing required capabilities.
 - Part 72 frontend S3 Backup Settings now enqueues `s3-backup-check` jobs directly with sanitized prefix/object key input.
 - Part 73 S3 Backup Settings now saves S3/OSS config through Go `/config/s3`, persists ignored `.env` values, updates Go runtime status, and syncs Python executor runtime without returning credentials.
+- Part 74 user correction moved S3 server config into the new Agents global settings page as S3 Backup Server Agent, added Agent Registry, and left `#backup` focused on evidence checks.
 
 ## Current Work
 
-Part 73 frontend S3 backup config save path.
+Part 74 Agent global settings page and S3 Backup Server Agent ownership correction.
 
 ## Blockers
 
@@ -98,11 +99,11 @@ None currently.
 
 ## Next Step
 
-Run full acceptance, commit the S3 config save path, then run final handoff.
+Run full acceptance, commit the Agent settings correction, then run final handoff.
 
 ## Status Sentence
 
-第七十三部分执行阶段，S3/OSS 配置已能从前端保存到本地后端并同步 executor，目标仍待用户验收。
+第七十四部分执行阶段，S3/OSS 配置保存已归入 Agents 全局设置页，`#backup` 仅保留备份证据检查，目标仍待用户验收。
 
 ## Last Update
 

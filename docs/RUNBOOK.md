@@ -92,12 +92,12 @@ RESEARCHOPS_S3_ACCESS_KEY_ID=
 RESEARCHOPS_S3_SECRET_ACCESS_KEY=
 ```
 
-The local frontend can save the same S3/OSS values from `http://127.0.0.1:5173/#backup` with `Save Config`. The Go core accepts the update at `/config/s3`, writes `RESEARCHOPS_S3_*` values to the ignored `.env` when the service was started by the project scripts, updates runtime status, and syncs the Python executor for immediate `s3-backup-check` use. Read responses only return non-secret target fields plus credential-present flags.
+The local frontend saves S3/OSS values from the Agent global settings page at `http://127.0.0.1:5173/#agents` under `S3 Backup Server Agent`. The Go core accepts the update at `/agent/config/s3` and keeps `/config/s3` as a compatibility path. It writes `RESEARCHOPS_S3_*` values to the ignored `.env` when the service was started by the project scripts, updates runtime status, and syncs the Python executor for immediate `s3-backup-check` use. Read responses only return non-secret target fields plus credential-present flags.
 
 Check the redacted saved view:
 
 ```bash
-curl -sS http://127.0.0.1:18789/config/s3
+curl -sS http://127.0.0.1:18789/agent/config/s3
 ```
 
 Start the frontend console:
@@ -162,7 +162,7 @@ go run ./cmd/researchops-gateway --db ../data/gateway.sqlite queue add s3-backup
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite --python-executor-url http://127.0.0.1:8000 queue dispatch
 ```
 
-The frontend S3 Backup panel can save the local S3 config and enqueue the same `s3-backup-check` job from `http://127.0.0.1:5173/#backup`; use Queue controls to dispatch it.
+The frontend `Agents` page saves the local S3 config. The frontend `S3 Backup` page at `http://127.0.0.1:5173/#backup` enqueues the same `s3-backup-check` job; use Queue controls to dispatch it.
 
 Drain a batch:
 

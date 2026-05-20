@@ -15,47 +15,9 @@ export function LLMPanel(props: {
   status: StatusPayload | null;
   busy: boolean;
 }) {
-  const runtimeModel = props.status?.config?.llm_model ?? "";
-  const modelValue = runtimeModel || (props.status ? "Missing" : "Loading");
-  const modelTone = runtimeModel ? "ok" : props.status ? "warn" : "info";
-  const command = useMemo(() => buildRuntimeCommand(), []);
-  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
-
-  async function copyRuntimeCommand() {
-    setCopyState("idle");
-    try {
-      await navigator.clipboard.writeText(command);
-      setCopyState("copied");
-    } catch {
-      setCopyState("failed");
-    }
-  }
-
   return (
     <div className="grid gap-4">
-      <Card>
-        <CardHeader>
-          <CardTitle>LLM Settings</CardTitle>
-        </CardHeader>
-        <CardContent className="grid gap-3">
-          <StatusRow label="Runtime Model" value={modelValue} tone={modelTone} />
-          <div className="grid gap-1">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-              <span className="text-sm font-medium text-neutral-700">Local Check Command</span>
-              <div className="flex items-center gap-2">
-                {copyState === "copied" ? <span className="text-xs text-emerald-700">Copied</span> : null}
-                {copyState === "failed" ? <span className="text-xs text-rose-700">Copy failed</span> : null}
-                <Button type="button" variant="secondary" onClick={copyRuntimeCommand}>
-                  <Clipboard className="h-4 w-4" aria-hidden="true" />
-                  Copy
-                </Button>
-              </div>
-            </div>
-            <pre className="overflow-auto rounded-md bg-neutral-950 p-3 text-xs text-neutral-50">{command}</pre>
-          </div>
-        </CardContent>
-      </Card>
-
+      <LLMSettingsCard status={props.status} />
       <Card>
         <CardHeader>
           <CardTitle>LLM Chat</CardTitle>
@@ -72,6 +34,49 @@ export function LLMPanel(props: {
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+export function LLMSettingsCard({ status }: { status: StatusPayload | null }) {
+  const runtimeModel = status?.config?.llm_model ?? "";
+  const modelValue = runtimeModel || (status ? "Missing" : "Loading");
+  const modelTone = runtimeModel ? "ok" : status ? "warn" : "info";
+  const command = useMemo(() => buildRuntimeCommand(), []);
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+
+  async function copyRuntimeCommand() {
+    setCopyState("idle");
+    try {
+      await navigator.clipboard.writeText(command);
+      setCopyState("copied");
+    } catch {
+      setCopyState("failed");
+    }
+  }
+
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>LLM Settings</CardTitle>
+      </CardHeader>
+      <CardContent className="grid gap-3">
+        <StatusRow label="Runtime Model" value={modelValue} tone={modelTone} />
+        <div className="grid gap-1">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+            <span className="text-sm font-medium text-neutral-700">Local Check Command</span>
+            <div className="flex items-center gap-2">
+              {copyState === "copied" ? <span className="text-xs text-emerald-700">Copied</span> : null}
+              {copyState === "failed" ? <span className="text-xs text-rose-700">Copy failed</span> : null}
+              <Button type="button" variant="secondary" onClick={copyRuntimeCommand}>
+                <Clipboard className="h-4 w-4" aria-hidden="true" />
+                Copy
+              </Button>
+            </div>
+          </div>
+          <pre className="overflow-auto rounded-md bg-neutral-950 p-3 text-xs text-neutral-50">{command}</pre>
+        </div>
+      </CardContent>
+    </Card>
   );
 }
 

@@ -129,9 +129,9 @@ export const api = {
   dispatchQueue: () => request<{ job: Job; result: Record<string, unknown> }>("/queue/dispatch", { method: "POST" }),
   drainQueue: () => request<{ attempted: number; dispatched: Array<{ job: Job }> }>("/queue/drain", { method: "POST" }),
   capabilities: () => request<{ executor: string; capabilities: Capability[] }>("/executor/capabilities"),
-  s3Config: () => request<S3ConfigResponse>("/config/s3"),
+  s3Config: () => request<S3ConfigResponse>("/agent/config/s3"),
   saveS3Config: (config: S3ConfigPayload) =>
-    request<S3ConfigResponse>("/config/s3", { method: "POST", body: JSON.stringify(config) }),
+    request<S3ConfigResponse>("/agent/config/s3", { method: "POST", body: JSON.stringify(config) }),
   audit: () => request<{ audit_logs: AuditLog[] }>("/audit"),
   scan: () => request<Record<string, unknown>>("/scheduler/scan", { method: "POST" }),
   chat: (prompt: string) => request<{ message: string }>("/llm/chat", { method: "POST", body: JSON.stringify({ prompt }) }),

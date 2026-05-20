@@ -99,9 +99,14 @@ GET /executor/capabilities
 POST /scheduler/scan
 POST /llm/chat
 {"prompt":"summarize today's tasks"}
+GET /agent/config/s3
+POST /agent/config/s3
+{"endpoint":"https://s3.example.com","bucket":"researchops-backups","region":"","prefix":"daily/"}
 ```
 
 `POST /queue/drain` uses `RESEARCHOPS_QUEUE_WORKER_BATCH_SIZE` when no `limit` query parameter is supplied. Explicit limits are honored up to the service cap of 100 jobs per request.
+
+`/agent/config/s3` is the canonical local Agent settings path for the S3 Backup Server Agent. `/config/s3` remains available for compatibility. Read responses return endpoint, bucket, region, prefix, and readiness flags only; access key values and secret access keys are not returned.
 
 ## Python Executor Backend
 

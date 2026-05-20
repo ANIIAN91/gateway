@@ -73,7 +73,7 @@
 - [x] Go core 提供 Telegram Bot 入口
 - [x] Go core 提供 OpenAI-compatible LLM client
 - [x] Go core `/status` 提供 S3/OSS 备份配置脱敏状态：`backup.s3`
-- [x] Go core 提供本地 `/config/s3` 配置保存端点，可写入忽略提交的 `.env`、更新运行时状态并同步 Python executor，响应不返回 S3 key
+- [x] Go core 提供本地 `/agent/config/s3` Agent 配置保存端点，并兼容 `/config/s3`；可写入忽略提交的 `.env`、更新运行时状态并同步 Python executor，响应不返回 S3 key
 - [x] Python FastAPI 提供 executor backend：`/executor/capabilities`、`/executor/run`
 - [x] Python executor 提供 `s3-backup-check` 只读 S3/OSS 备份证据检查，不上传、不删除、不输出 secret
 - [x] React + TypeScript + Vite 前端已添加到 `frontend/`
@@ -81,9 +81,9 @@
 - [x] 前端提供 Telegram 配置状态页，不在浏览器保存 bot token
 - [x] 前端 overview 直接显示完整 Telegram Bot Settings 卡片，`/#telegram` 仍可直达设置页
 - [x] 前端渲染检查会实际渲染 `/`、`/#telegram` 和 `?tab=telegram`，确认 Telegram Bot Settings 出现在页面输出中
-- [x] 前端 overview 和 `/#backup` 提供 S3 Backup Settings 配置面板，不在浏览器持久化 S3 secret
-- [x] 前端 S3 Backup Settings 可以通过 `Save Config` 保存 S3/OSS 配置到本地后端，不把 key 暴露到状态响应或队列输入
-- [x] 前端 S3 Backup Settings 可以直接 enqueue `s3-backup-check`，只提交 prefix/object key，不提交 S3 secret
+- [x] 前端 `/#agents` 提供 Agent Registry，并把 LLM、Telegram、S3 Backup Server Agent 作为全局 Agent 设置面管理
+- [x] 前端 S3 Backup Server Agent 可以通过 `Save Config` 保存 S3/OSS 配置到本地后端，不把 key 暴露到状态响应或队列输入
+- [x] 前端 `/#backup` 只保留 S3 备份证据检查入口，可以直接 enqueue `s3-backup-check`，只提交 prefix/object key，不提交 S3 secret
 - [x] Go core 提供 `telegram check` 脱敏预检，不联网即可确认 Telegram 配置状态
 - [x] Telegram 本地预检要求 token 格式可识别，并在 `make review-status` 给出下一步提示
 - [x] Makefile 提供 `.env` 感知的 `make telegram-check` 和 `make telegram-bot`

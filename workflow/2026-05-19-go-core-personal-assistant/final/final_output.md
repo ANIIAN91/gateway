@@ -88,10 +88,11 @@
 | Frontend API base smoke match | Local Vite startup injects `VITE_GATEWAY_API_URL`, and smoke confirms the served API module contains the expected Go URL | Done |
 | Root Telegram settings visibility | `http://127.0.0.1:5173/` renders the full Telegram Bot Settings card via `TelegramSettingsCard` | Done |
 | Rendered Telegram settings verification | `npm run render-check` renders `/`, `/#telegram`, and `?tab=telegram` and asserts Telegram Bot Settings markers | Done |
-| S3 backup settings visibility | Frontend Overview and `/#backup` render S3 Backup Settings with a generated `make s3-check` command | Done |
+| Agent global settings visibility | Frontend `/#agents` renders Agent Registry, LLM, Telegram, and S3 Backup Server Agent settings | Done |
+| S3 backup settings ownership | S3/OSS config save lives under `S3 Backup Server Agent`; `#backup` is evidence-check only | Done |
 | S3 backup config preflight | `make s3-check` reports redacted endpoint/bucket/credential flags and never prints the secret key | Done |
 | S3 backup evidence check | Python executor capability `s3-backup-check` performs read-only signed S3 HEAD/list checks and records sanitized evidence | Done |
-| Frontend S3 evidence enqueue | S3 Backup Settings can enqueue `s3-backup-check` with prefix/object key input | Done |
+| Frontend S3 evidence enqueue | `#backup` can enqueue `s3-backup-check` with prefix/object key input | Done |
 | Stale executor guard | Local stack startup and smoke reject ready Python executors missing `s3-backup-check` | Done |
 | LLM provider/model alignment | Go defaults, `.env.example`, docs, `make llm-check`, and runtime status use `https://code.aniian.com` / `gpt-5.5` without committing a key | Done |
 | Telegram preflight strictness | `telegram check` treats unrecognized token format as not ready and `make review-status` prints `telegram_next_step` | Done |
@@ -388,6 +389,15 @@ make frontend-render-check
 
 make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 # passed after adding S3 config save path and /config/s3 smoke redaction checks
+
+cd frontend && npm run build
+# frontend build passed after moving S3 config into Agents
+
+make frontend-render-check
+# frontend render check ok, including /#agents and evidence-only /#backup markers
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after Part 74 Agent settings ownership correction
 ```
 
 ## Residual Scope Notes
