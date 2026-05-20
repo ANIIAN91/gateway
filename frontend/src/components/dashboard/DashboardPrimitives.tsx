@@ -6,12 +6,14 @@ import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 
-export type DashboardInlineState = "idle" | "saved" | "created" | "searched" | "sync-failed" | "failed";
+export type DashboardInlineState = "idle" | "saved" | "created" | "searched" | "scanned" | "copied" | "sync-failed" | "failed";
 
 const inlineStateClasses: Record<Exclude<DashboardInlineState, "idle">, string> = {
   saved: "text-emerald-700",
   created: "text-emerald-700",
   searched: "text-emerald-700",
+  scanned: "text-emerald-700",
+  copied: "text-emerald-700",
   "sync-failed": "text-amber-700",
   failed: "text-rose-700",
 };

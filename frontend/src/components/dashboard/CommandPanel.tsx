@@ -5,6 +5,7 @@ import type { StatusPayload } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
+import { DashboardInlineStateText } from "./DashboardPrimitives";
 
 export function CommandPanel({ status }: { status: StatusPayload | null }) {
   const bitwardenSock = status?.ops?.bitwarden?.ssh_auth_sock_path ?? "";
@@ -98,8 +99,7 @@ function CommandCard({ title, badge, command }: { title: string; badge: string; 
             <span>Local shell</span>
           </div>
           <div className="flex items-center gap-2">
-            {copyState === "copied" ? <span className="text-xs text-emerald-700">Copied</span> : null}
-            {copyState === "failed" ? <span className="text-xs text-rose-700">Copy failed</span> : null}
+            <DashboardInlineStateText state={copyState} labels={{ copied: "Copied", failed: "Copy failed" }} />
             <Button type="button" variant="secondary" onClick={copyCommand}>
               <Clipboard className="h-4 w-4" aria-hidden="true" />
               Copy

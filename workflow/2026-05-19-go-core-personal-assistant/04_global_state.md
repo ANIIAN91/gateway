@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 112 dashboard inline-state simplification.
+Part 113 dashboard inline-state completion.
 
 ## Completed Work
 
@@ -126,10 +126,11 @@ Part 112 dashboard inline-state simplification.
 - Part 110 frontend dashboard text-field and status-row helpers are shared across Memory, Agent Profile, LLM, Telegram, S3, and Bitwarden panels.
 - Part 111 LLM, Telegram, and S3 settings now share the same dashboard secret-field visibility primitive.
 - Part 112 settings, memory, and Agent profile panels now share inline action-status text rendering.
+- Part 113 Agent scan and Command copy feedback now also use shared inline action-status rendering.
 
 ## Current Work
 
-Part 112 dashboard inline-state simplification.
+Part 113 dashboard inline-state completion.
 
 ## Blockers
 
@@ -137,11 +138,11 @@ None currently.
 
 ## Next Step
 
-Run full no-secret acceptance, commit Part 112, and continue the MAGI review loop.
+Run full no-secret acceptance, commit Part 113, and continue the MAGI review loop.
 
 ## Status Sentence
 
-第一百一十二部分执行阶段，dashboard 动作状态提示已抽为共享小组件，目标仍待用户验收。
+第一百一十三部分执行阶段，dashboard 剩余扫描/复制状态提示已接入共享小组件，目标仍待用户验收。
 
 ## Last Update
 

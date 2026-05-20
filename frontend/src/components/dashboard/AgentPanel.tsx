@@ -8,6 +8,7 @@ import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { AgentFileScanCard } from "./AgentFileScanCard";
 import { AgentRow, ArchivedAgentProfilesCard, CreateAgentProfileCard } from "./AgentProfileCards";
+import { DashboardInlineStateText } from "./DashboardPrimitives";
 import { BitwardenOpsSettingsCard } from "./OpsPanel";
 import { S3BackupAgentSettingsCard } from "./S3AgentSettingsCard";
 
@@ -60,8 +61,7 @@ export function AgentPanel({
         <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <CardTitle>Agent Registry</CardTitle>
           <div className="flex flex-wrap items-center gap-2">
-            {scanState === "scanned" ? <span className="text-xs text-emerald-700">{scanSummary}</span> : null}
-            {scanState === "failed" ? <span className="text-xs text-rose-700">Scan failed</span> : null}
+            <DashboardInlineStateText state={scanState} labels={{ scanned: scanSummary, failed: "Scan failed" }} />
             <Button type="button" variant="secondary" onClick={() => void scanProfiles()} disabled={busy}>
               <RefreshCw className="h-4 w-4" aria-hidden="true" />
               Scan Agents
