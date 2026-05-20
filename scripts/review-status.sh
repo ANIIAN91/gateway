@@ -51,6 +51,7 @@ fi
 ready="$(curl -fsS --max-time 5 "$GO_URL/ready" 2>/dev/null || true)"
 status="$(curl -fsS --max-time 5 "$GO_URL/status" 2>/dev/null || true)"
 agents="$(curl -fsS --max-time 5 "$GO_URL/agents" 2>/dev/null || true)"
+agent_scan="$(curl -fsS --max-time 5 "$GO_URL/agents/scan" 2>/dev/null || true)"
 archived_agents="$(curl -fsS --max-time 5 "$GO_URL/agents/archived" 2>/dev/null || true)"
 telegram_check="$(GO="${GO:-go}" "$ROOT/scripts/telegram-check.sh" 2>/dev/null || true)"
 llm_check="$(GO="${GO:-go}" "$ROOT/scripts/llm-check.sh" 2>/dev/null || true)"
@@ -196,6 +197,30 @@ print("agent_archived_profiles: " + str(len(profiles)))
 '
 else
 	printf 'agent_archived_profiles: unknown\n'
+fi
+
+if [ -n "$agent_scan" ]; then
+	printf '%s' "$agent_scan" | "$PYTHON" -c '
+import json
+import sys
+
+data = json.load(sys.stdin)
+print("agent_scan_directory: " + str(data.get("directory", "") or "unknown"))
+print("agent_scan_files: " + str(data.get("files", 0)))
+print("agent_scan_valid_profiles: " + str(data.get("valid", 0)))
+errors = data.get("errors") or []
+print("agent_scan_errors: " + str(len(errors)))
+if errors:
+    first = errors[0] if isinstance(errors[0], dict) else {}
+    location = first.get("file") or "directory"
+    reason = first.get("error") or "unknown"
+    print("agent_scan_next_step: inspect " + str(location) + " because " + str(reason))
+'
+else
+	printf 'agent_scan_directory: unknown\n'
+	printf 'agent_scan_files: unknown\n'
+	printf 'agent_scan_valid_profiles: unknown\n'
+	printf 'agent_scan_errors: unknown\n'
 fi
 
 if [ -n "$telegram_check" ]; then

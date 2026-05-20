@@ -39,11 +39,30 @@ type AgentDescriptor struct {
 
 type AgentScanResponse struct {
 	Directory     string                `json:"directory"`
+	Files         int                   `json:"files"`
+	Valid         int                   `json:"valid"`
 	Imported      int                   `json:"imported"`
 	Updated       int                   `json:"updated"`
 	Skipped       int                   `json:"skipped"`
 	Errors        []agentscan.ScanError `json:"errors"`
 	AgentProfiles []store.AgentProfile  `json:"agent_profiles"`
+}
+
+type AgentScanPreviewResponse struct {
+	Directory string                `json:"directory"`
+	Files     int                   `json:"files"`
+	Valid     int                   `json:"valid"`
+	Skipped   int                   `json:"skipped"`
+	Errors    []agentscan.ScanError `json:"errors"`
+	Profiles  []AgentScanProfile    `json:"profiles"`
+}
+
+type AgentScanProfile struct {
+	ID         string `json:"id"`
+	Name       string `json:"name"`
+	Kind       string `json:"kind"`
+	Capability string `json:"capability"`
+	File       string `json:"file"`
 }
 
 func (a *App) agentsRoot(w http.ResponseWriter, r *http.Request) {
@@ -76,6 +95,26 @@ func (a *App) agentsRoot(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *App) agentSubroutes(w http.ResponseWriter, r *http.Request) {
+	if strings.Trim(r.URL.Path, "/") == "agents/scan" {
+		switch r.Method {
+		case http.MethodGet:
+			writeJSON(w, http.StatusOK, a.PreviewAgentProfiles(a.configSnapshot().AgentProfileDir))
+		case http.MethodPost:
+			if !localOriginAllowed(r.Header.Get("Origin")) {
+				writeError(w, http.StatusForbidden, errors.New("agent profile scan is limited to the local console origin"))
+				return
+			}
+			result, err := a.ScanAgentProfiles(r.Context(), a.configSnapshot().AgentProfileDir)
+			if err != nil {
+				writeError(w, http.StatusInternalServerError, err)
+				return
+			}
+			writeJSON(w, http.StatusOK, result)
+		default:
+			methodNotAllowed(w)
+		}
+		return
+	}
 	if r.Method == http.MethodGet && strings.Trim(r.URL.Path, "/") == "agents/archived" {
 		profiles, err := a.Store.ListArchivedAgentProfiles(r.Context(), parseLimit(r))
 		if err != nil {
@@ -83,19 +122,6 @@ func (a *App) agentSubroutes(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		writeJSON(w, http.StatusOK, map[string]any{"agent_profiles": profiles})
-		return
-	}
-	if r.Method == http.MethodPost && strings.Trim(r.URL.Path, "/") == "agents/scan" {
-		if !localOriginAllowed(r.Header.Get("Origin")) {
-			writeError(w, http.StatusForbidden, errors.New("agent profile scan is limited to the local console origin"))
-			return
-		}
-		result, err := a.ScanAgentProfiles(r.Context(), a.configSnapshot().AgentProfileDir)
-		if err != nil {
-			writeError(w, http.StatusInternalServerError, err)
-			return
-		}
-		writeJSON(w, http.StatusOK, result)
 		return
 	}
 	if r.Method != http.MethodPost {
@@ -122,10 +148,34 @@ func (a *App) agentSubroutes(w http.ResponseWriter, r *http.Request) {
 	a.updateAgentProfile(w, r, id)
 }
 
+func (a *App) PreviewAgentProfiles(dir string) AgentScanPreviewResponse {
+	scan := agentscan.ScanDir(dir)
+	profiles := make([]AgentScanProfile, 0, len(scan.Profiles))
+	for _, definition := range scan.Profiles {
+		profiles = append(profiles, AgentScanProfile{
+			ID:         definition.ID,
+			Name:       definition.Name,
+			Kind:       definition.Kind,
+			Capability: definition.Capability,
+			File:       definition.Path,
+		})
+	}
+	return AgentScanPreviewResponse{
+		Directory: scan.Directory,
+		Files:     scan.Files,
+		Valid:     len(scan.Profiles),
+		Skipped:   len(scan.Errors),
+		Errors:    scan.Errors,
+		Profiles:  profiles,
+	}
+}
+
 func (a *App) ScanAgentProfiles(ctx context.Context, dir string) (AgentScanResponse, error) {
 	scan := agentscan.ScanDir(dir)
 	response := AgentScanResponse{
 		Directory:     scan.Directory,
+		Files:         scan.Files,
+		Valid:         len(scan.Profiles),
 		Errors:        scan.Errors,
 		Skipped:       len(scan.Errors),
 		AgentProfiles: []store.AgentProfile{},

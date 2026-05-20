@@ -190,6 +190,29 @@ if "secret_access_key" in text or "access_key_id" in text or "api_key" in text o
     sys.exit(1)
 '
 
+agent_scan="$(curl -fsS --max-time 5 "$GO_URL/agents/scan")"
+require_json_path "$agent_scan" "directory"
+require_json_path "$agent_scan" "files"
+require_json_path "$agent_scan" "valid"
+require_json_path "$agent_scan" "skipped"
+require_json_path "$agent_scan" "errors"
+require_json_path "$agent_scan" "profiles"
+printf '%s' "$agent_scan" | "$PYTHON" -c '
+import json
+import sys
+
+data = json.load(sys.stdin)
+profiles = data.get("profiles")
+errors = data.get("errors")
+if not isinstance(profiles, list) or not isinstance(errors, list):
+    print("expected Agent scan profiles/errors arrays", file=sys.stderr)
+    sys.exit(1)
+text = json.dumps(data)
+if "secret_access_key" in text or "access_key_id" in text or "api_key" in text or "bw_session" in text:
+    print("Agent scan preview leaked secret-shaped field names", file=sys.stderr)
+    sys.exit(1)
+'
+
 llm_empty_file="$(mktemp)"
 llm_empty_status="$(curl -sS --max-time 5 -o "$llm_empty_file" -w '%{http_code}' -X POST "$GO_URL/llm/chat" \
   -H 'Content-Type: application/json' \

@@ -76,7 +76,7 @@
 - [x] Go core 提供 `/agents` 脱敏 Agent Registry，返回 core、LLM、Telegram、S3 Backup Server、Bitwarden SSH Ops 等 Agent 描述
 - [x] Go core 提供 `/agent/config/llm` 和 `/agent/config/telegram` 本地 Agent 配置保存端点，写入忽略提交的 `.env`，响应不返回 API key 或 Bot token
 - [x] Go core 支持本地自定义 Agent Profile：`POST /agents` 写入 SQLite，`GET /agents` 合并返回，且不包含 secret 字段
-- [x] Go core 支持扫描本地 Agent Profile 文件：`POST /agents/scan` / CLI `agents scan` 从 `RESEARCHOPS_AGENT_PROFILE_DIR` 导入只含 `id/name/kind/capability` 的 JSON
+- [x] Go core 支持扫描本地 Agent Profile 文件：`GET /agents/scan` 只读预览，`POST /agents/scan` / CLI `agents scan` 从 `RESEARCHOPS_AGENT_PROFILE_DIR` 导入只含 `id/name/kind/capability` 的 JSON
 - [x] Go core 支持编辑本地自定义 Agent Profile：`POST /agents/{id}` / CLI `agents update` 只更新 name/kind/capability，不影响内置 Agent
 - [x] Go core 支持归档本地自定义 Agent Profile：`POST /agents/{id}/archive` / CLI `agents archive` 仅禁用 custom profile，不删除记录、不影响内置 Agent
 - [x] Go core 支持查看和恢复已归档自定义 Agent Profile：`GET /agents/archived`、`POST /agents/{id}/restore` / CLI `agents archived`、`agents restore`
@@ -96,6 +96,7 @@
 - [x] 前端 `/#agents` 消费 Go `/agents`，提供 Agent Registry，并把 S3 Backup Server Agent、Bitwarden SSH Ops Agent 作为 Agent 全局设置面管理
 - [x] 前端 `/#agents` 可以创建本地自定义 Agent Profile，新增条目进入 Agent Registry 但不会直接执行远程操作
 - [x] 前端 `/#agents` 可以点击 `Scan Agents` 调用 `POST /agents/scan`，再刷新 `GET /agents` 和 `GET /agents/archived`
+- [x] 前端 `/#agents` 显示 Agent File Scan 诊断，包含扫描目录、有效文件数和错误数
 - [x] 前端 `/#agents` 对 custom Agent Profile 提供编辑操作，内置 Agent 不显示编辑按钮
 - [x] 前端 `/#agents` 对 custom Agent Profile 提供归档操作，内置 Agent 不显示归档按钮
 - [x] 前端 `/#agents` 显示 Archived Agent Profiles 面板并可恢复已归档 custom profile

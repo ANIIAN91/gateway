@@ -80,8 +80,10 @@ Expected high-level state:
 - `bitwarden_next_step` appears when `SSH_AUTH_SOCK` / `RESEARCHOPS_SSH_AUTH_SOCK` is missing or not a socket
 - `GET /agents` returns the backend-owned Agent Registry, including `s3-backup-server` with `config_route=/agent/config/s3` and `bitwarden-ssh-ops` with `ssh operations preflight`
 - Custom Agent Profiles created through `POST /agents` or the frontend appear in `GET /agents` with `custom=true`
-- `POST /agents/scan` and CLI `agents scan` import local non-secret `*.json` profile files from `RESEARCHOPS_AGENT_PROFILE_DIR`
+- `GET /agents/scan` previews local non-secret `*.json` profile files from `RESEARCHOPS_AGENT_PROFILE_DIR` without importing them
+- `POST /agents/scan` and CLI `agents scan` import local non-secret profile files from the same directory
 - The frontend `Scan Agents` button calls `POST /agents/scan`, then refreshes `GET /agents` and `GET /agents/archived`
+- `make review-status` prints `agent_scan_directory`, `agent_scan_files`, `agent_scan_valid_profiles`, and `agent_scan_errors`
 - Custom Agent Profiles can be edited through `POST /agents/{id}`, CLI `agents update`, or the frontend edit action; built-in Agents are not editable
 - Custom Agent Profiles can be archived through `POST /agents/{id}/archive`, CLI `agents archive`, or the frontend archive action; built-in Agents are not archivable
 - Archived custom Agent Profiles can be listed through `GET /agents/archived` and restored through `POST /agents/{id}/restore`, CLI `agents restore`, or the frontend restore action
@@ -124,7 +126,7 @@ Do not commit `.env`.
 - Frontend render check: `cd frontend && npm run render-check`
 - Frontend Command page includes `make llm-check`, `make telegram-check`, `make telegram-bot`, `make s3-check`, and `make bitwarden-check`
 - Frontend Agents page consumes `GET /agents` for the registry, with a static fallback only for first render/loading
-- Frontend Agents page includes `Scan Agents` for local file scan/import and registry refresh
+- Frontend Agents page includes `Agent File Scan` diagnostics and `Scan Agents` for local file import and registry refresh
 - Frontend Overview and Agents pages do not duplicate the Telegram Bot Settings form
 - Frontend Agents page includes `Create Agent Profile`; created profiles are registry descriptors only and do not execute work
 - Frontend custom Agent rows include edit and archive icon buttons; archived custom rows include restore; built-in Agent rows do not

@@ -2,7 +2,7 @@ import { Archive, Bot, CloudUpload, KeyRound, MessageCircle, Pencil, Plus, Refre
 import type { LucideIcon } from "lucide-react";
 import { useState } from "react";
 
-import type { AgentDescriptor, AgentProfile, AgentScanResponse, CreateAgentPayload, S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload, UpdateAgentPayload } from "../../api";
+import type { AgentDescriptor, AgentProfile, AgentScanPreviewResponse, AgentScanResponse, CreateAgentPayload, S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload, UpdateAgentPayload } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
@@ -15,6 +15,7 @@ export function AgentPanel({
   status,
   agents,
   archivedProfiles,
+  scanPreview,
   s3Config,
   busy,
   onSaveS3Config,
@@ -27,6 +28,7 @@ export function AgentPanel({
   status: StatusPayload | null;
   agents: AgentDescriptor[];
   archivedProfiles: AgentProfile[];
+  scanPreview: AgentScanPreviewResponse | null;
   s3Config: S3ConfigView | null;
   busy: boolean;
   onSaveS3Config: (config: S3ConfigPayload) => Promise<S3ConfigResponse>;
@@ -87,6 +89,7 @@ export function AgentPanel({
       </Card>
 
       <CreateAgentProfileCard busy={busy} onCreateAgent={onCreateAgent} />
+      <AgentFileScanCard preview={scanPreview} />
       <ArchivedAgentProfilesCard profiles={archivedProfiles} busy={busy} onRestoreAgent={onRestoreAgent} />
       <S3BackupAgentSettingsCard
         status={status}
@@ -96,6 +99,35 @@ export function AgentPanel({
       />
       <BitwardenOpsSettingsCard status={status} />
     </div>
+  );
+}
+
+function AgentFileScanCard({ preview }: { preview: AgentScanPreviewResponse | null }) {
+  const hasErrors = (preview?.errors.length ?? 0) > 0;
+  return (
+    <Card>
+      <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <CardTitle>Agent File Scan</CardTitle>
+        <Badge tone={hasErrors ? "warn" : "ok"}>{hasErrors ? "Needs review" : "Ready"}</Badge>
+      </CardHeader>
+      <CardContent className="grid gap-3">
+        <div className="grid gap-3 sm:grid-cols-3">
+          <StatusCell label="Directory" value={preview?.directory || "Unknown"} />
+          <StatusCell label="Valid Files" value={String(preview?.valid ?? 0)} />
+          <StatusCell label="Scan Errors" value={String(preview?.skipped ?? 0)} />
+        </div>
+        {hasErrors ? (
+          <div className="grid gap-2">
+            {preview?.errors.slice(0, 4).map((item) => (
+              <div key={`${item.file ?? "directory"}-${item.error}`} className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                <div className="font-medium">{item.file || "Directory"}</div>
+                <div>{item.error}</div>
+              </div>
+            ))}
+          </div>
+        ) : null}
+      </CardContent>
+    </Card>
   );
 }
 
@@ -133,6 +165,15 @@ function ArchivedAgentProfilesCard({
         )}
       </CardContent>
     </Card>
+  );
+}
+
+function StatusCell({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="min-h-20 rounded-md border border-neutral-200 px-3 py-2">
+      <div className="text-sm text-neutral-500">{label}</div>
+      <div className="mt-1 break-words text-sm font-medium text-neutral-950">{value}</div>
+    </div>
   );
 }
 

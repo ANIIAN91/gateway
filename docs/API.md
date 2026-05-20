@@ -102,6 +102,7 @@ Go core also exposes:
 GET /audit
 GET /agents
 GET /agents/archived
+GET /agents/scan
 POST /agents/scan
 POST /agents
 {"name":"Lab Server Ops","kind":"ops","capability":"ssh maintenance"}
@@ -153,7 +154,7 @@ POST /agent/config/s3
 }
 ```
 
-`POST /agents` creates a local custom Agent Profile. `POST /agents/scan` imports non-secret `*.json` Agent profile definitions from `RESEARCHOPS_AGENT_PROFILE_DIR` (default `../agents` when running from `go-core`). Scanner files may only contain `id`, `name`, `kind`, and `capability`; unsupported fields are skipped. `POST /agents/{agent_id}` updates a custom profile's non-secret descriptor fields. `GET /agents/archived` lists archived custom profiles. `POST /agents/{agent_id}/archive` disables a custom profile without deleting its database row, and `POST /agents/{agent_id}/restore` makes an archived profile active again. Built-in Agents cannot be edited, archived, or restored. Custom profiles are registry entries only: they are persisted in SQLite, returned with `custom: true`, and do not create work routes or execute operations.
+`POST /agents` creates a local custom Agent Profile. `GET /agents/scan` previews non-secret `*.json` Agent profile definitions from `RESEARCHOPS_AGENT_PROFILE_DIR` without writing SQLite; `POST /agents/scan` imports the same definitions. The default scan dir is `../agents` when running from `go-core`. Scanner files may only contain `id`, `name`, `kind`, and `capability`; unsupported fields are skipped. `POST /agents/{agent_id}` updates a custom profile's non-secret descriptor fields. `GET /agents/archived` lists archived custom profiles. `POST /agents/{agent_id}/archive` disables a custom profile without deleting its database row, and `POST /agents/{agent_id}/restore` makes an archived profile active again. Built-in Agents cannot be edited, archived, or restored. Custom profiles are registry entries only: they are persisted in SQLite, returned with `custom: true`, and do not create work routes or execute operations.
 
 The registry includes only descriptors, readiness flags, routes, and job types. It does not return provider keys, Telegram tokens, S3 access key IDs, S3 secret keys, or Bitwarden session values.
 

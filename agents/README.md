@@ -7,6 +7,12 @@ cd go-core
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents scan
 ```
 
+Preview without importing:
+
+```bash
+curl -sS http://127.0.0.1:18789/agents/scan
+```
+
 The scanner imports `*.json` files from `RESEARCHOPS_AGENT_PROFILE_DIR`, defaulting to this directory when the Go core runs from `go-core/`.
 
 Only these fields are allowed:

@@ -1,7 +1,7 @@
 import { Activity, Bot, ClipboardList, Database, ListChecks, MessageCircle, RefreshCw, ShieldCheck, Sparkles, Terminal } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
-import { api, type AgentDescriptor, type AgentProfile, type AgentScanResponse, type AuditLog, type Capability, type CreateAgentPayload, type Job, type LLMConfigPayload, type LLMConfigResponse, type LLMConfigView, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task, type TelegramConfigPayload, type TelegramConfigResponse, type UpdateAgentPayload } from "./api";
+import { api, type AgentDescriptor, type AgentProfile, type AgentScanPreviewResponse, type AgentScanResponse, type AuditLog, type Capability, type CreateAgentPayload, type Job, type LLMConfigPayload, type LLMConfigResponse, type LLMConfigView, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task, type TelegramConfigPayload, type TelegramConfigResponse, type UpdateAgentPayload } from "./api";
 import { AgentPanel } from "./components/dashboard/AgentPanel";
 import { AuditPanel } from "./components/dashboard/AuditPanel";
 import { CommandPanel } from "./components/dashboard/CommandPanel";
@@ -37,6 +37,7 @@ export default function App() {
   const [capabilities, setCapabilities] = useState<Capability[]>([]);
   const [agents, setAgents] = useState<AgentDescriptor[]>([]);
   const [archivedAgentProfiles, setArchivedAgentProfiles] = useState<AgentProfile[]>([]);
+  const [agentScanPreview, setAgentScanPreview] = useState<AgentScanPreviewResponse | null>(null);
   const [llmConfig, setLlmConfig] = useState<LLMConfigView | null>(null);
   const [s3Config, setS3Config] = useState<S3ConfigView | null>(null);
   const [taskTitle, setTaskTitle] = useState("");
@@ -66,7 +67,10 @@ export default function App() {
         api.capabilities().catch(() => ({ capabilities: [] as Capability[] })),
         api.agents().catch(() => ({ agents: [] as AgentDescriptor[] })),
       ]);
-      const archivedAgentData = await api.archivedAgentProfiles().catch(() => ({ agent_profiles: [] as AgentProfile[] }));
+      const [archivedAgentData, scanPreviewData] = await Promise.all([
+        api.archivedAgentProfiles().catch(() => ({ agent_profiles: [] as AgentProfile[] })),
+        api.agentScanPreview().catch(() => null),
+      ]);
       setStatus(statusData);
       setTasks(taskData.tasks ?? []);
       setJobs(jobData.jobs ?? []);
@@ -76,6 +80,7 @@ export default function App() {
       setCapabilities(capabilityData.capabilities ?? []);
       setAgents(agentData.agents ?? []);
       setArchivedAgentProfiles(archivedAgentData.agent_profiles ?? []);
+      setAgentScanPreview(scanPreviewData);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Request failed");
     } finally {
@@ -383,6 +388,7 @@ export default function App() {
               status={status}
               agents={agents}
               archivedProfiles={archivedAgentProfiles}
+              scanPreview={agentScanPreview}
               s3Config={s3Config}
               busy={busy}
               onSaveS3Config={saveS3Config}

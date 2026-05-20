@@ -203,6 +203,7 @@ make bitwarden-check
 cat > agents/lab-server-ops.local.json <<'JSON'
 {"id":"lab-server-ops","name":"Lab Server Ops","kind":"ops","capability":"ssh maintenance"}
 JSON
+curl -sS http://127.0.0.1:18789/agents/scan
 curl -sS -X POST http://127.0.0.1:18789/agents/scan
 curl -sS -X POST http://127.0.0.1:18789/agents \
   -H 'Content-Type: application/json' \

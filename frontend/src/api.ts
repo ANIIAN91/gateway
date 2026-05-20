@@ -62,11 +62,28 @@ export type AgentProfile = {
 
 export type AgentScanResponse = {
   directory: string;
+  files: number;
+  valid: number;
   imported: number;
   updated: number;
   skipped: number;
   errors: Array<{ file?: string; error: string }>;
   agent_profiles: AgentProfile[];
+};
+
+export type AgentScanPreviewResponse = {
+  directory: string;
+  files: number;
+  valid: number;
+  skipped: number;
+  errors: Array<{ file?: string; error: string }>;
+  profiles: Array<{
+    id: string;
+    name: string;
+    kind: string;
+    capability: string;
+    file: string;
+  }>;
 };
 
 export type AgentsResponse = {
@@ -241,6 +258,7 @@ export const api = {
   drainQueue: () => request<{ attempted: number; dispatched: Array<{ job: Job }> }>("/queue/drain", { method: "POST" }),
   capabilities: () => request<{ executor: string; capabilities: Capability[] }>("/executor/capabilities"),
   agents: () => request<AgentsResponse>("/agents"),
+  agentScanPreview: () => request<AgentScanPreviewResponse>("/agents/scan"),
   scanAgents: () => request<AgentScanResponse>("/agents/scan", { method: "POST" }),
   archivedAgentProfiles: () => request<{ agent_profiles: AgentProfile[] }>("/agents/archived"),
   createAgent: (agent: CreateAgentPayload) =>

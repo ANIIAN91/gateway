@@ -25,6 +25,7 @@ type ScanError struct {
 
 type Result struct {
 	Directory string       `json:"directory"`
+	Files     int          `json:"files"`
 	Profiles  []Definition `json:"-"`
 	Errors    []ScanError  `json:"errors"`
 }
@@ -54,6 +55,7 @@ func ScanDir(dir string) Result {
 		return result
 	}
 	sort.Strings(matches)
+	result.Files = len(matches)
 	for _, path := range matches {
 		definition, err := parseFile(path)
 		if err != nil {

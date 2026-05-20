@@ -108,3 +108,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 84 archived Agent diagnostics: review-status prints `agent_archived_profiles`, smoke validates `/agents/archived`, and empty profile lists serialize as arrays.
 - Part 85 frontend page ownership correction: `/#commands` owns local check commands, `/#llm` owns LLM Settings, `/#telegram` owns Telegram Bot Settings, Overview owns Core Gateway Agent, `/#agents` owns registry scan/custom lifecycle/S3/Bitwarden, and standalone S3 Backup page is removed.
 - Part 86 local Agent profile scan: `RESEARCHOPS_AGENT_PROFILE_DIR`, `POST /agents/scan`, CLI `agents scan`, and frontend `Scan Agents` import descriptor-only local JSON profiles into SQLite with stable `file-*` IDs.
+- Part 87 Agent scan diagnostics preview: `GET /agents/scan`, frontend Agent File Scan diagnostics, review-status scan fields, and smoke preview checks expose local profile-file health without importing records.

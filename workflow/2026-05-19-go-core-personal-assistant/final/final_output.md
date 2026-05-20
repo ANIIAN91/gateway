@@ -97,7 +97,7 @@
 | Custom Agent Profile archive | `POST /agents/{id}/archive`, CLI `agents archive`, and frontend custom-row archive action disable custom profiles without deleting records | Done |
 | Custom Agent Profile restore | `GET /agents/archived`, `POST /agents/{id}/restore`, CLI `agents archived` / `agents restore`, and frontend Archived Agent Profiles panel restore custom profiles without duplicates | Done |
 | Archived Agent diagnostics | `make review-status` prints `agent_archived_profiles`; smoke validates `/agents/archived` list shape and secret hygiene | Done |
-| Agent scan action | Frontend `/#agents` calls `POST /agents/scan`, imports local non-secret JSON profile files, then reloads `GET /agents` and `GET /agents/archived` | Done |
+| Agent scan action | Frontend `/#agents` previews `GET /agents/scan`, shows Agent File Scan diagnostics, and imports local non-secret JSON profile files through `POST /agents/scan` | Done |
 | Local Agent profile files | `RESEARCHOPS_AGENT_PROFILE_DIR`, CLI `agents scan`, and `agents/README.md` document how to create `*.json` / ignored `*.local.json` profiles | Done |
 | Custom Agent lifecycle render proof | `frontend/scripts/render-check.mjs` renders `AgentPanel` with custom, archived, and built-in rows to verify edit/archive/restore visibility is custom-only | Done |
 | Bitwarden SSH Ops preflight | `ops.bitwarden` and `make bitwarden-check` report local SSH agent readiness without returning `BW_SESSION` | Done |

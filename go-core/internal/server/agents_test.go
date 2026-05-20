@@ -233,7 +233,33 @@ func TestAgentsScanImportsLocalProfileFiles(t *testing.T) {
 	server := httptest.NewServer(app.Handler())
 	defer server.Close()
 
-	resp, err := http.Post(server.URL+"/agents/scan", "application/json", nil)
+	resp, err := http.Get(server.URL + "/agents/scan")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("preview status = %d", resp.StatusCode)
+	}
+	var preview AgentScanPreviewResponse
+	if err := json.NewDecoder(resp.Body).Decode(&preview); err != nil {
+		t.Fatal(err)
+	}
+	if preview.Files != 1 || preview.Valid != 1 || preview.Skipped != 0 || len(preview.Profiles) != 1 {
+		t.Fatalf("unexpected scan preview: %#v", preview)
+	}
+	resp, err = http.Get(server.URL + "/agents")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var beforeImport AgentsResponse
+	if err := json.NewDecoder(resp.Body).Decode(&beforeImport); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := byAgentID(beforeImport.Agents)["custom-file-lab-server-ops"]; ok {
+		t.Fatalf("scan preview should not import custom agents: %#v", beforeImport.Agents)
+	}
+
+	resp, err = http.Post(server.URL+"/agents/scan", "application/json", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -244,7 +270,7 @@ func TestAgentsScanImportsLocalProfileFiles(t *testing.T) {
 	if err := json.NewDecoder(resp.Body).Decode(&scanned); err != nil {
 		t.Fatal(err)
 	}
-	if scanned.Imported != 1 || scanned.Updated != 0 || scanned.Skipped != 0 || len(scanned.AgentProfiles) != 1 {
+	if scanned.Files != 1 || scanned.Valid != 1 || scanned.Imported != 1 || scanned.Updated != 0 || scanned.Skipped != 0 || len(scanned.AgentProfiles) != 1 {
 		t.Fatalf("unexpected scan result: %#v", scanned)
 	}
 	if scanned.AgentProfiles[0].ID != "file-lab-server-ops" {
@@ -292,7 +318,22 @@ func TestAgentsScanRejectsUnsupportedProfileFields(t *testing.T) {
 	server := httptest.NewServer(app.Handler())
 	defer server.Close()
 
-	resp, err := http.Post(server.URL+"/agents/scan", "application/json", nil)
+	resp, err := http.Get(server.URL + "/agents/scan")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("preview status = %d", resp.StatusCode)
+	}
+	var preview AgentScanPreviewResponse
+	if err := json.NewDecoder(resp.Body).Decode(&preview); err != nil {
+		t.Fatal(err)
+	}
+	if preview.Files != 1 || preview.Valid != 0 || preview.Skipped != 1 || len(preview.Profiles) != 0 || len(preview.Errors) != 1 {
+		t.Fatalf("unexpected unsafe preview result: %#v", preview)
+	}
+
+	resp, err = http.Post(server.URL+"/agents/scan", "application/json", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -303,7 +344,7 @@ func TestAgentsScanRejectsUnsupportedProfileFields(t *testing.T) {
 	if err := json.NewDecoder(resp.Body).Decode(&scanned); err != nil {
 		t.Fatal(err)
 	}
-	if scanned.Imported != 0 || scanned.Updated != 0 || scanned.Skipped != 1 || len(scanned.AgentProfiles) != 0 || len(scanned.Errors) != 1 {
+	if scanned.Files != 1 || scanned.Valid != 0 || scanned.Imported != 0 || scanned.Updated != 0 || scanned.Skipped != 1 || len(scanned.AgentProfiles) != 0 || len(scanned.Errors) != 1 {
 		t.Fatalf("unexpected unsafe scan result: %#v", scanned)
 	}
 }
