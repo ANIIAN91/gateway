@@ -2,7 +2,14 @@ import { CloudUpload } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import type { S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload } from "../../api";
-import { DashboardConfigSection, DashboardSecretField, DashboardSettingsCard, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
+import {
+  DashboardConfigSection,
+  DashboardSecretField,
+  DashboardSettingsCard,
+  DashboardStatusGrid,
+  DashboardStatusRow as StatusRow,
+  DashboardTextField as Field,
+} from "./DashboardPrimitives";
 
 export function S3BackupAgentSettingsCard({
   status,
@@ -55,12 +62,12 @@ export function S3BackupAgentSettingsCard({
       badgeTone={ready ? "ok" : "warn"}
       badgeLabel={ready ? "Ready" : "Needs config"}
     >
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <DashboardStatusGrid columns="four">
           <StatusRow label="Endpoint" value={s3?.endpoint_host || "Missing"} tone={s3?.endpoint_configured ? "ok" : "warn"} />
           <StatusRow label="Bucket" value={s3?.bucket_configured ? "Configured" : "Missing"} tone={s3?.bucket_configured ? "ok" : "warn"} />
           <StatusRow label="Access Key" value={s3?.access_key_id_configured ? "Configured" : "Missing"} tone={s3?.access_key_id_configured ? "ok" : "warn"} />
           <StatusRow label="Secret Key" value={s3?.secret_access_key_configured ? "Configured" : "Missing"} tone={s3?.secret_access_key_configured ? "ok" : "warn"} />
-        </div>
+        </DashboardStatusGrid>
 
         <DashboardConfigSection
           title="S3 Runtime Config"

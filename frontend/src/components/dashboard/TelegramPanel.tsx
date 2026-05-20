@@ -1,7 +1,14 @@
 import { useState } from "react";
 
 import type { StatusPayload, TelegramConfigPayload, TelegramConfigResponse } from "../../api";
-import { DashboardConfigSection, DashboardSecretField, DashboardSettingsCard, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
+import {
+  DashboardConfigSection,
+  DashboardSecretField,
+  DashboardSettingsCard,
+  DashboardStatusGrid,
+  DashboardStatusRow as StatusRow,
+  DashboardTextField as Field,
+} from "./DashboardPrimitives";
 
 export function TelegramPanel({
   status,
@@ -60,10 +67,10 @@ export function TelegramSettingsCard({
       badgeTone={tokenConfigured ? "ok" : "warn"}
       badgeLabel={tokenConfigured ? "Configured" : "Needs token"}
     >
-        <div className="grid gap-3 sm:grid-cols-2">
+        <DashboardStatusGrid columns="two">
           <StatusRow label="Bot Token" value={tokenConfigured ? "Configured" : "Missing"} tone={tokenConfigured ? "ok" : "warn"} tall />
           <StatusRow label="Chat Filter" value={chatConfigured ? "Configured" : "Not set"} tone={chatConfigured ? "ok" : "warn"} tall />
-        </div>
+        </DashboardStatusGrid>
 
         <DashboardConfigSection
           title="Telegram Runtime Config"

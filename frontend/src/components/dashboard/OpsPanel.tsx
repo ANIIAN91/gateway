@@ -1,7 +1,7 @@
 import { KeyRound } from "lucide-react";
 
 import type { StatusPayload } from "../../api";
-import { DashboardSettingsCard, DashboardStatusRow as StatusRow } from "./DashboardPrimitives";
+import { DashboardSettingsCard, DashboardStatusGrid, DashboardStatusRow as StatusRow } from "./DashboardPrimitives";
 
 export function BitwardenOpsSettingsCard({ status }: { status: StatusPayload | null }) {
   const bitwarden = status?.ops?.bitwarden;
@@ -13,12 +13,12 @@ export function BitwardenOpsSettingsCard({ status }: { status: StatusPayload | n
       badgeTone={ready ? "ok" : "warn"}
       badgeLabel={ready ? "SSH agent ready" : "Needs SSH agent"}
     >
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <DashboardStatusGrid columns="four">
           <StatusRow label="SSH_AUTH_SOCK" value={bitwarden?.ssh_auth_sock_configured ? "Configured" : "Missing"} tone={bitwarden?.ssh_auth_sock_configured ? "ok" : "warn"} />
           <StatusRow label="Socket" value={socketValue(bitwarden)} tone={ready ? "ok" : "warn"} />
           <StatusRow label="BW_SESSION" value={bitwarden?.bw_session_configured ? "Configured" : "Not set"} tone={bitwarden?.bw_session_configured ? "ok" : "warn"} />
           <StatusRow label="bw CLI" value={bitwarden?.bw_cli_available ? "Available" : "Not found"} tone={bitwarden?.bw_cli_available ? "ok" : "warn"} />
-        </div>
+        </DashboardStatusGrid>
 
         <div className="grid gap-3 rounded-md border border-neutral-200 p-3">
           <div className="grid gap-1">

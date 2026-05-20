@@ -9,6 +9,7 @@ import { Input } from "../ui/input";
 
 export type DashboardInlineState = "idle" | "saved" | "created" | "searched" | "scanned" | "copied" | "sync-failed" | "failed";
 type DashboardInlineStateLabels = Partial<Record<Exclude<DashboardInlineState, "idle">, string>>;
+type DashboardStatusGridColumns = "two" | "three" | "four";
 
 const inlineStateClasses: Record<Exclude<DashboardInlineState, "idle">, string> = {
   saved: "text-emerald-700",
@@ -18,6 +19,12 @@ const inlineStateClasses: Record<Exclude<DashboardInlineState, "idle">, string> 
   copied: "text-emerald-700",
   "sync-failed": "text-amber-700",
   failed: "text-rose-700",
+};
+
+const statusGridClasses: Record<DashboardStatusGridColumns, string> = {
+  two: "grid gap-3 sm:grid-cols-2",
+  three: "grid gap-3 md:grid-cols-3",
+  four: "grid gap-3 sm:grid-cols-2 xl:grid-cols-4",
 };
 
 export function DashboardTextField({
@@ -56,6 +63,16 @@ export function DashboardStatusRow({
       <Badge tone={tone}>{value}</Badge>
     </div>
   );
+}
+
+export function DashboardStatusGrid({
+  columns,
+  children,
+}: {
+  columns: DashboardStatusGridColumns;
+  children: ReactNode;
+}) {
+  return <div className={statusGridClasses[columns]}>{children}</div>;
 }
 
 export function DashboardSecretField({

@@ -6,7 +6,14 @@ import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Textarea } from "../ui/textarea";
-import { DashboardConfigSection, DashboardSecretField, DashboardSettingsCard, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
+import {
+  DashboardConfigSection,
+  DashboardSecretField,
+  DashboardSettingsCard,
+  DashboardStatusGrid,
+  DashboardStatusRow as StatusRow,
+  DashboardTextField as Field,
+} from "./DashboardPrimitives";
 
 export function LLMPanel(props: {
   prompt: string;
@@ -139,11 +146,11 @@ export function LLMSettingsCard({
       badgeTone={status?.config?.llm_model ? "ok" : "warn"}
       badgeLabel={status?.config?.llm_model ? "Configured" : "Needs config"}
     >
-        <div className="grid gap-3 md:grid-cols-3">
+        <DashboardStatusGrid columns="three">
           <StatusRow label="Runtime Ready" value={runtimeReadyValue} tone={runtimeReadyTone} />
           <StatusRow label="Runtime Model" value={modelValue} tone={modelTone} />
           <StatusRow label="Base URL Host" value={runtimeHost} tone={runtimeHostTone} />
-        </div>
+        </DashboardStatusGrid>
 
         <DashboardConfigSection
           title="LLM Runtime Config"

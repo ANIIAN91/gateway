@@ -128,7 +128,7 @@ def check_frontend_markers(frontend_url):
             found["s3_agent_config"] = True
         if "Bitwarden SSH Ops Agent" in content and "SSH Agent Socket" in content and "DashboardSettingsCard" in content:
             found["bitwarden_agent_config"] = True
-        if all(marker in content for marker in ["DashboardTextField", "DashboardStatusRow", "DashboardSecretField", "DashboardInlineStateText", "DashboardConfigSection", "DashboardSettingsCard", "Save Config"]):
+        if all(marker in content for marker in ["DashboardTextField", "DashboardStatusRow", "DashboardStatusGrid", "DashboardSecretField", "DashboardInlineStateText", "DashboardConfigSection", "DashboardSettingsCard", "Save Config"]):
             found["dashboard_primitives"] = True
         if "Memory Core" in content and "Memory Search" in content and "Remember" in content:
             found["memory_panel"] = True

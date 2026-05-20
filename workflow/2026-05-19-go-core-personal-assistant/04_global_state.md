@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 117 dashboard settings-card shell simplification.
+Part 118 dashboard status-grid simplification.
 
 ## Completed Work
 
@@ -131,10 +131,11 @@ Part 117 dashboard settings-card shell simplification.
 - Part 115 frontend render-check now asserts the shared secret-field show buttons on LLM, Telegram Bot, and Agents/S3 settings pages.
 - Part 116 LLM, Telegram Bot, and S3 settings now share a `DashboardConfigSection` for runtime config save scaffolding.
 - Part 117 LLM, Telegram Bot, S3, and Bitwarden settings now share a `DashboardSettingsCard` shell.
+- Part 118 LLM, Telegram Bot, S3, and Bitwarden settings now share a `DashboardStatusGrid` for repeated status row layouts.
 
 ## Current Work
 
-Part 117 dashboard settings-card shell simplification.
+Part 118 dashboard status-grid simplification.
 
 ## Blockers
 
@@ -142,11 +143,11 @@ None currently.
 
 ## Next Step
 
-Commit Part 117, run final handoff-check, and continue the MAGI review loop.
+Commit Part 118, run final handoff-check, and then shift the next MAGI cycle toward Agent and Memory workflow experience.
 
 ## Status Sentence
 
-第一百一十七部分执行阶段，dashboard 设置卡片外壳已抽为共享 primitive，目标仍待用户验收。
+第一百一十八部分执行阶段，dashboard 状态网格已抽为共享 primitive；下一轮重点转向 Agent 与 Memory 使用流程，目标仍待用户验收。
 
 ## Last Update
 
