@@ -52,6 +52,7 @@ func (a *App) Handler() http.Handler {
 	mux.HandleFunc("/health", a.health)
 	mux.HandleFunc("/ready", a.ready)
 	mux.HandleFunc("/status", a.status)
+	mux.HandleFunc("/agents", a.agentsRoot)
 	mux.HandleFunc("/agent/config/s3", a.s3ConfigRoot)
 	mux.HandleFunc("/config/s3", a.s3ConfigRoot)
 	mux.HandleFunc("/tasks", a.tasksRoot)

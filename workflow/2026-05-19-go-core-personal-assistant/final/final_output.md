@@ -89,6 +89,7 @@
 | Root Telegram settings visibility | `http://127.0.0.1:5173/` renders the full Telegram Bot Settings card via `TelegramSettingsCard` | Done |
 | Rendered Telegram settings verification | `npm run render-check` renders `/`, `/#telegram`, and `?tab=telegram` and asserts Telegram Bot Settings markers | Done |
 | Agent global settings visibility | Frontend `/#agents` renders Agent Registry, LLM, Telegram, and S3 Backup Server Agent settings | Done |
+| Backend Agent Registry | Go `GET /agents` returns redacted core, LLM, Telegram, S3 Backup Server, and planned Bitwarden SSH Ops descriptors | Done |
 | S3 backup settings ownership | S3/OSS config save lives under `S3 Backup Server Agent`; `#backup` is evidence-check only | Done |
 | S3 backup config preflight | `make s3-check` reports redacted endpoint/bucket/credential flags and never prints the secret key | Done |
 | S3 backup evidence check | Python executor capability `s3-backup-check` performs read-only signed S3 HEAD/list checks and records sanitized evidence | Done |
@@ -398,6 +399,24 @@ make frontend-render-check
 
 make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 # passed after Part 74 Agent settings ownership correction
+
+cd go-core && go test ./internal/server
+# passed after adding backend /agents registry
+
+cd frontend && npm run build
+# passed after wiring Agents page to /agents
+
+make frontend-render-check
+# render check stayed green with backend registry fallback rows
+
+make local-stop
+# stopped previous services so /agents was tested against a fresh Go binary
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after adding /agents; smoke validated registry descriptors
+
+make review-status PYTHON=.venv/bin/python
+# printed agents_total=5, agent_s3_config_route=/agent/config/s3, agent_bitwarden_status=Planned
 ```
 
 ## Residual Scope Notes

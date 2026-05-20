@@ -1,7 +1,7 @@
 import { Activity, Bot, ClipboardList, CloudUpload, Database, ListChecks, MessageCircle, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
-import { api, type AuditLog, type Capability, type Job, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task } from "./api";
+import { api, type AgentDescriptor, type AuditLog, type Capability, type Job, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task } from "./api";
 import { AgentPanel } from "./components/dashboard/AgentPanel";
 import { AuditPanel } from "./components/dashboard/AuditPanel";
 import { BackupPanel } from "./components/dashboard/BackupPanel";
@@ -35,6 +35,7 @@ export default function App() {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [audit, setAudit] = useState<AuditLog[]>([]);
   const [capabilities, setCapabilities] = useState<Capability[]>([]);
+  const [agents, setAgents] = useState<AgentDescriptor[]>([]);
   const [s3Config, setS3Config] = useState<S3ConfigView | null>(null);
   const [taskTitle, setTaskTitle] = useState("");
   const [taskDue, setTaskDue] = useState("");
@@ -58,13 +59,17 @@ export default function App() {
         api.audit(),
         api.s3Config().catch(() => null),
       ]);
-      const capabilityData = await api.capabilities().catch(() => ({ capabilities: [] as Capability[] }));
+      const [capabilityData, agentData] = await Promise.all([
+        api.capabilities().catch(() => ({ capabilities: [] as Capability[] })),
+        api.agents().catch(() => ({ agents: [] as AgentDescriptor[] })),
+      ]);
       setStatus(statusData);
       setTasks(taskData.tasks ?? []);
       setJobs(jobData.jobs ?? []);
       setAudit(auditData.audit_logs ?? []);
       setS3Config(s3ConfigData?.config ?? null);
       setCapabilities(capabilityData.capabilities ?? []);
+      setAgents(agentData.agents ?? []);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Request failed");
     } finally {
@@ -268,7 +273,7 @@ export default function App() {
           {tab === "agents" ? (
             <AgentPanel
               status={status}
-              capabilities={capabilities}
+              agents={agents}
               s3Config={s3Config}
               busy={busy}
               onSaveS3Config={saveS3Config}

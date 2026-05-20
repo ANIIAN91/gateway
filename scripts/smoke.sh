@@ -131,6 +131,34 @@ if missing:
     sys.exit(1)
 '
 
+agents="$(curl -fsS --max-time 5 "$GO_URL/agents")"
+require_json_path "$agents" "agents.0.id"
+printf '%s' "$agents" | "$PYTHON" -c '
+import json
+import sys
+
+data = json.load(sys.stdin)
+agents = data.get("agents", [])
+ids = {item.get("id") for item in agents if isinstance(item, dict)}
+required = {"core-gateway", "llm-runtime", "telegram-interface", "s3-backup-server", "bitwarden-ssh-ops"}
+missing = sorted(required - ids)
+if missing:
+    print("missing agents: " + ", ".join(missing), file=sys.stderr)
+    sys.exit(1)
+s3 = next(item for item in agents if item.get("id") == "s3-backup-server")
+if s3.get("config_route") != "/agent/config/s3" or s3.get("job_type") != "s3-backup-check":
+    print("unexpected S3 agent descriptor: " + json.dumps(s3, separators=(",", ":")), file=sys.stderr)
+    sys.exit(1)
+bitwarden = next(item for item in agents if item.get("id") == "bitwarden-ssh-ops")
+if bitwarden.get("status") != "Planned" or bitwarden.get("planned") is not True:
+    print("unexpected Bitwarden agent descriptor: " + json.dumps(bitwarden, separators=(",", ":")), file=sys.stderr)
+    sys.exit(1)
+text = json.dumps(data)
+if "secret_access_key" in text or "access_key_id" in text or "api_key" in text:
+    print("agents response exposes credential field names", file=sys.stderr)
+    sys.exit(1)
+'
+
 llm_empty_file="$(mktemp)"
 llm_empty_status="$(curl -sS --max-time 5 -o "$llm_empty_file" -w '%{http_code}' -X POST "$GO_URL/llm/chat" \
   -H 'Content-Type: application/json' \
@@ -206,6 +234,7 @@ found_overview_entry = False
 found_llm_panel = False
 found_panel = False
 found_agent_tab = False
+found_agent_api = False
 found_agent_panel = False
 found_s3_agent_config = False
 found_backup_panel = False
@@ -225,6 +254,8 @@ for url in urls:
         found_panel = True
     if "Agents" in content and "AgentPanel" in content:
         found_agent_tab = True
+    if "api.agents" in content and "setAgents" in content:
+        found_agent_api = True
     if "Agent Registry" in content and "S3 Backup Server Agent" in content and "Bitwarden SSH Ops Agent" in content:
         found_agent_panel = True
     if "S3 Backup Server Agent" in content and "Endpoint URL" in content and "Secret Access Key" in content and "Save Config" in content and "S3 Runtime Config" in content and "make s3-check" in content:
@@ -246,6 +277,9 @@ if not found_panel:
     raise SystemExit(1)
 if not found_agent_tab:
     print("frontend Agents tab marker not found", file=sys.stderr)
+    raise SystemExit(1)
+if not found_agent_api:
+    print("frontend Agents API wiring marker not found", file=sys.stderr)
     raise SystemExit(1)
 if not found_agent_panel:
     print("frontend Agent registry marker not found", file=sys.stderr)

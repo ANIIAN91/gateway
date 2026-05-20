@@ -88,10 +88,11 @@ Part 73 frontend S3 backup config save path.
 - Part 72 frontend S3 Backup Settings now enqueues `s3-backup-check` jobs directly with sanitized prefix/object key input.
 - Part 73 S3 Backup Settings now saves S3/OSS config through Go `/config/s3`, persists ignored `.env` values, updates Go runtime status, and syncs Python executor runtime without returning credentials.
 - Part 74 user correction moved S3 server config into the new Agents global settings page as S3 Backup Server Agent, added Agent Registry, and left `#backup` focused on evidence checks.
+- Part 75 Go core now owns `GET /agents`, and the frontend Agents page consumes the backend registry while retaining static fallback rows for first render.
 
 ## Current Work
 
-Part 74 Agent global settings page and S3 Backup Server Agent ownership correction.
+Part 75 backend Agent Registry contract.
 
 ## Blockers
 
@@ -99,11 +100,11 @@ None currently.
 
 ## Next Step
 
-Run full acceptance, commit the Agent settings correction, then run final handoff.
+Restart the local stack, run full acceptance, commit the backend Agent Registry, then run final handoff.
 
 ## Status Sentence
 
-第七十四部分执行阶段，S3/OSS 配置保存已归入 Agents 全局设置页，`#backup` 仅保留备份证据检查，目标仍待用户验收。
+第七十五部分执行阶段，Agent Registry 已从前端硬编码推进到 Go `/agents` 后端契约，目标仍待用户验收。
 
 ## Last Update
 

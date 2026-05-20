@@ -100,6 +100,14 @@ Check the redacted saved view:
 curl -sS http://127.0.0.1:18789/agent/config/s3
 ```
 
+Check the backend-owned Agent Registry:
+
+```bash
+curl -sS http://127.0.0.1:18789/agents
+```
+
+The registry powers the frontend `Agents` page and should include `core-gateway`, `llm-runtime`, `telegram-interface`, `s3-backup-server`, and the planned `bitwarden-ssh-ops` descriptor without credential fields.
+
 Start the frontend console:
 
 ```bash

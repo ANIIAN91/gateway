@@ -75,6 +75,8 @@ Expected high-level state:
 - `llm_local_ready` shows the `.env`/shell LLM preflight result without printing the API key
 - `s3_local_ready` shows the `.env`/shell S3 preflight result without printing the secret key
 - `s3_next_step` appears when the S3 target or credential pair is missing
+- `GET /agents` returns the backend-owned Agent Registry, including `s3-backup-server` with `config_route=/agent/config/s3` and planned `bitwarden-ssh-ops`
+- `make review-status` prints `agents_total`, `agent_s3_status`, `agent_s3_config_route`, and `agent_bitwarden_status`
 - `GET /agent/config/s3` returns only non-secret S3 target fields and credential-present booleans; `/config/s3` remains a compatibility path
 - `s3-backup-check` appears in executor capabilities after the Python executor is running
 - `final_user_acceptance_state=pending` remains expected until you explicitly accept the project
@@ -112,6 +114,7 @@ Do not commit `.env`.
 - Frontend render check: `cd frontend && npm run render-check`
 - Frontend generated Telegram command uses `make telegram-check` and `make telegram-bot`
 - Frontend generated S3 command uses `make s3-check`
+- Frontend Agents page consumes `GET /agents` for the registry, with a static fallback only for first render/loading
 - Frontend S3 Backup Server Agent can save S3/OSS config through the local Go `/agent/config/s3` endpoint, which writes ignored `.env` values and syncs the Python executor without returning keys
 - Frontend S3 Backup panel can enqueue `s3-backup-check` without manually editing Queue JSON
 - Tracked secret scan: `make secret-scan`

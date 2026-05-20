@@ -36,7 +36,8 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Frontend exposes Telegram settings on `/` | `OverviewPanel` renders `TelegramSettingsCard`; smoke checks marker | Verified |
 | Frontend rendered output exposes Telegram settings | `npm run render-check` renders `/`, `/#telegram`, and `?tab=telegram` and asserts Telegram Bot settings markers | Verified |
 | Frontend exposes LLM settings/check path | `LLMPanel` shows runtime model and `make llm-check`; smoke checks marker | Verified |
-| Frontend exposes Agent global settings path | `AgentPanel` renders Agent Registry plus LLM, Telegram, and S3 Backup Server Agent settings on `/#agents` | Verified |
+| Go exposes backend Agent Registry (`part_75`) | `GET /agents` returns redacted descriptors for core, LLM, Telegram, S3 Backup Server, and planned Bitwarden SSH Ops agents | Verified |
+| Frontend exposes Agent global settings path | `AgentPanel` consumes `/agents` and renders Agent Registry plus LLM, Telegram, and S3 Backup Server Agent settings on `/#agents` | Verified |
 | Part 74 preserves S3 ownership boundary | S3 config save is under `S3 Backup Server Agent`; `#backup` renders only S3 evidence enqueue controls | Verified |
 | S3 backup config preflight is safe | `make s3-check` reports endpoint/bucket/credential flags without printing secret values | Verified |
 | S3 backup config can be saved from UI | Frontend `Save Config` calls Go `/agent/config/s3`; Go writes ignored `.env`, updates runtime status, and syncs Python executor while read responses omit key values | Verified |

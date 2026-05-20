@@ -1,7 +1,7 @@
-import { Bot, CloudUpload, KeyRound, MessageCircle } from "lucide-react";
+import { Bot, CloudUpload, KeyRound, MessageCircle, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
-import type { Capability, S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload } from "../../api";
+import type { AgentDescriptor, S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload } from "../../api";
 import { Badge } from "../ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { S3BackupAgentSettingsCard } from "./BackupPanel";
@@ -11,21 +11,18 @@ import type { Tone } from "./task-tone";
 
 export function AgentPanel({
   status,
-  capabilities,
+  agents,
   s3Config,
   busy,
   onSaveS3Config,
 }: {
   status: StatusPayload | null;
-  capabilities: Capability[];
+  agents: AgentDescriptor[];
   s3Config: S3ConfigView | null;
   busy: boolean;
   onSaveS3Config: (config: S3ConfigPayload) => Promise<S3ConfigResponse>;
 }) {
-  const hasS3BackupCheck = capabilities.some((capability) => capability.job_type === "s3-backup-check");
-  const s3Ready = status?.backup?.s3?.ready === true;
-  const telegramReady = status?.telegram?.bot_token_configured === true;
-  const llmReady = Boolean(status?.config?.llm_model);
+  const registry = agents.length > 0 ? agents : fallbackAgents;
 
   return (
     <div className="grid gap-4">
@@ -34,17 +31,16 @@ export function AgentPanel({
           <CardTitle>Agent Registry</CardTitle>
         </CardHeader>
         <CardContent className="grid gap-3">
-          <AgentRow icon={Bot} name="Core Gateway Agent" status="Active" tone="ok" capability="tasks / queue / audit" />
-          <AgentRow icon={Bot} name="LLM Runtime Agent" status={llmReady ? "Configured" : "Needs model"} tone={llmReady ? "ok" : "warn"} capability="llm/chat" />
-          <AgentRow icon={MessageCircle} name="Telegram Interface Agent" status={telegramReady ? "Configured" : "Needs token"} tone={telegramReady ? "ok" : "warn"} capability="telegram polling" />
-          <AgentRow
-            icon={CloudUpload}
-            name="S3 Backup Server Agent"
-            status={s3Ready && hasS3BackupCheck ? "Ready" : hasS3BackupCheck ? "Needs config" : "Missing executor"}
-            tone={s3Ready && hasS3BackupCheck ? "ok" : "warn"}
-            capability="s3-backup-check"
-          />
-          <AgentRow icon={KeyRound} name="Bitwarden SSH Ops Agent" status="Planned" tone="info" capability="ssh operations" />
+          {registry.map((agent) => (
+            <AgentRow
+              key={agent.id}
+              icon={iconForAgent(agent)}
+              name={agent.name}
+              status={agent.status}
+              tone={agent.tone}
+              capability={agent.capability}
+            />
+          ))}
         </CardContent>
       </Card>
 
@@ -58,6 +54,79 @@ export function AgentPanel({
       />
     </div>
   );
+}
+
+const fallbackAgents: AgentDescriptor[] = [
+  {
+    id: "core-gateway",
+    name: "Core Gateway Agent",
+    kind: "core",
+    capability: "tasks / queue / audit",
+    status: "Active",
+    tone: "ok",
+    ready: true,
+    configured: true,
+    available: true,
+    planned: false,
+  },
+  {
+    id: "llm-runtime",
+    name: "LLM Runtime Agent",
+    kind: "llm",
+    capability: "llm/chat",
+    status: "Needs API key",
+    tone: "warn",
+    ready: false,
+    configured: true,
+    available: true,
+    planned: false,
+  },
+  {
+    id: "telegram-interface",
+    name: "Telegram Interface Agent",
+    kind: "telegram",
+    capability: "telegram polling",
+    status: "Needs token",
+    tone: "warn",
+    ready: false,
+    configured: false,
+    available: true,
+    planned: false,
+  },
+  {
+    id: "s3-backup-server",
+    name: "S3 Backup Server Agent",
+    kind: "backup",
+    capability: "s3-backup-check",
+    status: "Needs config",
+    tone: "warn",
+    ready: false,
+    configured: false,
+    available: true,
+    planned: false,
+    config_route: "/agent/config/s3",
+    job_type: "s3-backup-check",
+  },
+  {
+    id: "bitwarden-ssh-ops",
+    name: "Bitwarden SSH Ops Agent",
+    kind: "ops",
+    capability: "ssh operations",
+    status: "Planned",
+    tone: "info",
+    ready: false,
+    configured: false,
+    available: false,
+    planned: true,
+  },
+];
+
+function iconForAgent(agent: AgentDescriptor): LucideIcon {
+  if (agent.id === "llm-runtime") return Sparkles;
+  if (agent.kind === "telegram") return MessageCircle;
+  if (agent.kind === "backup") return CloudUpload;
+  if (agent.kind === "ops") return KeyRound;
+  return Bot;
 }
 
 function AgentRow({

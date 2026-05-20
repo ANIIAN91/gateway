@@ -50,6 +50,7 @@ fi
 
 ready="$(curl -fsS --max-time 5 "$GO_URL/ready" 2>/dev/null || true)"
 status="$(curl -fsS --max-time 5 "$GO_URL/status" 2>/dev/null || true)"
+agents="$(curl -fsS --max-time 5 "$GO_URL/agents" 2>/dev/null || true)"
 telegram_check="$(GO="${GO:-go}" "$ROOT/scripts/telegram-check.sh" 2>/dev/null || true)"
 llm_check="$(GO="${GO:-go}" "$ROOT/scripts/llm-check.sh" 2>/dev/null || true)"
 s3_check="$(GO="${GO:-go}" "$ROOT/scripts/s3-check.sh" 2>/dev/null || true)"
@@ -146,6 +147,26 @@ else
 	printf 's3_runtime_ready: unknown\n'
 	printf 's3_runtime_endpoint_host: unknown\n'
 	printf 's3_runtime_bucket_configured: unknown\n'
+fi
+
+if [ -n "$agents" ]; then
+	printf '%s' "$agents" | "$PYTHON" -c '
+import json
+import sys
+
+data = json.load(sys.stdin)
+agents = data.get("agents", [])
+by_id = {item.get("id"): item for item in agents if isinstance(item, dict)}
+print("agents_total: " + str(len(agents)))
+print("agent_s3_status: " + str(by_id.get("s3-backup-server", {}).get("status", "unknown")))
+print("agent_s3_config_route: " + str(by_id.get("s3-backup-server", {}).get("config_route", "unknown")))
+print("agent_bitwarden_status: " + str(by_id.get("bitwarden-ssh-ops", {}).get("status", "unknown")))
+'
+else
+	printf 'agents_total: unknown\n'
+	printf 'agent_s3_status: unknown\n'
+	printf 'agent_s3_config_route: unknown\n'
+	printf 'agent_bitwarden_status: unknown\n'
 fi
 
 if [ -n "$telegram_check" ]; then

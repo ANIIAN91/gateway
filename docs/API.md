@@ -90,6 +90,7 @@ Go core also exposes:
 
 ```http
 GET /audit
+GET /agents
 GET /queue/jobs
 POST /queue/jobs
 {"job_type":"script","executor":"python","input":"{}"}
@@ -107,6 +108,20 @@ POST /agent/config/s3
 `POST /queue/drain` uses `RESEARCHOPS_QUEUE_WORKER_BATCH_SIZE` when no `limit` query parameter is supplied. Explicit limits are honored up to the service cap of 100 jobs per request.
 
 `/agent/config/s3` is the canonical local Agent settings path for the S3 Backup Server Agent. `/config/s3` remains available for compatibility. Read responses return endpoint, bucket, region, prefix, and readiness flags only; access key values and secret access keys are not returned.
+
+`GET /agents` returns a redacted Agent Registry used by the frontend:
+
+```json
+{
+  "agents": [
+    {"id": "core-gateway", "name": "Core Gateway Agent", "status": "Active", "ready": true},
+    {"id": "s3-backup-server", "name": "S3 Backup Server Agent", "config_route": "/agent/config/s3", "job_type": "s3-backup-check"},
+    {"id": "bitwarden-ssh-ops", "name": "Bitwarden SSH Ops Agent", "status": "Planned", "planned": true}
+  ]
+}
+```
+
+The registry includes only descriptors, readiness flags, routes, and job types. It does not return provider keys, Telegram tokens, S3 access key IDs, or S3 secret keys.
 
 ## Python Executor Backend
 
