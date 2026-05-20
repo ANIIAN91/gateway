@@ -58,7 +58,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/server/agents_test.go`: 191 lines after Part 94.
 - `go-core/internal/server/agents_profiles_test.go`: 362 lines after Part 94.
 - `frontend/src/App.tsx`: 222 lines after Part 97.
-- `frontend/src/hooks/useGatewayDashboard.ts`: 332 lines after Part 97.
+- `frontend/src/hooks/useGatewayDashboard.ts`: 251 lines after Part 99.
 - `frontend/src/api.ts`: 301 lines after Part 91.
 - `frontend/src/components/dashboard/QueuePanel.tsx`: 80 lines.
 - `frontend/src/components/dashboard/OverviewPanel.tsx`: 115 lines after Part 85.
@@ -80,10 +80,10 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/local-stack-status.sh`: 90 lines after Part 91.
 - `scripts/review-status.sh`: 334 lines after Part 91.
 - `scripts/smoke.sh`: 447 lines after Part 98.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 86 lines after Part 98.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 128 lines after Part 98.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 87 lines after Part 99.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 129 lines after Part 99.
 - `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 446 lines after Part 95.
-- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 122 lines after Part 98.
+- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 123 lines after Part 99.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions

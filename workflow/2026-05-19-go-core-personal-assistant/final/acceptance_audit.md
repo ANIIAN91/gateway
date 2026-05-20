@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 98
+- Latest committed Part at this audit: Part 99
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -37,6 +37,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | React/Vite frontend exists | `frontend/`, `npm run build`, live frontend smoke | Verified |
 | Frontend App shell remains reviewable (`part_97`) | Dashboard data orchestration moved to `useGatewayDashboard`; `App.tsx` stays focused on navigation and panel composition; build/render checks pass | Verified |
 | Frontend smoke follows hook boundary (`part_98`) | Smoke fetches `useGatewayDashboard.ts` and validates Agent API wiring after the App split | Verified |
+| Frontend dashboard actions remain simple and safe (`part_99`) | `useGatewayDashboard` uses shared action wrappers for busy/error state while preserving rethrowing config/Agent actions and quiet ordinary button actions | Verified |
 | Frontend keeps Overview free of Agent settings forms | `npm run render-check` renders `/` and asserts `Telegram Bot Settings` is absent | Verified |
 | Frontend rendered output exposes dedicated Telegram settings page | `npm run render-check` renders `/#telegram` / `?tab=telegram` with Telegram Bot Settings and asserts `/#agents` does not render that settings form | Verified |
 | Frontend exposes LLM settings/chat path | `LLMPanel` shows runtime readiness, base URL host, model, save controls, and chat; Command page owns `make llm-check` | Verified |

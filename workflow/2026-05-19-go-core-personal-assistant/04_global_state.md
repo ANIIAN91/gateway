@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 98 smoke hook marker alignment.
+Part 99 dashboard action simplification.
 
 ## Completed Work
 
@@ -112,10 +112,11 @@ Part 98 smoke hook marker alignment.
 - Part 96 final handoff files now avoid stale exact line-count claims and defer current counts to `08_file_size_audit.md`.
 - Part 97 frontend dashboard API state and action handlers are split from `App.tsx` into `useGatewayDashboard`.
 - Part 98 smoke now checks `useGatewayDashboard` for frontend Agent API wiring after the Part 97 split.
+- Part 99 `useGatewayDashboard` now uses shared dashboard action wrappers to reduce repeated busy/error scaffolding while preserving error propagation semantics.
 
 ## Current Work
 
-Part 98 smoke hook marker alignment.
+Part 99 dashboard action simplification.
 
 ## Blockers
 
@@ -123,11 +124,11 @@ None currently.
 
 ## Next Step
 
-Verify the smoke hook marker alignment, commit, and rerun final handoff.
+Verify the dashboard action simplification, commit, and rerun final handoff.
 
 ## Status Sentence
 
-第九十八部分执行阶段，smoke 验证正在对齐新的前端 hook 边界，目标仍待用户验收。
+第九十九部分执行阶段，前端 dashboard action 控制流正在精简，目标仍待用户验收。
 
 ## Last Update
 
