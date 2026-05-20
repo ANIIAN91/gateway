@@ -152,9 +152,9 @@ Then start the Go core with `serve`.
 The Go core uses OpenAI-compatible chat completions. Set values through environment variables and keep keys out of tracked files:
 
 ```bash
-export RESEARCHOPS_LLM_BASE_URL=https://api.openai.com/v1
+export RESEARCHOPS_LLM_BASE_URL=https://code.aniian.com
 export RESEARCHOPS_LLM_API_KEY=...
-export RESEARCHOPS_LLM_MODEL=gpt-4o-mini
+export RESEARCHOPS_LLM_MODEL=gpt-5.5
 ```
 
 Check local LLM configuration without making a provider request:
@@ -172,6 +172,8 @@ cp .env.example .env
 make go-stop
 make go-start
 ```
+
+`OPENAI_API_KEY`, `OPENAI_BASE_URL`, and `OPENAI_MODEL` remain accepted compatibility variables, but the `RESEARCHOPS_LLM_*` names are preferred for this gateway.
 
 Quick check:
 

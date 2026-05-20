@@ -87,6 +87,7 @@
 | Executor URL smoke match | `scripts/smoke.sh` compares `/status.config.python_executor_url` with `PYTHON_EXECUTOR_URL` | Done |
 | Frontend API base smoke match | Local Vite startup injects `VITE_GATEWAY_API_URL`, and smoke confirms the served API module contains the expected Go URL | Done |
 | Root Telegram settings visibility | `http://127.0.0.1:5173/` renders the full Telegram Bot Settings card via `TelegramSettingsCard` | Done |
+| LLM provider/model alignment | Go defaults, `.env.example`, docs, `make llm-check`, and runtime status use `https://code.aniian.com` / `gpt-5.5` without committing a key | Done |
 
 ## Verification Evidence
 
@@ -312,6 +313,15 @@ cd frontend && npm run build
 
 make smoke CHECK_LLM=0 PYTHON=.venv/bin/python
 # smoke ok, including the Overview TelegramSettingsCard marker
+
+cd go-core && go test ./internal/config ./internal/llm
+# config and LLM tests passed after aligning provider defaults
+
+make llm-check
+# reports base_url_host=code.aniian.com, model=gpt-5.5, api_key_configured=false
+
+make go-stop && make go-start
+# restarted Go core so runtime /status reports llm_model=gpt-5.5
 ```
 
 ## Residual Scope Notes

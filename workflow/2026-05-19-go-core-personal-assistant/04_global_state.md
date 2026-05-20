@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 61 root Telegram settings visibility.
+Part 62 LLM provider default alignment.
 
 ## Completed Work
 
@@ -75,10 +75,11 @@ Part 61 root Telegram settings visibility.
 - Part 59 Go core and Makefile now provide redacted LLM local preflight, and review-status reports `llm_local_*` fields.
 - Part 60 frontend LLM panel now shows runtime model and project-level `make llm-check` / credentialed acceptance commands.
 - Part 61 root Overview now renders the full reusable Telegram Bot Settings card instead of only a status/link card.
+- Part 62 Go/default docs now align LLM provider defaults to code.aniian.com / gpt-5.5, and status diagnostics show the runtime model.
 
 ## Current Work
 
-Part 61 root Telegram settings visibility and verification.
+Part 62 LLM provider default alignment and verification.
 
 ## Blockers
 
@@ -86,11 +87,11 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the root Telegram settings visibility fix, then continue acceptance hardening.
+Run final checks, commit the LLM provider default alignment, then continue acceptance hardening.
 
 ## Status Sentence
 
-第六十一部分执行阶段，根路径 Overview 已直接展示完整 Telegram Bot Settings，目标仍待用户验收。
+第六十二部分执行阶段，LLM 默认 provider/model 已对齐且 runtime model 已进入验收诊断，目标仍待用户验收。
 
 ## Last Update
 

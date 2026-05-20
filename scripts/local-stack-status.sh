@@ -71,6 +71,7 @@ if not actual:
     print("go_config_python_executor_matches_expected: unknown")
 else:
     print("go_config_python_executor_matches_expected: " + str(actual == expected).lower())
+print("go_config_llm_model: " + str(data.get("config", {}).get("llm_model", "") or "unknown"))
 ' "$PYTHON_EXECUTOR_URL"
 }
 

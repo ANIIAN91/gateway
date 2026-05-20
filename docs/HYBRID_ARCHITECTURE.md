@@ -71,9 +71,9 @@ export RESEARCHOPS_QUEUE_WORKER_BATCH_SIZE=5
 The Go core uses an OpenAI-compatible chat completions endpoint:
 
 ```bash
-export RESEARCHOPS_LLM_BASE_URL="https://api.openai.com/v1"
+export RESEARCHOPS_LLM_BASE_URL="https://code.aniian.com"
 export RESEARCHOPS_LLM_API_KEY="..."
-export RESEARCHOPS_LLM_MODEL="gpt-4o-mini"
+export RESEARCHOPS_LLM_MODEL="gpt-5.5"
 ```
 
 Tests mock the HTTP endpoint and do not require a live key.

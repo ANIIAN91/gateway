@@ -165,9 +165,9 @@ export RESEARCHOPS_QUEUE_WORKER_BATCH_SIZE=5
 Go core 使用 OpenAI-compatible Chat Completions：
 
 ```bash
-export RESEARCHOPS_LLM_BASE_URL=https://api.openai.com/v1
+export RESEARCHOPS_LLM_BASE_URL=https://code.aniian.com
 export RESEARCHOPS_LLM_API_KEY=你的key
-export RESEARCHOPS_LLM_MODEL=gpt-4o-mini
+export RESEARCHOPS_LLM_MODEL=gpt-5.5
 ```
 
 本地脱敏预检：
@@ -185,6 +185,8 @@ cp .env.example .env
 make go-stop
 make go-start
 ```
+
+`RESEARCHOPS_LLM_API_KEY` 也可以由兼容环境变量 `OPENAI_API_KEY` 提供。不要把真实 key 提交到仓库。
 
 ## 启动前端控制台
 

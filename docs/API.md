@@ -18,7 +18,7 @@ GET /status
   "config": {
     "name": "ResearchOps Go Gateway",
     "timezone": "Asia/Shanghai",
-    "llm_model": "gpt-4o-mini",
+    "llm_model": "gpt-5.5",
     "python_executor_url": "http://127.0.0.1:8000"
   },
   "tasks": {"total": 2, "by_status": {"waiting_confirm": 2}},

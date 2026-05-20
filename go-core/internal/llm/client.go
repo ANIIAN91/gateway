@@ -38,7 +38,7 @@ func (c Client) Chat(ctx context.Context, messages []Message) (string, error) {
 	}
 	base := strings.TrimRight(c.BaseURL, "/")
 	if base == "" {
-		base = "https://api.openai.com/v1"
+		base = "https://code.aniian.com"
 	}
 	payload, err := json.Marshal(map[string]any{
 		"model":    c.Model,

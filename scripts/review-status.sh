@@ -110,6 +110,7 @@ if not go_config_python_executor_url:
     print("go_config_python_executor_matches_expected: unknown")
 else:
     print("go_config_python_executor_matches_expected: " + str(go_config_python_executor_url == expected_python_executor_url).lower())
+print("go_config_llm_model: " + str(config.get("llm_model", "") or "unknown"))
 print("tasks_total: " + str(tasks.get("total", 0)))
 print(
     "queue: "
@@ -129,6 +130,7 @@ else
 	printf 'status_ok: false\n'
 	printf 'go_config_python_executor_url: unknown\n'
 	printf 'go_config_python_executor_matches_expected: unknown\n'
+	printf 'go_config_llm_model: unknown\n'
 	printf 'tasks_total: unknown\n'
 	printf 'queue: pending=unknown running=unknown success=unknown failed=unknown\n'
 	printf 'queue_worker_enabled: unknown\n'
@@ -164,12 +166,15 @@ print("llm_local_ready: " + str(data.get("ready") is True).lower())
 print("llm_local_api_key_configured: " + str(data.get("api_key_configured") is True).lower())
 print("llm_local_model: " + str(data.get("model", "unknown") or "unknown"))
 print("llm_local_base_url_host: " + str(data.get("base_url_host", "unknown")))
+if data.get("ready") is not True:
+    print("llm_next_step: set RESEARCHOPS_LLM_API_KEY in ignored .env, then run make llm-check and restart Go")
 '
 else
 	printf 'llm_local_ready: unknown\n'
 	printf 'llm_local_api_key_configured: unknown\n'
 	printf 'llm_local_model: unknown\n'
 	printf 'llm_local_base_url_host: unknown\n'
+	printf 'llm_next_step: run make llm-check\n'
 fi
 
 printf 'acceptance_command: make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python\n'

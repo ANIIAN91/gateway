@@ -34,9 +34,9 @@ func FromEnv() Config {
 		QueueWorkerBatchSize:       envInt("RESEARCHOPS_QUEUE_WORKER_BATCH_SIZE", 5),
 		TelegramToken:              env("RESEARCHOPS_TELEGRAM_TOKEN", ""),
 		TelegramChatID:             env("RESEARCHOPS_TELEGRAM_CHAT_ID", ""),
-		LLMBaseURL:                 env("RESEARCHOPS_LLM_BASE_URL", env("OPENAI_BASE_URL", "https://api.openai.com/v1")),
+		LLMBaseURL:                 env("RESEARCHOPS_LLM_BASE_URL", env("OPENAI_BASE_URL", "https://code.aniian.com")),
 		LLMAPIKey:                  env("RESEARCHOPS_LLM_API_KEY", env("OPENAI_API_KEY", "")),
-		LLMModel:                   env("RESEARCHOPS_LLM_MODEL", env("OPENAI_MODEL", "gpt-4o-mini")),
+		LLMModel:                   env("RESEARCHOPS_LLM_MODEL", env("OPENAI_MODEL", "gpt-5.5")),
 		PythonExecutorURL:          env("RESEARCHOPS_PYTHON_EXECUTOR_URL", "http://127.0.0.1:8000"),
 	}
 }

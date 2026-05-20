@@ -67,9 +67,9 @@ Expected high-level state:
 The current background Go core may not have provider credentials loaded. To test a real OpenAI-compatible provider call, add values to the ignored local `.env` or export them in the shell:
 
 ```bash
-RESEARCHOPS_LLM_BASE_URL=...
+RESEARCHOPS_LLM_BASE_URL=https://code.aniian.com
 RESEARCHOPS_LLM_API_KEY=...
-RESEARCHOPS_LLM_MODEL=...
+RESEARCHOPS_LLM_MODEL=gpt-5.5
 ```
 
 Then restart and run the credentialed smoke:
