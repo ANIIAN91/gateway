@@ -318,7 +318,7 @@ func insertAudit(ctx context.Context, tx *sql.Tx, actor, action, targetType stri
 	return err
 }
 
-var requiredTables = []string{"task_templates", "task_instances", "task_events", "evidences", "jobs", "audit_logs", "agent_profiles"}
+var requiredTables = []string{"task_templates", "task_instances", "task_events", "evidences", "jobs", "audit_logs", "agent_profiles", "memories"}
 
 const schema = `
 CREATE TABLE IF NOT EXISTS task_templates (
@@ -410,4 +410,20 @@ CREATE TABLE IF NOT EXISTS agent_profiles (
     enabled INTEGER NOT NULL DEFAULT 1,
     created_at TEXT NOT NULL,
     updated_at TEXT NOT NULL
-);`
+);
+CREATE TABLE IF NOT EXISTS memories (
+    id TEXT PRIMARY KEY,
+    scope TEXT NOT NULL DEFAULT 'global',
+    kind TEXT NOT NULL DEFAULT 'note',
+    title TEXT NOT NULL,
+    content TEXT NOT NULL,
+    tags TEXT NOT NULL DEFAULT '[]',
+    source TEXT NOT NULL DEFAULT 'manual',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL,
+    last_recalled_at TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_memories_scope ON memories(scope);
+CREATE INDEX IF NOT EXISTS idx_memories_kind ON memories(kind);
+CREATE INDEX IF NOT EXISTS idx_memories_updated_at ON memories(updated_at);
+CREATE INDEX IF NOT EXISTS idx_memories_title ON memories(title);`

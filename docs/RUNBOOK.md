@@ -316,6 +316,8 @@ cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agent
 cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents update <profile-id> "Renamed Ops" ops "ssh maintenance updated"
 cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents archive <profile-id>
 cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents restore <profile-id>
+cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite memory add preference "Shell style" "Prefer explicit Make targets for local checks." ops
+cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite memory search "Make targets"
 make go-serve
 make go-start
 make go-stop

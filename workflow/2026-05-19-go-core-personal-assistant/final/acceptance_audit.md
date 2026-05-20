@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 100
+- Latest committed Part at this audit: Part 101
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -18,7 +18,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 | Requirement | Evidence | Current Status |
 |---|---|---|
-| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_100/*`; `make workflow-doctor` | Verified |
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_101/*`; `make workflow-doctor` | Verified |
 | Keep final acceptance audit current | `scripts/workflow-doctor.sh` requires `final/acceptance_audit.md` to mention the latest Part | Verified |
 | Make final audit discoverable from terminal status | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state` | Verified |
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
@@ -31,6 +31,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Telegram Bot entry point exists | `go-core/internal/telegram`, `make telegram-check`, `make telegram-bot` | Verified with local preflight |
 | Telegram local setup is safe | `telegram check` is redacted and rejects malformed token formats | Verified |
 | OpenAI-compatible LLM client exists | `go-core/internal/llm`, `make llm-check`, `/llm/chat` validation smoke | Verified without live key |
+| LLM chat can use memory (`part_101`) | Server tests prove `/llm/chat` injects bounded relevant memory before the user prompt and supports per-request opt-out through `include_memory:false` | Verified |
 | User-supplied LLM provider/model reflected | `.env.example`, docs, Go defaults, `/status.config.llm_model=gpt-5.5` | Verified |
 | Python FastAPI backend remains available | Python tests and Go executor capability smoke | Verified |
 | Pending queue jobs can be canceled (`part_76`) | `POST /queue/jobs/{id}/cancel`, CLI `queue cancel`, Queue UI cancel action, and Go tests cover pending-only cancellation | Verified |
@@ -44,6 +45,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Go exposes backend Agent Registry (`part_75`) | `GET /agents` returns redacted descriptors for core, LLM, Telegram, S3 Backup Server, and Bitwarden SSH Ops agents | Verified |
 | Frontend exposes Agent global settings path | `AgentPanel` consumes `/agents` and renders Agent Registry, LLM/Telegram descriptors, Agent scan, S3 Backup Server Agent settings, and Bitwarden SSH Ops Agent readiness on `/#agents` | Verified |
 | Frontend Agent panel remains extensible (`part_100`) | `AgentPanel` owns page composition while `AgentFileScanCard` owns scan preview and `AgentProfileCards` owns custom profile lifecycle UI; render-check still verifies the public panel behavior | Verified |
+| OpenClaw-style local memory exists (`part_101`) | SQLite `memories`, `/memory` APIs, CLI `memory` commands, Memory page, and Memory Core Agent provide durable local memory with keyword recall | Verified |
 | Dedicated LLM/Telegram config save works (`part_79`, `part_85`) | `/agent/config/llm`, `/agent/config/telegram`, `/#llm`, and `/#telegram` save controls persist ignored `.env` values without returning API keys or Bot tokens | Verified |
 | Saved S3/Telegram/LLM configs are usable (`part_90`) | Go tests prove saved S3 config is ready for local check, saved Telegram config passes preflight/status, and saved LLM config drives `/llm/chat` against a fake provider | Verified |
 | LLM runtime status is visible (`part_91`) | `/status.llm`, LLM Settings runtime rows, smoke assertions, and review-status fields expose redacted runtime readiness without API key values | Verified |
@@ -70,6 +72,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Final test evidence avoids stale exact counts (`part_95`) | Final handoff files use `Python tests passed`; workflow doctor rejects stale exact-count wording in current final files | Verified |
 | Final line-count evidence avoids stale exact counts (`part_96`) | Final output uses responsibility/threshold wording, while `08_file_size_audit.md` owns current line counts and workflow doctor rejects stale final-output phrases | Verified |
 | Workflow doctor covers Part 100+ directories (`part_100`) | `scripts/workflow-doctor.sh` discovers numeric part directories with version sorting instead of a two-digit glob | Verified |
+| Local stack avoids stale Go core after memory feature (`part_101`) | `start-go-core.sh` restarts managed stale Go cores that are ready but missing the required `/memory` route | Verified |
 | Secrets are not committed | `.env` ignored; secret grep scan returns no matches | Verified |
 | Secret scan is repeatable | `make secret-scan` and `make doctor` use `scripts/secret-scan.sh` | Verified |
 | Final output remains reviewable (`part_93`) | `final_output.md` is a short checklist/index, `verification_evidence.md` holds detailed command evidence, and workflow doctor requires both | Verified |

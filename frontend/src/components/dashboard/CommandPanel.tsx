@@ -31,6 +31,17 @@ export function CommandPanel({ status }: { status: StatusPayload | null }) {
         command: bitwardenSock.trim() ? `export SSH_AUTH_SOCK=${shellQuote(bitwardenSock.trim())}\nmake bitwarden-check` : "make bitwarden-check",
       },
       {
+        title: "Memory Command",
+        badge: status?.memory?.total ? `${status.memory.total}` : "memory",
+        command: [
+          "curl -sS http://127.0.0.1:18789/memory",
+          "curl -sS 'http://127.0.0.1:18789/memory/search?q=s3'",
+          "curl -sS -X POST http://127.0.0.1:18789/memory -H 'Content-Type: application/json' -d '{\"kind\":\"preference\",\"title\":\"Shell style\",\"content\":\"Prefer explicit Make targets for local checks.\",\"tags\":[\"ops\"]}'",
+          "cd go-core",
+          "go run ./cmd/researchops-gateway --db ../data/gateway.sqlite memory search s3",
+        ].join("\n"),
+      },
+      {
         title: "Acceptance Command",
         badge: "handoff",
         command: "make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python\nmake review-status PYTHON=.venv/bin/python",

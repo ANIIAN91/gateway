@@ -290,6 +290,7 @@ func (a *App) agentRegistry(ctx context.Context) AgentsResponse {
 
 	agents := []AgentDescriptor{
 		coreGatewayAgent(),
+		memoryCoreAgent(status.Memory),
 		llmRuntimeAgent(cfg.LLMBaseURL, cfg.LLMAPIKey, cfg.LLMModel),
 		telegramInterfaceAgent(status),
 		s3BackupServerAgent(status, slices.Contains(jobTypes, "s3-backup-check")),
@@ -348,6 +349,27 @@ func coreGatewayAgent() AgentDescriptor {
 		Configured: true,
 		Available:  true,
 		WorkRoute:  "/status",
+	}
+}
+
+func memoryCoreAgent(status store.MemoryStats) AgentDescriptor {
+	label := "Ready"
+	tone := "ok"
+	if status.Total == 0 {
+		label = "Ready, empty"
+		tone = "info"
+	}
+	return AgentDescriptor{
+		ID:         "memory-core",
+		Name:       "Memory Core Agent",
+		Kind:       "memory",
+		Capability: "memory_search / memory_get",
+		Status:     label,
+		Tone:       tone,
+		Ready:      status.Ready,
+		Configured: true,
+		Available:  true,
+		WorkRoute:  "/memory",
 	}
 }
 

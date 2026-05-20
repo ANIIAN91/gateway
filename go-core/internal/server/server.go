@@ -69,6 +69,8 @@ func (a *App) Handler() http.Handler {
 	mux.HandleFunc("/executor/capabilities", a.executorCapabilities)
 	mux.HandleFunc("/audit", a.auditRoot)
 	mux.HandleFunc("/scheduler/scan", a.schedulerScan)
+	mux.HandleFunc("/memory", a.memoryRoot)
+	mux.HandleFunc("/memory/", a.memorySubroutes)
 	mux.HandleFunc("/llm/chat", a.llmChat)
 	return withCORS(mux)
 }
@@ -322,8 +324,9 @@ func (a *App) llmChat(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var req struct {
-		Prompt   string        `json:"prompt"`
-		Messages []llm.Message `json:"messages"`
+		Prompt        string        `json:"prompt"`
+		Messages      []llm.Message `json:"messages"`
+		IncludeMemory *bool         `json:"include_memory"`
 	}
 	if err := readJSON(r, &req); err != nil {
 		writeError(w, http.StatusBadRequest, err)
@@ -331,6 +334,20 @@ func (a *App) llmChat(w http.ResponseWriter, r *http.Request) {
 	}
 	if len(req.Messages) == 0 && req.Prompt != "" {
 		req.Messages = []llm.Message{{Role: "user", Content: req.Prompt}}
+	}
+	recalledMemories := []store.MemoryEntry{}
+	includeMemory := req.IncludeMemory == nil || *req.IncludeMemory
+	if includeMemory {
+		query := memoryQuery(req.Prompt, req.Messages)
+		if query != "" {
+			memoryMessages, memories, err := a.recallMemoryMessages(r.Context(), query)
+			if err != nil {
+				writeError(w, http.StatusInternalServerError, err)
+				return
+			}
+			recalledMemories = memories
+			req.Messages = append(memoryMessages, req.Messages...)
+		}
 	}
 	content, err := a.LLM.Chat(r.Context(), req.Messages)
 	if errors.Is(err, llm.ErrInvalidMessages) {
@@ -341,7 +358,7 @@ func (a *App) llmChat(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusServiceUnavailable, err)
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"message": content})
+	writeJSON(w, http.StatusOK, map[string]any{"message": content, "memories": recalledMemories})
 }
 
 func readJSON(r *http.Request, out any) error {

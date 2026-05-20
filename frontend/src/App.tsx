@@ -1,10 +1,11 @@
-import { Activity, Bot, ClipboardList, Database, ListChecks, MessageCircle, RefreshCw, ShieldCheck, Sparkles, Terminal } from "lucide-react";
+import { Activity, Bot, Brain, ClipboardList, Database, ListChecks, MessageCircle, RefreshCw, ShieldCheck, Sparkles, Terminal } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { AgentPanel } from "./components/dashboard/AgentPanel";
 import { AuditPanel } from "./components/dashboard/AuditPanel";
 import { CommandPanel } from "./components/dashboard/CommandPanel";
 import { LLMPanel } from "./components/dashboard/LLMPanel";
+import { MemoryPanel } from "./components/dashboard/MemoryPanel";
 import { OverviewPanel } from "./components/dashboard/OverviewPanel";
 import { QueuePanel } from "./components/dashboard/QueuePanel";
 import { TelegramPanel } from "./components/dashboard/TelegramPanel";
@@ -13,13 +14,14 @@ import { Badge } from "./components/ui/badge";
 import { Button } from "./components/ui/button";
 import { useGatewayDashboard } from "./hooks/useGatewayDashboard";
 
-type Tab = "overview" | "agents" | "tasks" | "queue" | "audit" | "llm" | "telegram" | "commands";
+type Tab = "overview" | "agents" | "memory" | "tasks" | "queue" | "audit" | "llm" | "telegram" | "commands";
 
-const tabIDs: Tab[] = ["overview", "agents", "tasks", "queue", "audit", "llm", "telegram", "commands"];
+const tabIDs: Tab[] = ["overview", "agents", "memory", "tasks", "queue", "audit", "llm", "telegram", "commands"];
 
 const nav = [
   { id: "overview" as const, label: "Overview", icon: Activity },
   { id: "agents" as const, label: "Agents", icon: Bot },
+  { id: "memory" as const, label: "Memory", icon: Brain },
   { id: "tasks" as const, label: "Tasks", icon: ClipboardList },
   { id: "queue" as const, label: "Queue", icon: ListChecks },
   { id: "audit" as const, label: "Audit", icon: ShieldCheck },
@@ -40,6 +42,7 @@ export default function App() {
     agents,
     archivedAgentProfiles,
     agentScanPreview,
+    memories,
     llmConfig,
     s3Config,
     taskTitle,
@@ -67,6 +70,8 @@ export default function App() {
     archiveAgent,
     restoreAgent,
     scanAgentProfiles,
+    createMemory,
+    searchMemories,
     dispatchQueue,
     cancelJob,
     drainQueue,
@@ -164,6 +169,15 @@ export default function App() {
               onUpdateAgent={updateAgent}
               onArchiveAgent={archiveAgent}
               onRestoreAgent={restoreAgent}
+            />
+          ) : null}
+          {tab === "memory" ? (
+            <MemoryPanel
+              status={status}
+              memories={memories}
+              busy={busy}
+              onCreateMemory={createMemory}
+              onSearchMemories={searchMemories}
             />
           ) : null}
           {tab === "tasks" ? (

@@ -60,6 +60,28 @@ export type AgentProfile = {
   updated_at: string;
 };
 
+export type MemoryEntry = {
+  id: string;
+  scope: string;
+  kind: string;
+  title: string;
+  content: string;
+  tags: string[];
+  source: string;
+  created_at: string;
+  updated_at: string;
+  last_recalled_at?: string;
+};
+
+export type CreateMemoryPayload = {
+  scope?: string;
+  kind: string;
+  title: string;
+  content: string;
+  tags: string[];
+  source?: string;
+};
+
 export type AgentScanResponse = {
   directory: string;
   files: number;
@@ -134,6 +156,14 @@ export type StatusPayload = {
     model_configured: boolean;
     model: string;
     ready: boolean;
+  };
+  memory: {
+    total: number;
+    by_kind: Record<string, number>;
+    backend: string;
+    ready: boolean;
+    search: string;
+    work_route: string;
   };
   telegram: {
     bot_token_configured: boolean;
@@ -286,6 +316,10 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ reason }),
     }),
+  memories: () => request<{ memories: MemoryEntry[] }>("/memory"),
+  createMemory: (memory: CreateMemoryPayload) =>
+    request<{ memory: MemoryEntry }>("/memory", { method: "POST", body: JSON.stringify(memory) }),
+  searchMemories: (query: string) => request<{ memories: MemoryEntry[] }>(`/memory/search?q=${encodeURIComponent(query)}`),
   llmConfig: () => request<LLMConfigResponse>("/agent/config/llm"),
   saveLLMConfig: (config: LLMConfigPayload) =>
     request<LLMConfigResponse>("/agent/config/llm", { method: "POST", body: JSON.stringify(config) }),

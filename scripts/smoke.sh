@@ -90,6 +90,10 @@ require_json_path "$status" "llm.ready"
 require_json_path "$status" "llm.base_url_host"
 require_json_path "$status" "llm.api_key_configured"
 require_json_path "$status" "llm.model"
+require_json_path "$status" "memory.ready"
+require_json_path "$status" "memory.total"
+require_json_path "$status" "memory.backend"
+require_json_path "$status" "memory.search"
 require_json_path "$status" "backup.s3.ready"
 require_json_path "$status" "backup.s3.endpoint_configured"
 require_json_path "$status" "backup.s3.bucket_configured"
@@ -149,7 +153,7 @@ import sys
 data = json.load(sys.stdin)
 agents = data.get("agents", [])
 ids = {item.get("id") for item in agents if isinstance(item, dict)}
-required = {"core-gateway", "llm-runtime", "telegram-interface", "s3-backup-server", "bitwarden-ssh-ops"}
+required = {"core-gateway", "memory-core", "llm-runtime", "telegram-interface", "s3-backup-server", "bitwarden-ssh-ops"}
 missing = sorted(required - ids)
 if missing:
     print("missing agents: " + ", ".join(missing), file=sys.stderr)
@@ -157,6 +161,10 @@ if missing:
 s3 = next(item for item in agents if item.get("id") == "s3-backup-server")
 llm = next(item for item in agents if item.get("id") == "llm-runtime")
 telegram = next(item for item in agents if item.get("id") == "telegram-interface")
+memory = next(item for item in agents if item.get("id") == "memory-core")
+if memory.get("work_route") != "/memory" or memory.get("capability") != "memory_search / memory_get":
+    print("unexpected Memory agent descriptor: " + json.dumps(memory, separators=(",", ":")), file=sys.stderr)
+    sys.exit(1)
 if llm.get("config_route") != "/agent/config/llm":
     print("unexpected LLM agent descriptor: " + json.dumps(llm, separators=(",", ":")), file=sys.stderr)
     sys.exit(1)
@@ -173,6 +181,30 @@ if bitwarden.get("planned") is not True or bitwarden.get("capability") != "ssh o
 text = json.dumps(data)
 if "secret_access_key" in text or "access_key_id" in text or "api_key" in text or "bw_session" in text:
     print("agents response exposes credential field names", file=sys.stderr)
+    sys.exit(1)
+'
+
+memory_entries="$(curl -fsS --max-time 5 "$GO_URL/memory")"
+printf '%s' "$memory_entries" | "$PYTHON" -c '
+import json
+import sys
+
+data = json.load(sys.stdin)
+memories = data.get("memories")
+if not isinstance(memories, list):
+    print("expected memories list from /memory", file=sys.stderr)
+    sys.exit(1)
+'
+
+memory_context="$(curl -fsS --max-time 5 "$GO_URL/memory/context?q=acceptance")"
+require_json_path "$memory_context" "memory_context"
+printf '%s' "$memory_context" | "$PYTHON" -c '
+import json
+import sys
+
+data = json.load(sys.stdin)
+if not isinstance(data.get("memories"), list):
+    print("expected memories list from /memory/context", file=sys.stderr)
     sys.exit(1)
 '
 
@@ -278,6 +310,7 @@ urls = [
     urljoin(base, "src/components/dashboard/AgentPanel.tsx"),
     urljoin(base, "src/components/dashboard/AgentFileScanCard.tsx"),
     urljoin(base, "src/components/dashboard/AgentProfileCards.tsx"),
+    urljoin(base, "src/components/dashboard/MemoryPanel.tsx"),
     urljoin(base, "src/components/dashboard/OverviewPanel.tsx"),
     urljoin(base, "src/components/dashboard/CommandPanel.tsx"),
     urljoin(base, "src/components/dashboard/S3AgentSettingsCard.tsx"),
@@ -310,6 +343,9 @@ found_agent_profile_api = False
 found_agent_profile_update = False
 found_agent_profile_archive = False
 found_agent_profile_restore = False
+found_memory_panel = False
+found_memory_api = False
+found_memory_command = False
 found_s3_agent_config = False
 found_bitwarden_agent_config = False
 found_s3_backup_page_route = False
@@ -334,8 +370,10 @@ for url in urls:
         found_panel = True
     if ("api.saveTelegramConfig" in content) or ("saveTelegramConfig" in content and "/agent/config/telegram" in content):
         found_telegram_save_api = True
-    if "LLM Local Check Command" in content and "make llm-check" in content and "Telegram Local Check Command" in content and "make telegram-check" in content and "S3 Local Check Command" in content and "make s3-check" in content and "Bitwarden Local Check Command" in content and "make bitwarden-check" in content and "Agent Scan Command" in content and "agents preview" in content:
+    if "LLM Local Check Command" in content and "make llm-check" in content and "Telegram Local Check Command" in content and "make telegram-check" in content and "S3 Local Check Command" in content and "make s3-check" in content and "Bitwarden Local Check Command" in content and "make bitwarden-check" in content and "Agent Scan Command" in content and "agents preview" in content and "Memory Command" in content and "memory search" in content:
         found_command_panel = True
+    if "Memory Command" in content and "/memory/search" in content:
+        found_memory_command = True
     if "Agents" in content and "AgentPanel" in content:
         found_agent_tab = True
     if "api.agents" in content and "api.scanAgents" in content and "setAgents" in content:
@@ -356,6 +394,10 @@ for url in urls:
         found_s3_agent_config = True
     if "Bitwarden SSH Ops Agent" in content and "SSH Agent Socket" in content:
         found_bitwarden_agent_config = True
+    if "Memory Core" in content and "Memory Search" in content and "Remember" in content:
+        found_memory_panel = True
+    if "api.memories" in content and "api.createMemory" in content and "api.searchMemories" in content:
+        found_memory_api = True
     if "BackupPanel" in content or "S3 Backup Evidence" in content or "Enqueue Evidence Check" in content:
         found_s3_backup_page_route = True
     if "XCircle" in content and "onCancel" in content and "canceled" in content:
@@ -408,6 +450,15 @@ if not found_agent_profile_archive:
     raise SystemExit(1)
 if not found_agent_profile_restore:
     print("frontend custom Agent profile restore marker not found", file=sys.stderr)
+    raise SystemExit(1)
+if not found_memory_panel:
+    print("frontend Memory panel marker not found", file=sys.stderr)
+    raise SystemExit(1)
+if not found_memory_api:
+    print("frontend Memory API marker not found", file=sys.stderr)
+    raise SystemExit(1)
+if not found_memory_command:
+    print("frontend Memory command marker not found", file=sys.stderr)
     raise SystemExit(1)
 if not found_s3_agent_config:
     print("frontend S3 backup server agent config marker not found", file=sys.stderr)

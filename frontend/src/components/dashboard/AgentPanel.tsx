@@ -104,6 +104,19 @@ export function AgentPanel({
 
 const fallbackAgents: AgentDescriptor[] = [
   {
+    id: "memory-core",
+    name: "Memory Core Agent",
+    kind: "memory",
+    capability: "memory_search / memory_get",
+    status: "Ready, empty",
+    tone: "info",
+    ready: true,
+    configured: true,
+    available: true,
+    planned: false,
+    work_route: "/memory",
+  },
+  {
     id: "llm-runtime",
     name: "LLM Runtime Agent",
     kind: "llm",

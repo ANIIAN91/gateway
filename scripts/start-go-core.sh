@@ -27,6 +27,30 @@ EXPECTED_PYTHON_EXECUTOR_URL="${EXPECTED_PYTHON_EXECUTOR_URL:-}"
 
 mkdir -p "$LOG_DIR"
 
+restart_managed_go_core() {
+  local reason="$1"
+  if [ -f "$PID_FILE" ]; then
+    pid="$(cat "$PID_FILE" 2>/dev/null || true)"
+    if [ -n "$pid" ] && kill -0 "$pid" 2>/dev/null; then
+      echo "restarting managed Go core because $reason"
+      kill -- "-$pid" 2>/dev/null || kill "$pid" 2>/dev/null || true
+      local deadline=$((SECONDS + 5))
+      while [ "$SECONDS" -le "$deadline" ] && kill -0 "$pid" 2>/dev/null; do
+        sleep 0.2
+      done
+      if kill -0 "$pid" 2>/dev/null; then
+        echo "managed Go core pid $pid did not stop cleanly" >&2
+        exit 1
+      fi
+      rm -f "$PID_FILE"
+      return
+    fi
+  fi
+  echo "go core already ready at $GO_URL but $reason" >&2
+  echo "stop the stale unmanaged Go core before starting this stack" >&2
+  exit 1
+}
+
 if curl -fsS --max-time 2 "$GO_URL/ready" >/dev/null 2>&1; then
   if [ -n "$EXPECTED_PYTHON_EXECUTOR_URL" ]; then
     status_payload="$(curl -fsS --max-time 2 "$GO_URL/status" 2>/dev/null || true)"
@@ -49,8 +73,12 @@ print(data.get("config", {}).get("python_executor_url", ""))
       exit 1
     fi
   fi
-  echo "go core already ready: $GO_URL"
-  exit 0
+  if ! curl -fsS --max-time 2 "$GO_URL/memory" >/dev/null 2>&1; then
+    restart_managed_go_core "it is missing the required /memory route"
+  else
+    echo "go core already ready: $GO_URL"
+    exit 0
+  fi
 fi
 
 if [ -f "$PID_FILE" ]; then

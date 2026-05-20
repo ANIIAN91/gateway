@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 100 Agent panel responsibility split.
+Part 101 OpenClaw-inspired memory system.
 
 ## Completed Work
 
@@ -114,10 +114,11 @@ Part 100 Agent panel responsibility split.
 - Part 98 smoke now checks `useGatewayDashboard` for frontend Agent API wiring after the Part 97 split.
 - Part 99 `useGatewayDashboard` now uses shared dashboard action wrappers to reduce repeated busy/error scaffolding while preserving error propagation semantics.
 - Part 100 Agent frontend UI is split into page composition, scan preview, and custom profile lifecycle components; workflow doctor now covers three-digit Part directories.
+- Part 101 OpenClaw-inspired Memory Core Agent adds local SQLite memories, search/context APIs, CLI/UI, and bounded LLM recall.
 
 ## Current Work
 
-Part 100 Agent panel responsibility split.
+Part 101 OpenClaw-inspired memory system.
 
 ## Blockers
 
@@ -125,11 +126,11 @@ None currently.
 
 ## Next Step
 
-Verify the Agent panel split, commit, and rerun final handoff.
+Verify the memory system, commit, and rerun final handoff.
 
 ## Status Sentence
 
-第一百部分执行阶段，Agents 前端组件职责正在拆分，目标仍待用户验收。
+第一百零一部分执行阶段，OpenClaw 风格本地记忆系统正在接入，目标仍待用户验收。
 
 ## Last Update
 

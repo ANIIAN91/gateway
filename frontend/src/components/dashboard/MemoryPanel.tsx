@@ -1,0 +1,149 @@
+import { Plus, Search } from "lucide-react";
+import { useState } from "react";
+
+import type { CreateMemoryPayload, MemoryEntry, StatusPayload } from "../../api";
+import { Badge } from "../ui/badge";
+import { Button } from "../ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
+import { Input } from "../ui/input";
+import { Textarea } from "../ui/textarea";
+
+export function MemoryPanel({
+  status,
+  memories,
+  busy,
+  onCreateMemory,
+  onSearchMemories,
+}: {
+  status: StatusPayload | null;
+  memories: MemoryEntry[];
+  busy: boolean;
+  onCreateMemory: (memory: CreateMemoryPayload) => Promise<void>;
+  onSearchMemories: (query: string) => Promise<void>;
+}) {
+  const [kind, setKind] = useState("note");
+  const [title, setTitle] = useState("");
+  const [content, setContent] = useState("");
+  const [tags, setTags] = useState("");
+  const [query, setQuery] = useState("");
+  const [state, setState] = useState<"idle" | "saved" | "searched" | "failed">("idle");
+
+  async function createMemory() {
+    if (!content.trim()) return;
+    setState("idle");
+    try {
+      await onCreateMemory({
+        scope: "global",
+        kind: kind.trim() || "note",
+        title: title.trim(),
+        content: content.trim(),
+        tags: splitTags(tags),
+        source: "web-ui",
+      });
+      setTitle("");
+      setContent("");
+      setTags("");
+      setState("saved");
+    } catch {
+      setState("failed");
+    }
+  }
+
+  async function searchMemories() {
+    setState("idle");
+    try {
+      await onSearchMemories(query);
+      setState("searched");
+    } catch {
+      setState("failed");
+    }
+  }
+
+  return (
+    <div className="grid gap-4">
+      <Card>
+        <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <CardTitle>Memory Core</CardTitle>
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge tone={status?.memory.ready ? "ok" : "warn"}>{status?.memory.backend ?? "sqlite"}</Badge>
+            <Badge tone="info">{status?.memory.search ?? "keyword"}</Badge>
+            <Badge tone="info">{status?.memory.total ?? memories.length}</Badge>
+          </div>
+        </CardHeader>
+        <CardContent className="grid gap-3">
+          <div className="grid gap-3 lg:grid-cols-[150px_1fr]">
+            <Field label="Kind" value={kind} onChange={setKind} placeholder="note" />
+            <Field label="Title" value={title} onChange={setTitle} placeholder="Deployment preference" />
+          </div>
+          <label className="grid gap-1 text-sm">
+            <span className="font-medium text-neutral-700">Content</span>
+            <Textarea value={content} onChange={(event) => setContent(event.target.value)} placeholder="Remember that..." rows={5} />
+          </label>
+          <div className="grid gap-3 lg:grid-cols-[1fr_auto] lg:items-end">
+            <Field label="Tags" value={tags} onChange={setTags} placeholder="agent,operations" />
+            <div className="flex items-center gap-2">
+              {state === "saved" ? <span className="text-xs text-emerald-700">Saved</span> : null}
+              {state === "failed" ? <span className="text-xs text-rose-700">Failed</span> : null}
+              <Button type="button" onClick={() => void createMemory()} disabled={busy || !content.trim()}>
+                <Plus className="h-4 w-4" aria-hidden="true" />
+                Remember
+              </Button>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <CardTitle>Memory Search</CardTitle>
+          {state === "searched" ? <span className="text-xs text-emerald-700">Searched</span> : null}
+        </CardHeader>
+        <CardContent className="grid gap-3">
+          <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
+            <Field label="Query" value={query} onChange={setQuery} placeholder="s3 backup agent" />
+            <Button type="button" variant="secondary" onClick={() => void searchMemories()} disabled={busy}>
+              <Search className="h-4 w-4" aria-hidden="true" />
+              Search
+            </Button>
+          </div>
+          <div className="grid gap-2">
+            {memories.length === 0 ? (
+              <div className="rounded-md border border-neutral-200 px-3 py-3 text-sm text-neutral-500">No memories</div>
+            ) : (
+              memories.map((memory) => <MemoryRow key={memory.id} memory={memory} />)
+            )}
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
+
+function MemoryRow({ memory }: { memory: MemoryEntry }) {
+  return (
+    <div className="grid gap-2 rounded-md border border-neutral-200 px-3 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="font-medium text-neutral-950">{memory.title}</div>
+        <div className="flex flex-wrap gap-2">
+          <Badge tone="info">{memory.scope}</Badge>
+          <Badge tone="info">{memory.kind}</Badge>
+        </div>
+      </div>
+      <div className="whitespace-pre-wrap text-sm text-neutral-700">{memory.content}</div>
+      {memory.tags.length > 0 ? <div className="text-xs text-neutral-500">{memory.tags.join(", ")}</div> : null}
+    </div>
+  );
+}
+
+function Field({ label, value, onChange, placeholder }: { label: string; value: string; onChange: (value: string) => void; placeholder: string }) {
+  return (
+    <label className="grid gap-1 text-sm">
+      <span className="font-medium text-neutral-700">{label}</span>
+      <Input value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} autoComplete="off" />
+    </label>
+  );
+}
+
+function splitTags(raw: string) {
+  return raw.split(",").map((tag) => tag.trim()).filter(Boolean);
+}

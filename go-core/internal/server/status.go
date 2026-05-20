@@ -21,6 +21,7 @@ type StatusPayload struct {
 	Tasks    store.StatusCounts `json:"tasks"`
 	Queue    QueueStatus        `json:"queue"`
 	LLM      llm.ConfigStatus   `json:"llm"`
+	Memory   store.MemoryStats  `json:"memory"`
 	Telegram TelegramStatus     `json:"telegram"`
 	Backup   BackupStatus       `json:"backup"`
 	Ops      OpsStatus          `json:"ops"`
@@ -68,6 +69,10 @@ func (a *App) Status(ctx context.Context, opts StatusOptions) (StatusPayload, er
 	if err != nil {
 		return StatusPayload{}, err
 	}
+	memoryStats, err := a.Store.MemoryStats(ctx)
+	if err != nil {
+		return StatusPayload{}, err
+	}
 	payload := StatusPayload{
 		OK:    true,
 		Tasks: taskCounts,
@@ -80,6 +85,7 @@ func (a *App) Status(ctx context.Context, opts StatusOptions) (StatusPayload, er
 				BatchSize:       cfg.QueueWorkerBatchSize,
 			},
 		},
+		Memory: memoryStats,
 		Telegram: TelegramStatus{
 			BotTokenConfigured: cfg.TelegramToken != "",
 			ChatIDConfigured:   cfg.TelegramChatID != "",

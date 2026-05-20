@@ -107,6 +107,7 @@ worker = queue.get("worker", {})
 tasks = data.get("tasks", {})
 telegram = data.get("telegram", {})
 llm = data.get("llm", {})
+memory = data.get("memory", {})
 backup = data.get("backup", {})
 s3 = backup.get("s3", {})
 ops = data.get("ops", {})
@@ -125,6 +126,10 @@ print("llm_runtime_ready: " + str(llm.get("ready") is True).lower())
 print("llm_runtime_api_key_configured: " + str(llm.get("api_key_configured") is True).lower())
 print("llm_runtime_base_url_host: " + str(llm.get("base_url_host", "") or "unknown"))
 print("llm_runtime_model: " + str(llm.get("model", "") or "unknown"))
+print("memory_runtime_ready: " + str(memory.get("ready") is True).lower())
+print("memory_runtime_total: " + str(memory.get("total", 0)))
+print("memory_runtime_backend: " + str(memory.get("backend", "") or "unknown"))
+print("memory_runtime_search: " + str(memory.get("search", "") or "unknown"))
 print("tasks_total: " + str(tasks.get("total", 0)))
 print(
     "queue: "
@@ -158,6 +163,10 @@ else
 	printf 'llm_runtime_api_key_configured: unknown\n'
 	printf 'llm_runtime_base_url_host: unknown\n'
 	printf 'llm_runtime_model: unknown\n'
+	printf 'memory_runtime_ready: unknown\n'
+	printf 'memory_runtime_total: unknown\n'
+	printf 'memory_runtime_backend: unknown\n'
+	printf 'memory_runtime_search: unknown\n'
 	printf 'tasks_total: unknown\n'
 	printf 'queue: pending=unknown running=unknown success=unknown failed=unknown\n'
 	printf 'queue_worker_enabled: unknown\n'
@@ -184,6 +193,8 @@ print("agents_total: " + str(len(agents)))
 print("agent_custom_profiles: " + str(sum(1 for item in agents if isinstance(item, dict) and item.get("custom") is True)))
 print("agent_llm_config_route: " + str(by_id.get("llm-runtime", {}).get("config_route", "unknown")))
 print("agent_telegram_config_route: " + str(by_id.get("telegram-interface", {}).get("config_route", "unknown")))
+print("agent_memory_status: " + str(by_id.get("memory-core", {}).get("status", "unknown")))
+print("agent_memory_work_route: " + str(by_id.get("memory-core", {}).get("work_route", "unknown")))
 print("agent_s3_status: " + str(by_id.get("s3-backup-server", {}).get("status", "unknown")))
 print("agent_s3_config_route: " + str(by_id.get("s3-backup-server", {}).get("config_route", "unknown")))
 print("agent_bitwarden_status: " + str(by_id.get("bitwarden-ssh-ops", {}).get("status", "unknown")))
@@ -191,6 +202,8 @@ print("agent_bitwarden_status: " + str(by_id.get("bitwarden-ssh-ops", {}).get("s
 else
 	printf 'agents_total: unknown\n'
 	printf 'agent_s3_status: unknown\n'
+	printf 'agent_memory_status: unknown\n'
+	printf 'agent_memory_work_route: unknown\n'
 	printf 'agent_s3_config_route: unknown\n'
 	printf 'agent_bitwarden_status: unknown\n'
 fi

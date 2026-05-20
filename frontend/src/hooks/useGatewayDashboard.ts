@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 
-import { api, type AgentDescriptor, type AgentProfile, type AgentScanPreviewResponse, type AgentScanResponse, type AuditLog, type Capability, type CreateAgentPayload, type Job, type LLMConfigPayload, type LLMConfigResponse, type LLMConfigView, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task, type TelegramConfigPayload, type TelegramConfigResponse, type UpdateAgentPayload } from "../api";
+import { api, type AgentDescriptor, type AgentProfile, type AgentScanPreviewResponse, type AgentScanResponse, type AuditLog, type Capability, type CreateAgentPayload, type CreateMemoryPayload, type Job, type LLMConfigPayload, type LLMConfigResponse, type LLMConfigView, type MemoryEntry, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task, type TelegramConfigPayload, type TelegramConfigResponse, type UpdateAgentPayload } from "../api";
 
 export function useGatewayDashboard() {
   const [status, setStatus] = useState<StatusPayload | null>(null);
@@ -11,6 +11,7 @@ export function useGatewayDashboard() {
   const [agents, setAgents] = useState<AgentDescriptor[]>([]);
   const [archivedAgentProfiles, setArchivedAgentProfiles] = useState<AgentProfile[]>([]);
   const [agentScanPreview, setAgentScanPreview] = useState<AgentScanPreviewResponse | null>(null);
+  const [memories, setMemories] = useState<MemoryEntry[]>([]);
   const [llmConfig, setLlmConfig] = useState<LLMConfigView | null>(null);
   const [s3Config, setS3Config] = useState<S3ConfigView | null>(null);
   const [taskTitle, setTaskTitle] = useState("");
@@ -37,9 +38,10 @@ export function useGatewayDashboard() {
       api.capabilities().catch(() => ({ capabilities: [] as Capability[] })),
       api.agents().catch(() => ({ agents: [] as AgentDescriptor[] })),
     ]);
-    const [archivedAgentData, scanPreviewData] = await Promise.all([
+    const [archivedAgentData, scanPreviewData, memoryData] = await Promise.all([
       api.archivedAgentProfiles().catch(() => ({ agent_profiles: [] as AgentProfile[] })),
       api.agentScanPreview().catch(() => null),
+      api.memories().catch(() => ({ memories: [] as MemoryEntry[] })),
     ]);
     setStatus(statusData);
     setTasks(taskData.tasks ?? []);
@@ -51,6 +53,7 @@ export function useGatewayDashboard() {
     setAgents(agentData.agents ?? []);
     setArchivedAgentProfiles(archivedAgentData.agent_profiles ?? []);
     setAgentScanPreview(scanPreviewData);
+    setMemories(memoryData.memories ?? []);
   }
 
   async function runDashboardAction<T>(fallbackMessage: string, action: () => Promise<T>): Promise<T> {
@@ -162,6 +165,20 @@ export function useGatewayDashboard() {
     });
   }
 
+  async function createMemory(config: CreateMemoryPayload) {
+    await runDashboardAction("Create memory failed", async () => {
+      await api.createMemory(config);
+      await refresh();
+    });
+  }
+
+  async function searchMemories(query: string) {
+    await runDashboardAction("Search memories failed", async () => {
+      const result = await api.searchMemories(query);
+      setMemories(result.memories ?? []);
+    });
+  }
+
   async function dispatchQueue() {
     await runQuietDashboardAction("Dispatch failed", async () => {
       await api.dispatchQueue();
@@ -208,6 +225,7 @@ export function useGatewayDashboard() {
     agents,
     archivedAgentProfiles,
     agentScanPreview,
+    memories,
     llmConfig,
     s3Config,
     taskTitle,
@@ -235,6 +253,8 @@ export function useGatewayDashboard() {
     archiveAgent,
     restoreAgent,
     scanAgentProfiles,
+    createMemory,
+    searchMemories,
     dispatchQueue,
     cancelJob,
     drainQueue,

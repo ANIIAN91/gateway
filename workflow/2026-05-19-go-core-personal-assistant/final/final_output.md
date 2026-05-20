@@ -41,6 +41,7 @@
 | Go queue dispatch to Python executor | `POST /queue/dispatch`, CLI `queue dispatch`, live dispatch success | Done |
 | User-provided LLM base URL/model/key | Used via local process environment; not committed; live `/llm/chat` returned `API_OK` | Done |
 | Go executor capabilities proxy | `GET /executor/capabilities`, CLI `executor capabilities`, frontend Queue selector | Done |
+| Memory Core Agent | `/agents` exposes `memory-core` with `/memory` work route and no remote execution capability | Done |
 | File-size governance | Go store responsibilities are split across focused files and remain below the workflow file-size threshold | Done |
 | Agent server test split | `agents_test.go` now covers built-in registry status while `agents_profiles_test.go` covers custom profile lifecycle, scan, and write safety | Done |
 | Queue drain and optional worker | `POST /queue/drain`, CLI `queue drain`, opt-in worker config, live bounded drain | Done |
@@ -49,6 +50,7 @@
 | Frontend smoke hook alignment | Smoke checks `useGatewayDashboard.ts` for Agent API wiring after the App split | Done |
 | Frontend dashboard action simplification | `useGatewayDashboard` now shares busy/error action wrappers while preserving current failure propagation behavior | Done |
 | Frontend Agent panel split | `AgentPanel` composes the Agents page while scan preview and custom profile lifecycle UI live in focused components | Done |
+| OpenClaw-inspired memory system | SQLite-backed Memory Core Agent, `/memory` API, CLI commands, Memory page, and bounded LLM memory recall added | Done |
 | Queue and worker observability | `/status` and CLI `status` expose `queue.by_status` and `queue.worker`; frontend shows pending/running/failed job metrics | Done |
 | Database-backed status aggregation | `/status` and CLI `status` count task/job statuses with SQLite aggregates instead of bounded list scans | Done |
 | Shared status payload | HTTP, CLI, and Telegram status flows use `server.App.Status` | Done |

@@ -66,8 +66,11 @@ func TestAgentsRegistryReportsS3AgentFromExecutorCapability(t *testing.T) {
 		t.Fatalf("unexpected executor: %#v", body)
 	}
 	agents := byAgentID(body.Agents)
-	if len(agents) != 5 {
-		t.Fatalf("expected 5 agents, got %#v", agents)
+	if len(agents) != 6 {
+		t.Fatalf("expected 6 agents, got %#v", agents)
+	}
+	if agents["memory-core"].WorkRoute != "/memory" || agents["memory-core"].Capability != "memory_search / memory_get" {
+		t.Fatalf("unexpected Memory agent: %#v", agents["memory-core"])
 	}
 	if !agents["s3-backup-server"].Ready || agents["s3-backup-server"].ConfigRoute != "/agent/config/s3" {
 		t.Fatalf("unexpected S3 agent: %#v", agents["s3-backup-server"])

@@ -93,6 +93,8 @@ func run(args []string) error {
 			return err
 		}
 		return printJSON(map[string]any{"audit_logs": logs})
+	case "memory":
+		return memoryCommand(ctx, app, rest[1:])
 	case "scan":
 		result, err := app.Scheduler.ScanDue(ctx)
 		if err != nil {
@@ -131,6 +133,11 @@ func usage() {
   researchops-gateway [--db path] queue drain [max]
   researchops-gateway [--db path] queue list
   researchops-gateway [--python-executor-url url] executor capabilities
+  researchops-gateway [--db path] memory list
+  researchops-gateway [--db path] memory add KIND TITLE CONTENT [tag1,tag2]
+  researchops-gateway [--db path] memory search QUERY
+  researchops-gateway [--db path] memory get ID
+  researchops-gateway [--db path] memory context QUERY
   researchops-gateway [--db path] audit
   researchops-gateway [--db path] scan
   researchops-gateway llm check

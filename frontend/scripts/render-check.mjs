@@ -24,6 +24,7 @@ try {
   assertRendered(App, "http://127.0.0.1:5173/#agents", [
     "Agent Registry",
     "Scan Agents",
+    "Memory Core Agent",
     "Agent File Scan",
     "Valid Files",
     "Scan Errors",
@@ -50,8 +51,22 @@ try {
   assertRendered(App, "http://127.0.0.1:5173/?tab=agents", [
     "Agent Registry",
     "Scan Agents",
+    "Memory Core Agent",
     "S3 Backup Server Agent",
     "Save Config",
+  ]);
+
+  assertRendered(App, "http://127.0.0.1:5173/#memory", [
+    "Memory Core",
+    "Memory Search",
+    "Remember",
+    "Content",
+    "Tags",
+  ]);
+
+  assertRendered(App, "http://127.0.0.1:5173/?tab=memory", [
+    "Memory Core",
+    "Memory Search",
   ]);
 
   assertRendered(App, "http://127.0.0.1:5173/#llm", [
@@ -104,6 +119,8 @@ try {
     "Bitwarden Local Check Command",
     "make bitwarden-check",
     "Acceptance Command",
+    "Memory Command",
+    "/memory/search",
     "Agent Scan Command",
     "/agents/scan",
     "agents preview",
