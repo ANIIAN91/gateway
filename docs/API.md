@@ -111,12 +111,14 @@ Python FastAPI remains the automation/tool backend. It runs controlled local exe
 GET /executor/capabilities
 POST /executor/run
 {"job_type":"backup-check","input":{"path":"data/backups"}}
+{"job_type":"s3-backup-check","input":{"prefix":"daily/"}}
 ```
 
 Supported `job_type` values:
 
 - `daily-checkin`
 - `backup-check`
+- `s3-backup-check`
 - `server-health-check`
 - `project-review`
 

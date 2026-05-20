@@ -146,6 +146,14 @@ go run ./cmd/researchops-gateway --db ../data/gateway.sqlite queue add backup-ch
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite --python-executor-url http://127.0.0.1:8000 queue dispatch
 ```
 
+After configuring S3/OSS backup target values in the ignored `.env`, enqueue the read-only S3 evidence check:
+
+```bash
+cd go-core
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite queue add s3-backup-check '{"prefix":"daily/"}'
+go run ./cmd/researchops-gateway --db ../data/gateway.sqlite --python-executor-url http://127.0.0.1:8000 queue dispatch
+```
+
 Drain a batch:
 
 ```bash

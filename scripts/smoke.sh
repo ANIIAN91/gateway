@@ -95,6 +95,18 @@ if [ "$(json_array_length "$capabilities" "capabilities")" -lt 1 ]; then
   echo "expected at least one executor capability: $capabilities" >&2
   exit 1
 fi
+printf '%s' "$capabilities" | "$PYTHON" -c '
+import json
+import sys
+
+data = json.load(sys.stdin)
+job_types = {item.get("job_type") for item in data.get("capabilities", []) if isinstance(item, dict)}
+required = {"backup-check", "s3-backup-check"}
+missing = sorted(required - job_types)
+if missing:
+    print("missing executor capabilities: " + ", ".join(missing), file=sys.stderr)
+    sys.exit(1)
+'
 
 llm_empty_file="$(mktemp)"
 llm_empty_status="$(curl -sS --max-time 5 -o "$llm_empty_file" -w '%{http_code}' -X POST "$GO_URL/llm/chat" \

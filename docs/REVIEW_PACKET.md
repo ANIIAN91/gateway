@@ -75,6 +75,7 @@ Expected high-level state:
 - `llm_local_ready` shows the `.env`/shell LLM preflight result without printing the API key
 - `s3_local_ready` shows the `.env`/shell S3 preflight result without printing the secret key
 - `s3_next_step` appears when the S3 target or credential pair is missing
+- `s3-backup-check` appears in executor capabilities after the Python executor is running
 - `final_user_acceptance_state=pending` remains expected until you explicitly accept the project
 
 ## Optional LLM Provider Acceptance
@@ -114,6 +115,7 @@ Do not commit `.env`.
 - Telegram CLI preflight: `make telegram-check`
 - Telegram Bot foreground process: `make telegram-bot`
 - S3/OSS backup config preflight: `make s3-check`
+- S3/OSS backup executor capability: `curl -sS http://127.0.0.1:18789/executor/capabilities`
 - Final acceptance audit: `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`
 - Final workflow output: `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`
 - Post-window completion audit: `workflow/2026-05-19-go-core-personal-assistant/part_39/implementation.md`

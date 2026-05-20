@@ -10,7 +10,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `Makefile`: 117 lines after Part 70.
 - `scripts/doctor.sh`: 79 lines after Part 70.
 - `scripts/handoff-check.sh`: 18 lines after Part 68.
-- `scripts/start-local-stack.sh`: 103 lines after Part 52.
+- `scripts/start-local-stack.sh`: 137 lines after Part 71.
 - `scripts/stop-local-stack.sh`: 64 lines after Part 46.
 - `scripts/local-stack-status.sh`: 87 lines after Part 62.
 - `scripts/review-status.sh`: 225 lines after Part 70.
@@ -20,12 +20,18 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/telegram-check.sh`: 33 lines after Part 57.
 - `scripts/telegram-bot.sh`: 38 lines after Part 57.
 - `scripts/workflow-doctor.sh`: 83 lines after Part 65.
-- `scripts/smoke.sh`: 236 lines after Part 70.
-- `docs/RUNBOOK.md`: 240 lines after Part 70.
+- `scripts/smoke.sh`: 248 lines after Part 71.
+- `docs/RUNBOOK.md`: 248 lines after Part 71.
 - `docs/TELEGRAM_SETUP.md`: 45 lines after Part 63.
-- `docs/ACCEPTANCE.md`: 118 lines after Part 70.
-- `docs/REVIEW_PACKET.md`: 136 lines after Part 70.
+- `docs/ACCEPTANCE.md`: 119 lines after Part 71.
+- `docs/REVIEW_PACKET.md`: 138 lines after Part 71.
 - New Go and frontend files should be split before 500 lines.
+- `src/researchops_gateway/config.py`: 147 lines after Part 71.
+- `src/researchops_gateway/executor/local_executor.py`: 264 lines after Part 71.
+- `src/researchops_gateway/executor/s3_backup.py`: 252 lines after Part 71.
+- `src/researchops_gateway/api.py`: 143 lines after Part 71.
+- `tests/test_s3_backup_executor.py`: 131 lines after Part 71.
+- `tests/test_executor_api.py`: 104 lines after Part 71.
 - `go-core/internal/store/store.go`: 402 lines after Part 06 split.
 - `go-core/internal/store/aggregates.go`: 35 lines after Part 10.
 - `go-core/internal/store/jobs.go`: 119 lines after Part 06 split.
@@ -55,7 +61,8 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `frontend/src/components/dashboard/TelegramPanel.tsx`: 123 lines after Part 61.
 - `frontend/scripts/render-check.mjs`: 88 lines after Part 70.
 - `go-core/internal/server/status_test.go`: 257 lines after Part 70.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 56 lines after Part 70.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 58 lines after Part 71.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 380 lines after Part 71.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions

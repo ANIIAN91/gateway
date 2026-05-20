@@ -42,6 +42,16 @@ class ExecutorConfig:
 
 
 @dataclass
+class S3BackupConfig:
+    endpoint: str = ""
+    bucket: str = ""
+    region: str = ""
+    prefix: str = ""
+    access_key_id: str = ""
+    secret_access_key: str = ""
+
+
+@dataclass
 class SecurityConfig:
     default_deny_risk_level: str = "critical"
     require_confirmation_from_risk_level: str = "high"
@@ -56,6 +66,7 @@ class AppConfig:
     telegram: TelegramConfig = field(default_factory=TelegramConfig)
     scheduler: SchedulerConfig = field(default_factory=SchedulerConfig)
     executor: ExecutorConfig = field(default_factory=ExecutorConfig)
+    s3_backup: S3BackupConfig = field(default_factory=S3BackupConfig)
     security: SecurityConfig = field(default_factory=SecurityConfig)
 
 
@@ -83,6 +94,7 @@ def load_config(path: str | Path | None = None) -> AppConfig:
     telegram_data = data.get("telegram", {})
     scheduler_data = data.get("scheduler", {})
     executor_data = data.get("executor", {})
+    s3_backup_data = data.get("s3_backup", {})
     security_data = data.get("security", {})
 
     telegram = TelegramConfig(
@@ -92,6 +104,7 @@ def load_config(path: str | Path | None = None) -> AppConfig:
     )
     scheduler = SchedulerConfig(**{**SchedulerConfig().__dict__, **scheduler_data})
     executor = ExecutorConfig(**{**ExecutorConfig().__dict__, **executor_data})
+    s3_backup = S3BackupConfig(**{**S3BackupConfig().__dict__, **s3_backup_data})
     security = SecurityConfig(**{**SecurityConfig().__dict__, **security_data})
 
     cfg = AppConfig(
@@ -102,6 +115,7 @@ def load_config(path: str | Path | None = None) -> AppConfig:
         telegram=telegram,
         scheduler=scheduler,
         executor=executor,
+        s3_backup=s3_backup,
         security=security,
     )
 
@@ -115,6 +129,16 @@ def load_config(path: str | Path | None = None) -> AppConfig:
     )
     cfg.executor.backup_check_path = os.getenv("BACKUP_CHECK_PATH", cfg.executor.backup_check_path)
     cfg.executor.project_review_path = os.getenv("PROJECT_REVIEW_PATH", cfg.executor.project_review_path)
+    cfg.s3_backup.endpoint = os.getenv("RESEARCHOPS_S3_ENDPOINT", os.getenv("AWS_ENDPOINT_URL", cfg.s3_backup.endpoint))
+    cfg.s3_backup.bucket = os.getenv("RESEARCHOPS_S3_BUCKET", cfg.s3_backup.bucket)
+    cfg.s3_backup.region = os.getenv("RESEARCHOPS_S3_REGION", os.getenv("AWS_REGION", cfg.s3_backup.region))
+    cfg.s3_backup.prefix = os.getenv("RESEARCHOPS_S3_PREFIX", cfg.s3_backup.prefix)
+    cfg.s3_backup.access_key_id = os.getenv(
+        "RESEARCHOPS_S3_ACCESS_KEY_ID", os.getenv("AWS_ACCESS_KEY_ID", cfg.s3_backup.access_key_id)
+    )
+    cfg.s3_backup.secret_access_key = os.getenv(
+        "RESEARCHOPS_S3_SECRET_ACCESS_KEY", os.getenv("AWS_SECRET_ACCESS_KEY", cfg.s3_backup.secret_access_key)
+    )
     return cfg
 
 

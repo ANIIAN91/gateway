@@ -105,6 +105,7 @@ def create_app(config_path: str | None = None) -> FastAPI:
             "capabilities": [
                 {"job_type": "daily-checkin", "description": "Run the daily check-in automation."},
                 {"job_type": "backup-check", "description": "Check whether a backup path exists."},
+                {"job_type": "s3-backup-check", "description": "Check whether configured S3/OSS backup evidence exists."},
                 {"job_type": "server-health-check", "description": "Check configured or provided HTTP URLs."},
                 {"job_type": "project-review", "description": "Check whether a project path has recent activity."},
             ],
@@ -117,6 +118,11 @@ def create_app(config_path: str | None = None) -> FastAPI:
                 result = executor.run_daily_checkin()
             elif req.job_type == "backup-check":
                 result = executor.run_backup_check(path=req.input.get("path"))
+            elif req.job_type == "s3-backup-check":
+                result = executor.run_s3_backup_check(
+                    prefix=req.input.get("prefix"),
+                    object_key=req.input.get("object_key"),
+                )
             elif req.job_type == "server-health-check":
                 urls = req.input.get("urls")
                 result = executor.run_service_health_check(urls=urls if isinstance(urls, list) else None)

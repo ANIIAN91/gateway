@@ -92,3 +92,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 68 final handoff check: `make handoff-check` runs live acceptance, review status, secret scan, and then requires a clean worktree.
 - Part 69 frontend render check: Vite SSR now renders `/`, `/#telegram`, and `?tab=telegram` to prove Telegram Bot Settings appear in React output; `make test-all` includes it.
 - Part 70 S3 backup settings: Go status, `make s3-check`, review-status, Overview, and `#backup` now expose redacted S3/OSS backup configuration readiness without storing secrets.
+- Part 71 S3 backup evidence check: Python executor capability `s3-backup-check` performs read-only signed S3 HEAD/list evidence checks; smoke and local-start guard against stale executors missing the capability.

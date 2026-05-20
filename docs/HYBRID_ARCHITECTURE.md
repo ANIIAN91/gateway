@@ -50,6 +50,11 @@ GET  /executor/capabilities
 POST /executor/run
 ```
 
+The Python executor includes read-only backup checks:
+
+- `backup-check` verifies local backup path evidence.
+- `s3-backup-check` verifies S3/OSS backup evidence with signed read-only HTTP requests using local environment credentials. It records endpoint host, bucket, prefix/object key, status, and matched keys, not access key material.
+
 Go dispatches pending Python jobs through:
 
 ```text

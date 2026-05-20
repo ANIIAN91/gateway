@@ -34,7 +34,7 @@
 | Backend: Python FastAPI | Existing FastAPI retained and extended in `src/researchops_gateway/api.py` | Done |
 | Frontend: React + TypeScript + Vite | `frontend/package.json`, `frontend/src/*`, Vite build | Done |
 | UI: shadcn/ui + Tailwind CSS | `frontend/components.json`, `frontend/src/components/ui/*`, `frontend/src/styles.css` | Done |
-| Tests | Python 15 passed, Go tests passed, frontend build passed | Done |
+| Tests | Python 19 passed, Go tests passed, frontend build passed | Done |
 | Branch commit | `feat: add go core personal assistant` on `feature/go-core-personal-assistant` | Done |
 | Go queue dispatch to Python executor | `POST /queue/dispatch`, CLI `queue dispatch`, live dispatch success | Done |
 | User-provided LLM base URL/model/key | Used via local process environment; not committed; live `/llm/chat` returned `API_OK` | Done |
@@ -90,6 +90,8 @@
 | Rendered Telegram settings verification | `npm run render-check` renders `/`, `/#telegram`, and `?tab=telegram` and asserts Telegram Bot Settings markers | Done |
 | S3 backup settings visibility | Frontend Overview and `/#backup` render S3 Backup Settings with a generated `make s3-check` command | Done |
 | S3 backup config preflight | `make s3-check` reports redacted endpoint/bucket/credential flags and never prints the secret key | Done |
+| S3 backup evidence check | Python executor capability `s3-backup-check` performs read-only signed S3 HEAD/list checks and records sanitized evidence | Done |
+| Stale executor guard | Local stack startup and smoke reject ready Python executors missing `s3-backup-check` | Done |
 | LLM provider/model alignment | Go defaults, `.env.example`, docs, `make llm-check`, and runtime status use `https://code.aniian.com` / `gpt-5.5` without committing a key | Done |
 | Telegram preflight strictness | `telegram check` treats unrecognized token format as not ready and `make review-status` prints `telegram_next_step` | Done |
 | Final acceptance audit | `final/acceptance_audit.md` maps requirements to evidence and explicitly marks user acceptance as pending | Done |
@@ -102,7 +104,7 @@
 
 ```bash
 .venv/bin/python -m pytest -q
-# 15 passed
+# 19 passed
 
 cd go-core && go test ./...
 # all packages passed
@@ -361,6 +363,12 @@ make s3-check
 
 ENV_FILE=<missing env> RESEARCHOPS_S3_ENDPOINT='https://s3.example.test' RESEARCHOPS_S3_BUCKET='researchops' RESEARCHOPS_S3_ACCESS_KEY_ID='dummy-access' RESEARCHOPS_S3_SECRET_ACCESS_KEY='<dummy secret>' make s3-check
 # returned ready=true with endpoint_host=s3.example.test and credential flags only
+
+.venv/bin/python -m pytest tests/test_s3_backup_executor.py tests/test_executor_api.py tests/test_executor_policy.py -q
+# 9 passed
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# workflow doctor ok, Python 19 passed, Go tests passed, frontend build passed, render check ok, smoke ok
 ```
 
 ## Residual Scope Notes

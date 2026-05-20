@@ -8,6 +8,7 @@ from time import time
 from typing import Any
 
 from researchops_gateway.config import AppConfig
+from researchops_gateway.executor.s3_backup import S3BackupChecker
 from researchops_gateway.models import CompletionMode, RiskLevel, TaskStatus, TaskType
 from researchops_gateway.policy import PolicyEngine
 from researchops_gateway.tasks import TaskService
@@ -99,6 +100,59 @@ class LocalExecutor:
         self.task_service.set_status(task["id"], TaskStatus.RISK.value, actor="executor", reason="backup evidence missing")
         self.storage.update_job(job_id, status="failed", error="backup path not found", finished_at=utc_iso())
         return ExecutionResult(False, f"备份检查未通过：{target} 不存在。", task["id"])
+
+    def run_s3_backup_check(self, prefix: str | None = None, object_key: str | None = None) -> ExecutionResult:
+        cfg = self.config.s3_backup
+        check_prefix = prefix if prefix is not None else cfg.prefix
+        check_object_key = object_key or ""
+        target = check_object_key or check_prefix or "<bucket root>"
+        task = self.task_service.create_task(
+            title="S3备份检查",
+            description=f"检查 S3/OSS 备份证据：{cfg.bucket}/{target}",
+            actor="executor",
+            task_type=TaskType.EVIDENCE.value,
+            completion_mode=CompletionMode.EVIDENCE.value,
+            risk_level=RiskLevel.MEDIUM.value,
+            auto_complete_on_success=True,
+            requires_user_confirmation=False,
+            evidence_required=True,
+        )
+        decision = self.policy.assess(RiskLevel.MEDIUM.value, "s3-backup-check", read_only=True, whitelist=True)
+        if not decision.allowed:
+            self.storage.add_audit("executor", "s3_backup_check", "skill", "s3-backup-check", decision.decision, decision.reason)
+            return ExecutionResult(False, decision.reason, task["id"])
+
+        job_input = {"bucket": cfg.bucket, "prefix": check_prefix, "object_key": check_object_key}
+        job_id = self.storage.create_job(task["id"], "s3-backup-check", "local", job_input)
+        self.storage.update_job(job_id, status="running", started_at=utc_iso())
+        result = S3BackupChecker().check(
+            endpoint=cfg.endpoint,
+            bucket=cfg.bucket,
+            region=cfg.region,
+            access_key_id=cfg.access_key_id,
+            secret_access_key=cfg.secret_access_key,
+            prefix=check_prefix,
+            object_key=check_object_key,
+        )
+        evidence_payload = {
+            "mode": result.mode,
+            "endpoint_host": result.endpoint_host,
+            "bucket": result.bucket,
+            "prefix": result.prefix,
+            "object_key": result.object_key,
+            "matched_keys": result.matched_keys,
+            "status_code": result.status_code,
+            "job_id": job_id,
+        }
+        if result.ok:
+            evidence_id = self.task_service.create_evidence("s3_backup", "s3-backup-check", evidence_payload)
+            done = self.task_service.auto_complete_with_evidence(task["id"], evidence_id, actor="executor")
+            self.storage.update_job(job_id, status="success", output={"evidence_id": evidence_id, **evidence_payload}, finished_at=utc_iso())
+            return ExecutionResult(True, "S3备份检查通过。", done["id"], evidence_id, evidence_payload)
+
+        self.task_service.set_status(task["id"], TaskStatus.RISK.value, actor="executor", reason="s3 backup evidence missing")
+        self.storage.update_job(job_id, status="failed", output=evidence_payload, error=result.error, finished_at=utc_iso())
+        return ExecutionResult(False, f"S3备份检查未通过：{result.error}", task["id"], data=evidence_payload)
 
     def run_service_health_check(self, urls: list[str] | None = None) -> ExecutionResult:
         urls = urls if urls is not None else self.config.executor.service_urls

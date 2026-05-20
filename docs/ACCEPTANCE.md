@@ -74,6 +74,7 @@
 - [x] Go core 提供 OpenAI-compatible LLM client
 - [x] Go core `/status` 提供 S3/OSS 备份配置脱敏状态：`backup.s3`
 - [x] Python FastAPI 提供 executor backend：`/executor/capabilities`、`/executor/run`
+- [x] Python executor 提供 `s3-backup-check` 只读 S3/OSS 备份证据检查，不上传、不删除、不输出 secret
 - [x] React + TypeScript + Vite 前端已添加到 `frontend/`
 - [x] 前端 overview 使用 `/status` 聚合任务/队列指标
 - [x] 前端提供 Telegram 配置状态页，不在浏览器保存 bot token

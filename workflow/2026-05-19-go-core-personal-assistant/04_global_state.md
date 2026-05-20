@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 69 rendered frontend Telegram settings check.
+Part 71 read-only S3 backup evidence check.
 
 ## Completed Work
 
@@ -84,10 +84,11 @@ Part 69 rendered frontend Telegram settings check.
 - Part 68 Makefile now provides `handoff-check`, combining live acceptance, review status, secret scan, and a clean worktree requirement.
 - Part 69 frontend verification now renders `/`, `/#telegram`, and `?tab=telegram` with Vite SSR to prove Telegram Bot Settings appears in React output.
 - Part 70 S3/OSS backup configuration now has redacted Go status, `make s3-check`, review-status diagnostics, and frontend settings UI.
+- Part 71 Python executor now provides read-only `s3-backup-check` evidence checking and local stack startup guards against stale executors missing required capabilities.
 
 ## Current Work
 
-Part 70 S3/OSS backup settings UI and redacted preflight.
+Part 71 read-only S3 backup evidence check and stale executor guard.
 
 ## Blockers
 
@@ -95,11 +96,11 @@ None currently.
 
 ## Next Step
 
-Run full acceptance, commit the S3/OSS backup settings UI, then run final handoff.
+Run full acceptance, commit the S3 backup evidence check, then run final handoff.
 
 ## Status Sentence
 
-第七十部分执行阶段，S3/OSS 备份配置已有前端入口和脱敏预检，目标仍待用户验收。
+第七十一部分执行阶段，S3/OSS 备份配置已连接到只读 executor 证据检查，目标仍待用户验收。
 
 ## Last Update
 
