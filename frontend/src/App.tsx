@@ -13,6 +13,8 @@ import { Button } from "./components/ui/button";
 
 type Tab = "overview" | "tasks" | "queue" | "audit" | "llm" | "telegram";
 
+const tabIDs: Tab[] = ["overview", "tasks", "queue", "audit", "llm", "telegram"];
+
 const nav = [
   { id: "overview" as const, label: "Overview", icon: Activity },
   { id: "tasks" as const, label: "Tasks", icon: ClipboardList },
@@ -23,7 +25,7 @@ const nav = [
 ];
 
 export default function App() {
-  const [tab, setTab] = useState<Tab>("overview");
+  const [tab, setTab] = useState<Tab>(() => readTabFromLocation());
   const [status, setStatus] = useState<StatusPayload | null>(null);
   const [tasks, setTasks] = useState<Task[]>([]);
   const [jobs, setJobs] = useState<Job[]>([]);
@@ -66,6 +68,27 @@ export default function App() {
   useEffect(() => {
     void refresh();
   }, []);
+
+  useEffect(() => {
+    function syncTabFromLocation() {
+      setTab(readTabFromLocation());
+    }
+
+    window.addEventListener("hashchange", syncTabFromLocation);
+    window.addEventListener("popstate", syncTabFromLocation);
+    return () => {
+      window.removeEventListener("hashchange", syncTabFromLocation);
+      window.removeEventListener("popstate", syncTabFromLocation);
+    };
+  }, []);
+
+  function selectTab(nextTab: Tab) {
+    setTab(nextTab);
+    const url = new URL(window.location.href);
+    url.searchParams.delete("tab");
+    url.hash = nextTab === "overview" ? "" : nextTab;
+    window.history.replaceState(null, "", url);
+  }
 
   async function addTask() {
     if (!taskTitle.trim()) return;
@@ -183,7 +206,7 @@ export default function App() {
                 key={item.id}
                 variant={tab === item.id ? "default" : "ghost"}
                 className="justify-start"
-                onClick={() => setTab(item.id)}
+                onClick={() => selectTab(item.id)}
               >
                 <Icon className="h-4 w-4" aria-hidden="true" />
                 {item.label}
@@ -197,7 +220,14 @@ export default function App() {
             <div className="rounded-md border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-800">{error}</div>
           ) : null}
           {tab === "overview" ? (
-            <OverviewPanel status={status} counts={counts} jobs={jobs} onScan={scanDue} busy={busy} />
+            <OverviewPanel
+              status={status}
+              counts={counts}
+              jobs={jobs}
+              onScan={scanDue}
+              onOpenTelegram={() => selectTab("telegram")}
+              busy={busy}
+            />
           ) : null}
           {tab === "tasks" ? (
             <TasksPanel
@@ -240,4 +270,21 @@ function summarizeTasks(tasks: Task[]) {
     acc[task.status] = (acc[task.status] ?? 0) + 1;
     return acc;
   }, {});
+}
+
+function readTabFromLocation(): Tab {
+  if (typeof window === "undefined") return "overview";
+
+  const params = new URLSearchParams(window.location.search);
+  const queryTab = params.get("tab");
+  if (isTab(queryTab)) return queryTab;
+
+  const hashTab = window.location.hash.replace(/^#/, "");
+  if (isTab(hashTab)) return hashTab;
+
+  return "overview";
+}
+
+function isTab(value: string | null): value is Tab {
+  return value !== null && tabIDs.includes(value as Tab);
 }

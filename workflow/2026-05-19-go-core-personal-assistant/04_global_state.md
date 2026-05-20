@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 53 executor URL match diagnostics.
+Part 54 Telegram settings discoverability.
 
 ## Completed Work
 
@@ -67,10 +67,11 @@ Part 53 executor URL match diagnostics.
 - Part 51 smoke now verifies Go core's configured Python executor URL equals the expected acceptance URL.
 - Part 52 local stack frontend startup now injects the current Go URL and smoke verifies the served frontend API base marker.
 - Part 53 local-status and review-status now report whether Go core's configured Python executor URL matches the expected acceptance URL.
+- Part 54 frontend overview now shows a Telegram Bot status/settings entry and supports direct `#telegram` deep links.
 
 ## Current Work
 
-Part 53 executor URL match diagnostics and commit preparation.
+Part 54 Telegram settings discoverability and commit preparation.
 
 ## Blockers
 
@@ -78,11 +79,11 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the executor URL match diagnostics, then continue the Telegram settings visibility response.
+Run final checks, commit the Telegram settings discoverability fix, then report why the original root page looked missing.
 
 ## Status Sentence
 
-第五十三部分提升阶段，验收状态命令已显示 Go core executor URL 是否匹配期望，目标仍待用户验收。
+第五十四部分执行阶段，Telegram Bot 设置已从 Overview 可见并支持 `#telegram` 直达，目标仍待用户验收。
 
 ## Last Update
 

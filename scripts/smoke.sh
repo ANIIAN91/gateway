@@ -147,7 +147,11 @@ def fetch(url):
         return response.read().decode("utf-8", errors="replace")
 
 
-urls = [urljoin(base, "src/App.tsx")]
+urls = [
+    urljoin(base, "src/App.tsx"),
+    urljoin(base, "src/components/dashboard/OverviewPanel.tsx"),
+    urljoin(base, "src/components/dashboard/TelegramPanel.tsx"),
+]
 try:
     html = fetch(base)
     parser = ScriptParser()
@@ -156,16 +160,31 @@ try:
 except URLError:
     pass
 
+found_tab = False
+found_overview_entry = False
+found_panel = False
+
 for url in urls:
     try:
         content = fetch(url)
     except Exception:
         continue
     if "Telegram" in content and ("TelegramPanel" in content or "telegram" in content):
-        raise SystemExit(0)
+        found_tab = True
+    if "Telegram Bot" in content and "onOpenTelegram" in content and "Settings" in content:
+        found_overview_entry = True
+    if "Telegram Bot Settings" in content and "Bot Token" in content and "Allowed Chat ID" in content:
+        found_panel = True
 
-print("frontend Telegram tab marker not found", file=sys.stderr)
-raise SystemExit(1)
+if not found_tab:
+    print("frontend Telegram tab marker not found", file=sys.stderr)
+    raise SystemExit(1)
+if not found_overview_entry:
+    print("frontend Telegram overview settings entry marker not found", file=sys.stderr)
+    raise SystemExit(1)
+if not found_panel:
+    print("frontend Telegram settings panel marker not found", file=sys.stderr)
+    raise SystemExit(1)
 PY
 
 "$PYTHON" - "$FRONTEND_URL" "$GO_URL" <<'PY'

@@ -260,6 +260,12 @@ make local-status
 
 PYTHON_EXECUTOR_URL=http://127.0.0.1:18080 make review-status PYTHON=.venv/bin/python
 # prints go_config_python_executor_matches_expected: false
+
+cd frontend && npm run build
+# frontend build passed after adding Overview Telegram settings entry and tab deep links
+
+make smoke CHECK_LLM=0 PYTHON=.venv/bin/python
+# smoke ok, including Telegram Overview entry and settings panel markers
 ```
 
 ## Residual Scope Notes

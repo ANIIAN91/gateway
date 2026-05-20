@@ -83,7 +83,8 @@ Do not commit `.env`.
 - Architecture summary: `docs/HYBRID_ARCHITECTURE.md`
 - Operator runbook: `docs/RUNBOOK.md`
 - Acceptance checklist: `docs/ACCEPTANCE.md`
-- Frontend Telegram tab: `http://127.0.0.1:5173/`
+- Frontend Telegram settings: `http://127.0.0.1:5173/#telegram`
+- Frontend overview: `http://127.0.0.1:5173/` shows a Telegram Bot status card with a Settings button
 - Final workflow output: `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`
 - Post-window completion audit: `workflow/2026-05-19-go-core-personal-assistant/part_39/implementation.md`
 
