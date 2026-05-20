@@ -3,7 +3,7 @@
 ## Current State
 
 - Branch: `feature/go-core-personal-assistant`
-- Primary acceptance command: `make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python`
+- Primary acceptance command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
 - Python executor: `http://127.0.0.1:8000`
 - Frontend: `http://127.0.0.1:5173`

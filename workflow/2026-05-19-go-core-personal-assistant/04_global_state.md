@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 46 local stack lifecycle hardening.
+Part 47 pre-acceptance diagnostics hardening.
 
 ## Completed Work
 
@@ -60,10 +60,11 @@ Part 46 local stack lifecycle hardening.
 - Part 44 Telegram bot settings UI clarified and live frontend smoke coverage added.
 - Part 45 workflow integrity doctor added and wired into the normal doctor gate.
 - Part 46 local stack start/stop/status scripts and self-starting acceptance target added.
+- Part 47 review-status now reports false/unknown fields instead of failing when services are unreachable.
 
 ## Current Work
 
-Part 46 local stack lifecycle verification and commit preparation.
+Part 47 review-status hardening verification and commit preparation.
 
 ## Blockers
 
@@ -71,11 +72,11 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the local stack lifecycle hardening, then wait for user acceptance before marking the goal complete.
+Run final checks, commit the review-status hardening, then wait for user acceptance before marking the goal complete.
 
 ## Status Sentence
 
-第四十六部分提升阶段，本地验收栈启动/停止/状态已脚本化，目标仍待用户验收。
+第四十七部分提升阶段，验收前状态诊断已可在服务离线时输出可操作结果，目标仍待用户验收。
 
 ## Last Update
 

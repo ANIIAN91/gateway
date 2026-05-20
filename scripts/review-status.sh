@@ -14,8 +14,8 @@ else
   worktree="dirty"
 fi
 
-ready="$(curl -fsS --max-time 5 "$GO_URL/ready")"
-status="$(curl -fsS --max-time 5 "$GO_URL/status")"
+ready="$(curl -fsS --max-time 5 "$GO_URL/ready" 2>/dev/null || true)"
+status="$(curl -fsS --max-time 5 "$GO_URL/status" 2>/dev/null || true)"
 
 printf 'branch: %s\n' "$branch"
 printf 'latest_commit: %s\n' "$commit"
@@ -36,7 +36,8 @@ else
 	printf 'frontend_ready: false\n'
 fi
 
-printf '%s' "$ready" | "$PYTHON" -c '
+if [ -n "$ready" ]; then
+	printf '%s' "$ready" | "$PYTHON" -c '
 import json
 import sys
 
@@ -44,8 +45,12 @@ data = json.load(sys.stdin)
 ready = str(data.get("ok") is True).lower()
 print("ready: " + ready)
 '
+else
+	printf 'ready: false\n'
+fi
 
-printf '%s' "$status" | "$PYTHON" -c '
+if [ -n "$status" ]; then
+	printf '%s' "$status" | "$PYTHON" -c '
 import json
 import sys
 
@@ -72,6 +77,14 @@ telegram_chat_configured = str(telegram.get("chat_id_configured") is True).lower
 print("telegram_bot_token_configured: " + telegram_token_configured)
 print("telegram_chat_id_configured: " + telegram_chat_configured)
 '
+else
+	printf 'status_ok: false\n'
+	printf 'tasks_total: unknown\n'
+	printf 'queue: pending=unknown running=unknown success=unknown failed=unknown\n'
+	printf 'queue_worker_enabled: unknown\n'
+	printf 'telegram_bot_token_configured: unknown\n'
+	printf 'telegram_chat_id_configured: unknown\n'
+fi
 
 printf 'acceptance_command: make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python\n'
 printf 'review_packet: docs/REVIEW_PACKET.md\n'
