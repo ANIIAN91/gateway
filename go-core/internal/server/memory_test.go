@@ -102,36 +102,17 @@ func TestLLMChatInjectsRelevantMemory(t *testing.T) {
 	if _, err := st.CreateMemory(ctx, "global", "preference", "Shell style", "Prefer Make targets for local checks.", nil, "test"); err != nil {
 		t.Fatal(err)
 	}
+	harness := newMemoryLLMChatHarness(t, st)
 
-	var llmRequest struct {
-		Model    string        `json:"model"`
-		Messages []llm.Message `json:"messages"`
-	}
-	llmServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if err := json.NewDecoder(r.Body).Decode(&llmRequest); err != nil {
-			t.Fatal(err)
-		}
-		_ = json.NewEncoder(w).Encode(map[string]any{
-			"choices": []any{map[string]any{
-				"message": map[string]string{"role": "assistant", "content": "ok"},
-			}},
-		})
-	}))
-	defer llmServer.Close()
-
-	app := New(config.Config{Name: "Test Go Gateway", LLMBaseURL: llmServer.URL, LLMAPIKey: "test-key", LLMModel: "test-model"}, st)
-	server := httptest.NewServer(app.Handler())
-	defer server.Close()
-
-	resp, err := http.Post(server.URL+"/llm/chat", "application/json", bytes.NewBufferString(`{"prompt":"Make local checks"}`))
+	resp, err := http.Post(harness.server.URL+"/llm/chat", "application/json", bytes.NewBufferString(`{"prompt":"Make local checks"}`))
 	if err != nil {
 		t.Fatal(err)
 	}
 	if resp.StatusCode != http.StatusOK {
 		t.Fatalf("llm chat status = %d", resp.StatusCode)
 	}
-	if len(llmRequest.Messages) < 2 || llmRequest.Messages[0].Role != "system" || !strings.Contains(llmRequest.Messages[0].Content, "Prefer Make targets") {
-		t.Fatalf("expected memory system message before user prompt: %#v", llmRequest.Messages)
+	if len(harness.request.Messages) < 2 || harness.request.Messages[0].Role != "system" || !strings.Contains(harness.request.Messages[0].Content, "Prefer Make targets") {
+		t.Fatalf("expected memory system message before user prompt: %#v", harness.request.Messages)
 	}
 	var body struct {
 		Memories []store.MemoryEntry `json:"memories"`
@@ -154,36 +135,17 @@ func TestLLMChatCanDisableMemoryRecall(t *testing.T) {
 	if _, err := st.CreateMemory(ctx, "global", "preference", "Shell style", "Prefer Make targets for local checks.", nil, "test"); err != nil {
 		t.Fatal(err)
 	}
+	harness := newMemoryLLMChatHarness(t, st)
 
-	var llmRequest struct {
-		Model    string        `json:"model"`
-		Messages []llm.Message `json:"messages"`
-	}
-	llmServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if err := json.NewDecoder(r.Body).Decode(&llmRequest); err != nil {
-			t.Fatal(err)
-		}
-		_ = json.NewEncoder(w).Encode(map[string]any{
-			"choices": []any{map[string]any{
-				"message": map[string]string{"role": "assistant", "content": "ok"},
-			}},
-		})
-	}))
-	defer llmServer.Close()
-
-	app := New(config.Config{Name: "Test Go Gateway", LLMBaseURL: llmServer.URL, LLMAPIKey: "test-key", LLMModel: "test-model"}, st)
-	server := httptest.NewServer(app.Handler())
-	defer server.Close()
-
-	resp, err := http.Post(server.URL+"/llm/chat", "application/json", bytes.NewBufferString(`{"prompt":"Make local checks","include_memory":false}`))
+	resp, err := http.Post(harness.server.URL+"/llm/chat", "application/json", bytes.NewBufferString(`{"prompt":"Make local checks","include_memory":false}`))
 	if err != nil {
 		t.Fatal(err)
 	}
 	if resp.StatusCode != http.StatusOK {
 		t.Fatalf("llm chat status = %d", resp.StatusCode)
 	}
-	if len(llmRequest.Messages) != 1 || llmRequest.Messages[0].Role != "user" {
-		t.Fatalf("expected no memory system message when disabled: %#v", llmRequest.Messages)
+	if len(harness.request.Messages) != 1 || harness.request.Messages[0].Role != "user" {
+		t.Fatalf("expected no memory system message when disabled: %#v", harness.request.Messages)
 	}
 	var body struct {
 		Memories []store.MemoryEntry `json:"memories"`
@@ -194,4 +156,33 @@ func TestLLMChatCanDisableMemoryRecall(t *testing.T) {
 	if len(body.Memories) != 0 {
 		t.Fatalf("expected no recalled memories when disabled: %#v", body)
 	}
+}
+
+type memoryLLMChatHarness struct {
+	server  *httptest.Server
+	request struct {
+		Model    string        `json:"model"`
+		Messages []llm.Message `json:"messages"`
+	}
+}
+
+func newMemoryLLMChatHarness(t *testing.T, st *store.Store) *memoryLLMChatHarness {
+	t.Helper()
+	harness := &memoryLLMChatHarness{}
+	llmServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if err := json.NewDecoder(r.Body).Decode(&harness.request); err != nil {
+			t.Fatal(err)
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"choices": []any{map[string]any{
+				"message": map[string]string{"role": "assistant", "content": "ok"},
+			}},
+		})
+	}))
+	t.Cleanup(llmServer.Close)
+
+	app := New(config.Config{Name: "Test Go Gateway", LLMBaseURL: llmServer.URL, LLMAPIKey: "test-key", LLMModel: "test-model"}, st)
+	harness.server = httptest.NewServer(app.Handler())
+	t.Cleanup(harness.server.Close)
+	return harness
 }

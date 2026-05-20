@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 105 memory recall/filter hardening.
+Part 106 memory LLM test simplification.
 
 ## Completed Work
 
@@ -119,10 +119,11 @@ Part 105 memory recall/filter hardening.
 - Part 103 LLM Chat now exposes a `Use Memory` per-request toggle and renders recalled memory entries returned by `/llm/chat`.
 - Part 104 Memory page now creates scoped memories and searches with optional scope/kind filters.
 - Part 105 memory search now normalizes kind filters, and tests prove `include_memory:false` suppresses LLM memory injection.
+- Part 106 memory LLM tests now share a fake provider/App harness, reducing duplicated setup while keeping injection and opt-out assertions.
 
 ## Current Work
 
-Part 105 memory recall/filter hardening.
+Part 106 memory LLM test simplification.
 
 ## Blockers
 
@@ -130,11 +131,11 @@ None currently.
 
 ## Next Step
 
-Run workflow doctor, full handoff, commit Part 105, and continue the MAGI review loop.
+Run workflow doctor, full handoff, commit Part 106, and continue the MAGI review loop.
 
 ## Status Sentence
 
-第一百零五部分执行阶段，记忆过滤和 LLM 召回关闭路径已补强，目标仍待用户验收。
+第一百零六部分执行阶段，记忆 LLM 测试重复搭建已精简，目标仍待用户验收。
 
 ## Last Update
 

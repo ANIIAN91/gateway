@@ -55,6 +55,7 @@
 | LLM memory recall control | Web LLM Chat has a `Use Memory` toggle and displays recalled memory entries returned by `/llm/chat` | Done |
 | Memory scope/kind controls | Web Memory page creates scoped entries and searches with optional scope/kind filters | Done |
 | Memory recall/filter hardening | Backend tests cover `include_memory:false` and mixed-case memory kind filters | Done |
+| Memory LLM test simplification | Shared test harness keeps memory chat coverage while reducing duplicate setup | Done |
 | Queue and worker observability | `/status` and CLI `status` expose `queue.by_status` and `queue.worker`; frontend shows pending/running/failed job metrics | Done |
 | Database-backed status aggregation | `/status` and CLI `status` count task/job statuses with SQLite aggregates instead of bounded list scans | Done |
 | Shared status payload | HTTP, CLI, and Telegram status flows use `server.App.Status` | Done |
@@ -97,6 +98,7 @@
 | Part 103 LLM memory UI | Frontend render-check covers the `Use Memory` control and recalled memory row rendering | Done |
 | Part 104 Memory filters | Frontend render-check covers Memory scope/kind filter controls | Done |
 | Part 105 memory regression tests | Go tests cover LLM memory opt-out and normalized kind filtering | Done |
+| Part 106 memory test refactor | Memory chat tests use one fake-provider harness and remain below file-size thresholds | Done |
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |

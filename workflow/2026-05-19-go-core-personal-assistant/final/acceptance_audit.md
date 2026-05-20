@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 105
+- Latest committed Part at this audit: Part 106
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -18,7 +18,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 | Requirement | Evidence | Current Status |
 |---|---|---|
-| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_105/*`; `make workflow-doctor` | Verified |
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_106/*`; `make workflow-doctor` | Verified |
 | Keep final acceptance audit current | `scripts/workflow-doctor.sh` requires `final/acceptance_audit.md` to mention the latest Part | Verified |
 | Make final audit discoverable from terminal status | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state` | Verified |
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
@@ -50,6 +50,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | LLM memory recall is visible and controllable (`part_103`) | Frontend LLM chat sends `include_memory`, exposes a `Use Memory` toggle, and render-check proves recalled memory rows render | Verified |
 | Memory scope/kind controls are exposed (`part_104`) | Frontend API sends optional `scope`/`kind` filters, Memory page creates scoped entries, and render-check proves filter controls render | Verified |
 | Memory opt-out and kind filtering are regression-tested (`part_105`) | Go tests prove `include_memory:false` avoids system memory injection and mixed-case kind filters match normalized stored kinds | Verified |
+| Memory LLM tests remain maintainable (`part_106`) | Shared test harness removes duplicated fake-provider setup while keeping injection and opt-out assertions | Verified |
 | Dedicated LLM/Telegram config save works (`part_79`, `part_85`) | `/agent/config/llm`, `/agent/config/telegram`, `/#llm`, and `/#telegram` save controls persist ignored `.env` values without returning API keys or Bot tokens | Verified |
 | Saved S3/Telegram/LLM configs are usable (`part_90`) | Go tests prove saved S3 config is ready for local check, saved Telegram config passes preflight/status, and saved LLM config drives `/llm/chat` against a fake provider | Verified |
 | LLM runtime status is visible (`part_91`) | `/status.llm`, LLM Settings runtime rows, smoke assertions, and review-status fields expose redacted runtime readiness without API key values | Verified |
