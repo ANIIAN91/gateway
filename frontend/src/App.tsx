@@ -177,6 +177,7 @@ export default function App() {
           {tab === "memory" ? (
             <MemoryPanel
               status={status}
+              agents={agents}
               memories={memories}
               busy={busy}
               onCreateMemory={createMemory}

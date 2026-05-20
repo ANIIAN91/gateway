@@ -14,6 +14,7 @@ try {
   const { default: App } = await server.ssrLoadModule("/src/App.tsx");
   const { AgentPanel } = await server.ssrLoadModule("/src/components/dashboard/AgentPanel.tsx");
   const { LLMPanel } = await server.ssrLoadModule("/src/components/dashboard/LLMPanel.tsx");
+  const { MemoryPanel } = await server.ssrLoadModule("/src/components/dashboard/MemoryPanel.tsx");
 
   assertRendered(App, "http://127.0.0.1:5173/", [
     "ResearchOps Gateway",
@@ -68,6 +69,8 @@ try {
     "Memory Search",
     "Remember",
     "Content",
+    "Agent Scope",
+    "Global",
     "Scope Filter",
     "Kind Filter",
     "Tags",
@@ -76,6 +79,7 @@ try {
   assertRendered(App, "http://127.0.0.1:5173/?tab=memory", [
     "Memory Core",
     "Memory Search",
+    "Agent Scope",
   ]);
 
   assertRendered(App, "http://127.0.0.1:5173/#llm", [
@@ -279,6 +283,45 @@ try {
     }),
     "LLMPanel recalled memory",
     ["Use Memory", "Recalled Memory", "S3 Agent Ownership"],
+  );
+
+  assertRenderedElement(
+    React.createElement(MemoryPanel, {
+      status: null,
+      agents: [
+        {
+          id: "memory-core",
+          name: "Memory Core Agent",
+          kind: "memory",
+          capability: "memory_search / memory_get",
+          status: "Ready",
+          tone: "ok",
+          ready: true,
+          configured: true,
+          available: true,
+          planned: false,
+        },
+        {
+          id: "custom-lab-server-ops",
+          name: "Lab Server Ops",
+          kind: "ops",
+          capability: "ssh maintenance",
+          status: "Profiled",
+          tone: "info",
+          ready: false,
+          configured: true,
+          available: false,
+          planned: true,
+          custom: true,
+        },
+      ],
+      memories: [],
+      busy: false,
+      onCreateMemory: async () => undefined,
+      onSearchMemories: async () => undefined,
+    }),
+    "MemoryPanel agent scopes",
+    ["Agent Scope", "Global", "Memory Core Agent", "Lab Server Ops"],
   );
 
   console.log("frontend render check ok");
