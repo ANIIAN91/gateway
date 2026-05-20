@@ -38,6 +38,7 @@ def frontend_sources(frontend_url):
         urljoin(base, "src/components/dashboard/AgentPanel.tsx"),
         urljoin(base, "src/components/dashboard/AgentFileScanCard.tsx"),
         urljoin(base, "src/components/dashboard/AgentProfileCards.tsx"),
+        urljoin(base, "src/components/dashboard/DashboardPrimitives.tsx"),
         urljoin(base, "src/components/dashboard/MemoryPanel.tsx"),
         urljoin(base, "src/components/dashboard/OverviewPanel.tsx"),
         urljoin(base, "src/components/dashboard/CommandPanel.tsx"),
@@ -83,6 +84,7 @@ def check_frontend_markers(frontend_url):
         "memory_command": False,
         "s3_agent_config": False,
         "bitwarden_agent_config": False,
+        "dashboard_primitives": False,
         "s3_backup_page_route": False,
         "queue_cancel": False,
     }
@@ -126,6 +128,8 @@ def check_frontend_markers(frontend_url):
             found["s3_agent_config"] = True
         if "Bitwarden SSH Ops Agent" in content and "SSH Agent Socket" in content:
             found["bitwarden_agent_config"] = True
+        if all(marker in content for marker in ["DashboardTextField", "DashboardStatusRow", "DashboardSecretField", "DashboardInlineStateText"]):
+            found["dashboard_primitives"] = True
         if "Memory Core" in content and "Memory Search" in content and "Remember" in content:
             found["memory_panel"] = True
         if "api.memories" in content and "api.createMemory" in content and "api.searchMemories" in content:
@@ -156,6 +160,7 @@ def check_frontend_markers(frontend_url):
         "memory_command": "frontend Memory command marker not found",
         "s3_agent_config": "frontend S3 backup server agent config marker not found",
         "bitwarden_agent_config": "frontend Bitwarden SSH ops agent config marker not found",
+        "dashboard_primitives": "frontend dashboard primitive marker not found",
         "queue_cancel": "frontend queue cancel marker not found",
     }
     for key, message in required.items():

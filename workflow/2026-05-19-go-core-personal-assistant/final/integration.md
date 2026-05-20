@@ -135,3 +135,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 111 dashboard secret-field simplification: LLM API key, Telegram Bot token, and S3 secret access key inputs now share the same password/visibility-toggle primitive while preserving save payload ownership.
 - Part 112 dashboard inline-state simplification: settings, memory, and Agent profile panels now share inline action-status rendering while each caller still owns labels and state transitions.
 - Part 113 dashboard inline-state completion: Agent scan and Command copy feedback now use the shared inline-state primitive while keeping scan summaries and clipboard writes local.
+- Part 114 dashboard primitive smoke hardening: frontend source smoke now directly fetches `DashboardPrimitives.tsx` and checks the shared primitive exports introduced by the simplification pass.

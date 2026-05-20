@@ -90,11 +90,11 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/local-stack-status.sh`: 90 lines after Part 91.
 - `scripts/review-status.sh`: 347 lines after Part 101.
 - `scripts/smoke.sh`: 286 lines after Part 108.
-- `scripts/frontend-source-smoke.py`: 181 lines after Part 109.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 103 lines after Part 113.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 153 lines after Part 113.
-- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 163 lines after Part 113.
-- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 137 lines after Part 113.
+- `scripts/frontend-source-smoke.py`: 186 lines after Part 114.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 104 lines after Part 114.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 154 lines after Part 114.
+- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 184 lines after Part 114.
+- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 138 lines after Part 114.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions

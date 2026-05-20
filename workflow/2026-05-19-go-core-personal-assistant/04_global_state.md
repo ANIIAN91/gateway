@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 113 dashboard inline-state completion.
+Part 114 dashboard primitive smoke hardening.
 
 ## Completed Work
 
@@ -127,10 +127,11 @@ Part 113 dashboard inline-state completion.
 - Part 111 LLM, Telegram, and S3 settings now share the same dashboard secret-field visibility primitive.
 - Part 112 settings, memory, and Agent profile panels now share inline action-status text rendering.
 - Part 113 Agent scan and Command copy feedback now also use shared inline action-status rendering.
+- Part 114 frontend source smoke now directly fetches `DashboardPrimitives.tsx` and verifies shared primitive markers.
 
 ## Current Work
 
-Part 113 dashboard inline-state completion.
+Part 114 dashboard primitive smoke hardening.
 
 ## Blockers
 
@@ -138,11 +139,11 @@ None currently.
 
 ## Next Step
 
-Run full no-secret acceptance, commit Part 113, and continue the MAGI review loop.
+Run full no-secret acceptance, commit Part 114, and continue the MAGI review loop.
 
 ## Status Sentence
 
-第一百一十三部分执行阶段，dashboard 剩余扫描/复制状态提示已接入共享小组件，目标仍待用户验收。
+第一百一十四部分执行阶段，dashboard 共享 primitive 已纳入 source smoke 直接保护，目标仍待用户验收。
 
 ## Last Update
 
