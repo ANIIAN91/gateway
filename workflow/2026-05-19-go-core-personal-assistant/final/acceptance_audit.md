@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 111
+- Latest committed Part at this audit: Part 112
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -18,7 +18,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 | Requirement | Evidence | Current Status |
 |---|---|---|
-| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_111/*`; `make workflow-doctor` | Verified |
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_112/*`; `make workflow-doctor` | Verified |
 | Keep final acceptance audit current | `scripts/workflow-doctor.sh` requires `final/acceptance_audit.md` to mention the latest Part | Verified |
 | Make final audit discoverable from terminal status | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state` | Verified |
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
@@ -41,6 +41,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Frontend dashboard actions remain simple and safe (`part_99`) | `useGatewayDashboard` uses shared action wrappers for busy/error state while preserving rethrowing config/Agent actions and quiet ordinary button actions | Verified |
 | Frontend dashboard repeated helpers are simplified (`part_110`) | `DashboardPrimitives.tsx` owns shared text-field/status-row UI used by Memory, Agent Profile, LLM, Telegram, S3, and Bitwarden panels; render/build/source smoke pass | Verified |
 | Frontend secret inputs remain consistent (`part_111`) | `DashboardSecretField` owns password masking and show/hide controls for LLM API key, Telegram Bot token, and S3 secret key while panels still own save payloads | Verified |
+| Frontend action feedback is simplified (`part_112`) | `DashboardInlineStateText` renders inline action feedback for settings, Memory, and Agent Profile panels while callers keep labels/state transitions | Verified |
 | Frontend keeps Overview free of Agent settings forms | `npm run render-check` renders `/` and asserts `Telegram Bot Settings` is absent | Verified |
 | Frontend rendered output exposes dedicated Telegram settings page | `npm run render-check` renders `/#telegram` / `?tab=telegram` with Telegram Bot Settings and asserts `/#agents` does not render that settings form | Verified |
 | Frontend exposes LLM settings/chat path | `LLMPanel` shows runtime readiness, base URL host, model, save controls, and chat; Command page owns `make llm-check` | Verified |

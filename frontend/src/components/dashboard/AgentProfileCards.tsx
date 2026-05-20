@@ -6,7 +6,7 @@ import type { AgentProfile, CreateAgentPayload, UpdateAgentPayload } from "../..
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { DashboardTextField as Field } from "./DashboardPrimitives";
+import { DashboardInlineStateText, DashboardTextField as Field } from "./DashboardPrimitives";
 import type { Tone } from "./task-tone";
 
 export function ArchivedAgentProfilesCard({
@@ -88,8 +88,7 @@ export function CreateAgentProfileCard({
           <Field label="Kind" value={kind} onChange={setKind} placeholder="ops" />
           <Field label="Capability" value={capability} onChange={setCapability} placeholder="ssh maintenance" />
           <div className="flex items-center gap-2">
-            {createState === "created" ? <span className="text-xs text-emerald-700">Created</span> : null}
-            {createState === "failed" ? <span className="text-xs text-rose-700">Failed</span> : null}
+            <DashboardInlineStateText state={createState} labels={{ created: "Created", failed: "Failed" }} />
             <Button type="button" onClick={createProfile} disabled={busy || !name.trim()}>
               <Plus className="h-4 w-4" aria-hidden="true" />
               Add Agent
@@ -184,8 +183,7 @@ export function AgentRow({
           <Field label="Kind" value={editKind} onChange={setEditKind} placeholder="ops" />
           <Field label="Capability" value={editCapability} onChange={setEditCapability} placeholder="ssh maintenance" />
           <div className="flex items-center gap-2">
-            {editState === "saved" ? <span className="text-xs text-emerald-700">Saved</span> : null}
-            {editState === "failed" ? <span className="text-xs text-rose-700">Failed</span> : null}
+            <DashboardInlineStateText state={editState} labels={{ saved: "Saved", failed: "Failed" }} />
             <Button type="button" variant="secondary" size="icon" onClick={() => setEditing(false)} aria-label={`Cancel edit ${name}`}>
               <X className="h-4 w-4" aria-hidden="true" />
             </Button>

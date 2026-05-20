@@ -6,7 +6,7 @@ import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Textarea } from "../ui/textarea";
-import { DashboardTextField as Field } from "./DashboardPrimitives";
+import { DashboardInlineStateText, DashboardTextField as Field } from "./DashboardPrimitives";
 
 export function MemoryPanel({
   status,
@@ -86,8 +86,7 @@ export function MemoryPanel({
           <div className="grid gap-3 lg:grid-cols-[1fr_auto] lg:items-end">
             <Field label="Tags" value={tags} onChange={setTags} placeholder="agent,operations" />
             <div className="flex items-center gap-2">
-              {state === "saved" ? <span className="text-xs text-emerald-700">Saved</span> : null}
-              {state === "failed" ? <span className="text-xs text-rose-700">Failed</span> : null}
+              <DashboardInlineStateText state={state} labels={{ saved: "Saved", failed: "Failed" }} />
               <Button type="button" onClick={() => void createMemory()} disabled={busy || !content.trim()}>
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 Remember
@@ -100,7 +99,7 @@ export function MemoryPanel({
       <Card>
         <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <CardTitle>Memory Search</CardTitle>
-          {state === "searched" ? <span className="text-xs text-emerald-700">Searched</span> : null}
+          <DashboardInlineStateText state={state} labels={{ searched: "Searched" }} />
         </CardHeader>
         <CardContent className="grid gap-3">
           <div className="grid gap-3 lg:grid-cols-[1fr_150px_150px_auto] lg:items-end">

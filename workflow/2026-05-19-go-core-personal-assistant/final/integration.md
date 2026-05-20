@@ -133,3 +133,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 109 frontend source smoke target: `make frontend-source-smoke` runs the helper directly, and doctor checks the helper executable bit.
 - Part 110 dashboard primitive simplification: Memory, Agent Profile, LLM, Telegram, S3, and Bitwarden panels now share text-field/status-row primitives without changing routes, labels, or secret handling.
 - Part 111 dashboard secret-field simplification: LLM API key, Telegram Bot token, and S3 secret access key inputs now share the same password/visibility-toggle primitive while preserving save payload ownership.
+- Part 112 dashboard inline-state simplification: settings, memory, and Agent profile panels now share inline action-status rendering while each caller still owns labels and state transitions.

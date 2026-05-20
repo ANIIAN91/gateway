@@ -6,7 +6,7 @@ import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Textarea } from "../ui/textarea";
-import { DashboardSecretField, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
+import { DashboardInlineStateText, DashboardSecretField, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
 
 export function LLMPanel(props: {
   prompt: string;
@@ -150,8 +150,7 @@ export function LLMSettingsCard({
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <span className="text-sm font-medium text-neutral-700">LLM Runtime Config</span>
             <div className="flex items-center gap-2">
-              {saveState === "saved" ? <span className="text-xs text-emerald-700">Saved</span> : null}
-              {saveState === "failed" ? <span className="text-xs text-rose-700">Save failed</span> : null}
+              <DashboardInlineStateText state={saveState} labels={{ saved: "Saved", failed: "Save failed" }} />
               <Button type="button" onClick={saveRuntimeConfig} disabled={busy || !baseURL.trim() || !model.trim()}>
                 <Save className="h-4 w-4" aria-hidden="true" />
                 Save Config

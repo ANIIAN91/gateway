@@ -6,6 +6,16 @@ import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 
+export type DashboardInlineState = "idle" | "saved" | "created" | "searched" | "sync-failed" | "failed";
+
+const inlineStateClasses: Record<Exclude<DashboardInlineState, "idle">, string> = {
+  saved: "text-emerald-700",
+  created: "text-emerald-700",
+  searched: "text-emerald-700",
+  "sync-failed": "text-amber-700",
+  failed: "text-rose-700",
+};
+
 export function DashboardTextField({
   label,
   value,
@@ -77,4 +87,17 @@ export function DashboardSecretField({
       </div>
     </label>
   );
+}
+
+export function DashboardInlineStateText({
+  state,
+  labels,
+}: {
+  state: DashboardInlineState;
+  labels: Partial<Record<Exclude<DashboardInlineState, "idle">, string>>;
+}) {
+  if (state === "idle") return null;
+  const label = labels[state];
+  if (!label) return null;
+  return <span className={`text-xs ${inlineStateClasses[state]}`}>{label}</span>;
 }

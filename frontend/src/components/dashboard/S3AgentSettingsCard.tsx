@@ -5,7 +5,7 @@ import type { S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload } f
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { DashboardSecretField, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
+import { DashboardInlineStateText, DashboardSecretField, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
 
 export function S3BackupAgentSettingsCard({
   status,
@@ -70,9 +70,7 @@ export function S3BackupAgentSettingsCard({
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <span className="text-sm font-medium text-neutral-700">S3 Runtime Config</span>
             <div className="flex items-center gap-2">
-              {saveState === "saved" ? <span className="text-xs text-emerald-700">Saved</span> : null}
-              {saveState === "sync-failed" ? <span className="text-xs text-amber-700">Saved, executor sync failed</span> : null}
-              {saveState === "failed" ? <span className="text-xs text-rose-700">Save failed</span> : null}
+              <DashboardInlineStateText state={saveState} labels={{ saved: "Saved", "sync-failed": "Saved, executor sync failed", failed: "Save failed" }} />
               <Button type="button" onClick={saveRuntimeConfig} disabled={busy}>
                 <Save className="h-4 w-4" aria-hidden="true" />
                 Save Config

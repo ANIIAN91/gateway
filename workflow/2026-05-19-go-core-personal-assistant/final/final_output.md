@@ -107,6 +107,7 @@
 | Part 109 focused smoke target | Frontend source smoke has a direct Make target and executable-bit guard | Done |
 | Part 110 dashboard primitive simplification | Repeated Memory/Agent/LLM/Telegram/S3/Bitwarden field and status helpers now share one frontend primitive module | Done |
 | Part 111 dashboard secret-field simplification | LLM, Telegram, and S3 secret inputs share one password/visibility primitive while preserving per-panel save payloads | Done |
+| Part 112 dashboard inline-state simplification | Settings, Memory, and Agent Profile action feedback uses one shared inline-state renderer with caller-owned labels | Done |
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |
