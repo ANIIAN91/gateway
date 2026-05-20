@@ -204,8 +204,11 @@ make secret-scan
 make smoke CHECK_LLM=1
 make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
 make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
 make review-status PYTHON=.venv/bin/python
 ```
+
+Use `make handoff-check` only after committing the current work. It runs live acceptance, prints review status, scans tracked files for secret-like values, and requires a clean worktree.
 
 `make doctor` defaults to `EXPECTED_BRANCH=feature/go-core-personal-assistant`; override it when checking a review branch.
 

@@ -1,4 +1,4 @@
-.PHONY: install init test test-go test-frontend test-all doctor workflow-doctor secret-scan verify smoke acceptance acceptance-live review-status local-start local-stop local-status serve python-serve go-serve go-start go-stop go-status telegram-check telegram-bot llm-check frontend-dev frontend-build daemon command health docker
+.PHONY: install init test test-go test-frontend test-all doctor workflow-doctor secret-scan verify smoke acceptance acceptance-live handoff-check review-status local-start local-stop local-status serve python-serve go-serve go-start go-stop go-status telegram-check telegram-bot llm-check frontend-dev frontend-build daemon command health docker
 
 PYTHON ?= python
 GO ?= go
@@ -51,6 +51,9 @@ smoke:
 acceptance: verify telegram-check llm-check smoke
 
 acceptance-live: local-start acceptance
+
+handoff-check:
+	PYTHON=$(PYTHON) CHECK_LLM=$(CHECK_LLM) MAKE=$(MAKE) ./scripts/handoff-check.sh
 
 review-status:
 	PYTHON=$(PYTHON) GO_URL=$(GO_URL) PYTHON_EXECUTOR_URL=$(PYTHON_EXECUTOR_URL) FRONTEND_URL=$(FRONTEND_URL) ./scripts/review-status.sh

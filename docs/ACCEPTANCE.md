@@ -94,6 +94,7 @@
 - [x] live smoke 会校验 Go core 实际 Python executor URL 与验收期望一致
 - [x] Makefile 提供一条验收入口：`make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python`
 - [x] Makefile 提供自动启动本地验收栈的入口：`make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
+- [x] Makefile 提供最终交付检查入口：`make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python`
 - [x] Makefile 提供本地栈启动/状态/停止入口：`make local-start`、`make local-status`、`make local-stop`
 - [x] 本地栈 host/port 覆盖会同步推导 readiness URL 与服务监听地址
 - [x] `make local-status` / `make review-status` 会显示服务是否由本地栈 pid 文件管理

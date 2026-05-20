@@ -93,6 +93,7 @@
 | Acceptance audit freshness gate | `make workflow-doctor` requires `final/acceptance_audit.md` to mention the latest Part | Done |
 | Review-status final handoff | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state: pending` | Done |
 | Unified tracked secret scan | `make secret-scan` and `make doctor` use the same LLM/OpenAI/Telegram token pattern scan | Done |
+| Final handoff check command | `make handoff-check` combines live acceptance, review status, secret scan, and clean worktree verification | Done |
 
 ## Verification Evidence
 
@@ -345,6 +346,9 @@ make review-status PYTHON=.venv/bin/python
 
 make secret-scan
 # secret scan ok
+
+make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
+# final handoff command, intended to pass after Part 68 is committed
 ```
 
 ## Residual Scope Notes

@@ -31,6 +31,14 @@ Check local stack state:
 make local-status
 ```
 
+For a final handoff check after all work is committed:
+
+```bash
+make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
+```
+
+This runs the live acceptance path, prints review status, runs the tracked secret scan, and requires a clean worktree.
+
 If a service is ready but shows `*_managed: false`, it was started outside the local stack scripts. That is acceptable for smoke checks, but `make local-stop` will leave it running.
 
 This runs:
@@ -43,6 +51,7 @@ This runs:
 - frontend production build
 - live smoke against Go core, Python executor, and frontend
 - invalid LLM input smoke that does not require provider credentials
+- clean worktree check when using `make handoff-check`
 
 Check live status:
 
@@ -95,6 +104,7 @@ Do not commit `.env`.
 - Frontend overview: `http://127.0.0.1:5173/` directly shows the full Telegram Bot Settings card
 - Frontend generated Telegram command uses `make telegram-check` and `make telegram-bot`
 - Tracked secret scan: `make secret-scan`
+- Final handoff check: `make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Telegram CLI preflight: `make telegram-check`
 - Telegram Bot foreground process: `make telegram-bot`
 - Final acceptance audit: `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`
