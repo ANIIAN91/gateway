@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 93 final output size split.
+Part 94 Agent server test split.
 
 ## Completed Work
 
@@ -107,10 +107,11 @@ Part 93 final output size split.
 - Part 91 Go `/status` now exposes redacted LLM runtime readiness, and frontend/review diagnostics render it.
 - Part 92 final acceptance audit and workflow doctor now guard against stale page-ownership claims.
 - Part 93 final command evidence is split from `final_output.md` into `final/verification_evidence.md` to keep final handoff files reviewable.
+- Part 94 Agent server tests are split by built-in registry behavior vs custom profile lifecycle/scan/write safety.
 
 ## Current Work
 
-Part 93 final output size split.
+Part 94 Agent server test split.
 
 ## Blockers
 
@@ -118,11 +119,11 @@ None currently.
 
 ## Next Step
 
-Verify the final output split, commit, and run final handoff.
+Verify the Agent server test split, commit, and run final handoff.
 
 ## Status Sentence
 
-第九十三部分执行阶段，最终交付文件正在拆分以保持可审阅性，目标仍待用户验收。
+第九十四部分执行阶段，Agent 服务测试正在拆分以保持低耦合和可审阅性，目标仍待用户验收。
 
 ## Last Update
 

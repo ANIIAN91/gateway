@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 93
+- Latest committed Part at this audit: Part 94
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -24,6 +24,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
 | Initialize Git and use a feature branch | `git status --short --branch` reports `feature/go-core-personal-assistant` | Verified |
 | Go owns stable gateway core | `go-core/internal/*`, `go-core/cmd/researchops-gateway`, Go tests | Verified |
+| Go test files remain reviewable (`part_94`) | `agents_test.go` was split into built-in registry tests and `agents_profiles_test.go` profile lifecycle/scan tests; Go tests pass | Verified |
 | Python remains executor/tool runtime | `src/researchops_gateway/api.py`, `/executor/capabilities`, executor smoke | Verified |
 | SQLite remains durable store | Go store package, Python legacy store, `/status` task/queue counts | Verified |
 | CLI is present | `go-core/cmd/researchops-gateway/main.go`, `make go-status` | Verified |

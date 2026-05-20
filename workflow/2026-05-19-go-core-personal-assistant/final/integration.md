@@ -115,3 +115,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 91 LLM runtime status: `/status.llm`, LLM Settings, smoke, and review-status now expose redacted LLM runtime readiness.
 - Part 92 acceptance ownership audit guard: final acceptance docs and workflow doctor now reject stale claims that Telegram settings live under Agents.
 - Part 93 final output split: detailed command evidence moved to `final/verification_evidence.md`, keeping `final_output.md` focused and below the file-size threshold.
+- Part 94 Agent test split: `agents_test.go` now focuses on built-in registry runtime status while `agents_profiles_test.go` owns custom profile lifecycle, scan, and write-safety tests.
