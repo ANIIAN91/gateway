@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 87 Agent scan diagnostics preview.
+Part 88 Agent scan preview profile list.
 
 ## Completed Work
 
@@ -101,10 +101,11 @@ Part 87 Agent scan diagnostics preview.
 - Part 85 frontend page ownership now puts local commands on Command, LLM settings on LLM, Telegram settings on Telegram Bot, Core Gateway Agent on Overview, Agent scan/create lifecycle on Agents, and removes the standalone S3 Backup page.
 - Part 86 Agent scan now imports local non-secret JSON profile files through `POST /agents/scan`, CLI `agents scan`, and the frontend `Scan Agents` button.
 - Part 87 Agent scan now has a non-mutating `GET /agents/scan` preview, frontend scan diagnostics, review-status scan fields, and smoke preview shape checks.
+- Part 88 Agent scan preview now renders detected profile rows in the Agents page before import.
 
 ## Current Work
 
-Part 87 Agent scan diagnostics preview.
+Part 88 Agent scan preview profile list.
 
 ## Blockers
 
@@ -112,11 +113,11 @@ None currently.
 
 ## Next Step
 
-Run workflow doctor, restart live stack, acceptance, review status, secret scan, commit Agent scan diagnostics, then run final handoff.
+Run frontend verification, workflow doctor, live acceptance, review status, secret scan, commit Agent scan preview profile list, then run final handoff.
 
 ## Status Sentence
 
-第八十七部分执行阶段，Agent 扫描诊断预览已实现并进入验收收口，目标仍待用户验收。
+第八十八部分执行阶段，Agent 扫描预览清单正在收口，目标仍待用户验收。
 
 ## Last Update
 

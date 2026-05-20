@@ -96,7 +96,7 @@
 - [x] 前端 `/#agents` 消费 Go `/agents`，提供 Agent Registry，并把 S3 Backup Server Agent、Bitwarden SSH Ops Agent 作为 Agent 全局设置面管理
 - [x] 前端 `/#agents` 可以创建本地自定义 Agent Profile，新增条目进入 Agent Registry 但不会直接执行远程操作
 - [x] 前端 `/#agents` 可以点击 `Scan Agents` 调用 `POST /agents/scan`，再刷新 `GET /agents` 和 `GET /agents/archived`
-- [x] 前端 `/#agents` 显示 Agent File Scan 诊断，包含扫描目录、有效文件数和错误数
+- [x] 前端 `/#agents` 显示 Agent File Scan 诊断，包含扫描目录、文件数、有效文件数、错误数和已检测 Profile 清单
 - [x] 前端 `/#agents` 对 custom Agent Profile 提供编辑操作，内置 Agent 不显示编辑按钮
 - [x] 前端 `/#agents` 对 custom Agent Profile 提供归档操作，内置 Agent 不显示归档按钮
 - [x] 前端 `/#agents` 显示 Archived Agent Profiles 面板并可恢复已归档 custom profile

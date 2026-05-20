@@ -126,7 +126,7 @@ Do not commit `.env`.
 - Frontend render check: `cd frontend && npm run render-check`
 - Frontend Command page includes `make llm-check`, `make telegram-check`, `make telegram-bot`, `make s3-check`, and `make bitwarden-check`
 - Frontend Agents page consumes `GET /agents` for the registry, with a static fallback only for first render/loading
-- Frontend Agents page includes `Agent File Scan` diagnostics and `Scan Agents` for local file import and registry refresh
+- Frontend Agents page includes `Agent File Scan` diagnostics with detected profile rows, plus `Scan Agents` for local file import and registry refresh
 - Frontend Overview and Agents pages do not duplicate the Telegram Bot Settings form
 - Frontend Agents page includes `Create Agent Profile`; created profiles are registry descriptors only and do not execute work
 - Frontend custom Agent rows include edit and archive icon buttons; archived custom rows include restore; built-in Agent rows do not

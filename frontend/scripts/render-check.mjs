@@ -157,7 +157,22 @@ try {
           updated_at: "2026-05-20T00:00:00Z",
         },
       ],
-      scanPreview: { directory: "../agents", files: 1, valid: 1, skipped: 0, errors: [], profiles: [] },
+      scanPreview: {
+        directory: "../agents",
+        files: 1,
+        valid: 1,
+        skipped: 0,
+        errors: [],
+        profiles: [
+          {
+            id: "file-preview-lab-server-ops",
+            name: "Preview Lab Server Ops",
+            kind: "ops",
+            capability: "ssh maintenance",
+            file: "../agents/lab-server-ops.agent.json",
+          },
+        ],
+      },
       s3Config: null,
       busy: false,
       onSaveS3Config: async () => ({}),
@@ -168,7 +183,7 @@ try {
       onRestoreAgent: async () => undefined,
     }),
     "AgentPanel custom archive row",
-    ["Edit Lab Server Ops", "Archive Lab Server Ops", "Restore Old Lab Server Ops"],
+    ["Edit Lab Server Ops", "Archive Lab Server Ops", "Restore Old Lab Server Ops", "Detected Profiles", "Preview Lab Server Ops", "lab-server-ops.agent.json"],
   );
   assertNotRenderedElement(
     React.createElement(AgentPanel, {

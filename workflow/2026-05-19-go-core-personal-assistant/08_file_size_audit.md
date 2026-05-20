@@ -61,7 +61,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `frontend/src/components/dashboard/OverviewPanel.tsx`: 115 lines after Part 85.
 - `frontend/src/components/dashboard/TasksPanel.tsx`: 50 lines.
 - `frontend/src/components/dashboard/LLMPanel.tsx`: 154 lines after Part 85.
-- `frontend/src/components/dashboard/AgentPanel.tsx`: 401 lines after Part 87.
+- `frontend/src/components/dashboard/AgentPanel.tsx`: 420 lines after Part 88.
 - `frontend/src/components/dashboard/CommandPanel.tsx`: 98 lines after Part 85.
 - `frontend/src/components/dashboard/S3AgentSettingsCard.tsx`: 149 lines after Part 85.
 - `go-core/internal/queue/service.go`: 186 lines after Part 13, below limit.
@@ -72,11 +72,11 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/server/server_test.go`: 249 lines after Part 73.
 - `go-core/internal/server/queue_test.go`: 195 lines after Part 27.
 - `frontend/src/components/dashboard/TelegramPanel.tsx`: 122 lines after Part 85.
-- `frontend/scripts/render-check.mjs`: 273 lines after Part 87.
+- `frontend/scripts/render-check.mjs`: 288 lines after Part 88.
 - `go-core/internal/server/status_test.go`: 257 lines after Part 70.
 - `scripts/smoke.sh`: 442 lines after Part 87.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 76 lines after Part 87.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 560 lines after Part 87.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 77 lines after Part 88.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 560 lines after Part 88.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions
