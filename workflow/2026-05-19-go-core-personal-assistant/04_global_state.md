@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 65 acceptance audit freshness gate.
+Part 66 review-status acceptance audit pointer.
 
 ## Completed Work
 
@@ -79,10 +79,11 @@ Part 65 acceptance audit freshness gate.
 - Part 63 Telegram local preflight now treats unrecognized token formats as not ready and review-status prints a redacted next step.
 - Part 64 final acceptance audit matrix now separates engineering readiness from explicit user acceptance, and workflow doctor requires it.
 - Part 65 workflow doctor now requires the final acceptance audit to mention the latest Part, preventing silent audit drift.
+- Part 66 review-status now prints the final acceptance audit path and the pending user acceptance state.
 
 ## Current Work
 
-Part 65 acceptance audit freshness gate and verification.
+Part 66 review-status acceptance audit pointer and verification.
 
 ## Blockers
 
@@ -90,11 +91,11 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the acceptance audit freshness gate, then continue acceptance hardening.
+Run final checks, commit the review-status acceptance audit pointer, then continue acceptance hardening.
 
 ## Status Sentence
 
-第六十五部分执行阶段，最终验收审计已纳入最新 Part 防漂移检查，目标仍待用户验收。
+第六十六部分执行阶段，review-status 已直接显示最终验收审计路径和用户验收 pending 状态，目标仍待用户验收。
 
 ## Last Update
 

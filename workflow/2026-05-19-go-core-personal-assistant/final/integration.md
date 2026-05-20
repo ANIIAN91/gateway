@@ -87,3 +87,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 63 Telegram preflight strictness: malformed token formats no longer report `ready: true`, and review-status prints a safe `telegram_next_step` when local Telegram setup is incomplete.
 - Part 64 final acceptance audit: `final/acceptance_audit.md` maps requirements to evidence, states pending user acceptance explicitly, and workflow doctor now requires the audit file.
 - Part 65 acceptance audit freshness: workflow doctor now requires `final/acceptance_audit.md` to mention the latest Part so the final audit cannot silently lag behind continued work.
+- Part 66 review-status acceptance pointer: `make review-status` now prints `acceptance_audit` and `final_user_acceptance_state: pending` for a self-contained terminal handoff.

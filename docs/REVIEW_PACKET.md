@@ -62,6 +62,7 @@ Expected high-level state:
 - `telegram_next_step` appears when the token is missing or malformed
 - `make telegram-check` shows a redacted local Telegram config preflight after loading `.env`
 - `llm_local_ready` shows the `.env`/shell LLM preflight result without printing the API key
+- `final_user_acceptance_state=pending` remains expected until you explicitly accept the project
 
 ## Optional LLM Provider Acceptance
 

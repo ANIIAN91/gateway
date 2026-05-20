@@ -188,3 +188,5 @@ fi
 
 printf 'acceptance_command: make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python\n'
 printf 'review_packet: docs/REVIEW_PACKET.md\n'
+printf 'acceptance_audit: workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md\n'
+printf 'final_user_acceptance_state: pending\n'

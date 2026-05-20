@@ -91,6 +91,7 @@
 | Telegram preflight strictness | `telegram check` treats unrecognized token format as not ready and `make review-status` prints `telegram_next_step` | Done |
 | Final acceptance audit | `final/acceptance_audit.md` maps requirements to evidence and explicitly marks user acceptance as pending | Done |
 | Acceptance audit freshness gate | `make workflow-doctor` requires `final/acceptance_audit.md` to mention the latest Part | Done |
+| Review-status final handoff | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state: pending` | Done |
 
 ## Verification Evidence
 
@@ -337,6 +338,9 @@ make workflow-doctor
 
 make workflow-doctor
 # workflow doctor ok, including latest-Part acceptance audit freshness
+
+make review-status PYTHON=.venv/bin/python
+# prints acceptance_audit and final_user_acceptance_state: pending
 ```
 
 ## Residual Scope Notes
