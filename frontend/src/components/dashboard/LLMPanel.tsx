@@ -1,7 +1,7 @@
 import { Eye, EyeOff, Save, Send } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import type { LLMConfigPayload, LLMConfigResponse, LLMConfigView, StatusPayload } from "../../api";
+import type { LLMConfigPayload, LLMConfigResponse, LLMConfigView, MemoryEntry, StatusPayload } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
@@ -11,7 +11,10 @@ import { Textarea } from "../ui/textarea";
 export function LLMPanel(props: {
   prompt: string;
   reply: string;
+  recalledMemories: MemoryEntry[];
+  includeMemory: boolean;
   onPrompt: (value: string) => void;
+  onIncludeMemory: (value: boolean) => void;
   onSend: () => void;
   status: StatusPayload | null;
   llmConfig: LLMConfigView | null;
@@ -27,15 +30,47 @@ export function LLMPanel(props: {
         </CardHeader>
         <CardContent className="grid gap-3">
           <Textarea value={props.prompt} onChange={(event) => props.onPrompt(event.target.value)} placeholder="Prompt" />
-          <div>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <label className="flex items-center gap-2 text-sm text-neutral-700">
+              <input
+                type="checkbox"
+                className="h-4 w-4 rounded border-neutral-300 text-neutral-950"
+                checked={props.includeMemory}
+                onChange={(event) => props.onIncludeMemory(event.target.checked)}
+              />
+              Use Memory
+            </label>
             <Button onClick={props.onSend} disabled={props.busy}>
               <Send className="h-4 w-4" aria-hidden="true" />
               Send
             </Button>
           </div>
           {props.reply ? <pre className="whitespace-pre-wrap rounded-md bg-neutral-950 p-3 text-sm text-neutral-50">{props.reply}</pre> : null}
+          {props.recalledMemories.length > 0 ? <RecalledMemoryList memories={props.recalledMemories} /> : null}
         </CardContent>
       </Card>
+    </div>
+  );
+}
+
+function RecalledMemoryList({ memories }: { memories: MemoryEntry[] }) {
+  return (
+    <div className="grid gap-2 rounded-md border border-neutral-200 px-3 py-3">
+      <div className="flex items-center justify-between gap-3">
+        <span className="text-sm font-medium text-neutral-700">Recalled Memory</span>
+        <Badge tone="info">{memories.length}</Badge>
+      </div>
+      <div className="grid gap-2">
+        {memories.map((memory) => (
+          <div key={memory.id} className="grid gap-1 rounded-md bg-neutral-50 px-3 py-2">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="text-sm font-medium text-neutral-950">{memory.title}</span>
+              <Badge tone="info">{memory.kind}</Badge>
+            </div>
+            <div className="max-h-10 overflow-hidden text-xs text-neutral-600">{memory.content}</div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

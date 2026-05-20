@@ -13,6 +13,7 @@ const originalWindow = globalThis.window;
 try {
   const { default: App } = await server.ssrLoadModule("/src/App.tsx");
   const { AgentPanel } = await server.ssrLoadModule("/src/components/dashboard/AgentPanel.tsx");
+  const { LLMPanel } = await server.ssrLoadModule("/src/components/dashboard/LLMPanel.tsx");
 
   assertRendered(App, "http://127.0.0.1:5173/", [
     "ResearchOps Gateway",
@@ -78,6 +79,7 @@ try {
     "API Key",
     "Save Config",
     "LLM Chat",
+    "Use Memory",
   ]);
   assertNotRendered(App, "http://127.0.0.1:5173/#llm", ["Local Check Command"]);
 
@@ -237,6 +239,36 @@ try {
     }),
     "AgentPanel built-in archive row",
     ["Edit Core Gateway Agent", "Archive Core Gateway Agent"],
+  );
+
+  assertRenderedElement(
+    React.createElement(LLMPanel, {
+      prompt: "summarize s3 backup",
+      reply: "ok",
+      recalledMemories: [
+        {
+          id: "memory-1",
+          scope: "global",
+          kind: "decision",
+          title: "S3 Agent Ownership",
+          content: "S3 backup server settings belong under the Agent page.",
+          tags: ["s3"],
+          source: "test",
+          created_at: "2026-05-20T00:00:00Z",
+          updated_at: "2026-05-20T00:00:00Z",
+        },
+      ],
+      includeMemory: true,
+      onIncludeMemory: () => undefined,
+      onPrompt: () => undefined,
+      onSend: () => undefined,
+      status: null,
+      llmConfig: null,
+      onSaveConfig: async () => ({ config: { base_url: "", model: "" }, llm: { base_url_configured: false, base_url_host: "", api_key_configured: false, model_configured: false, model: "", ready: false }, env_file_configured: false, env_file_updated: false }),
+      busy: false,
+    }),
+    "LLMPanel recalled memory",
+    ["Use Memory", "Recalled Memory", "S3 Agent Ownership"],
   );
 
   console.log("frontend render check ok");

@@ -124,3 +124,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 100 Agent panel split: `AgentPanel` now composes the Agents page while `AgentFileScanCard` and `AgentProfileCards` own scan preview and custom profile lifecycle UI; workflow doctor now includes Part 100+ directories.
 - Part 101 OpenClaw-inspired memory system: local SQLite memories, Memory Core Agent, `/memory` API, CLI/UI, and bounded default LLM recall are now integrated without external memory services.
 - Part 102 memory UTF-8 hardening: memory title derivation and LLM context compaction now preserve Chinese/multibyte text instead of byte-slicing it.
+- Part 103 LLM memory recall UI: the LLM page now has a per-request `Use Memory` toggle and displays recalled memories returned by `/llm/chat`.

@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 102
+- Latest committed Part at this audit: Part 103
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -18,7 +18,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 | Requirement | Evidence | Current Status |
 |---|---|---|
-| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_102/*`; `make workflow-doctor` | Verified |
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_103/*`; `make workflow-doctor` | Verified |
 | Keep final acceptance audit current | `scripts/workflow-doctor.sh` requires `final/acceptance_audit.md` to mention the latest Part | Verified |
 | Make final audit discoverable from terminal status | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state` | Verified |
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
@@ -47,6 +47,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Frontend Agent panel remains extensible (`part_100`) | `AgentPanel` owns page composition while `AgentFileScanCard` owns scan preview and `AgentProfileCards` owns custom profile lifecycle UI; render-check still verifies the public panel behavior | Verified |
 | OpenClaw-style local memory exists (`part_101`) | SQLite `memories`, `/memory` APIs, CLI `memory` commands, Memory page, and Memory Core Agent provide durable local memory with keyword recall | Verified |
 | Memory handles Chinese text safely (`part_102`) | Store/server tests prove derived memory titles and compacted LLM memory context remain valid UTF-8 after truncation | Verified |
+| LLM memory recall is visible and controllable (`part_103`) | Frontend LLM chat sends `include_memory`, exposes a `Use Memory` toggle, and render-check proves recalled memory rows render | Verified |
 | Dedicated LLM/Telegram config save works (`part_79`, `part_85`) | `/agent/config/llm`, `/agent/config/telegram`, `/#llm`, and `/#telegram` save controls persist ignored `.env` values without returning API keys or Bot tokens | Verified |
 | Saved S3/Telegram/LLM configs are usable (`part_90`) | Go tests prove saved S3 config is ready for local check, saved Telegram config passes preflight/status, and saved LLM config drives `/llm/chat` against a fake provider | Verified |
 | LLM runtime status is visible (`part_91`) | `/status.llm`, LLM Settings runtime rows, smoke assertions, and review-status fields expose redacted runtime readiness without API key values | Verified |

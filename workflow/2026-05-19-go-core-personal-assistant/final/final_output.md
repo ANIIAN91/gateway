@@ -52,6 +52,7 @@
 | Frontend Agent panel split | `AgentPanel` composes the Agents page while scan preview and custom profile lifecycle UI live in focused components | Done |
 | OpenClaw-inspired memory system | SQLite-backed Memory Core Agent, `/memory` API, CLI commands, Memory page, and bounded LLM memory recall added | Done |
 | Memory UTF-8 safety | Derived memory titles and LLM memory-context snippets preserve Chinese/multibyte text after truncation | Done |
+| LLM memory recall control | Web LLM Chat has a `Use Memory` toggle and displays recalled memory entries returned by `/llm/chat` | Done |
 | Queue and worker observability | `/status` and CLI `status` expose `queue.by_status` and `queue.worker`; frontend shows pending/running/failed job metrics | Done |
 | Database-backed status aggregation | `/status` and CLI `status` count task/job statuses with SQLite aggregates instead of bounded list scans | Done |
 | Shared status payload | HTTP, CLI, and Telegram status flows use `server.App.Status` | Done |
@@ -91,6 +92,7 @@
 | Workflow integrity gate | `scripts/workflow-doctor.sh`, `make workflow-doctor`, and `make doctor` check workflow continuity and file-size governance | Done |
 | Part 100 workflow continuity | `workflow-doctor` discovers numeric Part directories with version sorting, so `part_100` and later Parts are checked | Done |
 | Part 102 memory hardening | Chinese memory text remains valid UTF-8 in title derivation and LLM context compaction tests | Done |
+| Part 103 LLM memory UI | Frontend render-check covers the `Use Memory` control and recalled memory row rendering | Done |
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |

@@ -82,6 +82,11 @@ export type CreateMemoryPayload = {
   source?: string;
 };
 
+export type ChatResponse = {
+  message: string;
+  memories: MemoryEntry[];
+};
+
 export type AgentScanResponse = {
   directory: string;
   files: number;
@@ -331,5 +336,6 @@ export const api = {
     request<S3ConfigResponse>("/agent/config/s3", { method: "POST", body: JSON.stringify(config) }),
   audit: () => request<{ audit_logs: AuditLog[] }>("/audit"),
   scan: () => request<Record<string, unknown>>("/scheduler/scan", { method: "POST" }),
-  chat: (prompt: string) => request<{ message: string }>("/llm/chat", { method: "POST", body: JSON.stringify({ prompt }) }),
+  chat: (prompt: string, includeMemory = true) =>
+    request<ChatResponse>("/llm/chat", { method: "POST", body: JSON.stringify({ prompt, include_memory: includeMemory }) }),
 };

@@ -457,6 +457,18 @@ make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 
 make secret-scan
 # secret scan ok
+
+cd frontend && npm run build
+# passed after Part 103 LLM memory recall UI
+
+cd frontend && npm run render-check
+# passed; checks the LLM page `Use Memory` control and a recalled memory row
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after Part 103; includes Python tests, Go tests, frontend build/render-check, local preflights, and smoke
+
+make secret-scan
+# secret scan ok
 ```
 
 ## Residual Scope Notes

@@ -56,6 +56,9 @@ export default function App() {
     prompt,
     setPrompt,
     llmReply,
+    llmMemories,
+    includeMemory,
+    setIncludeMemory,
     busy,
     error,
     counts,
@@ -208,7 +211,19 @@ export default function App() {
           ) : null}
           {tab === "audit" ? <AuditPanel logs={audit} /> : null}
           {tab === "llm" ? (
-            <LLMPanel status={status} llmConfig={llmConfig} prompt={prompt} reply={llmReply} onPrompt={setPrompt} onSend={sendPrompt} onSaveConfig={saveLLMConfig} busy={busy} />
+            <LLMPanel
+              status={status}
+              llmConfig={llmConfig}
+              prompt={prompt}
+              reply={llmReply}
+              recalledMemories={llmMemories}
+              includeMemory={includeMemory}
+              onIncludeMemory={setIncludeMemory}
+              onPrompt={setPrompt}
+              onSend={sendPrompt}
+              onSaveConfig={saveLLMConfig}
+              busy={busy}
+            />
           ) : null}
           {tab === "telegram" ? <TelegramPanel status={status} busy={busy} onSaveConfig={saveTelegramConfig} /> : null}
           {tab === "commands" ? <CommandPanel status={status} /> : null}
