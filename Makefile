@@ -1,4 +1,4 @@
-.PHONY: install init test test-go test-frontend test-all doctor workflow-doctor verify smoke acceptance acceptance-live review-status local-start local-stop local-status serve python-serve go-serve go-start go-stop go-status telegram-check telegram-bot llm-check frontend-dev frontend-build daemon command health docker
+.PHONY: install init test test-go test-frontend test-all doctor workflow-doctor secret-scan verify smoke acceptance acceptance-live review-status local-start local-stop local-status serve python-serve go-serve go-start go-stop go-status telegram-check telegram-bot llm-check frontend-dev frontend-build daemon command health docker
 
 PYTHON ?= python
 GO ?= go
@@ -39,6 +39,9 @@ doctor:
 
 workflow-doctor:
 	./scripts/workflow-doctor.sh
+
+secret-scan:
+	./scripts/secret-scan.sh
 
 verify: doctor test-all
 

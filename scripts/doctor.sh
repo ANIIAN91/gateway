@@ -47,10 +47,11 @@ require_path scripts/review-status.sh
 require_path scripts/telegram-check.sh
 require_path scripts/telegram-bot.sh
 require_path scripts/llm-check.sh
+require_path scripts/secret-scan.sh
 require_path scripts/workflow-doctor.sh
 require_path docs/RUNBOOK.md
 
-for script in scripts/doctor.sh scripts/smoke.sh scripts/start-go-core.sh scripts/stop-go-core.sh scripts/start-local-stack.sh scripts/stop-local-stack.sh scripts/local-stack-status.sh scripts/review-status.sh scripts/telegram-check.sh scripts/telegram-bot.sh scripts/llm-check.sh scripts/workflow-doctor.sh; do
+for script in scripts/doctor.sh scripts/smoke.sh scripts/start-go-core.sh scripts/stop-go-core.sh scripts/start-local-stack.sh scripts/stop-local-stack.sh scripts/local-stack-status.sh scripts/review-status.sh scripts/telegram-check.sh scripts/telegram-bot.sh scripts/llm-check.sh scripts/secret-scan.sh scripts/workflow-doctor.sh; do
 	if [ ! -x "$script" ]; then
 		echo "$script is not executable" >&2
 		exit 1
@@ -64,10 +65,7 @@ if [ "$branch" != "$EXPECTED_BRANCH" ]; then
   exit 1
 fi
 
-if git grep -nE '(RESEARCHOPS_LLM_API_KEY|OPENAI_API_KEY)=sk-|sk-[A-Za-z0-9]{20,}' -- . ':!frontend/package-lock.json'; then
-  echo "tracked secret-like value found" >&2
-  exit 1
-fi
+./scripts/secret-scan.sh >/dev/null
 
 if git ls-files | grep -E '(^|/)(node_modules|dist|__pycache__|\.pytest_cache)(/|$)|(^data/|^logs/)|\.tsbuildinfo$'; then
   echo "generated or runtime artifact is tracked" >&2

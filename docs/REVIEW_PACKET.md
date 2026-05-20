@@ -36,6 +36,7 @@ If a service is ready but shows `*_managed: false`, it was started outside the l
 This runs:
 
 - `make doctor`
+- tracked secret scan for LLM/OpenAI keys and Telegram bot token shapes
 - workflow integrity checks for Part continuity, required handoff files, and file-size governance
 - Python tests
 - Go tests
@@ -93,6 +94,7 @@ Do not commit `.env`.
 - Frontend LLM settings/check command: `http://127.0.0.1:5173/#llm`
 - Frontend overview: `http://127.0.0.1:5173/` directly shows the full Telegram Bot Settings card
 - Frontend generated Telegram command uses `make telegram-check` and `make telegram-bot`
+- Tracked secret scan: `make secret-scan`
 - Telegram CLI preflight: `make telegram-check`
 - Telegram Bot foreground process: `make telegram-bot`
 - Final acceptance audit: `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`

@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 66 review-status acceptance audit pointer.
+Part 67 unified tracked secret scan.
 
 ## Completed Work
 
@@ -80,10 +80,11 @@ Part 66 review-status acceptance audit pointer.
 - Part 64 final acceptance audit matrix now separates engineering readiness from explicit user acceptance, and workflow doctor requires it.
 - Part 65 workflow doctor now requires the final acceptance audit to mention the latest Part, preventing silent audit drift.
 - Part 66 review-status now prints the final acceptance audit path and the pending user acceptance state.
+- Part 67 Makefile and doctor now use a unified tracked secret scan covering LLM/OpenAI keys and Telegram bot token shapes.
 
 ## Current Work
 
-Part 66 review-status acceptance audit pointer and verification.
+Part 67 unified tracked secret scan and verification.
 
 ## Blockers
 
@@ -91,11 +92,11 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the review-status acceptance audit pointer, then continue acceptance hardening.
+Run final checks, commit the unified tracked secret scan, then continue acceptance hardening.
 
 ## Status Sentence
 
-第六十六部分执行阶段，review-status 已直接显示最终验收审计路径和用户验收 pending 状态，目标仍待用户验收。
+第六十七部分执行阶段，doctor/Makefile 已统一使用覆盖 LLM 和 Telegram token 形态的密钥扫描，目标仍待用户验收。
 
 ## Last Update
 

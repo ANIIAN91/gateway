@@ -92,6 +92,7 @@
 | Final acceptance audit | `final/acceptance_audit.md` maps requirements to evidence and explicitly marks user acceptance as pending | Done |
 | Acceptance audit freshness gate | `make workflow-doctor` requires `final/acceptance_audit.md` to mention the latest Part | Done |
 | Review-status final handoff | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state: pending` | Done |
+| Unified tracked secret scan | `make secret-scan` and `make doctor` use the same LLM/OpenAI/Telegram token pattern scan | Done |
 
 ## Verification Evidence
 
@@ -341,6 +342,9 @@ make workflow-doctor
 
 make review-status PYTHON=.venv/bin/python
 # prints acceptance_audit and final_user_acceptance_state: pending
+
+make secret-scan
+# secret scan ok
 ```
 
 ## Residual Scope Notes

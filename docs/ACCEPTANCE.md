@@ -89,6 +89,7 @@
 - [x] 前端构建通过：`npm run build`
 - [x] Makefile 提供混合架构验证入口：`make test-all PYTHON=.venv/bin/python`
 - [x] Makefile 提供离线预检 + 测试构建入口：`make verify PYTHON=.venv/bin/python`
+- [x] Makefile 提供统一密钥扫描入口：`make secret-scan`
 - [x] Makefile 提供结构化 JSON 断言的 live smoke 入口：`make smoke CHECK_LLM=1`
 - [x] live smoke 会校验 Go core 实际 Python executor URL 与验收期望一致
 - [x] Makefile 提供一条验收入口：`make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python`
