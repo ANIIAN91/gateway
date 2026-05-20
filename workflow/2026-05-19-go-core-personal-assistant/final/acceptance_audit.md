@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 72
+- Latest committed Part at this audit: Part 73
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -18,7 +18,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 | Requirement | Evidence | Current Status |
 |---|---|---|
-| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_72/*`; `make workflow-doctor` | Verified |
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_73/*`; `make workflow-doctor` | Verified |
 | Keep final acceptance audit current | `scripts/workflow-doctor.sh` requires `final/acceptance_audit.md` to mention the latest Part | Verified |
 | Make final audit discoverable from terminal status | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state` | Verified |
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
@@ -38,6 +38,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Frontend exposes LLM settings/check path | `LLMPanel` shows runtime model and `make llm-check`; smoke checks marker | Verified |
 | Frontend exposes S3 backup settings path | `BackupPanel` and Overview render S3 Backup Settings; `make s3-check` is generated in the UI | Verified |
 | S3 backup config preflight is safe | `make s3-check` reports endpoint/bucket/credential flags without printing secret values | Verified |
+| S3 backup config can be saved from UI | Frontend `Save Config` calls Go `/config/s3`; Go writes ignored `.env`, updates runtime status, and syncs Python executor while read responses omit key values | Verified |
 | S3 backup evidence check exists | Python executor capability `s3-backup-check` performs signed read-only S3 HEAD/list checks with local credentials | Verified with local HTTP tests |
 | S3 backup evidence can be queued from frontend | `S3BackupSettingsCard` renders `Enqueue Evidence Check` and calls the existing queue API with prefix/object key input only | Verified |
 | Stale Python executor guard exists | `start-local-stack.sh` fails if the ready Python executor lacks required `s3-backup-check` capability; smoke asserts capability presence | Verified |

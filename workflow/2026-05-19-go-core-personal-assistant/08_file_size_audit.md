@@ -20,24 +20,26 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/telegram-check.sh`: 33 lines after Part 57.
 - `scripts/telegram-bot.sh`: 38 lines after Part 57.
 - `scripts/workflow-doctor.sh`: 83 lines after Part 65.
-- `scripts/smoke.sh`: 248 lines after Part 72.
-- `docs/RUNBOOK.md`: 250 lines after Part 72.
+- `scripts/smoke.sh`: 271 lines after Part 73.
+- `docs/RUNBOOK.md`: 258 lines after Part 73.
 - `docs/TELEGRAM_SETUP.md`: 45 lines after Part 63.
-- `docs/ACCEPTANCE.md`: 120 lines after Part 72.
-- `docs/REVIEW_PACKET.md`: 139 lines after Part 72.
+- `docs/ACCEPTANCE.md`: 122 lines after Part 73.
+- `docs/REVIEW_PACKET.md`: 141 lines after Part 73.
 - New Go and frontend files should be split before 500 lines.
 - `src/researchops_gateway/config.py`: 147 lines after Part 71.
 - `src/researchops_gateway/executor/local_executor.py`: 264 lines after Part 71.
 - `src/researchops_gateway/executor/s3_backup.py`: 252 lines after Part 71.
-- `src/researchops_gateway/api.py`: 143 lines after Part 71.
+- `src/researchops_gateway/api.py`: 194 lines after Part 73.
 - `tests/test_s3_backup_executor.py`: 131 lines after Part 71.
-- `tests/test_executor_api.py`: 104 lines after Part 71.
+- `tests/test_executor_api.py`: 130 lines after Part 73.
 - `go-core/internal/store/store.go`: 402 lines after Part 06 split.
 - `go-core/internal/store/aggregates.go`: 35 lines after Part 10.
 - `go-core/internal/store/jobs.go`: 119 lines after Part 06 split.
 - `go-core/cmd/researchops-gateway/main.go`: 320 lines after Part 70.
-- `go-core/internal/config/config.go`: 86 lines after Part 70.
-- `go-core/internal/config/config_test.go`: 54 lines after Part 70.
+- `go-core/internal/config/config.go`: 88 lines after Part 73.
+- `go-core/internal/config/config_test.go`: 63 lines after Part 73.
+- `go-core/internal/config/localenv.go`: 84 lines after Part 73.
+- `go-core/internal/config/localenv_test.go`: 43 lines after Part 73.
 - `go-core/internal/backup/status.go`: 58 lines after Part 70.
 - `go-core/internal/backup/status_test.go`: 34 lines after Part 70.
 - `go-core/internal/llm/client.go`: 114 lines after Part 62.
@@ -45,24 +47,25 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/telegram/status_test.go`: 36 lines after Part 63.
 - `go-core/internal/llm/status.go`: 43 lines after Part 59.
 - `go-core/internal/llm/status_test.go`: 36 lines after Part 59.
-- `frontend/src/App.tsx`: 307 lines after Part 72.
-- `frontend/src/api.ts`: 110 lines after Part 70.
+- `frontend/src/App.tsx`: 336 lines after Part 73.
+- `frontend/src/api.ts`: 138 lines after Part 73.
 - `frontend/src/components/dashboard/QueuePanel.tsx`: 80 lines.
-- `frontend/src/components/dashboard/OverviewPanel.tsx`: 75 lines after Part 72.
+- `frontend/src/components/dashboard/OverviewPanel.tsx`: 85 lines after Part 73.
 - `frontend/src/components/dashboard/TasksPanel.tsx`: 50 lines.
 - `frontend/src/components/dashboard/LLMPanel.tsx`: 93 lines after Part 60.
-- `frontend/src/components/dashboard/BackupPanel.tsx`: 205 lines after Part 72.
+- `frontend/src/components/dashboard/BackupPanel.tsx`: 274 lines after Part 73.
 - `go-core/internal/queue/service.go`: 186 lines after Part 13, below limit.
-- `go-core/internal/server/status.go`: 102 lines after Part 70.
+- `go-core/internal/server/status.go`: 103 lines after Part 73.
+- `go-core/internal/server/s3_config.go`: 175 lines after Part 73.
 - `scripts/start-go-core.sh`: 84 lines after Part 49.
-- `go-core/internal/server/server.go`: 347 lines after Part 13, below limit.
-- `go-core/internal/server/server_test.go`: 121 lines after Part 27.
+- `go-core/internal/server/server.go`: 367 lines after Part 73, below limit.
+- `go-core/internal/server/server_test.go`: 249 lines after Part 73.
 - `go-core/internal/server/queue_test.go`: 195 lines after Part 27.
 - `frontend/src/components/dashboard/TelegramPanel.tsx`: 123 lines after Part 61.
-- `frontend/scripts/render-check.mjs`: 91 lines after Part 72.
+- `frontend/scripts/render-check.mjs`: 94 lines after Part 73.
 - `go-core/internal/server/status_test.go`: 257 lines after Part 70.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 59 lines after Part 72.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 384 lines after Part 72.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 60 lines after Part 73.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 399 lines after Part 73.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions

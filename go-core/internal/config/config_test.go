@@ -52,3 +52,12 @@ func TestFromEnvLoadsS3BackupVariables(t *testing.T) {
 		t.Fatalf("unexpected S3 credential loading")
 	}
 }
+
+func TestFromEnvLoadsLocalEnvFilePath(t *testing.T) {
+	t.Setenv("RESEARCHOPS_ENV_FILE", "/tmp/researchops.env")
+
+	cfg := FromEnv()
+	if cfg.EnvFilePath != "/tmp/researchops.env" {
+		t.Fatalf("unexpected env file path: %q", cfg.EnvFilePath)
+	}
+}

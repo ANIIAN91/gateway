@@ -1,7 +1,7 @@
 import { Activity, Bot, ClipboardList, CloudUpload, Database, ListChecks, MessageCircle, RefreshCw, ShieldCheck } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
-import { api, type AuditLog, type Capability, type Job, type StatusPayload, type Task } from "./api";
+import { api, type AuditLog, type Capability, type Job, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task } from "./api";
 import { AuditPanel } from "./components/dashboard/AuditPanel";
 import { BackupPanel } from "./components/dashboard/BackupPanel";
 import { LLMPanel } from "./components/dashboard/LLMPanel";
@@ -33,6 +33,7 @@ export default function App() {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [audit, setAudit] = useState<AuditLog[]>([]);
   const [capabilities, setCapabilities] = useState<Capability[]>([]);
+  const [s3Config, setS3Config] = useState<S3ConfigView | null>(null);
   const [taskTitle, setTaskTitle] = useState("");
   const [taskDue, setTaskDue] = useState("");
   const [jobType, setJobType] = useState("script");
@@ -48,17 +49,19 @@ export default function App() {
     setBusy(true);
     setError("");
     try {
-      const [statusData, taskData, jobData, auditData] = await Promise.all([
+      const [statusData, taskData, jobData, auditData, s3ConfigData] = await Promise.all([
         api.status(),
         api.tasks(),
         api.jobs(),
         api.audit(),
+        api.s3Config().catch(() => null),
       ]);
       const capabilityData = await api.capabilities().catch(() => ({ capabilities: [] as Capability[] }));
       setStatus(statusData);
       setTasks(taskData.tasks ?? []);
       setJobs(jobData.jobs ?? []);
       setAudit(auditData.audit_logs ?? []);
+      setS3Config(s3ConfigData?.config ?? null);
       setCapabilities(capabilityData.capabilities ?? []);
     } catch (err) {
       setError(err instanceof Error ? err.message : "Request failed");
@@ -130,6 +133,22 @@ export default function App() {
       await refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Enqueue S3 backup check failed");
+      throw err;
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function saveS3Config(config: S3ConfigPayload): Promise<S3ConfigResponse> {
+    setBusy(true);
+    setError("");
+    try {
+      const saved = await api.saveS3Config(config);
+      setS3Config(saved.config);
+      await refresh();
+      return saved;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Save S3 config failed");
       throw err;
     } finally {
       setBusy(false);
@@ -242,6 +261,8 @@ export default function App() {
               jobs={jobs}
               onScan={scanDue}
               busy={busy}
+              s3Config={s3Config}
+              onSaveS3Config={saveS3Config}
               onQueueS3BackupCheck={enqueueS3BackupCheck}
             />
           ) : null}
@@ -275,7 +296,15 @@ export default function App() {
             <LLMPanel status={status} prompt={prompt} reply={llmReply} onPrompt={setPrompt} onSend={sendPrompt} busy={busy} />
           ) : null}
           {tab === "telegram" ? <TelegramPanel status={status} /> : null}
-          {tab === "backup" ? <BackupPanel status={status} busy={busy} onQueueEvidenceCheck={enqueueS3BackupCheck} /> : null}
+          {tab === "backup" ? (
+            <BackupPanel
+              status={status}
+              s3Config={s3Config}
+              busy={busy}
+              onSaveConfig={saveS3Config}
+              onQueueEvidenceCheck={enqueueS3BackupCheck}
+            />
+          ) : null}
         </div>
       </main>
     </div>

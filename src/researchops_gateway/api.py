@@ -30,6 +30,15 @@ class ExecutorRunRequest(BaseModel):
     input: dict[str, Any] = Field(default_factory=dict)
 
 
+class S3ConfigRequest(BaseModel):
+    endpoint: str | None = None
+    bucket: str | None = None
+    region: str | None = None
+    prefix: str | None = None
+    access_key_id: str | None = None
+    secret_access_key: str | None = None
+
+
 def create_app(config_path: str | None = None) -> FastAPI:
     services = build_services(config_path)
     gateway = services["gateway"]
@@ -111,6 +120,21 @@ def create_app(config_path: str | None = None) -> FastAPI:
             ],
         }
 
+    @app.get("/config/s3")
+    def s3_config() -> dict[str, Any]:
+        return _s3_config_payload(services["config"])
+
+    @app.post("/config/s3")
+    def update_s3_config(req: S3ConfigRequest) -> dict[str, Any]:
+        cfg = services["config"].s3_backup
+        _apply_optional(req.endpoint, "endpoint", cfg)
+        _apply_optional(req.bucket, "bucket", cfg)
+        _apply_optional(req.region, "region", cfg)
+        _apply_optional(req.prefix, "prefix", cfg)
+        _apply_optional(req.access_key_id, "access_key_id", cfg)
+        _apply_optional(req.secret_access_key, "secret_access_key", cfg)
+        return _s3_config_payload(services["config"])
+
     @app.post("/executor/run")
     def executor_run(req: ExecutorRunRequest) -> dict[str, Any]:
         try:
@@ -138,6 +162,33 @@ def create_app(config_path: str | None = None) -> FastAPI:
         return {"result": asdict(result)}
 
     return app
+
+
+def _apply_optional(value: str | None, name: str, target: Any) -> None:
+    if value is None:
+        return
+    setattr(target, name, value.strip())
+
+
+def _s3_config_payload(config: Any) -> dict[str, Any]:
+    cfg = config.s3_backup
+    return {
+        "config": {
+            "endpoint": cfg.endpoint,
+            "bucket": cfg.bucket,
+            "region": cfg.region,
+            "prefix": cfg.prefix,
+        },
+        "s3": {
+            "endpoint_configured": bool(cfg.endpoint),
+            "bucket_configured": bool(cfg.bucket),
+            "region_configured": bool(cfg.region),
+            "prefix_configured": bool(cfg.prefix),
+            "access_key_id_configured": bool(cfg.access_key_id),
+            "secret_access_key_configured": bool(cfg.secret_access_key),
+            "ready": bool(cfg.endpoint and cfg.bucket and cfg.access_key_id and cfg.secret_access_key),
+        },
+    }
 
 
 app = create_app()

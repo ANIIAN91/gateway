@@ -51,6 +51,7 @@ type BackupStatus struct {
 }
 
 func (a *App) Status(ctx context.Context, opts StatusOptions) (StatusPayload, error) {
+	cfg := a.configSnapshot()
 	taskCounts, err := a.Store.CountTasksByStatus(ctx)
 	if err != nil {
 		return StatusPayload{}, err
@@ -66,23 +67,23 @@ func (a *App) Status(ctx context.Context, opts StatusOptions) (StatusPayload, er
 			Total:    queueSummary.Total,
 			ByStatus: queueSummary.ByStatus,
 			Worker: QueueWorkerStatus{
-				Enabled:         a.Config.QueueWorkerEnabled,
-				IntervalSeconds: a.Config.QueueWorkerIntervalSeconds,
-				BatchSize:       a.Config.QueueWorkerBatchSize,
+				Enabled:         cfg.QueueWorkerEnabled,
+				IntervalSeconds: cfg.QueueWorkerIntervalSeconds,
+				BatchSize:       cfg.QueueWorkerBatchSize,
 			},
 		},
 		Telegram: TelegramStatus{
-			BotTokenConfigured: a.Config.TelegramToken != "",
-			ChatIDConfigured:   a.Config.TelegramChatID != "",
+			BotTokenConfigured: cfg.TelegramToken != "",
+			ChatIDConfigured:   cfg.TelegramChatID != "",
 		},
 		Backup: BackupStatus{
 			S3: backup.CheckS3Config(
-				a.Config.S3Endpoint,
-				a.Config.S3Bucket,
-				a.Config.S3Region,
-				a.Config.S3Prefix,
-				a.Config.S3AccessKeyID,
-				a.Config.S3SecretAccessKey,
+				cfg.S3Endpoint,
+				cfg.S3Bucket,
+				cfg.S3Region,
+				cfg.S3Prefix,
+				cfg.S3AccessKeyID,
+				cfg.S3SecretAccessKey,
 			),
 		},
 	}
@@ -92,10 +93,10 @@ func (a *App) Status(ctx context.Context, opts StatusOptions) (StatusPayload, er
 	}
 	if opts.IncludeConfig {
 		payload.Config = &StatusConfig{
-			Name:              a.Config.Name,
-			Timezone:          a.Config.Timezone,
-			LLMModel:          a.Config.LLMModel,
-			PythonExecutorURL: a.Config.PythonExecutorURL,
+			Name:              cfg.Name,
+			Timezone:          cfg.Timezone,
+			LLMModel:          cfg.LLMModel,
+			PythonExecutorURL: cfg.PythonExecutorURL,
 		}
 	}
 	return payload, nil

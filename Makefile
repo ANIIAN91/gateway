@@ -75,7 +75,7 @@ python-serve:
 	$(PYTHON) -m researchops_gateway serve --host $(PYTHON_EXECUTOR_HOST) --port $(PYTHON_EXECUTOR_PORT)
 
 go-serve:
-	cd go-core && RESEARCHOPS_GO_ADDR=$(GO_ADDR) $(GO) run ./cmd/researchops-gateway --db $(GO_CORE_DB) serve
+	cd go-core && RESEARCHOPS_ENV_FILE=../.env RESEARCHOPS_GO_ADDR=$(GO_ADDR) $(GO) run ./cmd/researchops-gateway --db $(GO_CORE_DB) serve
 
 go-start:
 	GO=$(GO) GO_URL=$(GO_URL) RESEARCHOPS_GO_ADDR=$(GO_ADDR) GO_CORE_DB=$(GO_CORE_DB) ./scripts/start-go-core.sh

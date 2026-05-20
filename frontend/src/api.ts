@@ -78,6 +78,31 @@ export type StatusPayload = {
   };
 };
 
+export type S3ConfigView = {
+  endpoint: string;
+  bucket: string;
+  region: string;
+  prefix: string;
+};
+
+export type S3ConfigPayload = {
+  endpoint: string;
+  bucket: string;
+  region: string;
+  prefix: string;
+  access_key_id?: string;
+  secret_access_key?: string;
+};
+
+export type S3ConfigResponse = {
+  config: S3ConfigView;
+  s3: StatusPayload["backup"]["s3"];
+  env_file_configured: boolean;
+  env_file_updated: boolean;
+  python_executor_synced: boolean;
+  python_executor_sync_error?: string;
+};
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API_BASE}${path}`, {
     headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
@@ -104,6 +129,9 @@ export const api = {
   dispatchQueue: () => request<{ job: Job; result: Record<string, unknown> }>("/queue/dispatch", { method: "POST" }),
   drainQueue: () => request<{ attempted: number; dispatched: Array<{ job: Job }> }>("/queue/drain", { method: "POST" }),
   capabilities: () => request<{ executor: string; capabilities: Capability[] }>("/executor/capabilities"),
+  s3Config: () => request<S3ConfigResponse>("/config/s3"),
+  saveS3Config: (config: S3ConfigPayload) =>
+    request<S3ConfigResponse>("/config/s3", { method: "POST", body: JSON.stringify(config) }),
   audit: () => request<{ audit_logs: AuditLog[] }>("/audit"),
   scan: () => request<Record<string, unknown>>("/scheduler/scan", { method: "POST" }),
   chat: (prompt: string) => request<{ message: string }>("/llm/chat", { method: "POST", body: JSON.stringify({ prompt }) }),

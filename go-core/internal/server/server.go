@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"strconv"
 	"strings"
+	"sync"
 
 	"researchops-gateway-go/internal/config"
 	"researchops-gateway-go/internal/executor"
@@ -19,6 +20,7 @@ import (
 )
 
 type App struct {
+	mu        sync.RWMutex
 	Config    config.Config
 	Store     *store.Store
 	Tasks     *tasks.Service
@@ -50,6 +52,7 @@ func (a *App) Handler() http.Handler {
 	mux.HandleFunc("/health", a.health)
 	mux.HandleFunc("/ready", a.ready)
 	mux.HandleFunc("/status", a.status)
+	mux.HandleFunc("/config/s3", a.s3ConfigRoot)
 	mux.HandleFunc("/tasks", a.tasksRoot)
 	mux.HandleFunc("/tasks/", a.taskSubroutes)
 	mux.HandleFunc("/queue/jobs", a.jobsRoot)
@@ -215,12 +218,25 @@ func (a *App) queueDrain(w http.ResponseWriter, r *http.Request) {
 		methodNotAllowed(w)
 		return
 	}
-	max := a.Config.QueueWorkerBatchSize
+	max := a.configSnapshot().QueueWorkerBatchSize
 	if parsed, ok := parseOptionalLimit(r); ok {
 		max = parsed
 	}
 	result := a.Queue.Drain(r.Context(), a.Executor, max)
 	writeJSON(w, http.StatusOK, result)
+}
+
+func (a *App) configSnapshot() config.Config {
+	a.mu.RLock()
+	defer a.mu.RUnlock()
+	return a.Config
+}
+
+func (a *App) updateConfig(update func(*config.Config)) config.Config {
+	a.mu.Lock()
+	defer a.mu.Unlock()
+	update(&a.Config)
+	return a.Config
 }
 
 func (a *App) executorCapabilities(w http.ResponseWriter, r *http.Request) {

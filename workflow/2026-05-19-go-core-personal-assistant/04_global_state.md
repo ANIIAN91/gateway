@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 72 frontend S3 backup evidence enqueue action.
+Part 73 frontend S3 backup config save path.
 
 ## Completed Work
 
@@ -86,10 +86,11 @@ Part 72 frontend S3 backup evidence enqueue action.
 - Part 70 S3/OSS backup configuration now has redacted Go status, `make s3-check`, review-status diagnostics, and frontend settings UI.
 - Part 71 Python executor now provides read-only `s3-backup-check` evidence checking and local stack startup guards against stale executors missing required capabilities.
 - Part 72 frontend S3 Backup Settings now enqueues `s3-backup-check` jobs directly with sanitized prefix/object key input.
+- Part 73 S3 Backup Settings now saves S3/OSS config through Go `/config/s3`, persists ignored `.env` values, updates Go runtime status, and syncs Python executor runtime without returning credentials.
 
 ## Current Work
 
-Part 72 frontend S3 backup evidence enqueue action.
+Part 73 frontend S3 backup config save path.
 
 ## Blockers
 
@@ -97,11 +98,11 @@ None currently.
 
 ## Next Step
 
-Run full acceptance, commit the S3 frontend enqueue action, then run final handoff.
+Run full acceptance, commit the S3 config save path, then run final handoff.
 
 ## Status Sentence
 
-第七十二部分执行阶段，S3/OSS 备份证据检查已能从前端入队，目标仍待用户验收。
+第七十三部分执行阶段，S3/OSS 配置已能从前端保存到本地后端并同步 executor，目标仍待用户验收。
 
 ## Last Update
 

@@ -373,6 +373,21 @@ make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 
 make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 # passed after adding frontend S3 evidence enqueue action
+
+cd go-core && go test ./internal/config ./internal/server
+# passed after adding local /config/s3, env persistence, executor sync, and Origin guard
+
+.venv/bin/python -m pytest -q tests/test_executor_api.py tests/test_s3_backup_executor.py
+# 7 passed after adding Python executor runtime S3 config endpoint
+
+cd frontend && npm run build
+# frontend build passed after adding Save Config to S3 Backup Settings
+
+make frontend-render-check
+# frontend render check ok, including Save Config markers
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after adding S3 config save path and /config/s3 smoke redaction checks
 ```
 
 ## Residual Scope Notes

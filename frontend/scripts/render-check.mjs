@@ -22,6 +22,7 @@ try {
     "make telegram-bot",
     "S3 Backup Settings",
     "Endpoint URL",
+    "Save Config",
     "Enqueue Evidence Check",
     "make s3-check",
   ]);
@@ -41,6 +42,8 @@ try {
     "Endpoint URL",
     "Bucket",
     "Secret Access Key",
+    "S3 Runtime Config",
+    "Save Config",
     "S3 Evidence Check Job",
     "s3-backup-check",
     "make s3-check",

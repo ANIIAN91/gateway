@@ -75,6 +75,7 @@ Expected high-level state:
 - `llm_local_ready` shows the `.env`/shell LLM preflight result without printing the API key
 - `s3_local_ready` shows the `.env`/shell S3 preflight result without printing the secret key
 - `s3_next_step` appears when the S3 target or credential pair is missing
+- `GET /config/s3` returns only non-secret S3 target fields and credential-present booleans
 - `s3-backup-check` appears in executor capabilities after the Python executor is running
 - `final_user_acceptance_state=pending` remains expected until you explicitly accept the project
 
@@ -110,6 +111,7 @@ Do not commit `.env`.
 - Frontend render check: `cd frontend && npm run render-check`
 - Frontend generated Telegram command uses `make telegram-check` and `make telegram-bot`
 - Frontend generated S3 command uses `make s3-check`
+- Frontend S3 panel can save S3/OSS config through the local Go `/config/s3` endpoint, which writes ignored `.env` values and syncs the Python executor without returning keys
 - Frontend S3 panel can enqueue `s3-backup-check` without manually editing Queue JSON
 - Tracked secret scan: `make secret-scan`
 - Final handoff check: `make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python`

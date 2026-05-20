@@ -96,6 +96,32 @@ def test_executor_run_s3_backup_check(tmp_path):
     assert "test-secret-value" not in response.text
 
 
+def test_executor_s3_config_endpoint_updates_runtime_without_returning_secret(tmp_path):
+    app = create_app(str(write_config(tmp_path)))
+
+    with TestClient(app) as client:
+        response = client.post(
+            "/config/s3",
+            json={
+                "endpoint": "https://s3.updated.test",
+                "bucket": "updated-bucket",
+                "access_key_id": "updated-access-key",
+                "secret_access_key": "updated-secret-value",
+            },
+        )
+        get_response = client.get("/config/s3")
+
+    assert response.status_code == 200
+    assert get_response.status_code == 200
+    body = response.json()
+    assert body["config"]["endpoint"] == "https://s3.updated.test"
+    assert body["config"]["bucket"] == "updated-bucket"
+    assert body["s3"]["ready"] is True
+    assert "updated-secret-value" not in response.text
+    assert "updated-access-key" not in response.text
+    assert "updated-secret-value" not in get_response.text
+
+
 def start_server(handler: type[BaseHTTPRequestHandler]) -> tuple[HTTPServer, str]:
     server = HTTPServer(("127.0.0.1", 0), handler)
     thread = threading.Thread(target=server.serve_forever, daemon=True)

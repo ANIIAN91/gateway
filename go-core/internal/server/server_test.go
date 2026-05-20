@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -117,5 +118,132 @@ func TestExecutorCapabilitiesProxy(t *testing.T) {
 	}
 	if body.Executor != "python-local" || body.Capabilities[0].JobType != "backup-check" {
 		t.Fatalf("unexpected capabilities: %#v", body)
+	}
+}
+
+func TestS3ConfigEndpointPersistsAndRedactsSecrets(t *testing.T) {
+	ctx := context.Background()
+	tempDir := t.TempDir()
+	st, err := store.Open(ctx, filepath.Join(tempDir, "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	var synced map[string]string
+	executorServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/config/s3" || r.Method != http.MethodPost {
+			t.Fatalf("unexpected executor sync request: %s %s", r.Method, r.URL.Path)
+		}
+		if err := json.NewDecoder(r.Body).Decode(&synced); err != nil {
+			t.Fatal(err)
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{"ok": true})
+	}))
+	defer executorServer.Close()
+
+	envPath := filepath.Join(tempDir, ".env")
+	app := New(config.Config{
+		Name:              "Test Go Gateway",
+		PythonExecutorURL: executorServer.URL,
+		EnvFilePath:       envPath,
+	}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Post(server.URL+"/config/s3", "application/json", bytes.NewBufferString(`{
+		"endpoint":"https://s3.example.test",
+		"bucket":"researchops",
+		"region":"us-test-1",
+		"prefix":"daily/",
+		"access_key_id":"access-key-id",
+		"secret_access_key":"secret-access-key"
+	}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("config status = %d", resp.StatusCode)
+	}
+	var body map[string]json.RawMessage
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := body["secret_access_key"]; ok {
+		t.Fatalf("secret key must not be exposed at response root: %#v", body)
+	}
+	var s3 map[string]json.RawMessage
+	if err := json.Unmarshal(body["s3"], &s3); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := s3["secret_access_key"]; ok {
+		t.Fatalf("secret key must not be exposed in status: %#v", s3)
+	}
+	if _, ok := s3["access_key_id"]; ok {
+		t.Fatalf("access key id must not be exposed in status: %#v", s3)
+	}
+	var ready bool
+	if err := json.Unmarshal(s3["ready"], &ready); err != nil {
+		t.Fatal(err)
+	}
+	if !ready {
+		t.Fatalf("expected ready S3 config: %#v", s3)
+	}
+	if synced["secret_access_key"] != "secret-access-key" {
+		t.Fatalf("python executor did not receive runtime secret")
+	}
+	envContent, err := os.ReadFile(envPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Contains(envContent, []byte("RESEARCHOPS_S3_SECRET_ACCESS_KEY='secret-access-key'")) {
+		t.Fatalf("env file was not updated with S3 config: %s", string(envContent))
+	}
+
+	statusResp, err := http.Get(server.URL + "/status")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var status struct {
+		Backup struct {
+			S3 struct {
+				Ready bool `json:"ready"`
+			} `json:"s3"`
+		} `json:"backup"`
+	}
+	if err := json.NewDecoder(statusResp.Body).Decode(&status); err != nil {
+		t.Fatal(err)
+	}
+	if !status.Backup.S3.Ready {
+		t.Fatalf("status did not reflect runtime S3 config: %#v", status.Backup.S3)
+	}
+}
+
+func TestS3ConfigEndpointRejectsRemoteBrowserOrigin(t *testing.T) {
+	ctx := context.Background()
+	tempDir := t.TempDir()
+	st, err := store.Open(ctx, filepath.Join(tempDir, "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := New(config.Config{Name: "Test Go Gateway"}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	req, err := http.NewRequest(http.MethodPost, server.URL+"/config/s3", bytes.NewBufferString(`{"bucket":"researchops"}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Origin", "https://example.test")
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode != http.StatusForbidden {
+		t.Fatalf("expected forbidden remote origin, got %d", resp.StatusCode)
 	}
 }

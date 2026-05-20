@@ -64,7 +64,7 @@ fi
 
 (
   cd "$ROOT/go-core"
-  nohup setsid "$GO" run ./cmd/researchops-gateway --db "$GO_CORE_DB_FOR_CMD" serve >"$LOG_FILE" 2>&1 < /dev/null &
+  nohup setsid env RESEARCHOPS_ENV_FILE="$ENV_FILE" "$GO" run ./cmd/researchops-gateway --db "$GO_CORE_DB_FOR_CMD" serve >"$LOG_FILE" 2>&1 < /dev/null &
   echo $! >"$PID_FILE"
 )
 

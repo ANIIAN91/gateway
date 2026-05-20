@@ -90,6 +90,29 @@ require_json_path "$status" "backup.s3.endpoint_configured"
 require_json_path "$status" "backup.s3.bucket_configured"
 pending="$(json_path "$status" "queue.by_status.pending")"
 
+s3_config="$(curl -fsS --max-time 5 "$GO_URL/config/s3")"
+require_json_path "$s3_config" "config.endpoint"
+require_json_path "$s3_config" "s3.ready"
+printf '%s' "$s3_config" | "$PYTHON" -c '
+import json
+import sys
+
+data = json.load(sys.stdin)
+text = json.dumps(data)
+if "secret_access_key" in data or "access_key_id" in data:
+    print("S3 config response exposes credential fields at response root", file=sys.stderr)
+    sys.exit(1)
+if "secret_access_key" in data.get("config", {}) or "access_key_id" in data.get("config", {}):
+    print("S3 config view exposes credential fields", file=sys.stderr)
+    sys.exit(1)
+if "secret_access_key" in data.get("s3", {}) or "access_key_id" in data.get("s3", {}):
+    print("S3 config status exposes credential fields", file=sys.stderr)
+    sys.exit(1)
+if "secret-access-key" in text:
+    print("S3 config response leaked a secret placeholder", file=sys.stderr)
+    sys.exit(1)
+'
+
 capabilities="$(curl -fsS --max-time 5 "$GO_URL/executor/capabilities")"
 if [ "$(json_array_length "$capabilities" "capabilities")" -lt 1 ]; then
   echo "expected at least one executor capability: $capabilities" >&2
@@ -199,7 +222,7 @@ for url in urls:
         found_panel = True
     if "S3BackupSettingsCard" in content:
         found_backup_entry = True
-    if "S3 Backup Settings" in content and "Endpoint URL" in content and "Secret Access Key" in content and "Enqueue Evidence Check" in content and "s3-backup-check" in content and "make s3-check" in content:
+    if "S3 Backup Settings" in content and "Endpoint URL" in content and "Secret Access Key" in content and "Save Config" in content and "Enqueue Evidence Check" in content and "s3-backup-check" in content and "make s3-check" in content:
         found_backup_panel = True
 
 if not found_tab:
