@@ -46,6 +46,7 @@ export type AgentDescriptor = {
   config_route?: string;
   work_route?: string;
   job_type?: string;
+  memory_scope?: string;
 };
 
 export type AgentProfile = {

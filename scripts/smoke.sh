@@ -165,6 +165,9 @@ memory = next(item for item in agents if item.get("id") == "memory-core")
 if memory.get("work_route") != "/memory" or memory.get("capability") != "memory_search / memory_get":
     print("unexpected Memory agent descriptor: " + json.dumps(memory, separators=(",", ":")), file=sys.stderr)
     sys.exit(1)
+if memory.get("memory_scope") != "agent:memory-core":
+    print("unexpected Memory agent scope: " + json.dumps(memory, separators=(",", ":")), file=sys.stderr)
+    sys.exit(1)
 if llm.get("config_route") != "/agent/config/llm":
     print("unexpected LLM agent descriptor: " + json.dumps(llm, separators=(",", ":")), file=sys.stderr)
     sys.exit(1)
@@ -173,6 +176,9 @@ if telegram.get("config_route") != "/agent/config/telegram":
     sys.exit(1)
 if s3.get("config_route") != "/agent/config/s3" or s3.get("job_type") != "s3-backup-check":
     print("unexpected S3 agent descriptor: " + json.dumps(s3, separators=(",", ":")), file=sys.stderr)
+    sys.exit(1)
+if s3.get("memory_scope") != "agent:s3-backup-server":
+    print("unexpected S3 agent scope: " + json.dumps(s3, separators=(",", ":")), file=sys.stderr)
     sys.exit(1)
 bitwarden = next(item for item in agents if item.get("id") == "bitwarden-ssh-ops")
 if bitwarden.get("planned") is not True or bitwarden.get("capability") != "ssh operations preflight":

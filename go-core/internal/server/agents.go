@@ -35,6 +35,7 @@ type AgentDescriptor struct {
 	ConfigRoute string `json:"config_route,omitempty"`
 	WorkRoute   string `json:"work_route,omitempty"`
 	JobType     string `json:"job_type,omitempty"`
+	MemoryScope string `json:"memory_scope,omitempty"`
 }
 
 type AgentScanResponse struct {
@@ -324,35 +325,40 @@ func (a *App) customAgentDescriptors(ctx context.Context) ([]AgentDescriptor, er
 }
 
 func customAgentDescriptor(profile store.AgentProfile) AgentDescriptor {
+	id := "custom-" + profile.ID
 	return AgentDescriptor{
-		ID:         "custom-" + profile.ID,
-		Name:       profile.Name,
-		Kind:       profile.Kind,
-		Capability: profile.Capability,
-		Status:     profile.Status,
-		Tone:       profile.Tone,
-		Configured: true,
-		Planned:    true,
-		Custom:     true,
+		ID:          id,
+		Name:        profile.Name,
+		Kind:        profile.Kind,
+		Capability:  profile.Capability,
+		Status:      profile.Status,
+		Tone:        profile.Tone,
+		Configured:  true,
+		Planned:     true,
+		Custom:      true,
+		MemoryScope: memoryScopeForAgent(id),
 	}
 }
 
 func coreGatewayAgent() AgentDescriptor {
+	id := "core-gateway"
 	return AgentDescriptor{
-		ID:         "core-gateway",
-		Name:       "Core Gateway Agent",
-		Kind:       "core",
-		Capability: "tasks / queue / audit",
-		Status:     "Active",
-		Tone:       "ok",
-		Ready:      true,
-		Configured: true,
-		Available:  true,
-		WorkRoute:  "/status",
+		ID:          id,
+		Name:        "Core Gateway Agent",
+		Kind:        "core",
+		Capability:  "tasks / queue / audit",
+		Status:      "Active",
+		Tone:        "ok",
+		Ready:       true,
+		Configured:  true,
+		Available:   true,
+		WorkRoute:   "/status",
+		MemoryScope: memoryScopeForAgent(id),
 	}
 }
 
 func memoryCoreAgent(status store.MemoryStats) AgentDescriptor {
+	id := "memory-core"
 	label := "Ready"
 	tone := "ok"
 	if status.Total == 0 {
@@ -360,20 +366,22 @@ func memoryCoreAgent(status store.MemoryStats) AgentDescriptor {
 		tone = "info"
 	}
 	return AgentDescriptor{
-		ID:         "memory-core",
-		Name:       "Memory Core Agent",
-		Kind:       "memory",
-		Capability: "memory_search / memory_get",
-		Status:     label,
-		Tone:       tone,
-		Ready:      status.Ready,
-		Configured: true,
-		Available:  true,
-		WorkRoute:  "/memory",
+		ID:          id,
+		Name:        "Memory Core Agent",
+		Kind:        "memory",
+		Capability:  "memory_search / memory_get",
+		Status:      label,
+		Tone:        tone,
+		Ready:       status.Ready,
+		Configured:  true,
+		Available:   true,
+		WorkRoute:   "/memory",
+		MemoryScope: memoryScopeForAgent(id),
 	}
 }
 
 func llmRuntimeAgent(baseURL string, apiKey string, model string) AgentDescriptor {
+	id := "llm-runtime"
 	configured := strings.TrimSpace(model) != "" && strings.TrimSpace(baseURL) != ""
 	ready := configured && strings.TrimSpace(apiKey) != ""
 	label := "Needs API key"
@@ -385,7 +393,7 @@ func llmRuntimeAgent(baseURL string, apiKey string, model string) AgentDescripto
 		label = "Needs model"
 	}
 	return AgentDescriptor{
-		ID:          "llm-runtime",
+		ID:          id,
 		Name:        "LLM Runtime Agent",
 		Kind:        "llm",
 		Capability:  "llm/chat",
@@ -396,10 +404,12 @@ func llmRuntimeAgent(baseURL string, apiKey string, model string) AgentDescripto
 		Available:   true,
 		ConfigRoute: "/agent/config/llm",
 		WorkRoute:   "/llm/chat",
+		MemoryScope: memoryScopeForAgent(id),
 	}
 }
 
 func telegramInterfaceAgent(status StatusPayload) AgentDescriptor {
+	id := "telegram-interface"
 	ready := status.Telegram.BotTokenConfigured
 	label := "Needs token"
 	tone := "warn"
@@ -408,7 +418,7 @@ func telegramInterfaceAgent(status StatusPayload) AgentDescriptor {
 		tone = "ok"
 	}
 	return AgentDescriptor{
-		ID:          "telegram-interface",
+		ID:          id,
 		Name:        "Telegram Interface Agent",
 		Kind:        "telegram",
 		Capability:  "telegram polling",
@@ -418,10 +428,12 @@ func telegramInterfaceAgent(status StatusPayload) AgentDescriptor {
 		Configured:  ready,
 		Available:   true,
 		ConfigRoute: "/agent/config/telegram",
+		MemoryScope: memoryScopeForAgent(id),
 	}
 }
 
 func s3BackupServerAgent(status StatusPayload, hasCapability bool) AgentDescriptor {
+	id := "s3-backup-server"
 	ready := status.Backup.S3.Ready && hasCapability
 	label := "Missing executor"
 	tone := "warn"
@@ -432,7 +444,7 @@ func s3BackupServerAgent(status StatusPayload, hasCapability bool) AgentDescript
 		label = "Needs config"
 	}
 	return AgentDescriptor{
-		ID:          "s3-backup-server",
+		ID:          id,
 		Name:        "S3 Backup Server Agent",
 		Kind:        "backup",
 		Capability:  "s3-backup-check",
@@ -444,10 +456,12 @@ func s3BackupServerAgent(status StatusPayload, hasCapability bool) AgentDescript
 		ConfigRoute: "/agent/config/s3",
 		WorkRoute:   "/queue/jobs",
 		JobType:     "s3-backup-check",
+		MemoryScope: memoryScopeForAgent(id),
 	}
 }
 
 func bitwardenSSHAgent(status ops.BitwardenSSHStatus) AgentDescriptor {
+	id := "bitwarden-ssh-ops"
 	label := "Needs SSH_AUTH_SOCK"
 	tone := "warn"
 	if status.Ready {
@@ -459,15 +473,24 @@ func bitwardenSSHAgent(status ops.BitwardenSSHStatus) AgentDescriptor {
 		label = "Not a socket"
 	}
 	return AgentDescriptor{
-		ID:         "bitwarden-ssh-ops",
-		Name:       "Bitwarden SSH Ops Agent",
-		Kind:       "ops",
-		Capability: "ssh operations preflight",
-		Status:     label,
-		Tone:       tone,
-		Ready:      status.Ready,
-		Configured: status.SSHAuthSockConfigured,
-		Available:  status.Ready,
-		Planned:    true,
+		ID:          id,
+		Name:        "Bitwarden SSH Ops Agent",
+		Kind:        "ops",
+		Capability:  "ssh operations preflight",
+		Status:      label,
+		Tone:        tone,
+		Ready:       status.Ready,
+		Configured:  status.SSHAuthSockConfigured,
+		Available:   status.Ready,
+		Planned:     true,
+		MemoryScope: memoryScopeForAgent(id),
 	}
+}
+
+func memoryScopeForAgent(id string) string {
+	id = strings.TrimSpace(id)
+	if id == "" {
+		return ""
+	}
+	return "agent:" + id
 }

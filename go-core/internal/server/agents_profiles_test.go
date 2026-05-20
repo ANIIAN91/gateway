@@ -66,6 +66,9 @@ func TestAgentsRegistryCreatesCustomAgentProfile(t *testing.T) {
 	if !custom.Custom || !custom.Configured || !custom.Planned || custom.Ready || custom.Available {
 		t.Fatalf("unexpected custom agent descriptor: %#v", custom)
 	}
+	if custom.MemoryScope != "agent:"+created.Agent.ID {
+		t.Fatalf("unexpected custom memory scope: %#v", custom)
+	}
 
 	resp, err = http.Post(server.URL+"/agents/"+created.Agent.ID, "application/json", bytes.NewBufferString(`{"name":"Renamed Ops","kind":"ops","capability":"ssh maintenance updated"}`))
 	if err != nil {

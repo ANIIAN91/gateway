@@ -81,6 +81,7 @@ def check_frontend_markers(frontend_url):
         "agent_profile_archive": False,
         "agent_profile_restore": False,
         "memory_panel": False,
+        "memory_scope_controls": False,
         "memory_api": False,
         "memory_command": False,
         "s3_agent_config": False,
@@ -133,6 +134,8 @@ def check_frontend_markers(frontend_url):
             found["dashboard_primitives"] = True
         if "Memory Core" in content and "Memory Search" in content and "Remember" in content and "AgentMemoryScopeButtons" in content:
             found["memory_panel"] = True
+        if "agentMemoryScopeOptions" in content and "memory_scope" in content and "agent:" in content:
+            found["memory_scope_controls"] = True
         if "api.memories" in content and "api.createMemory" in content and "api.searchMemories" in content:
             found["memory_api"] = True
         if "BackupPanel" in content or "S3 Backup Evidence" in content or "Enqueue Evidence Check" in content:
@@ -157,6 +160,7 @@ def check_frontend_markers(frontend_url):
         "agent_profile_archive": "frontend custom Agent profile archive marker not found",
         "agent_profile_restore": "frontend custom Agent profile restore marker not found",
         "memory_panel": "frontend Memory panel marker not found",
+        "memory_scope_controls": "frontend Memory scope control marker not found",
         "memory_api": "frontend Memory API marker not found",
         "memory_command": "frontend Memory command marker not found",
         "s3_agent_config": "frontend S3 backup server agent config marker not found",

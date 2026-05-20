@@ -72,8 +72,14 @@ func TestAgentsRegistryReportsS3AgentFromExecutorCapability(t *testing.T) {
 	if agents["memory-core"].WorkRoute != "/memory" || agents["memory-core"].Capability != "memory_search / memory_get" {
 		t.Fatalf("unexpected Memory agent: %#v", agents["memory-core"])
 	}
+	if agents["memory-core"].MemoryScope != "agent:memory-core" {
+		t.Fatalf("unexpected Memory agent scope: %#v", agents["memory-core"])
+	}
 	if !agents["s3-backup-server"].Ready || agents["s3-backup-server"].ConfigRoute != "/agent/config/s3" {
 		t.Fatalf("unexpected S3 agent: %#v", agents["s3-backup-server"])
+	}
+	if agents["s3-backup-server"].MemoryScope != "agent:s3-backup-server" {
+		t.Fatalf("unexpected S3 memory scope: %#v", agents["s3-backup-server"])
 	}
 	if !agents["llm-runtime"].Ready {
 		t.Fatalf("expected ready LLM agent: %#v", agents["llm-runtime"])

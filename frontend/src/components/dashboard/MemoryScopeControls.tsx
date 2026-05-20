@@ -53,7 +53,7 @@ export function agentMemoryScopeOptions(agents: AgentDescriptor[], { includeAll 
   const options: AgentMemoryScopeOption[] = includeAll ? [{ value: "", label: "All Memory", kind: "all" }] : [];
   options.push({ value: "global", label: "Global", kind: "global" });
   for (const agent of agents) {
-    const value = `agent:${agent.id}`;
+    const value = agent.memory_scope?.trim() || `agent:${agent.id}`;
     if (seen.has(value)) continue;
     seen.add(value);
     options.push({ value, label: agent.name, kind: "agent" });

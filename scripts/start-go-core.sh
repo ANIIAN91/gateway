@@ -75,6 +75,24 @@ print(data.get("config", {}).get("python_executor_url", ""))
   fi
   if ! curl -fsS --max-time 2 "$GO_URL/memory" >/dev/null 2>&1; then
     restart_managed_go_core "it is missing the required /memory route"
+  elif ! curl -fsS --max-time 2 "$GO_URL/agents" | "$PYTHON" -c '
+import json
+import sys
+
+try:
+    data = json.load(sys.stdin)
+except json.JSONDecodeError:
+    raise SystemExit(1)
+agents = {item.get("id"): item for item in data.get("agents", []) if isinstance(item, dict)}
+required = {
+    "memory-core": "agent:memory-core",
+    "s3-backup-server": "agent:s3-backup-server",
+}
+for agent_id, scope in required.items():
+    if agents.get(agent_id, {}).get("memory_scope") != scope:
+        raise SystemExit(1)
+'; then
+    restart_managed_go_core "it is missing required Agent memory_scope descriptors"
   else
     echo "go core already ready: $GO_URL"
     exit 0

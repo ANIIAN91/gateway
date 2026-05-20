@@ -160,8 +160,8 @@ POST /agent/config/s3
 {
   "agents": [
     {"id": "core-gateway", "name": "Core Gateway Agent", "status": "Active", "ready": true},
-    {"id": "memory-core", "name": "Memory Core Agent", "work_route": "/memory", "capability": "memory_search / memory_get"},
-    {"id": "llm-runtime", "name": "LLM Runtime Agent", "config_route": "/agent/config/llm"},
+    {"id": "memory-core", "name": "Memory Core Agent", "work_route": "/memory", "memory_scope": "agent:memory-core", "capability": "memory_search / memory_get"},
+    {"id": "llm-runtime", "name": "LLM Runtime Agent", "config_route": "/agent/config/llm", "memory_scope": "agent:llm-runtime"},
     {"id": "telegram-interface", "name": "Telegram Interface Agent", "config_route": "/agent/config/telegram"},
     {"id": "s3-backup-server", "name": "S3 Backup Server Agent", "config_route": "/agent/config/s3", "job_type": "s3-backup-check"},
     {"id": "bitwarden-ssh-ops", "name": "Bitwarden SSH Ops Agent", "capability": "ssh operations preflight", "status": "Needs SSH_AUTH_SOCK", "planned": true}
@@ -171,7 +171,7 @@ POST /agent/config/s3
 
 `POST /agents` creates a local custom Agent Profile. `GET /agents/scan` and CLI `agents preview [DIR]` preview non-secret `*.json` Agent profile definitions from `RESEARCHOPS_AGENT_PROFILE_DIR` without writing SQLite; `POST /agents/scan` and CLI `agents scan [DIR]` import the same definitions. The default scan dir is `../agents` when running from `go-core`. Scanner files may only contain `id`, `name`, `kind`, and `capability`; unsupported fields are skipped. `POST /agents/{agent_id}` updates a custom profile's non-secret descriptor fields. `GET /agents/archived` lists archived custom profiles. `POST /agents/{agent_id}/archive` disables a custom profile without deleting its database row, and `POST /agents/{agent_id}/restore` makes an archived profile active again. Built-in Agents cannot be edited, archived, or restored. Custom profiles are registry entries only: they are persisted in SQLite, returned with `custom: true`, and do not create work routes or execute operations.
 
-The registry includes only descriptors, readiness flags, routes, and job types. It does not return provider keys, Telegram tokens, S3 access key IDs, S3 secret keys, or Bitwarden session values.
+The registry includes only descriptors, readiness flags, routes, job types, and non-secret `memory_scope` values used by Memory and LLM Chat controls. It does not return provider keys, Telegram tokens, S3 access key IDs, S3 secret keys, or Bitwarden session values.
 
 `/memory` is the local durable memory API inspired by OpenClaw's memory layer. Memory entries are persisted in SQLite with scope, kind, title, content, tags, and source fields. `GET /memory/search` performs local keyword recall, `GET /memory/context` returns a bounded context string plus matching memories, and `/llm/chat` includes relevant memory by default when a user prompt is present. Set `include_memory:false` in the chat request to disable recall for a specific call. Set `memory_scope` to values such as `global` or `agent:s3-backup-server` to restrict LLM recall to that scope; omit it for the existing all-scope recall behavior. The Memory Core Agent descriptor exposes `/memory` as its work route; it has no provider secrets and no remote execution capability.
 

@@ -117,7 +117,7 @@ curl -sS http://127.0.0.1:18789/agents
 curl -sS http://127.0.0.1:18789/agents/archived
 ```
 
-The registry powers the frontend `Agents` page and should include `core-gateway`, `llm-runtime`, `telegram-interface`, `s3-backup-server`, and `bitwarden-ssh-ops` without credential fields.
+The registry powers the frontend `Agents` page and should include `core-gateway`, `llm-runtime`, `telegram-interface`, `s3-backup-server`, and `bitwarden-ssh-ops` without credential fields. Each descriptor also exposes a non-secret `memory_scope` such as `agent:s3-backup-server` for Memory and LLM Chat scope controls.
 
 Scan local Agent profile files:
 

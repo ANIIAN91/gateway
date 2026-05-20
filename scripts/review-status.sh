@@ -195,8 +195,10 @@ print("agent_llm_config_route: " + str(by_id.get("llm-runtime", {}).get("config_
 print("agent_telegram_config_route: " + str(by_id.get("telegram-interface", {}).get("config_route", "unknown")))
 print("agent_memory_status: " + str(by_id.get("memory-core", {}).get("status", "unknown")))
 print("agent_memory_work_route: " + str(by_id.get("memory-core", {}).get("work_route", "unknown")))
+print("agent_memory_scope: " + str(by_id.get("memory-core", {}).get("memory_scope", "unknown")))
 print("agent_s3_status: " + str(by_id.get("s3-backup-server", {}).get("status", "unknown")))
 print("agent_s3_config_route: " + str(by_id.get("s3-backup-server", {}).get("config_route", "unknown")))
+print("agent_s3_memory_scope: " + str(by_id.get("s3-backup-server", {}).get("memory_scope", "unknown")))
 print("agent_bitwarden_status: " + str(by_id.get("bitwarden-ssh-ops", {}).get("status", "unknown")))
 '
 else
@@ -204,7 +206,9 @@ else
 	printf 'agent_s3_status: unknown\n'
 	printf 'agent_memory_status: unknown\n'
 	printf 'agent_memory_work_route: unknown\n'
+	printf 'agent_memory_scope: unknown\n'
 	printf 'agent_s3_config_route: unknown\n'
+	printf 'agent_s3_memory_scope: unknown\n'
 	printf 'agent_bitwarden_status: unknown\n'
 fi
 
