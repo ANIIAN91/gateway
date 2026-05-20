@@ -88,6 +88,9 @@ reject_text "renders \`/#agents\` with Telegram Bot Settings" "$WORKFLOW_DIR/fin
 reject_text "renders \`/#telegram\` / \`?tab=telegram\` without that settings form" "$WORKFLOW_DIR/final/acceptance_audit.md"
 reject_text "Python 19 passed" "$WORKFLOW_DIR/final/final_output.md"
 reject_text "Python 19 passed" "$WORKFLOW_DIR/final/verification_evidence.md"
+reject_text "reduced to 240 lines" "$WORKFLOW_DIR/final/final_output.md"
+reject_text "reduced to 402 lines" "$WORKFLOW_DIR/final/final_output.md"
+reject_text "to 121 lines" "$WORKFLOW_DIR/final/final_output.md"
 
 while IFS= read -r file; do
 	count="$(wc -l < "$file")"

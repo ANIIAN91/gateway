@@ -36,14 +36,15 @@
 | UI: shadcn/ui + Tailwind CSS | `frontend/components.json`, `frontend/src/components/ui/*`, `frontend/src/styles.css` | Done |
 | Tests | Python tests passed, Go tests passed, frontend build passed | Done |
 | Final test evidence wording | Final files use `Python tests passed` and workflow doctor rejects stale exact-count wording | Done |
+| Final line-count evidence wording | Final files avoid stale exact line counts; `08_file_size_audit.md` owns current file-size numbers | Done |
 | Branch commit | `feat: add go core personal assistant` on `feature/go-core-personal-assistant` | Done |
 | Go queue dispatch to Python executor | `POST /queue/dispatch`, CLI `queue dispatch`, live dispatch success | Done |
 | User-provided LLM base URL/model/key | Used via local process environment; not committed; live `/llm/chat` returned `API_OK` | Done |
 | Go executor capabilities proxy | `GET /executor/capabilities`, CLI `executor capabilities`, frontend Queue selector | Done |
-| File-size governance | `go-core/internal/store/jobs.go` split, `store.go` reduced to 402 lines | Done |
+| File-size governance | Go store responsibilities are split across focused files and remain below the workflow file-size threshold | Done |
 | Agent server test split | `agents_test.go` now covers built-in registry status while `agents_profiles_test.go` covers custom profile lifecycle, scan, and write safety | Done |
 | Queue drain and optional worker | `POST /queue/drain`, CLI `queue drain`, opt-in worker config, live bounded drain | Done |
-| Frontend file-size governance | Dashboard panels extracted, `App.tsx` reduced to 240 lines | Done |
+| Frontend file-size governance | Dashboard panels are extracted from `App.tsx`, keeping the frontend shell below the workflow file-size threshold | Done |
 | Queue and worker observability | `/status` and CLI `status` expose `queue.by_status` and `queue.worker`; frontend shows pending/running/failed job metrics | Done |
 | Database-backed status aggregation | `/status` and CLI `status` count task/job statuses with SQLite aggregates instead of bounded list scans | Done |
 | Shared status payload | HTTP, CLI, and Telegram status flows use `server.App.Status` | Done |
@@ -62,7 +63,7 @@
 | Doctor repository hygiene | `make doctor` now fails if common generated/runtime artifacts are tracked | Done |
 | Unified offline verify | `make verify` runs doctor plus Python, Go, and frontend verification without requiring live services | Done |
 | Smoke array type assertion | Capabilities smoke now requires a real JSON array, not only a non-empty value | Done |
-| Server test split | Go server queue and status tests are in focused files, reducing `server_test.go` to 121 lines | Done |
+| Server test split | Go server queue, status, Agent registry, and Agent profile tests are split into focused files below the workflow file-size threshold | Done |
 | Post-split verification baseline | `make verify` and `make smoke CHECK_LLM=1` passed after server test split | Done |
 | Mid-goal audit | Objective mapped to artifacts; goal remains active pending user acceptance | Done |
 | LLM empty request validation | `internal/llm` rejects empty/blank messages and `/llm/chat` returns HTTP 400 for invalid input | Done |

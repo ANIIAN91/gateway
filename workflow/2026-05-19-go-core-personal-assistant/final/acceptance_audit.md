@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 95
+- Latest committed Part at this audit: Part 96
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -18,7 +18,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 | Requirement | Evidence | Current Status |
 |---|---|---|
-| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_91/*`; `make workflow-doctor` | Verified |
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_96/*`; `make workflow-doctor` | Verified |
 | Keep final acceptance audit current | `scripts/workflow-doctor.sh` requires `final/acceptance_audit.md` to mention the latest Part | Verified |
 | Make final audit discoverable from terminal status | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state` | Verified |
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
@@ -64,6 +64,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Stale Python executor guard exists | `start-local-stack.sh` fails if the ready Python executor lacks required `s3-backup-check` capability; smoke asserts capability presence | Verified |
 | Tests and no-secret acceptance pass | `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python` | Verified |
 | Final test evidence avoids stale exact counts (`part_95`) | Final handoff files use `Python tests passed`; workflow doctor rejects stale exact-count wording in current final files | Verified |
+| Final line-count evidence avoids stale exact counts (`part_96`) | Final output uses responsibility/threshold wording, while `08_file_size_audit.md` owns current line counts and workflow doctor rejects stale final-output phrases | Verified |
 | Secrets are not committed | `.env` ignored; secret grep scan returns no matches | Verified |
 | Secret scan is repeatable | `make secret-scan` and `make doctor` use `scripts/secret-scan.sh` | Verified |
 | Final output remains reviewable (`part_93`) | `final_output.md` is a short checklist/index, `verification_evidence.md` holds detailed command evidence, and workflow doctor requires both | Verified |

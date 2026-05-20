@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 95 final test evidence wording guard.
+Part 96 final line-count evidence wording guard.
 
 ## Completed Work
 
@@ -109,10 +109,11 @@ Part 95 final test evidence wording guard.
 - Part 93 final command evidence is split from `final_output.md` into `final/verification_evidence.md` to keep final handoff files reviewable.
 - Part 94 Agent server tests are split by built-in registry behavior vs custom profile lifecycle/scan/write safety.
 - Part 95 final handoff files now use count-agnostic Python test wording, and workflow doctor rejects stale `Python 19 passed` in current final files.
+- Part 96 final handoff files now avoid stale exact line-count claims and defer current counts to `08_file_size_audit.md`.
 
 ## Current Work
 
-Part 95 final test evidence wording guard.
+Part 96 final line-count evidence wording guard.
 
 ## Blockers
 
@@ -120,11 +121,11 @@ None currently.
 
 ## Next Step
 
-Verify the final test wording guard, commit, and run final handoff.
+Verify the final line-count wording guard, commit, and run final handoff.
 
 ## Status Sentence
 
-第九十五部分执行阶段，最终验收证据正在去除易漂移的测试数量表述，目标仍待用户验收。
+第九十六部分执行阶段，最终验收证据正在去除易漂移的行数表述，目标仍待用户验收。
 
 ## Last Update
 

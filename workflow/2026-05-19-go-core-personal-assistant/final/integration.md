@@ -27,9 +27,9 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 04 dispatch bridge: live CLI/API dispatch returned success and Python task/evidence ids.
 - Part 04 LLM live check: `/llm/chat` returned `API_OK` using local process environment credentials.
 - Part 05 capabilities bridge: live `GET /executor/capabilities` through Go returned Python capabilities.
-- Part 06 store split: `store.go` reduced to 402 lines and tests remained green.
+- Part 06 store split: store responsibilities moved into focused files and tests remained green.
 - Part 07 queue drain: live bounded drain consumed two of three pending Python jobs.
-- Part 08 frontend split: `App.tsx` reduced to 240 lines and frontend build passed.
+- Part 08 frontend split: dashboard panels moved out of `App.tsx` and frontend build passed.
 - Part 09 queue observability: CLI status returned `queue.by_status` and `queue.worker`.
 - Part 10 status aggregation: task and queue status counts now use SQLite aggregates.
 - Part 11 shared status payload: HTTP, CLI, and Telegram status flows now use `App.Status`.
@@ -117,3 +117,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 93 final output split: detailed command evidence moved to `final/verification_evidence.md`, keeping `final_output.md` focused and below the file-size threshold.
 - Part 94 Agent test split: `agents_test.go` now focuses on built-in registry runtime status while `agents_profiles_test.go` owns custom profile lifecycle, scan, and write-safety tests.
 - Part 95 final test evidence wording: final handoff files now avoid stale exact Python test counts, and workflow doctor rejects stale exact-count wording in current final files.
+- Part 96 final line-count evidence wording: final handoff files now avoid stale exact line counts, and `08_file_size_audit.md` owns current file-size numbers.
