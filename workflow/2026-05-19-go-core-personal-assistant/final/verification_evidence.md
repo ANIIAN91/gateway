@@ -6,7 +6,7 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 106
+# passed after Part 109
 ```
 
 The handoff gate currently runs:
@@ -56,11 +56,17 @@ PYTHON=.venv/bin/python scripts/frontend-source-smoke.py http://127.0.0.1:5173 h
 make smoke CHECK_LLM=0 PYTHON=.venv/bin/python
 # passed after Part 108 smoke split
 
+make frontend-source-smoke PYTHON=.venv/bin/python
+# passed after Part 109 focused target
+
 make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 108 smoke split
+# passed after Part 109 focused target
 
 make secret-scan
 # secret scan ok
+
+git diff --check
+# passed after Part 109 focused target
 ```
 
 ## Residual Scope Notes

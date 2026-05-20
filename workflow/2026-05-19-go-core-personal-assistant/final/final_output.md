@@ -58,6 +58,7 @@
 | Memory LLM test simplification | Shared test harness keeps memory chat coverage while reducing duplicate setup | Done |
 | Final verification evidence compaction | `verification_evidence.md` now focuses on current handoff evidence and recent MAGI evidence | Done |
 | Smoke script simplification | Frontend source-marker checks are split into `scripts/frontend-source-smoke.py` while `make smoke` behavior is preserved | Done |
+| Frontend source smoke target | `make frontend-source-smoke` runs the focused helper directly, and doctor guards its executable bit | Done |
 | Queue and worker observability | `/status` and CLI `status` expose `queue.by_status` and `queue.worker`; frontend shows pending/running/failed job metrics | Done |
 | Database-backed status aggregation | `/status` and CLI `status` count task/job statuses with SQLite aggregates instead of bounded list scans | Done |
 | Shared status payload | HTTP, CLI, and Telegram status flows use `server.App.Status` | Done |
@@ -103,6 +104,7 @@
 | Part 106 memory test refactor | Memory chat tests use one fake-provider harness and remain below file-size thresholds | Done |
 | Part 107 evidence compaction | Workflow doctor checks the condensed verification evidence headings | Done |
 | Part 108 smoke split | `scripts/smoke.sh` is below the split threshold and delegates frontend source checks to a focused helper | Done |
+| Part 109 focused smoke target | Frontend source smoke has a direct Make target and executable-bit guard | Done |
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |

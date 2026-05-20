@@ -38,7 +38,6 @@ require_path go-core/go.mod
 require_path frontend/package.json
 require_path pyproject.toml
 require_path scripts/smoke.sh
-require_path scripts/frontend-source-smoke.py
 require_path scripts/start-go-core.sh
 require_path scripts/stop-go-core.sh
 require_path scripts/start-local-stack.sh
@@ -54,7 +53,7 @@ require_path scripts/secret-scan.sh
 require_path scripts/workflow-doctor.sh
 require_path docs/RUNBOOK.md
 
-for script in scripts/doctor.sh scripts/smoke.sh scripts/start-go-core.sh scripts/stop-go-core.sh scripts/start-local-stack.sh scripts/stop-local-stack.sh scripts/local-stack-status.sh scripts/review-status.sh scripts/handoff-check.sh scripts/telegram-check.sh scripts/telegram-bot.sh scripts/llm-check.sh scripts/s3-check.sh scripts/secret-scan.sh scripts/workflow-doctor.sh; do
+for script in scripts/doctor.sh scripts/smoke.sh scripts/frontend-source-smoke.py scripts/start-go-core.sh scripts/stop-go-core.sh scripts/start-local-stack.sh scripts/stop-local-stack.sh scripts/local-stack-status.sh scripts/review-status.sh scripts/handoff-check.sh scripts/telegram-check.sh scripts/telegram-bot.sh scripts/llm-check.sh scripts/s3-check.sh scripts/secret-scan.sh scripts/workflow-doctor.sh; do
 	if [ ! -x "$script" ]; then
 		echo "$script is not executable" >&2
 		exit 1

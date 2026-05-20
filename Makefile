@@ -1,4 +1,4 @@
-.PHONY: install init test test-go test-frontend frontend-render-check test-all doctor workflow-doctor secret-scan verify smoke acceptance acceptance-live handoff-check review-status local-start local-stop local-status serve python-serve go-serve go-start go-stop go-status telegram-check telegram-bot llm-check s3-check bitwarden-check frontend-dev frontend-build daemon command health docker
+.PHONY: install init test test-go test-frontend frontend-render-check frontend-source-smoke test-all doctor workflow-doctor secret-scan verify smoke acceptance acceptance-live handoff-check review-status local-start local-stop local-status serve python-serve go-serve go-start go-stop go-status telegram-check telegram-bot llm-check s3-check bitwarden-check frontend-dev frontend-build daemon command health docker
 
 PYTHON ?= python
 GO ?= go
@@ -33,6 +33,9 @@ test-frontend: frontend-build frontend-render-check
 
 frontend-render-check:
 	cd frontend && $(NPM) run render-check
+
+frontend-source-smoke:
+	PYTHON=$(PYTHON) FRONTEND_URL=$(FRONTEND_URL) GO_URL=$(GO_URL) ./scripts/frontend-source-smoke.py "$(FRONTEND_URL)" "$(GO_URL)"
 
 test-all: test test-go test-frontend
 

@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 108 smoke frontend source check split.
+Part 109 frontend source smoke target.
 
 ## Completed Work
 
@@ -122,10 +122,11 @@ Part 108 smoke frontend source check split.
 - Part 106 memory LLM tests now share a fake provider/App harness, reducing duplicated setup while keeping injection and opt-out assertions.
 - Part 107 final verification evidence is condensed around current handoff evidence, recent MAGI evidence, and residual scope notes.
 - Part 108 frontend source-marker smoke checks are split from `scripts/smoke.sh` into `scripts/frontend-source-smoke.py`.
+- Part 109 `make frontend-source-smoke` runs the helper directly, and doctor checks its tracked executable bit.
 
 ## Current Work
 
-Part 108 smoke frontend source check split.
+Part 109 frontend source smoke target.
 
 ## Blockers
 
@@ -133,11 +134,11 @@ None currently.
 
 ## Next Step
 
-Run workflow doctor, full handoff, commit Part 108, and continue the MAGI review loop.
+Run workflow doctor, full handoff, commit Part 109, and continue the MAGI review loop.
 
 ## Status Sentence
 
-第一百零八部分执行阶段，live smoke 前端源码检查已拆分，目标仍待用户验收。
+第一百零九部分执行阶段，frontend source smoke 已成为一等验证入口，目标仍待用户验收。
 
 ## Last Update
 

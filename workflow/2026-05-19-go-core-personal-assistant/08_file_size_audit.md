@@ -7,8 +7,8 @@ Keep generated and modified files under 600 lines unless an exception is documen
 ## Current Watch List
 
 - Existing `src/researchops_gateway/storage/database.py`: 363 lines, below limit.
-- `Makefile`: 117 lines after Part 70.
-- `scripts/doctor.sh`: 80 lines after Part 108.
+- `Makefile`: 123 lines after Part 109.
+- `scripts/doctor.sh`: 79 lines after Part 109.
 - `scripts/handoff-check.sh`: 18 lines after Part 68.
 - `scripts/start-local-stack.sh`: 137 lines after Part 71.
 - `scripts/stop-local-stack.sh`: 64 lines after Part 46.
@@ -88,10 +88,10 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/local-stack-status.sh`: 90 lines after Part 91.
 - `scripts/review-status.sh`: 347 lines after Part 101.
 - `scripts/smoke.sh`: 286 lines after Part 108.
-- `scripts/frontend-source-smoke.py`: 181 lines after Part 108.
+- `scripts/frontend-source-smoke.py`: 181 lines after Part 109.
 - `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 92 lines after Part 101.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 147 lines after Part 108.
-- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 73 lines after Part 108.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 149 lines after Part 109.
+- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 79 lines after Part 109.
 - `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 125 lines after Part 101.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 

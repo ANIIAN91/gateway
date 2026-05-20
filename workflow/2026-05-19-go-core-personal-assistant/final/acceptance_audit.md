@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 108
+- Latest committed Part at this audit: Part 109
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -18,7 +18,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 | Requirement | Evidence | Current Status |
 |---|---|---|
-| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_108/*`; `make workflow-doctor` | Verified |
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_109/*`; `make workflow-doctor` | Verified |
 | Keep final acceptance audit current | `scripts/workflow-doctor.sh` requires `final/acceptance_audit.md` to mention the latest Part | Verified |
 | Make final audit discoverable from terminal status | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state` | Verified |
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
@@ -82,6 +82,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Secret scan is repeatable | `make secret-scan` and `make doctor` use `scripts/secret-scan.sh` | Verified |
 | Final output remains reviewable (`part_93`, `part_107`) | `final_output.md` is a short checklist/index, `verification_evidence.md` holds current handoff evidence, and workflow doctor requires both | Verified |
 | Smoke script remains reviewable (`part_108`) | Frontend source marker checks moved to `scripts/frontend-source-smoke.py`; `make smoke` and handoff still pass | Verified |
+| Frontend source smoke is directly runnable (`part_109`) | `make frontend-source-smoke` passes and doctor checks the helper executable bit | Verified |
 | Final handoff command exists | `make handoff-check` runs live acceptance, review status, secret scan, and clean worktree check | Verified |
 | Final user acceptance occurred | User has not explicitly accepted the project in this thread | Pending |
 
