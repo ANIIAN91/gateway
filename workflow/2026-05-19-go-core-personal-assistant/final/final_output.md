@@ -111,6 +111,7 @@
 | LLM provider/model alignment | Go defaults, `.env.example`, docs, `make llm-check`, and runtime status use `https://code.aniian.com` / `gpt-5.5` without committing a key | Done |
 | Telegram preflight strictness | `telegram check` treats unrecognized token format as not ready and `make review-status` prints `telegram_next_step` | Done |
 | Final acceptance audit | `final/acceptance_audit.md` maps requirements to evidence and explicitly marks user acceptance as pending | Done |
+| Acceptance ownership audit guard | `workflow-doctor` rejects stale final-audit claims that Telegram settings live under Agents instead of Telegram Bot | Done |
 | Acceptance audit freshness gate | `make workflow-doctor` requires `final/acceptance_audit.md` to mention the latest Part | Done |
 | Review-status final handoff | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state: pending` | Done |
 | Unified tracked secret scan | `make secret-scan` and `make doctor` use the same LLM/OpenAI/Telegram token pattern scan | Done |

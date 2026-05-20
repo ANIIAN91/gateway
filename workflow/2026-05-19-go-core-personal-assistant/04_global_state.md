@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 91 LLM runtime readiness status.
+Part 92 acceptance ownership audit guard.
 
 ## Completed Work
 
@@ -92,7 +92,7 @@ Part 91 LLM runtime readiness status.
 - Part 76 queue safety controls add pending-only job cancel and prevent the S3 Backup evidence page from enqueueing checks before S3 Agent readiness.
 - Part 77 Bitwarden SSH Ops Agent now has local redacted readiness via `ops.bitwarden`, `make bitwarden-check`, backend Agent Registry status, and an Agents page settings card.
 - Part 78 Agent Registry now supports SQLite-backed custom Agent Profiles through `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile`.
-- Part 79 user review fix centralizes LLM and Telegram config saving under Agents, adds `/agent/config/llm` and `/agent/config/telegram`, and removes duplicate Telegram settings from Overview/Telegram pages.
+- Part 79 user review fix adds `/agent/config/llm` and `/agent/config/telegram`; later Part 85 sets final UI ownership with LLM settings on LLM, Telegram settings on Telegram Bot, and no duplicate forms on Overview/Agents.
 - Part 80 custom Agent Profiles can now be archived through API, CLI, and the Agents UI without deleting their audit trail or affecting built-in Agents.
 - Part 81 frontend render-check now directly renders `AgentPanel` with custom and built-in rows to prove archive visibility is custom-only.
 - Part 82 custom Agent Profiles can now be edited through API, CLI, and the Agents UI while built-in Agents remain immutable.
@@ -105,10 +105,11 @@ Part 91 LLM runtime readiness status.
 - Part 89 CLI Agent scan preview adds `agents preview [DIR]` as a non-mutating terminal path before `agents scan`.
 - Part 90 S3, Telegram Bot, and LLM config save tests now prove saved config usability without external providers.
 - Part 91 Go `/status` now exposes redacted LLM runtime readiness, and frontend/review diagnostics render it.
+- Part 92 final acceptance audit and workflow doctor now guard against stale page-ownership claims.
 
 ## Current Work
 
-Part 91 LLM runtime readiness status.
+Part 92 acceptance ownership audit guard.
 
 ## Blockers
 
@@ -116,11 +117,11 @@ None currently.
 
 ## Next Step
 
-Run full Go/frontend tests, workflow doctor, live acceptance, review status, secret scan, commit LLM runtime status, then run final handoff.
+Verify the ownership-audit guard, update Part 92 handoff files, commit, and run final handoff.
 
 ## Status Sentence
 
-第九十一部分执行阶段，LLM 运行时 readiness 状态正在收口，目标仍待用户验收。
+第九十二部分执行阶段，最终验收文档正在对齐当前页面归属，目标仍待用户验收。
 
 ## Last Update
 

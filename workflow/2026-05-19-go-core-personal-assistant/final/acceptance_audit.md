@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 91
+- Latest committed Part at this audit: Part 92
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -35,14 +35,14 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Pending queue jobs can be canceled (`part_76`) | `POST /queue/jobs/{id}/cancel`, CLI `queue cancel`, Queue UI cancel action, and Go tests cover pending-only cancellation | Verified |
 | React/Vite frontend exists | `frontend/`, `npm run build`, live frontend smoke | Verified |
 | Frontend keeps Overview free of Agent settings forms | `npm run render-check` renders `/` and asserts `Telegram Bot Settings` is absent | Verified |
-| Frontend rendered output exposes Agent-owned Telegram settings | `npm run render-check` renders `/#agents` with Telegram Bot Settings and renders `/#telegram` / `?tab=telegram` without that settings form | Verified |
-| Frontend exposes LLM settings/check path | `LLMPanel` shows runtime model and `make llm-check`; smoke checks marker | Verified |
+| Frontend rendered output exposes dedicated Telegram settings page | `npm run render-check` renders `/#telegram` / `?tab=telegram` with Telegram Bot Settings and asserts `/#agents` does not render that settings form | Verified |
+| Frontend exposes LLM settings/chat path | `LLMPanel` shows runtime readiness, base URL host, model, save controls, and chat; Command page owns `make llm-check` | Verified |
 | Go exposes backend Agent Registry (`part_75`) | `GET /agents` returns redacted descriptors for core, LLM, Telegram, S3 Backup Server, and Bitwarden SSH Ops agents | Verified |
-| Frontend exposes Agent global settings path | `AgentPanel` consumes `/agents` and renders Agent Registry plus LLM, Telegram, S3 Backup Server Agent, and Bitwarden SSH Ops Agent settings on `/#agents` | Verified |
-| Agent-owned LLM/Telegram config save works (`part_79`) | `/agent/config/llm`, `/agent/config/telegram`, and `/#agents` save controls persist ignored `.env` values without returning API keys or Bot tokens | Verified |
+| Frontend exposes Agent global settings path | `AgentPanel` consumes `/agents` and renders Agent Registry, LLM/Telegram descriptors, Agent scan, S3 Backup Server Agent settings, and Bitwarden SSH Ops Agent readiness on `/#agents` | Verified |
+| Dedicated LLM/Telegram config save works (`part_79`, `part_85`) | `/agent/config/llm`, `/agent/config/telegram`, `/#llm`, and `/#telegram` save controls persist ignored `.env` values without returning API keys or Bot tokens | Verified |
 | Saved S3/Telegram/LLM configs are usable (`part_90`) | Go tests prove saved S3 config is ready for local check, saved Telegram config passes preflight/status, and saved LLM config drives `/llm/chat` against a fake provider | Verified |
 | LLM runtime status is visible (`part_91`) | `/status.llm`, LLM Settings runtime rows, smoke assertions, and review-status fields expose redacted runtime readiness without API key values | Verified |
-| Telegram settings duplication removed (`part_79`) | Render check asserts `Telegram Bot Settings` is absent from Overview and Telegram Bot pages while present under Agents | Verified |
+| Telegram settings duplication removed (`part_85`) | Render check asserts `Telegram Bot Settings` is absent from Overview and Agents pages while present under Telegram Bot | Verified |
 | Custom Agent Profiles are supported (`part_78`) | SQLite `agent_profiles`, `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile` create non-secret non-executing registry entries | Verified |
 | Local Agent profile files can be scanned (`part_86`) | `RESEARCHOPS_AGENT_PROFILE_DIR`, `POST /agents/scan`, CLI `agents scan`, scanner tests, server tests, and frontend `Scan Agents` import descriptor-only JSON files with stable `file-*` IDs | Verified |
 | Local Agent scan can be previewed (`part_87`) | `GET /agents/scan`, frontend `Agent File Scan`, `make review-status` scan fields, and smoke preview shape checks expose file counts/errors without importing profiles | Verified |

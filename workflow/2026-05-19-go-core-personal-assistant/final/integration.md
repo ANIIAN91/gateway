@@ -100,7 +100,7 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 76 queue safety controls: pending jobs can be canceled without deletion, and S3 Backup evidence enqueue is disabled until the S3 Backup Server Agent is ready.
 - Part 77 Bitwarden SSH Ops Agent preflight: Go `/status.ops.bitwarden`, `make bitwarden-check`, backend `/agents`, and frontend `/#agents` expose local SSH agent readiness without remote SSH execution or `BW_SESSION` leakage.
 - Part 78 custom Agent Profiles: SQLite `agent_profiles`, `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile` make the Agent Registry extensible without enabling execution.
-- Part 79 Agent config ownership: LLM and Telegram save controls moved under `/#agents`, `/agent/config/llm` and `/agent/config/telegram` persist ignored `.env` values, and duplicate Telegram settings were removed from Overview/Telegram pages.
+- Part 79 LLM/Telegram config endpoints: `/agent/config/llm` and `/agent/config/telegram` persist ignored `.env` values without returning secrets; Part 85 corrected final page ownership so the save forms live on `/#llm` and `/#telegram`, while Overview and Agents stay free of duplicate LLM/Telegram settings forms.
 - Part 80 custom Agent Profile archive: `POST /agents/{id}/archive`, CLI `agents archive`, and frontend custom-row archive action disable profiles without deleting rows or affecting built-in Agents.
 - Part 81 custom Agent archive render proof: frontend render-check now SSR-renders `AgentPanel` with custom and built-in rows to verify archive visibility is custom-only.
 - Part 82 custom Agent Profile edit: `POST /agents/{id}`, CLI `agents update`, and frontend custom-row edit action update profile descriptors without editing built-in Agents or adding execution powers.
@@ -113,3 +113,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 89 CLI Agent scan preview: `agents preview [DIR]` provides the same read-only local Agent profile scan evidence before `agents scan [DIR]` imports records.
 - Part 90 config usability tests: S3, Telegram Bot, and LLM save tests now prove local readiness/status or fake-provider chat after saving config.
 - Part 91 LLM runtime status: `/status.llm`, LLM Settings, smoke, and review-status now expose redacted LLM runtime readiness.
+- Part 92 acceptance ownership audit guard: final acceptance docs and workflow doctor now reject stale claims that Telegram settings live under Agents.
