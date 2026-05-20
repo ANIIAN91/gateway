@@ -82,6 +82,7 @@
 - [x] Makefile 提供一条验收入口：`make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python`
 - [x] Makefile 提供自动启动本地验收栈的入口：`make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - [x] Makefile 提供本地栈启动/状态/停止入口：`make local-start`、`make local-status`、`make local-stop`
+- [x] 本地栈 host/port 覆盖会同步推导 readiness URL 与服务监听地址
 - [x] Makefile 提供快速验收状态入口：`make review-status PYTHON=.venv/bin/python`
 - [x] Makefile 提供本地环境 doctor 入口：`make doctor PYTHON=.venv/bin/python`
 - [x] Makefile 提供工作流完整性入口：`make workflow-doctor`

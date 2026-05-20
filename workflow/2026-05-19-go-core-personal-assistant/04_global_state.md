@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 47 pre-acceptance diagnostics hardening.
+Part 48 local stack endpoint consistency hardening.
 
 ## Completed Work
 
@@ -61,10 +61,11 @@ Part 47 pre-acceptance diagnostics hardening.
 - Part 45 workflow integrity doctor added and wired into the normal doctor gate.
 - Part 46 local stack start/stop/status scripts and self-starting acceptance target added.
 - Part 47 review-status now reports false/unknown fields instead of failing when services are unreachable.
+- Part 48 Makefile service URLs now derive from host/port variables and Go startup receives the matching bind address.
 
 ## Current Work
 
-Part 47 review-status hardening verification and commit preparation.
+Part 48 endpoint override verification and commit preparation.
 
 ## Blockers
 
@@ -72,11 +73,11 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the review-status hardening, then wait for user acceptance before marking the goal complete.
+Run final checks, commit the endpoint consistency hardening, then wait for user acceptance before marking the goal complete.
 
 ## Status Sentence
 
-第四十七部分提升阶段，验收前状态诊断已可在服务离线时输出可操作结果，目标仍待用户验收。
+第四十八部分提升阶段，本地服务端口覆盖与 readiness URL 已保持一致，目标仍待用户验收。
 
 ## Last Update
 

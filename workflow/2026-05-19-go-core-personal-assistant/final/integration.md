@@ -69,3 +69,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 45 workflow integrity: `scripts/workflow-doctor.sh` checks workflow files, Part continuity, handoff files, and file-size limits; `make doctor` now includes it and full acceptance passed with live services running.
 - Part 46 local stack lifecycle: `make local-start`, `make local-status`, `make local-stop`, and `make acceptance-live` make no-secret live acceptance self-starting.
 - Part 47 pre-acceptance diagnostics: `make review-status` now reports false/unknown values rather than failing outright when services are unreachable.
+- Part 48 endpoint consistency: local stack URLs are derived from host/port variables and isolated port-override start/smoke/stop passed.

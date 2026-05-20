@@ -81,6 +81,7 @@
 | Workflow integrity gate | `scripts/workflow-doctor.sh`, `make workflow-doctor`, and `make doctor` check workflow continuity and file-size governance | Done |
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
+| Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |
 
 ## Verification Evidence
 
@@ -234,6 +235,9 @@ make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 
 GO_URL=http://127.0.0.1:19999 PYTHON_EXECUTOR_URL=http://127.0.0.1:19998 FRONTEND_URL=http://127.0.0.1:19997 PYTHON=.venv/bin/python ./scripts/review-status.sh
 # exits 0 and reports ready/status false with unknown runtime counts
+
+make local-start GO_PORT=18791 PYTHON_EXECUTOR_PORT=18081 FRONTEND_PORT=15174 PYTHON=.venv/bin/python
+# starts services on derived URLs; smoke passed against the overridden stack before local-stop
 ```
 
 ## Residual Scope Notes

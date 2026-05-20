@@ -23,6 +23,14 @@ Stop the background local stack:
 make local-stop
 ```
 
+Override local ports through Makefile variables. URLs are derived from the host/port values:
+
+```bash
+make local-start PYTHON=.venv/bin/python GO_PORT=18790 PYTHON_EXECUTOR_PORT=18080 FRONTEND_PORT=15174
+make local-status GO_PORT=18790 PYTHON_EXECUTOR_PORT=18080 FRONTEND_PORT=15174
+make local-stop GO_PORT=18790 PYTHON_EXECUTOR_PORT=18080 FRONTEND_PORT=15174
+```
+
 You can still start each service manually. Start the Python executor backend:
 
 ```bash
@@ -165,6 +173,8 @@ make review-status PYTHON=.venv/bin/python
 ```
 
 `make doctor` defaults to `EXPECTED_BRANCH=feature/go-core-personal-assistant`; override it when checking a review branch.
+
+For local service port changes, prefer `GO_PORT`, `PYTHON_EXECUTOR_PORT`, and `FRONTEND_PORT`. `GO_URL`, `PYTHON_EXECUTOR_URL`, and `FRONTEND_URL` are derived from those values by default.
 
 ## Docker Scope
 
