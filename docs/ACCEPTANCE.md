@@ -80,6 +80,7 @@
 - [x] Makefile 提供混合架构验证入口：`make test-all PYTHON=.venv/bin/python`
 - [x] Makefile 提供离线预检 + 测试构建入口：`make verify PYTHON=.venv/bin/python`
 - [x] Makefile 提供结构化 JSON 断言的 live smoke 入口：`make smoke CHECK_LLM=1`
+- [x] live smoke 会校验 Go core 实际 Python executor URL 与验收期望一致
 - [x] Makefile 提供一条验收入口：`make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python`
 - [x] Makefile 提供自动启动本地验收栈的入口：`make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - [x] Makefile 提供本地栈启动/状态/停止入口：`make local-start`、`make local-status`、`make local-stop`

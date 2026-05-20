@@ -43,7 +43,7 @@ workflow-doctor:
 verify: doctor test-all
 
 smoke:
-	PYTHON=$(PYTHON) GO_URL=$(GO_URL) FRONTEND_URL=$(FRONTEND_URL) CHECK_LLM=$(CHECK_LLM) ./scripts/smoke.sh
+	PYTHON=$(PYTHON) GO_URL=$(GO_URL) PYTHON_EXECUTOR_URL=$(PYTHON_EXECUTOR_URL) FRONTEND_URL=$(FRONTEND_URL) CHECK_LLM=$(CHECK_LLM) ./scripts/smoke.sh
 
 acceptance: verify smoke
 

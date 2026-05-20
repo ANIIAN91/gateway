@@ -84,6 +84,7 @@
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |
 | Go executor config evidence | `/status.config.python_executor_url`, `make review-status`, and smoke expose/verify the executor target used by Go core | Done |
 | Local process ownership visibility | `make local-status` and `make review-status` show `*_managed` fields for Go core, Python executor, and frontend | Done |
+| Executor URL smoke match | `scripts/smoke.sh` compares `/status.config.python_executor_url` with `PYTHON_EXECUTOR_URL` | Done |
 
 ## Verification Evidence
 
@@ -246,6 +247,9 @@ make review-status PYTHON=.venv/bin/python
 
 make local-status
 # prints readiness plus pid ownership fields for the local stack services
+
+PYTHON_EXECUTOR_URL=http://127.0.0.1:18080 ./scripts/smoke.sh
+# fails with expected/actual executor URL mismatch when Go core uses http://127.0.0.1:8000
 ```
 
 ## Residual Scope Notes

@@ -2,6 +2,7 @@
 set -euo pipefail
 
 GO_URL="${GO_URL:-http://127.0.0.1:18789}"
+PYTHON_EXECUTOR_URL="${PYTHON_EXECUTOR_URL:-http://127.0.0.1:8000}"
 FRONTEND_URL="${FRONTEND_URL:-http://127.0.0.1:5173}"
 CHECK_LLM="${CHECK_LLM:-0}"
 PYTHON="${PYTHON:-python}"
@@ -83,6 +84,7 @@ require_json_path "$status" "queue.by_status.failed"
 require_json_path "$status" "queue.worker.enabled"
 require_json_path "$status" "queue.worker.batch_size"
 require_json_path "$status" "config.python_executor_url"
+require_json_value "$status" "config.python_executor_url" "$PYTHON_EXECUTOR_URL"
 pending="$(json_path "$status" "queue.by_status.pending")"
 
 capabilities="$(curl -fsS --max-time 5 "$GO_URL/executor/capabilities")"
