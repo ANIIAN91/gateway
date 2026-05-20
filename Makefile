@@ -1,4 +1,4 @@
-.PHONY: install init test test-go test-frontend test-all doctor workflow-doctor verify smoke acceptance acceptance-live review-status local-start local-stop local-status serve python-serve go-serve go-start go-stop go-status telegram-check telegram-bot frontend-dev frontend-build daemon command health docker
+.PHONY: install init test test-go test-frontend test-all doctor workflow-doctor verify smoke acceptance acceptance-live review-status local-start local-stop local-status serve python-serve go-serve go-start go-stop go-status telegram-check telegram-bot llm-check frontend-dev frontend-build daemon command health docker
 
 PYTHON ?= python
 GO ?= go
@@ -45,7 +45,7 @@ verify: doctor test-all
 smoke:
 	PYTHON=$(PYTHON) GO_URL=$(GO_URL) PYTHON_EXECUTOR_URL=$(PYTHON_EXECUTOR_URL) FRONTEND_URL=$(FRONTEND_URL) CHECK_LLM=$(CHECK_LLM) ./scripts/smoke.sh
 
-acceptance: verify telegram-check smoke
+acceptance: verify telegram-check llm-check smoke
 
 acceptance-live: local-start acceptance
 
@@ -83,6 +83,9 @@ telegram-check:
 
 telegram-bot:
 	GO=$(GO) GO_CORE_DB=$(GO_CORE_DB) ./scripts/telegram-bot.sh
+
+llm-check:
+	GO=$(GO) ./scripts/llm-check.sh
 
 frontend-dev:
 	cd frontend && VITE_GATEWAY_API_URL=$(GO_URL) $(NPM) run dev -- --host $(FRONTEND_HOST) --port $(FRONTEND_PORT)

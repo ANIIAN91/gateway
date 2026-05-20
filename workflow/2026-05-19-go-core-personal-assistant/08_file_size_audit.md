@@ -7,12 +7,13 @@ Keep generated and modified files under 600 lines unless an exception is documen
 ## Current Watch List
 
 - Existing `src/researchops_gateway/storage/database.py`: 363 lines, below limit.
-- `Makefile`: 103 lines after Part 56.
-- `scripts/doctor.sh`: 78 lines after Part 56.
+- `Makefile`: 106 lines after Part 59.
+- `scripts/doctor.sh`: 79 lines after Part 59.
 - `scripts/start-local-stack.sh`: 103 lines after Part 52.
 - `scripts/stop-local-stack.sh`: 64 lines after Part 46.
 - `scripts/local-stack-status.sh`: 86 lines after Part 53.
-- `scripts/review-status.sh`: 157 lines after Part 58.
+- `scripts/review-status.sh`: 176 lines after Part 59.
+- `scripts/llm-check.sh`: 39 lines after Part 59.
 - `scripts/telegram-check.sh`: 33 lines after Part 57.
 - `scripts/telegram-bot.sh`: 38 lines after Part 57.
 - `scripts/workflow-doctor.sh`: 78 lines after Part 45.
@@ -25,6 +26,8 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/cmd/researchops-gateway/main.go`: 287 lines after Part 55.
 - `go-core/internal/telegram/status.go`: 36 lines after Part 55.
 - `go-core/internal/telegram/status_test.go`: 36 lines after Part 55.
+- `go-core/internal/llm/status.go`: 43 lines after Part 59.
+- `go-core/internal/llm/status_test.go`: 36 lines after Part 59.
 - `frontend/src/App.tsx`: 290 lines after Part 54.
 - `frontend/src/api.ts`: 95 lines after Part 49.
 - `frontend/src/components/dashboard/QueuePanel.tsx`: 80 lines.

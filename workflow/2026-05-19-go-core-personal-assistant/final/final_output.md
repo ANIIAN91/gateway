@@ -290,6 +290,15 @@ make review-status PYTHON=.venv/bin/python
 
 ENV_FILE=<temp env with empty Telegram values> RESEARCHOPS_TELEGRAM_TOKEN='123456:dummy' RESEARCHOPS_TELEGRAM_CHAT_ID='42' make review-status PYTHON=.venv/bin/python
 # prints telegram_local_ready: true while keeping Go runtime Telegram flags separate
+
+ENV_FILE=/tmp/researchops-missing-env make llm-check
+# returned ready=false without printing any API key
+
+ENV_FILE=/tmp/researchops-missing-env RESEARCHOPS_LLM_BASE_URL='https://code.aniian.com' RESEARCHOPS_LLM_API_KEY='dummy-secret' RESEARCHOPS_LLM_MODEL='gpt-5.5' make llm-check
+# returned ready=true with base_url_host=code.aniian.com and model=gpt-5.5, without printing the API key
+
+ENV_FILE=/tmp/researchops-missing-env RESEARCHOPS_LLM_BASE_URL='https://code.aniian.com' RESEARCHOPS_LLM_API_KEY='dummy-secret' RESEARCHOPS_LLM_MODEL='gpt-5.5' make review-status PYTHON=.venv/bin/python
+# prints llm_local_ready: true and llm_local_api_key_configured: true without printing the key
 ```
 
 ## Residual Scope Notes

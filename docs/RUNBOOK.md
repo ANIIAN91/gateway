@@ -157,6 +157,12 @@ export RESEARCHOPS_LLM_API_KEY=...
 export RESEARCHOPS_LLM_MODEL=gpt-4o-mini
 ```
 
+Check local LLM configuration without making a provider request:
+
+```bash
+make llm-check
+```
+
 `make go-start` also loads the ignored local `.env` file before starting Go core:
 
 ```bash

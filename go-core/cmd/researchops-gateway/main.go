@@ -47,6 +47,9 @@ func run(args []string) error {
 	if rest[0] == "telegram" && len(rest) > 1 && rest[1] == "check" {
 		return printJSON(telegram.CheckConfig(cfg.TelegramToken, cfg.TelegramChatID))
 	}
+	if rest[0] == "llm" && len(rest) > 1 && rest[1] == "check" {
+		return printJSON(llm.CheckConfig(cfg.LLMBaseURL, cfg.LLMAPIKey, cfg.LLMModel))
+	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	app, closeFn, err := server.OpenApp(ctx, cfg)
@@ -102,6 +105,7 @@ func usage() {
   researchops-gateway [--python-executor-url url] executor capabilities
   researchops-gateway [--db path] audit
   researchops-gateway [--db path] scan
+  researchops-gateway llm check
   researchops-gateway llm chat "prompt"
   researchops-gateway telegram check
   researchops-gateway [--db path] telegram`)

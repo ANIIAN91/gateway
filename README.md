@@ -170,6 +170,12 @@ export RESEARCHOPS_LLM_API_KEY=你的key
 export RESEARCHOPS_LLM_MODEL=gpt-4o-mini
 ```
 
+本地脱敏预检：
+
+```bash
+make llm-check
+```
+
 如果使用 `make go-start` 后台启动，可以把这些变量写入未跟踪的 `.env`：
 
 ```bash

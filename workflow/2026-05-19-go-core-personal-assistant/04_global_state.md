@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 58 review-status Telegram local preflight.
+Part 59 LLM local preflight.
 
 ## Completed Work
 
@@ -72,10 +72,11 @@ Part 58 review-status Telegram local preflight.
 - Part 56 Makefile now provides `.env`-aware `telegram-check` and `telegram-bot` targets, and acceptance runs the preflight.
 - Part 57 frontend Telegram generated commands now use the project-level Make targets, and explicit shell token/chat exports override empty `.env` values.
 - Part 58 review-status now reports local Telegram preflight readiness alongside Go runtime Telegram status.
+- Part 59 Go core and Makefile now provide redacted LLM local preflight, and review-status reports `llm_local_*` fields.
 
 ## Current Work
 
-Part 58 review-status Telegram local preflight and commit preparation.
+Part 59 LLM local preflight and commit preparation.
 
 ## Blockers
 
@@ -83,11 +84,11 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the review-status Telegram preflight, then continue acceptance hardening.
+Run final checks, commit the LLM preflight, then continue acceptance hardening.
 
 ## Status Sentence
 
-第五十八部分执行阶段，review-status 已同时展示 Go runtime Telegram 状态和本地 Telegram 预检状态，目标仍待用户验收。
+第五十九部分执行阶段，LLM 已具备脱敏本地预检并接入 review-status，目标仍待用户验收。
 
 ## Last Update
 

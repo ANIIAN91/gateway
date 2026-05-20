@@ -60,6 +60,7 @@ Expected high-level state:
 - Telegram status shows whether bot token and chat filter are configured
 - `telegram_local_ready` shows the `.env`/shell Telegram preflight result
 - `make telegram-check` shows a redacted local Telegram config preflight after loading `.env`
+- `llm_local_ready` shows the `.env`/shell LLM preflight result without printing the API key
 
 ## Optional LLM Provider Acceptance
 
@@ -74,6 +75,7 @@ RESEARCHOPS_LLM_MODEL=...
 Then restart and run the credentialed smoke:
 
 ```bash
+make llm-check
 make local-stop
 make acceptance-live CHECK_LLM=1 PYTHON=.venv/bin/python
 ```

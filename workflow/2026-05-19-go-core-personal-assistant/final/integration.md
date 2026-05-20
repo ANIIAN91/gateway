@@ -80,3 +80,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 56 Telegram project targets: `make telegram-check` and `make telegram-bot` load the repo-root `.env`, and `make acceptance` now includes the redacted Telegram preflight.
 - Part 57 Telegram command alignment: the frontend generated command now uses `make telegram-check` / `make telegram-bot`, and Telegram scripts preserve explicitly exported token/chat values over `.env`.
 - Part 58 review status Telegram diagnostics: `make review-status` prints `telegram_local_*` preflight fields beside Go runtime Telegram flags.
+- Part 59 LLM preflight: `llm check` / `make llm-check` report redacted local OpenAI-compatible config readiness, and review-status prints `llm_local_*` fields.

@@ -51,6 +51,7 @@ fi
 ready="$(curl -fsS --max-time 5 "$GO_URL/ready" 2>/dev/null || true)"
 status="$(curl -fsS --max-time 5 "$GO_URL/status" 2>/dev/null || true)"
 telegram_check="$(GO="${GO:-go}" "$ROOT/scripts/telegram-check.sh" 2>/dev/null || true)"
+llm_check="$(GO="${GO:-go}" "$ROOT/scripts/llm-check.sh" 2>/dev/null || true)"
 
 printf 'branch: %s\n' "$branch"
 printf 'latest_commit: %s\n' "$commit"
@@ -151,6 +152,24 @@ else
 	printf 'telegram_local_bot_token_configured: unknown\n'
 	printf 'telegram_local_chat_filter_enabled: unknown\n'
 	printf 'telegram_local_token_format: unknown\n'
+fi
+
+if [ -n "$llm_check" ]; then
+	printf '%s' "$llm_check" | "$PYTHON" -c '
+import json
+import sys
+
+data = json.load(sys.stdin)
+print("llm_local_ready: " + str(data.get("ready") is True).lower())
+print("llm_local_api_key_configured: " + str(data.get("api_key_configured") is True).lower())
+print("llm_local_model: " + str(data.get("model", "unknown") or "unknown"))
+print("llm_local_base_url_host: " + str(data.get("base_url_host", "unknown")))
+'
+else
+	printf 'llm_local_ready: unknown\n'
+	printf 'llm_local_api_key_configured: unknown\n'
+	printf 'llm_local_model: unknown\n'
+	printf 'llm_local_base_url_host: unknown\n'
 fi
 
 printf 'acceptance_command: make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python\n'
