@@ -19,7 +19,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/secret-scan.sh`: 9 lines after Part 70.
 - `scripts/telegram-check.sh`: 33 lines after Part 57.
 - `scripts/telegram-bot.sh`: 38 lines after Part 57.
-- `scripts/workflow-doctor.sh`: 117 lines after Part 96.
+- `scripts/workflow-doctor.sh`: 116 lines after Part 100.
 - `README.md`: 317 lines after Part 89.
 - `agents/README.md`: 30 lines after Part 89.
 - `docs/API.md`: 193 lines after Part 91.
@@ -64,7 +64,9 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `frontend/src/components/dashboard/OverviewPanel.tsx`: 115 lines after Part 85.
 - `frontend/src/components/dashboard/TasksPanel.tsx`: 50 lines.
 - `frontend/src/components/dashboard/LLMPanel.tsx`: 169 lines after Part 91.
-- `frontend/src/components/dashboard/AgentPanel.tsx`: 420 lines after Part 88.
+- `frontend/src/components/dashboard/AgentPanel.tsx`: 164 lines after Part 100.
+- `frontend/src/components/dashboard/AgentFileScanCard.tsx`: 60 lines after Part 100.
+- `frontend/src/components/dashboard/AgentProfileCards.tsx`: 209 lines after Part 100.
 - `frontend/src/components/dashboard/CommandPanel.tsx`: 106 lines after Part 89.
 - `frontend/src/components/dashboard/S3AgentSettingsCard.tsx`: 149 lines after Part 85.
 - `go-core/internal/queue/service.go`: 186 lines after Part 13, below limit.
@@ -79,11 +81,11 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `frontend/scripts/render-check.mjs`: 293 lines after Part 91.
 - `scripts/local-stack-status.sh`: 90 lines after Part 91.
 - `scripts/review-status.sh`: 334 lines after Part 91.
-- `scripts/smoke.sh`: 447 lines after Part 98.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 87 lines after Part 99.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 129 lines after Part 99.
+- `scripts/smoke.sh`: 449 lines after Part 100.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 89 lines after Part 100.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 131 lines after Part 100.
 - `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 446 lines after Part 95.
-- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 123 lines after Part 99.
+- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 124 lines after Part 100.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions

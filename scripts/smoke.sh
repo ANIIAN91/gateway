@@ -276,6 +276,8 @@ urls = [
     urljoin(base, "src/App.tsx"),
     urljoin(base, "src/hooks/useGatewayDashboard.ts"),
     urljoin(base, "src/components/dashboard/AgentPanel.tsx"),
+    urljoin(base, "src/components/dashboard/AgentFileScanCard.tsx"),
+    urljoin(base, "src/components/dashboard/AgentProfileCards.tsx"),
     urljoin(base, "src/components/dashboard/OverviewPanel.tsx"),
     urljoin(base, "src/components/dashboard/CommandPanel.tsx"),
     urljoin(base, "src/components/dashboard/S3AgentSettingsCard.tsx"),

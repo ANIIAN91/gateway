@@ -47,8 +47,7 @@ require_file "$WORKFLOW_DIR/final/final_review.md"
 require_file "$WORKFLOW_DIR/final/final_output.md"
 require_file "$WORKFLOW_DIR/final/verification_evidence.md"
 
-shopt -s nullglob
-parts=("$WORKFLOW_DIR"/part_[0-9][0-9])
+mapfile -t parts < <(find "$WORKFLOW_DIR" -maxdepth 1 -type d -name 'part_[0-9]*' | sort -V)
 if [ "${#parts[@]}" -eq 0 ]; then
 	fail "no part directories found under $WORKFLOW_DIR"
 fi
@@ -69,13 +68,13 @@ for part in "${parts[@]}"; do
 	expected=$((expected + 1))
 done
 
-latest_two_digit="$(printf "%02d" "$latest")"
-if ! grep -Eq "(Part ${latest}|Part ${latest_two_digit}|part_${latest_two_digit})" "$WORKFLOW_DIR/04_global_state.md"; then
-	fail "global state does not mention latest part: part_$latest_two_digit"
+latest_label="$(printf "%02d" "$latest")"
+if ! grep -Eq "(Part ${latest}|Part ${latest_label}|part_${latest_label})" "$WORKFLOW_DIR/04_global_state.md"; then
+	fail "global state does not mention latest part: part_$latest_label"
 fi
 
-if ! grep -Eq "(Part ${latest}|Part ${latest_two_digit}|part_${latest_two_digit})" "$WORKFLOW_DIR/final/acceptance_audit.md"; then
-	fail "acceptance audit does not mention latest part: part_$latest_two_digit"
+if ! grep -Eq "(Part ${latest}|Part ${latest_label}|part_${latest_label})" "$WORKFLOW_DIR/final/acceptance_audit.md"; then
+	fail "acceptance audit does not mention latest part: part_$latest_label"
 fi
 
 require_text "Frontend page ownership matches user correction" "$WORKFLOW_DIR/final/acceptance_audit.md"

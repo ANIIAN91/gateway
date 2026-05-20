@@ -48,6 +48,7 @@
 | Frontend dashboard orchestration split | `useGatewayDashboard` owns API state/actions while `App.tsx` owns navigation and panel composition | Done |
 | Frontend smoke hook alignment | Smoke checks `useGatewayDashboard.ts` for Agent API wiring after the App split | Done |
 | Frontend dashboard action simplification | `useGatewayDashboard` now shares busy/error action wrappers while preserving current failure propagation behavior | Done |
+| Frontend Agent panel split | `AgentPanel` composes the Agents page while scan preview and custom profile lifecycle UI live in focused components | Done |
 | Queue and worker observability | `/status` and CLI `status` expose `queue.by_status` and `queue.worker`; frontend shows pending/running/failed job metrics | Done |
 | Database-backed status aggregation | `/status` and CLI `status` count task/job statuses with SQLite aggregates instead of bounded list scans | Done |
 | Shared status payload | HTTP, CLI, and Telegram status flows use `server.App.Status` | Done |
@@ -85,6 +86,7 @@
 | Telegram frontend settings/status | Frontend Telegram tab shows runtime config status without storing bot token | Done |
 | Telegram Bot settings visibility | Frontend tab is labeled `Telegram Bot`, panel is titled `Telegram Bot Settings`, and smoke checks the live frontend markers | Done |
 | Workflow integrity gate | `scripts/workflow-doctor.sh`, `make workflow-doctor`, and `make doctor` check workflow continuity and file-size governance | Done |
+| Part 100 workflow continuity | `workflow-doctor` discovers numeric Part directories with version sorting, so `part_100` and later Parts are checked | Done |
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |

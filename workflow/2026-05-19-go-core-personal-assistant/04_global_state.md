@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 99 dashboard action simplification.
+Part 100 Agent panel responsibility split.
 
 ## Completed Work
 
@@ -113,10 +113,11 @@ Part 99 dashboard action simplification.
 - Part 97 frontend dashboard API state and action handlers are split from `App.tsx` into `useGatewayDashboard`.
 - Part 98 smoke now checks `useGatewayDashboard` for frontend Agent API wiring after the Part 97 split.
 - Part 99 `useGatewayDashboard` now uses shared dashboard action wrappers to reduce repeated busy/error scaffolding while preserving error propagation semantics.
+- Part 100 Agent frontend UI is split into page composition, scan preview, and custom profile lifecycle components; workflow doctor now covers three-digit Part directories.
 
 ## Current Work
 
-Part 99 dashboard action simplification.
+Part 100 Agent panel responsibility split.
 
 ## Blockers
 
@@ -124,11 +125,11 @@ None currently.
 
 ## Next Step
 
-Verify the dashboard action simplification, commit, and rerun final handoff.
+Verify the Agent panel split, commit, and rerun final handoff.
 
 ## Status Sentence
 
-第九十九部分执行阶段，前端 dashboard action 控制流正在精简，目标仍待用户验收。
+第一百部分执行阶段，Agents 前端组件职责正在拆分，目标仍待用户验收。
 
 ## Last Update
 

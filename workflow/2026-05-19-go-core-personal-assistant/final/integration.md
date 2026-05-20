@@ -121,3 +121,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 97 frontend dashboard hook split: `App.tsx` now owns shell/navigation composition while `useGatewayDashboard` owns API state and mutations.
 - Part 98 smoke hook marker alignment: frontend smoke now fetches `useGatewayDashboard.ts` and validates Agent API wiring after the App split.
 - Part 99 dashboard action simplification: `useGatewayDashboard` now separates data loading from shared action wrappers, reducing repeated busy/error scaffolding while preserving config/Agent error propagation.
+- Part 100 Agent panel split: `AgentPanel` now composes the Agents page while `AgentFileScanCard` and `AgentProfileCards` own scan preview and custom profile lifecycle UI; workflow doctor now includes Part 100+ directories.
