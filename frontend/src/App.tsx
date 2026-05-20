@@ -1,7 +1,7 @@
 import { Activity, Bot, ClipboardList, CloudUpload, Database, ListChecks, MessageCircle, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
-import { api, type AgentDescriptor, type AuditLog, type Capability, type CreateAgentPayload, type Job, type LLMConfigPayload, type LLMConfigResponse, type LLMConfigView, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task, type TelegramConfigPayload, type TelegramConfigResponse } from "./api";
+import { api, type AgentDescriptor, type AuditLog, type Capability, type CreateAgentPayload, type Job, type LLMConfigPayload, type LLMConfigResponse, type LLMConfigView, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task, type TelegramConfigPayload, type TelegramConfigResponse, type UpdateAgentPayload } from "./api";
 import { AgentPanel } from "./components/dashboard/AgentPanel";
 import { AuditPanel } from "./components/dashboard/AuditPanel";
 import { BackupPanel } from "./components/dashboard/BackupPanel";
@@ -215,6 +215,20 @@ export default function App() {
     }
   }
 
+  async function updateAgent(id: string, config: UpdateAgentPayload) {
+    setBusy(true);
+    setError("");
+    try {
+      await api.updateAgent(id, config);
+      await refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Update agent failed");
+      throw err;
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function archiveAgent(id: string) {
     setBusy(true);
     setError("");
@@ -361,6 +375,7 @@ export default function App() {
               onSaveTelegramConfig={saveTelegramConfig}
               onSaveS3Config={saveS3Config}
               onCreateAgent={createAgent}
+              onUpdateAgent={updateAgent}
               onArchiveAgent={archiveAgent}
             />
           ) : null}

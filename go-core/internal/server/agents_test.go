@@ -147,6 +147,24 @@ func TestAgentsRegistryCreatesCustomAgentProfile(t *testing.T) {
 		t.Fatalf("unexpected custom agent descriptor: %#v", custom)
 	}
 
+	resp, err = http.Post(server.URL+"/agents/"+created.Agent.ID, "application/json", bytes.NewBufferString(`{"name":"Renamed Ops","kind":"ops","capability":"ssh maintenance updated"}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("update status = %d", resp.StatusCode)
+	}
+	var updated struct {
+		Agent AgentDescriptor `json:"agent"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&updated); err != nil {
+		t.Fatal(err)
+	}
+	if updated.Agent.Name != "Renamed Ops" || updated.Agent.Capability != "ssh maintenance updated" {
+		t.Fatalf("unexpected updated agent: %#v", updated.Agent)
+	}
+	created.Agent.ID = updated.Agent.ID
+
 	resp, err = http.Post(server.URL+"/agents/"+created.Agent.ID+"/archive", "application/json", bytes.NewBufferString(`{"reason":"cleanup"}`))
 	if err != nil {
 		t.Fatal(err)
@@ -188,6 +206,27 @@ func TestAgentsArchiveRejectsBuiltInAgent(t *testing.T) {
 	}
 }
 
+func TestAgentsUpdateRejectsBuiltInAgent(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := New(config.Config{Name: "Test Go Gateway"}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Post(server.URL+"/agents/core-gateway", "application/json", bytes.NewBufferString(`{"name":"no"}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusNotFound {
+		t.Fatalf("expected built-in update to be rejected, got %d", resp.StatusCode)
+	}
+}
+
 func TestAgentsProfileWritesRejectRemoteBrowserOrigin(t *testing.T) {
 	ctx := context.Background()
 	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
@@ -200,7 +239,7 @@ func TestAgentsProfileWritesRejectRemoteBrowserOrigin(t *testing.T) {
 	server := httptest.NewServer(app.Handler())
 	defer server.Close()
 
-	for _, path := range []string{"/agents", "/agents/custom-test/archive"} {
+	for _, path := range []string{"/agents", "/agents/custom-test", "/agents/custom-test/archive"} {
 		req, err := http.NewRequest(http.MethodPost, server.URL+path, bytes.NewBufferString(`{"name":"x"}`))
 		if err != nil {
 			t.Fatal(err)

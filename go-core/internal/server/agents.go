@@ -66,7 +66,7 @@ func (a *App) agentsRoot(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *App) agentSubroutes(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost || !strings.HasSuffix(r.URL.Path, "/archive") {
+	if r.Method != http.MethodPost {
 		methodNotAllowed(w)
 		return
 	}
@@ -74,12 +74,29 @@ func (a *App) agentSubroutes(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusForbidden, errors.New("agent profile writes are limited to the local console origin"))
 		return
 	}
-	id := strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/agents/"), "/archive")
-	id = strings.Trim(strings.TrimPrefix(id, "custom-"), "/")
+	id, archive := profileIDFromAgentPath(r.URL.Path)
 	if id == "" {
 		writeError(w, http.StatusBadRequest, errors.New("agent profile id is required"))
 		return
 	}
+	if archive {
+		a.archiveAgentProfile(w, r, id)
+		return
+	}
+	a.updateAgentProfile(w, r, id)
+}
+
+func profileIDFromAgentPath(path string) (string, bool) {
+	raw := strings.Trim(strings.TrimPrefix(path, "/agents/"), "/")
+	archive := strings.HasSuffix(raw, "/archive")
+	if archive {
+		raw = strings.TrimSuffix(raw, "/archive")
+	}
+	raw = strings.Trim(strings.TrimPrefix(raw, "custom-"), "/")
+	return raw, archive
+}
+
+func (a *App) archiveAgentProfile(w http.ResponseWriter, r *http.Request, id string) {
 	var req struct {
 		Reason string `json:"reason"`
 	}
@@ -93,6 +110,24 @@ func (a *App) agentSubroutes(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"agent_profile": profile})
+}
+
+func (a *App) updateAgentProfile(w http.ResponseWriter, r *http.Request, id string) {
+	var req struct {
+		Name       string `json:"name"`
+		Kind       string `json:"kind"`
+		Capability string `json:"capability"`
+	}
+	if err := readJSON(r, &req); err != nil {
+		writeError(w, http.StatusBadRequest, err)
+		return
+	}
+	profile, err := a.Store.UpdateAgentProfile(r.Context(), id, req.Name, req.Kind, req.Capability)
+	if err != nil {
+		writeError(w, http.StatusNotFound, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"agent": customAgentDescriptor(profile)})
 }
 
 func (a *App) agentRegistry(ctx context.Context) AgentsResponse {

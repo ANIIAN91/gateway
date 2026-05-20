@@ -72,6 +72,44 @@ FROM agent_profiles WHERE enabled = 1 ORDER BY created_at ASC LIMIT ?`, limit)
 	return profiles, rows.Err()
 }
 
+func (s *Store) UpdateAgentProfile(ctx context.Context, id string, name string, kind string, capability string) (AgentProfile, error) {
+	id = strings.TrimSpace(id)
+	name = strings.TrimSpace(name)
+	kind = strings.TrimSpace(kind)
+	capability = strings.TrimSpace(capability)
+	if id == "" {
+		return AgentProfile{}, errors.New("agent profile id is required")
+	}
+	if name == "" {
+		return AgentProfile{}, errors.New("agent name is required")
+	}
+	if kind == "" {
+		kind = "custom"
+	}
+	if capability == "" {
+		capability = "manual workflow"
+	}
+	now := Now()
+	result, err := s.db.ExecContext(ctx, `UPDATE agent_profiles
+SET name = ?, kind = ?, capability = ?, updated_at = ? WHERE id = ? AND enabled = 1`,
+		name, kind, capability, now, id,
+	)
+	if err != nil {
+		return AgentProfile{}, err
+	}
+	affected, err := result.RowsAffected()
+	if err != nil {
+		return AgentProfile{}, err
+	}
+	if affected == 0 {
+		return AgentProfile{}, errors.New("agent profile not found")
+	}
+	if _, err := s.AddAudit(ctx, "go-core", "update_agent_profile", "agent_profile", &id, "allow", name); err != nil {
+		return AgentProfile{}, err
+	}
+	return s.GetAgentProfile(ctx, id)
+}
+
 func (s *Store) ArchiveAgentProfile(ctx context.Context, id string, reason string) (AgentProfile, error) {
 	id = strings.TrimSpace(id)
 	if id == "" {

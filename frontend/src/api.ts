@@ -61,6 +61,8 @@ export type CreateAgentPayload = {
   capability: string;
 };
 
+export type UpdateAgentPayload = CreateAgentPayload;
+
 export type StatusCounts = {
   total: number;
   by_status: Record<string, number>;
@@ -220,6 +222,11 @@ export const api = {
   agents: () => request<AgentsResponse>("/agents"),
   createAgent: (agent: CreateAgentPayload) =>
     request<{ agent: AgentDescriptor }>("/agents", { method: "POST", body: JSON.stringify(agent) }),
+  updateAgent: (id: string, agent: UpdateAgentPayload) =>
+    request<{ agent: AgentDescriptor }>(`/agents/${encodeURIComponent(id)}`, {
+      method: "POST",
+      body: JSON.stringify(agent),
+    }),
   archiveAgent: (id: string, reason: string) =>
     request<{ agent_profile: unknown }>(`/agents/${encodeURIComponent(id)}/archive`, {
       method: "POST",

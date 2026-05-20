@@ -93,6 +93,14 @@ func TestStoreAgentProfiles(t *testing.T) {
 		t.Fatalf("unexpected profiles: %#v", profiles)
 	}
 
+	updated, err := st.UpdateAgentProfile(ctx, profile.ID, "Renamed Ops", "ops", "ssh maintenance")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if updated.Name != "Renamed Ops" || updated.Kind != "ops" || updated.Capability != "ssh maintenance" {
+		t.Fatalf("unexpected updated profile: %#v", updated)
+	}
+
 	archived, err := st.ArchiveAgentProfile(ctx, profile.ID, "test archive")
 	if err != nil {
 		t.Fatal(err)

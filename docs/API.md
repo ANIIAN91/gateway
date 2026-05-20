@@ -103,6 +103,8 @@ GET /audit
 GET /agents
 POST /agents
 {"name":"Lab Server Ops","kind":"ops","capability":"ssh maintenance"}
+POST /agents/{agent_id}
+{"name":"Renamed Ops","kind":"ops","capability":"ssh maintenance updated"}
 POST /agents/{agent_id}/archive
 {"reason":"no longer needed"}
 GET /agent/config/llm
@@ -147,7 +149,7 @@ POST /agent/config/s3
 }
 ```
 
-`POST /agents` creates a local custom Agent Profile. `POST /agents/{agent_id}/archive` disables a custom profile without deleting its database row; built-in Agents cannot be archived. Custom profiles are registry entries only: they are persisted in SQLite, returned with `custom: true`, and do not create work routes or execute operations.
+`POST /agents` creates a local custom Agent Profile. `POST /agents/{agent_id}` updates a custom profile's non-secret descriptor fields. `POST /agents/{agent_id}/archive` disables a custom profile without deleting its database row. Built-in Agents cannot be edited or archived. Custom profiles are registry entries only: they are persisted in SQLite, returned with `custom: true`, and do not create work routes or execute operations.
 
 The registry includes only descriptors, readiness flags, routes, and job types. It does not return provider keys, Telegram tokens, S3 access key IDs, S3 secret keys, or Bitwarden session values.
 

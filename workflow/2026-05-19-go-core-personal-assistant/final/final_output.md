@@ -93,8 +93,9 @@
 | Agent-owned LLM/Telegram config save | `/agent/config/llm`, `/agent/config/telegram`, and `/#agents` save Base URL/API key/model and Bot Token/Chat ID without returning secrets | Done |
 | Telegram settings de-duplication | Overview and Telegram Bot pages no longer render `Telegram Bot Settings`; Agents remains the settings owner | Done |
 | Custom Agent Profiles | SQLite `agent_profiles`, `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile` provide non-secret registry entries | Done |
+| Custom Agent Profile edit | `POST /agents/{id}`, CLI `agents update`, and frontend custom-row edit action update profile descriptors without touching built-ins | Done |
 | Custom Agent Profile archive | `POST /agents/{id}/archive`, CLI `agents archive`, and frontend custom-row archive action disable custom profiles without deleting records | Done |
-| Custom Agent archive render proof | `frontend/scripts/render-check.mjs` renders `AgentPanel` with custom and built-in rows to verify archive visibility is custom-only | Done |
+| Custom Agent edit/archive render proof | `frontend/scripts/render-check.mjs` renders `AgentPanel` with custom and built-in rows to verify edit/archive visibility is custom-only | Done |
 | Bitwarden SSH Ops preflight | `ops.bitwarden` and `make bitwarden-check` report local SSH agent readiness without returning `BW_SESSION` | Done |
 | Queue pending cancel | Go API/CLI and frontend Queue page can cancel pending jobs without deleting records | Done |
 | S3 backup settings ownership | S3/OSS config save lives under `S3 Backup Server Agent`; `#backup` is evidence-check only | Done |
@@ -511,6 +512,20 @@ cd frontend && npm run render-check
 
 cd frontend && npm run build
 # passed after Part 81 verification-only change
+
+cd go-core && go test ./...
+# passed after adding custom Agent Profile edit
+
+cd frontend && npm run build
+# passed after adding custom Agent edit controls
+
+cd frontend && npm run render-check
+# passed with custom-only edit/archive visibility assertions
+
+go run ./cmd/researchops-gateway --db "$DB" agents add "CLI Edit Probe" custom "draft capability"
+go run ./cmd/researchops-gateway --db "$DB" agents update "$ID" "CLI Edited Probe" ops "updated capability"
+go run ./cmd/researchops-gateway --db "$DB" agents archive "$ID" "cli lifecycle test"
+# passed with a temp SQLite DB; edited profile appears before archive and is hidden after archive
 ```
 
 ## Residual Scope Notes

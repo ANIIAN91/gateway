@@ -119,10 +119,11 @@ try {
       onSaveTelegramConfig: async () => ({}),
       onSaveS3Config: async () => ({}),
       onCreateAgent: async () => undefined,
+      onUpdateAgent: async () => undefined,
       onArchiveAgent: async () => undefined,
     }),
     "AgentPanel custom archive row",
-    ["Archive Lab Server Ops"],
+    ["Edit Lab Server Ops", "Archive Lab Server Ops"],
   );
   assertNotRenderedElement(
     React.createElement(AgentPanel, {
@@ -148,10 +149,11 @@ try {
       onSaveTelegramConfig: async () => ({}),
       onSaveS3Config: async () => ({}),
       onCreateAgent: async () => undefined,
+      onUpdateAgent: async () => undefined,
       onArchiveAgent: async () => undefined,
     }),
     "AgentPanel built-in archive row",
-    ["Archive Core Gateway Agent"],
+    ["Edit Core Gateway Agent", "Archive Core Gateway Agent"],
   );
 
   console.log("frontend render check ok");

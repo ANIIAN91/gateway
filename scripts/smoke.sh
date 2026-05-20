@@ -256,6 +256,7 @@ found_agent_api = False
 found_agent_panel = False
 found_agent_profile_create = False
 found_agent_profile_api = False
+found_agent_profile_update = False
 found_agent_profile_archive = False
 found_s3_agent_config = False
 found_bitwarden_agent_config = False
@@ -289,6 +290,8 @@ for url in urls:
         found_agent_profile_create = True
     if "api.createAgent" in content and "onCreateAgent" in content:
         found_agent_profile_api = True
+    if ("api.updateAgent" in content and "onUpdateAgent" in content) or ("onUpdateAgent" in content and "Edit " in content):
+        found_agent_profile_update = True
     if "api.archiveAgent" in content and "onArchiveAgent" in content and "Archive" in content:
         found_agent_profile_archive = True
     if "S3 Backup Server Agent" in content and "Endpoint URL" in content and "Secret Access Key" in content and "Save Config" in content and "S3 Runtime Config" in content and "make s3-check" in content:
@@ -332,6 +335,9 @@ if not found_agent_profile_create:
     raise SystemExit(1)
 if not found_agent_profile_api:
     print("frontend custom Agent profile API marker not found", file=sys.stderr)
+    raise SystemExit(1)
+if not found_agent_profile_update:
+    print("frontend custom Agent profile update marker not found", file=sys.stderr)
     raise SystemExit(1)
 if not found_agent_profile_archive:
     print("frontend custom Agent profile archive marker not found", file=sys.stderr)

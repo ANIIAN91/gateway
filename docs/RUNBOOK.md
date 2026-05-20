@@ -128,6 +128,14 @@ curl -sS -X POST http://127.0.0.1:18789/agents \
 
 The frontend `Agents` page has the same `Create Agent Profile` form. Custom profiles appear in the Agent Registry with `custom=true`; they do not execute work until a later audited Agent operation is added.
 
+Update a custom Agent Profile's non-secret descriptor fields:
+
+```bash
+curl -sS -X POST http://127.0.0.1:18789/agents/custom-<profile-id> \
+  -H 'Content-Type: application/json' \
+  -d '{"name":"Renamed Ops","kind":"ops","capability":"ssh maintenance updated"}'
+```
+
 Archive a custom Agent Profile without deleting its audit trail:
 
 ```bash
@@ -136,7 +144,7 @@ curl -sS -X POST http://127.0.0.1:18789/agents/custom-<profile-id>/archive \
   -d '{"reason":"no longer needed"}'
 ```
 
-Built-in Agents are not archivable. The frontend shows the archive action only for custom profiles.
+Built-in Agents are not editable or archivable. The frontend shows edit/archive actions only for custom profiles.
 
 Start the frontend console:
 
@@ -276,6 +284,7 @@ make frontend-render-check
 make verify PYTHON=.venv/bin/python
 make go-status
 cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents list
+cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents update <profile-id> "Renamed Ops" ops "ssh maintenance updated"
 cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents archive <profile-id>
 make go-serve
 make go-start

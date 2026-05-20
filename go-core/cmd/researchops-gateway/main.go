@@ -116,6 +116,7 @@ func usage() {
   researchops-gateway [--db path] status
   researchops-gateway [--db path] agents list
   researchops-gateway [--db path] agents add NAME [KIND] [CAPABILITY]
+  researchops-gateway [--db path] agents update ID NAME [KIND] [CAPABILITY]
   researchops-gateway [--db path] agents archive ID [REASON]
   researchops-gateway [--db path] tasks list
   researchops-gateway [--db path] tasks add "title" [due_at]
@@ -179,6 +180,24 @@ func agentsCommand(ctx context.Context, app *server.App, args []string) error {
 			reason = strings.Join(args[2:], " ")
 		}
 		profile, err := app.Store.ArchiveAgentProfile(ctx, strings.TrimPrefix(args[1], "custom-"), reason)
+		if err != nil {
+			return err
+		}
+		return printJSON(map[string]any{"agent_profile": profile})
+	}
+	if args[0] == "update" {
+		if len(args) < 3 {
+			return fmt.Errorf("agent profile id and name are required")
+		}
+		kind := "custom"
+		if len(args) > 3 {
+			kind = args[3]
+		}
+		capability := "manual workflow"
+		if len(args) > 4 {
+			capability = strings.Join(args[4:], " ")
+		}
+		profile, err := app.Store.UpdateAgentProfile(ctx, strings.TrimPrefix(args[1], "custom-"), args[2], kind, capability)
 		if err != nil {
 			return err
 		}

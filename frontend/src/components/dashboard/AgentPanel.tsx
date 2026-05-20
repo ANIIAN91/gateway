@@ -1,8 +1,8 @@
-import { Archive, Bot, CloudUpload, KeyRound, MessageCircle, Plus, Sparkles } from "lucide-react";
+import { Archive, Bot, CloudUpload, KeyRound, MessageCircle, Pencil, Plus, Save, Sparkles, X } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useState } from "react";
 
-import type { AgentDescriptor, CreateAgentPayload, LLMConfigPayload, LLMConfigResponse, LLMConfigView, S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload, TelegramConfigPayload, TelegramConfigResponse } from "../../api";
+import type { AgentDescriptor, CreateAgentPayload, LLMConfigPayload, LLMConfigResponse, LLMConfigView, S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload, TelegramConfigPayload, TelegramConfigResponse, UpdateAgentPayload } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
@@ -23,6 +23,7 @@ export function AgentPanel({
   onSaveTelegramConfig,
   onSaveS3Config,
   onCreateAgent,
+  onUpdateAgent,
   onArchiveAgent,
 }: {
   status: StatusPayload | null;
@@ -34,6 +35,7 @@ export function AgentPanel({
   onSaveTelegramConfig: (config: TelegramConfigPayload) => Promise<TelegramConfigResponse>;
   onSaveS3Config: (config: S3ConfigPayload) => Promise<S3ConfigResponse>;
   onCreateAgent: (config: CreateAgentPayload) => Promise<void>;
+  onUpdateAgent: (id: string, config: UpdateAgentPayload) => Promise<void>;
   onArchiveAgent: (id: string) => Promise<void>;
 }) {
   const registry = agents.length > 0 ? agents : fallbackAgents;
@@ -48,12 +50,15 @@ export function AgentPanel({
           {registry.map((agent) => (
             <AgentRow
               key={agent.id}
+              id={agent.id}
               icon={iconForAgent(agent)}
               name={agent.name}
+              kind={agent.kind}
               status={agent.status}
               tone={agent.tone}
               capability={agent.capability}
               custom={agent.custom === true}
+              onUpdate={(config) => onUpdateAgent(agent.id, config)}
               onArchive={() => onArchiveAgent(agent.id)}
               busy={busy}
             />
@@ -213,40 +218,98 @@ function iconForAgent(agent: AgentDescriptor): LucideIcon {
 }
 
 function AgentRow({
+  id,
   icon: Icon,
   name,
+  kind,
   status,
   tone,
   capability,
   custom,
+  onUpdate,
   onArchive,
   busy,
 }: {
+  id: string;
   icon: LucideIcon;
   name: string;
+  kind: string;
   status: string;
   tone: Tone;
   capability: string;
   custom: boolean;
+  onUpdate: (config: UpdateAgentPayload) => Promise<void>;
   onArchive: () => Promise<void>;
   busy: boolean;
 }) {
+  const [editing, setEditing] = useState(false);
+  const [editName, setEditName] = useState(name);
+  const [editKind, setEditKind] = useState(kind);
+  const [editCapability, setEditCapability] = useState(capability);
+  const [editState, setEditState] = useState<"idle" | "saved" | "failed">("idle");
+
+  function startEditing() {
+    setEditName(name);
+    setEditKind(kind);
+    setEditCapability(capability);
+    setEditState("idle");
+    setEditing(true);
+  }
+
+  async function saveProfile() {
+    if (!editName.trim()) return;
+    setEditState("idle");
+    try {
+      await onUpdate({
+        name: editName.trim(),
+        kind: editKind.trim() || "custom",
+        capability: editCapability.trim() || "manual workflow",
+      });
+      setEditing(false);
+      setEditState("saved");
+    } catch {
+      setEditState("failed");
+    }
+  }
+
   return (
-    <div className="grid min-h-16 gap-3 rounded-md border border-neutral-200 px-3 py-3 sm:grid-cols-[1fr_auto_auto] sm:items-center">
+    <div className="grid min-h-16 gap-3 rounded-md border border-neutral-200 px-3 py-3 sm:grid-cols-[1fr_auto_auto_auto] sm:items-center">
       <div className="flex min-w-0 items-center gap-3">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-neutral-100 text-neutral-700">
           <Icon className="h-4 w-4" aria-hidden="true" />
         </div>
         <div className="min-w-0">
           <div className="font-medium text-neutral-950">{name}</div>
-          <div className="truncate text-sm text-neutral-500">{capability}</div>
+          <div className="truncate text-sm text-neutral-500">{kind} / {capability}</div>
         </div>
       </div>
       <Badge tone={tone}>{status}</Badge>
       {custom ? (
+        <Button type="button" variant="secondary" size="icon" onClick={startEditing} disabled={busy} aria-label={`Edit ${name}`} data-agent-id={id}>
+          <Pencil className="h-4 w-4" aria-hidden="true" />
+        </Button>
+      ) : null}
+      {custom ? (
         <Button type="button" variant="secondary" size="icon" onClick={() => void onArchive()} disabled={busy} aria-label={`Archive ${name}`}>
           <Archive className="h-4 w-4" aria-hidden="true" />
         </Button>
+      ) : null}
+      {custom && editing ? (
+        <div className="grid gap-3 border-t border-neutral-200 pt-3 sm:col-span-4 lg:grid-cols-[1fr_180px_1fr_auto] lg:items-end">
+          <Field label="Name" value={editName} onChange={setEditName} placeholder="Server Ops Agent" />
+          <Field label="Kind" value={editKind} onChange={setEditKind} placeholder="ops" />
+          <Field label="Capability" value={editCapability} onChange={setEditCapability} placeholder="ssh maintenance" />
+          <div className="flex items-center gap-2">
+            {editState === "saved" ? <span className="text-xs text-emerald-700">Saved</span> : null}
+            {editState === "failed" ? <span className="text-xs text-rose-700">Failed</span> : null}
+            <Button type="button" variant="secondary" size="icon" onClick={() => setEditing(false)} aria-label={`Cancel edit ${name}`}>
+              <X className="h-4 w-4" aria-hidden="true" />
+            </Button>
+            <Button type="button" size="icon" onClick={() => void saveProfile()} disabled={busy || !editName.trim()} aria-label={`Save ${name}`}>
+              <Save className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          </div>
+        </div>
       ) : null}
     </div>
   );

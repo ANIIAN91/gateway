@@ -76,6 +76,7 @@
 - [x] Go core 提供 `/agents` 脱敏 Agent Registry，返回 core、LLM、Telegram、S3 Backup Server、Bitwarden SSH Ops 等 Agent 描述
 - [x] Go core 提供 `/agent/config/llm` 和 `/agent/config/telegram` 本地 Agent 配置保存端点，写入忽略提交的 `.env`，响应不返回 API key 或 Bot token
 - [x] Go core 支持本地自定义 Agent Profile：`POST /agents` 写入 SQLite，`GET /agents` 合并返回，且不包含 secret 字段
+- [x] Go core 支持编辑本地自定义 Agent Profile：`POST /agents/{id}` / CLI `agents update` 只更新 name/kind/capability，不影响内置 Agent
 - [x] Go core 支持归档本地自定义 Agent Profile：`POST /agents/{id}/archive` / CLI `agents archive` 仅禁用 custom profile，不删除记录、不影响内置 Agent
 - [x] Go core `/status` 提供 S3/OSS 备份配置脱敏状态：`backup.s3`
 - [x] Go core `/status` 提供 Bitwarden SSH Ops Agent 本地脱敏预检状态：`ops.bitwarden`
@@ -84,14 +85,15 @@
 - [x] Python executor 提供 `s3-backup-check` 只读 S3/OSS 备份证据检查，不上传、不删除、不输出 secret
 - [x] React + TypeScript + Vite 前端已添加到 `frontend/`
 - [x] 前端 overview 使用 `/status` 聚合任务/队列指标
-- [x] 前端提供 Telegram 配置状态页，不在浏览器保存 bot token
-- [x] 前端 overview 直接显示完整 Telegram Bot Settings 卡片，`/#telegram` 仍可直达设置页
-- [x] 前端渲染检查会实际渲染 `/`、`/#telegram` 和 `?tab=telegram`，确认 Telegram Bot Settings 出现在页面输出中
+- [x] 前端提供 Telegram Runtime 状态页，不在浏览器持久保存 bot token
+- [x] 前端 overview 不重复显示 Telegram Bot Settings，`/#telegram` 显示 runtime 状态，`/#agents` 作为全局 Agent 设置入口
+- [x] 前端渲染检查会实际渲染 `/`、`/#agents`、`/#telegram` 和 `?tab=telegram`，确认 Telegram Bot Settings 只在 Agents 设置面中出现
 - [x] 前端 `/#agents` 消费 Go `/agents`，提供 Agent Registry，并把 LLM、Telegram、S3 Backup Server Agent、Bitwarden SSH Ops Agent 作为全局 Agent 设置面管理
 - [x] 前端 `/#agents` 提供 LLM base URL、API key、model 和 Telegram Bot Token、Chat ID 的保存按钮；Overview 和 Telegram Bot 页不重复渲染 Telegram 设置表单
 - [x] 前端 `/#agents` 可以创建本地自定义 Agent Profile，新增条目进入 Agent Registry 但不会直接执行远程操作
+- [x] 前端 `/#agents` 对 custom Agent Profile 提供编辑操作，内置 Agent 不显示编辑按钮
 - [x] 前端 `/#agents` 对 custom Agent Profile 提供归档操作，内置 Agent 不显示归档按钮
-- [x] 前端 render check 直接渲染含 custom 与内置条目的 Agent Registry，验证归档按钮只出现在 custom Agent Profile 行
+- [x] 前端 render check 直接渲染含 custom 与内置条目的 Agent Registry，验证编辑/归档按钮只出现在 custom Agent Profile 行
 - [x] 前端 S3 Backup Server Agent 可以通过 `Save Config` 保存 S3/OSS 配置到本地后端，不把 key 暴露到状态响应或队列输入
 - [x] 前端 `/#backup` 只保留 S3 备份证据检查入口，可以直接 enqueue `s3-backup-check`，只提交 prefix/object key，不提交 S3 secret
 - [x] 前端 S3 备份证据检查在 S3 Backup Server Agent 未 ready 时不会继续 enqueue，Queue 页可取消 pending job
