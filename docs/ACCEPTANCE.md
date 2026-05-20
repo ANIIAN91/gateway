@@ -83,6 +83,7 @@
 - [x] `make review-status` 展示 Go runtime Telegram 状态和本地 Telegram 预检状态
 - [x] Go core 和 Makefile 提供 `llm check` / `make llm-check` 脱敏预检
 - [x] `make review-status` 展示本地 LLM 预检状态，不输出 API key
+- [x] 前端 LLM 页展示 runtime model 和本地 `make llm-check` 命令
 - [x] 前端构建通过：`npm run build`
 - [x] Makefile 提供混合架构验证入口：`make test-all PYTHON=.venv/bin/python`
 - [x] Makefile 提供离线预检 + 测试构建入口：`make verify PYTHON=.venv/bin/python`

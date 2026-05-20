@@ -17,7 +17,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/telegram-check.sh`: 33 lines after Part 57.
 - `scripts/telegram-bot.sh`: 38 lines after Part 57.
 - `scripts/workflow-doctor.sh`: 78 lines after Part 45.
-- `scripts/smoke.sh`: 213 lines after Part 55.
+- `scripts/smoke.sh`: 220 lines after Part 60.
 - `docs/RUNBOOK.md`: 197 lines after Part 56.
 - New Go and frontend files should be split before 500 lines.
 - `go-core/internal/store/store.go`: 402 lines after Part 06 split.
@@ -33,6 +33,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `frontend/src/components/dashboard/QueuePanel.tsx`: 80 lines.
 - `frontend/src/components/dashboard/OverviewPanel.tsx`: 103 lines after Part 54.
 - `frontend/src/components/dashboard/TasksPanel.tsx`: 50 lines.
+- `frontend/src/components/dashboard/LLMPanel.tsx`: 93 lines after Part 60.
 - `go-core/internal/queue/service.go`: 186 lines after Part 13, below limit.
 - `go-core/internal/server/status.go`: 86 lines after Part 49.
 - `scripts/start-go-core.sh`: 84 lines after Part 49.

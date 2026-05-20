@@ -150,6 +150,7 @@ def fetch(url):
 urls = [
     urljoin(base, "src/App.tsx"),
     urljoin(base, "src/components/dashboard/OverviewPanel.tsx"),
+    urljoin(base, "src/components/dashboard/LLMPanel.tsx"),
     urljoin(base, "src/components/dashboard/TelegramPanel.tsx"),
 ]
 try:
@@ -162,6 +163,7 @@ except URLError:
 
 found_tab = False
 found_overview_entry = False
+found_llm_panel = False
 found_panel = False
 
 for url in urls:
@@ -173,6 +175,8 @@ for url in urls:
         found_tab = True
     if "Telegram Bot" in content and "onOpenTelegram" in content and "Settings" in content:
         found_overview_entry = True
+    if "LLM Settings" in content and "Runtime Model" in content and "make llm-check" in content:
+        found_llm_panel = True
     if "Telegram Bot Settings" in content and "Bot Token" in content and "Allowed Chat ID" in content and "make telegram-check" in content and "make telegram-bot" in content:
         found_panel = True
 
@@ -181,6 +185,9 @@ if not found_tab:
     raise SystemExit(1)
 if not found_overview_entry:
     print("frontend Telegram overview settings entry marker not found", file=sys.stderr)
+    raise SystemExit(1)
+if not found_llm_panel:
+    print("frontend LLM settings/check marker not found", file=sys.stderr)
     raise SystemExit(1)
 if not found_panel:
     print("frontend Telegram settings panel/check marker not found", file=sys.stderr)

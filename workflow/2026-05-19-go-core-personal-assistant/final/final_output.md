@@ -299,6 +299,12 @@ ENV_FILE=/tmp/researchops-missing-env RESEARCHOPS_LLM_BASE_URL='https://code.ani
 
 ENV_FILE=/tmp/researchops-missing-env RESEARCHOPS_LLM_BASE_URL='https://code.aniian.com' RESEARCHOPS_LLM_API_KEY='dummy-secret' RESEARCHOPS_LLM_MODEL='gpt-5.5' make review-status PYTHON=.venv/bin/python
 # prints llm_local_ready: true and llm_local_api_key_configured: true without printing the key
+
+cd frontend && npm run build
+# frontend build passed after adding LLM Settings and local check command
+
+make smoke CHECK_LLM=0 PYTHON=.venv/bin/python
+# smoke ok, including LLM Settings / Runtime Model / make llm-check markers
 ```
 
 ## Residual Scope Notes

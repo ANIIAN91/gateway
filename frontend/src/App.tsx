@@ -256,7 +256,7 @@ export default function App() {
           ) : null}
           {tab === "audit" ? <AuditPanel logs={audit} /> : null}
           {tab === "llm" ? (
-            <LLMPanel prompt={prompt} reply={llmReply} onPrompt={setPrompt} onSend={sendPrompt} busy={busy} />
+            <LLMPanel status={status} prompt={prompt} reply={llmReply} onPrompt={setPrompt} onSend={sendPrompt} busy={busy} />
           ) : null}
           {tab === "telegram" ? <TelegramPanel status={status} /> : null}
         </div>

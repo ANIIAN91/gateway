@@ -88,6 +88,7 @@ Do not commit `.env`.
 - Operator runbook: `docs/RUNBOOK.md`
 - Acceptance checklist: `docs/ACCEPTANCE.md`
 - Frontend Telegram settings: `http://127.0.0.1:5173/#telegram`
+- Frontend LLM settings/check command: `http://127.0.0.1:5173/#llm`
 - Frontend overview: `http://127.0.0.1:5173/` shows a Telegram Bot status card with a Settings button
 - Frontend generated Telegram command uses `make telegram-check` and `make telegram-bot`
 - Telegram CLI preflight: `make telegram-check`

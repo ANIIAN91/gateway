@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 59 LLM local preflight.
+Part 60 frontend LLM settings/check surface.
 
 ## Completed Work
 
@@ -73,10 +73,11 @@ Part 59 LLM local preflight.
 - Part 57 frontend Telegram generated commands now use the project-level Make targets, and explicit shell token/chat exports override empty `.env` values.
 - Part 58 review-status now reports local Telegram preflight readiness alongside Go runtime Telegram status.
 - Part 59 Go core and Makefile now provide redacted LLM local preflight, and review-status reports `llm_local_*` fields.
+- Part 60 frontend LLM panel now shows runtime model and project-level `make llm-check` / credentialed acceptance commands.
 
 ## Current Work
 
-Part 59 LLM local preflight and commit preparation.
+Part 60 frontend LLM settings/check surface and commit preparation.
 
 ## Blockers
 
@@ -84,11 +85,11 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the LLM preflight, then continue acceptance hardening.
+Run final checks, commit the frontend LLM settings surface, then continue acceptance hardening.
 
 ## Status Sentence
 
-第五十九部分执行阶段，LLM 已具备脱敏本地预检并接入 review-status，目标仍待用户验收。
+第六十部分执行阶段，前端 LLM 页已展示 runtime model 和本地预检命令，目标仍待用户验收。
 
 ## Last Update
 
