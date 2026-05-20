@@ -34,7 +34,8 @@
 | Backend: Python FastAPI | Existing FastAPI retained and extended in `src/researchops_gateway/api.py` | Done |
 | Frontend: React + TypeScript + Vite | `frontend/package.json`, `frontend/src/*`, Vite build | Done |
 | UI: shadcn/ui + Tailwind CSS | `frontend/components.json`, `frontend/src/components/ui/*`, `frontend/src/styles.css` | Done |
-| Tests | Python 19 passed, Go tests passed, frontend build passed | Done |
+| Tests | Python tests passed, Go tests passed, frontend build passed | Done |
+| Final test evidence wording | Final files use `Python tests passed` and workflow doctor rejects stale exact-count wording | Done |
 | Branch commit | `feat: add go core personal assistant` on `feature/go-core-personal-assistant` | Done |
 | Go queue dispatch to Python executor | `POST /queue/dispatch`, CLI `queue dispatch`, live dispatch success | Done |
 | User-provided LLM base URL/model/key | Used via local process environment; not committed; live `/llm/chat` returned `API_OK` | Done |

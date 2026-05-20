@@ -19,7 +19,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/secret-scan.sh`: 9 lines after Part 70.
 - `scripts/telegram-check.sh`: 33 lines after Part 57.
 - `scripts/telegram-bot.sh`: 38 lines after Part 57.
-- `scripts/workflow-doctor.sh`: 110 lines after Part 93.
+- `scripts/workflow-doctor.sh`: 114 lines after Part 95.
 - `README.md`: 317 lines after Part 89.
 - `agents/README.md`: 30 lines after Part 89.
 - `docs/API.md`: 193 lines after Part 91.
@@ -79,10 +79,10 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/local-stack-status.sh`: 90 lines after Part 91.
 - `scripts/review-status.sh`: 334 lines after Part 91.
 - `scripts/smoke.sh`: 446 lines after Part 91.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 82 lines after Part 94.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 124 lines after Part 94.
-- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 446 lines after Part 93.
-- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 118 lines after Part 94.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 83 lines after Part 95.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 125 lines after Part 95.
+- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 446 lines after Part 95.
+- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 119 lines after Part 95.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions

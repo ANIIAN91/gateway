@@ -6,7 +6,7 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 .venv/bin/python -m pytest -q
-# 19 passed
+# Python tests passed
 
 cd go-core && go test ./...
 # all packages passed
@@ -270,7 +270,7 @@ ENV_FILE=<missing env> RESEARCHOPS_S3_ENDPOINT='https://s3.example.test' RESEARC
 # 9 passed
 
 make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
-# workflow doctor ok, Python 19 passed, Go tests passed, frontend build passed, render check ok, smoke ok
+# workflow doctor ok, Python tests passed, Go tests passed, frontend build passed, render check ok, smoke ok
 
 make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 # passed after adding frontend S3 evidence enqueue action

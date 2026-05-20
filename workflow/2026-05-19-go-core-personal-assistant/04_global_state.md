@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 94 Agent server test split.
+Part 95 final test evidence wording guard.
 
 ## Completed Work
 
@@ -108,10 +108,11 @@ Part 94 Agent server test split.
 - Part 92 final acceptance audit and workflow doctor now guard against stale page-ownership claims.
 - Part 93 final command evidence is split from `final_output.md` into `final/verification_evidence.md` to keep final handoff files reviewable.
 - Part 94 Agent server tests are split by built-in registry behavior vs custom profile lifecycle/scan/write safety.
+- Part 95 final handoff files now use count-agnostic Python test wording, and workflow doctor rejects stale `Python 19 passed` in current final files.
 
 ## Current Work
 
-Part 94 Agent server test split.
+Part 95 final test evidence wording guard.
 
 ## Blockers
 
@@ -119,11 +120,11 @@ None currently.
 
 ## Next Step
 
-Verify the Agent server test split, commit, and run final handoff.
+Verify the final test wording guard, commit, and run final handoff.
 
 ## Status Sentence
 
-第九十四部分执行阶段，Agent 服务测试正在拆分以保持低耦合和可审阅性，目标仍待用户验收。
+第九十五部分执行阶段，最终验收证据正在去除易漂移的测试数量表述，目标仍待用户验收。
 
 ## Last Update
 
