@@ -214,6 +214,20 @@ func queueCommand(ctx context.Context, app *server.App, args []string) error {
 			result := app.Queue.Drain(ctx, app.Executor, max)
 			return printJSON(result)
 		}
+		if args[0] == "cancel" {
+			if len(args) < 2 {
+				return fmt.Errorf("job id is required")
+			}
+			reason := "manual CLI cancel"
+			if len(args) > 2 {
+				reason = strings.Join(args[2:], " ")
+			}
+			job, err := app.Queue.CancelPending(ctx, args[1], reason)
+			if err != nil {
+				return err
+			}
+			return printJSON(map[string]any{"job": job})
+		}
 		return fmt.Errorf("unknown queue command: %s", args[0])
 	}
 	if len(args) < 2 {

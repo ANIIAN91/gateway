@@ -58,6 +58,7 @@ func (a *App) Handler() http.Handler {
 	mux.HandleFunc("/tasks", a.tasksRoot)
 	mux.HandleFunc("/tasks/", a.taskSubroutes)
 	mux.HandleFunc("/queue/jobs", a.jobsRoot)
+	mux.HandleFunc("/queue/jobs/", a.jobSubroutes)
 	mux.HandleFunc("/queue/dispatch", a.queueDispatch)
 	mux.HandleFunc("/queue/drain", a.queueDrain)
 	mux.HandleFunc("/executor/capabilities", a.executorCapabilities)
@@ -196,6 +197,36 @@ func (a *App) jobsRoot(w http.ResponseWriter, r *http.Request) {
 	default:
 		methodNotAllowed(w)
 	}
+}
+
+func (a *App) jobSubroutes(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost || !strings.HasSuffix(r.URL.Path, "/cancel") {
+		methodNotAllowed(w)
+		return
+	}
+	id := strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/queue/jobs/"), "/cancel")
+	id = strings.Trim(id, "/")
+	if id == "" {
+		writeError(w, http.StatusBadRequest, errors.New("job id is required"))
+		return
+	}
+	var req struct {
+		Reason string `json:"reason"`
+	}
+	if err := readJSON(r, &req); err != nil {
+		writeError(w, http.StatusBadRequest, err)
+		return
+	}
+	job, err := a.Queue.CancelPending(r.Context(), id, req.Reason)
+	if errors.Is(err, queue.ErrJobNotPending) {
+		writeError(w, http.StatusConflict, err)
+		return
+	}
+	if err != nil {
+		writeError(w, http.StatusNotFound, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"job": job})
 }
 
 func (a *App) queueDispatch(w http.ResponseWriter, r *http.Request) {

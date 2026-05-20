@@ -195,6 +195,7 @@ export function S3BackupEvidenceCard({
   }, [s3Config, loadedConfigKey]);
 
   async function queueEvidenceCheck() {
+    if (!ready) return;
     setQueueState("idle");
     try {
       await onQueueEvidenceCheck(evidenceInput);
@@ -222,7 +223,7 @@ export function S3BackupEvidenceCard({
             <div className="flex items-center gap-2">
               {queueState === "queued" ? <span className="text-xs text-emerald-700">Queued</span> : null}
               {queueState === "failed" ? <span className="text-xs text-rose-700">Queue failed</span> : null}
-              <Button type="button" onClick={queueEvidenceCheck} disabled={busy}>
+              <Button type="button" onClick={queueEvidenceCheck} disabled={busy || !ready}>
                 <Plus className="h-4 w-4" aria-hidden="true" />
                 Enqueue Evidence Check
               </Button>

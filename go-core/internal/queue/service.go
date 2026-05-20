@@ -13,12 +13,14 @@ import (
 )
 
 var ErrNoPendingJobs = errors.New("no pending jobs")
+var ErrJobNotPending = errors.New("job is not pending")
 
 const (
-	StatusPending = "pending"
-	StatusRunning = "running"
-	StatusSuccess = "success"
-	StatusFailed  = "failed"
+	StatusPending  = "pending"
+	StatusRunning  = "running"
+	StatusSuccess  = "success"
+	StatusFailed   = "failed"
+	StatusCanceled = "canceled"
 )
 
 type Service struct {
@@ -71,12 +73,31 @@ func withKnownStatusKeys(byStatus map[string]int) map[string]int {
 	if byStatus == nil {
 		byStatus = map[string]int{}
 	}
-	for _, status := range []string{StatusPending, StatusRunning, StatusSuccess, StatusFailed} {
+	for _, status := range []string{StatusPending, StatusRunning, StatusSuccess, StatusFailed, StatusCanceled} {
 		if _, ok := byStatus[status]; !ok {
 			byStatus[status] = 0
 		}
 	}
 	return byStatus
+}
+
+func (s *Service) CancelPending(ctx context.Context, id string, reason string) (store.Job, error) {
+	id = strings.TrimSpace(id)
+	if id == "" {
+		return store.Job{}, errors.New("job id is required")
+	}
+	job, err := s.store.GetJob(ctx, id)
+	if err != nil {
+		return store.Job{}, err
+	}
+	if job.Status != StatusPending {
+		return store.Job{}, ErrJobNotPending
+	}
+	reason = strings.TrimSpace(reason)
+	if reason == "" {
+		reason = "manual cancel"
+	}
+	return s.store.CancelJob(ctx, id, reason)
 }
 
 func (s *Service) DispatchNext(ctx context.Context, runner Runner) (DispatchResult, error) {

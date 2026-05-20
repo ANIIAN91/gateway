@@ -32,6 +32,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | OpenAI-compatible LLM client exists | `go-core/internal/llm`, `make llm-check`, `/llm/chat` validation smoke | Verified without live key |
 | User-supplied LLM provider/model reflected | `.env.example`, docs, Go defaults, `/status.config.llm_model=gpt-5.5` | Verified |
 | Python FastAPI backend remains available | Python tests and Go executor capability smoke | Verified |
+| Pending queue jobs can be canceled (`part_76`) | `POST /queue/jobs/{id}/cancel`, CLI `queue cancel`, Queue UI cancel action, and Go tests cover pending-only cancellation | Verified |
 | React/Vite frontend exists | `frontend/`, `npm run build`, live frontend smoke | Verified |
 | Frontend exposes Telegram settings on `/` | `OverviewPanel` renders `TelegramSettingsCard`; smoke checks marker | Verified |
 | Frontend rendered output exposes Telegram settings | `npm run render-check` renders `/`, `/#telegram`, and `?tab=telegram` and asserts Telegram Bot settings markers | Verified |
@@ -43,6 +44,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | S3 backup config can be saved from UI | Frontend `Save Config` calls Go `/agent/config/s3`; Go writes ignored `.env`, updates runtime status, and syncs Python executor while read responses omit key values | Verified |
 | S3 backup evidence check exists | Python executor capability `s3-backup-check` performs signed read-only S3 HEAD/list checks with local credentials | Verified with local HTTP tests |
 | S3 backup evidence can be queued from frontend | `S3BackupEvidenceCard` renders `Enqueue Evidence Check` and calls the existing queue API with prefix/object key input only | Verified |
+| S3 evidence enqueue is readiness-gated | `S3BackupEvidenceCard` disables enqueue when S3 Backup Server Agent status is not ready | Verified |
 | Stale Python executor guard exists | `start-local-stack.sh` fails if the ready Python executor lacks required `s3-backup-check` capability; smoke asserts capability presence | Verified |
 | Tests and no-secret acceptance pass | `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python` | Verified |
 | Secrets are not committed | `.env` ignored; secret grep scan returns no matches | Verified |

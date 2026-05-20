@@ -122,6 +122,7 @@ print(
     + " running=" + str(queue_by_status.get("running", 0))
     + " success=" + str(queue_by_status.get("success", 0))
     + " failed=" + str(queue_by_status.get("failed", 0))
+    + " canceled=" + str(queue_by_status.get("canceled", 0))
 )
 queue_worker_enabled = str(worker.get("enabled") is True).lower()
 print("queue_worker_enabled: " + queue_worker_enabled)

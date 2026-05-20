@@ -1,4 +1,4 @@
-import { ListChecks, Plus, RefreshCw } from "lucide-react";
+import { ListChecks, Plus, RefreshCw, XCircle } from "lucide-react";
 
 import type { Capability, Job } from "../../api";
 import { Badge } from "../ui/badge";
@@ -14,6 +14,7 @@ export function QueuePanel(props: {
   onJobType: (value: string) => void;
   onInput: (value: string) => void;
   onAdd: () => void;
+  onCancel: (id: string) => void;
   onDispatch: () => void;
   onDrain: () => void;
   busy: boolean;
@@ -59,18 +60,26 @@ export function QueuePanel(props: {
           </Button>
         </div>
         <div className="overflow-x-auto">
-          <div className="table-grid grid-cols-[180px_120px_140px_220px] border-b border-neutral-200 px-2 py-2 text-xs font-medium text-neutral-500">
+          <div className="table-grid grid-cols-[180px_120px_140px_220px_110px] border-b border-neutral-200 px-2 py-2 text-xs font-medium text-neutral-500">
             <span>Type</span>
             <span>Status</span>
             <span>Executor</span>
             <span>Created</span>
+            <span>Action</span>
           </div>
           {props.jobs.map((job) => (
-            <div key={job.id} className="table-grid grid-cols-[180px_120px_140px_220px] border-b border-neutral-100 px-2 py-3 text-sm">
+            <div key={job.id} className="table-grid grid-cols-[180px_120px_140px_220px_110px] border-b border-neutral-100 px-2 py-3 text-sm">
               <span className="truncate font-medium">{job.job_type}</span>
-              <Badge tone={job.status === "pending" ? "warn" : "ok"}>{job.status}</Badge>
+              <Badge tone={job.status === "pending" ? "warn" : job.status === "failed" ? "risk" : job.status === "canceled" ? "info" : "ok"}>{job.status}</Badge>
               <span>{job.executor}</span>
               <span className="text-neutral-500">{job.created_at}</span>
+              {job.status === "pending" ? (
+                <Button type="button" variant="secondary" size="icon" onClick={() => props.onCancel(job.id)} disabled={props.busy} aria-label={`Cancel ${job.job_type}`}>
+                  <XCircle className="h-4 w-4" aria-hidden="true" />
+                </Button>
+              ) : (
+                <span className="text-neutral-400">-</span>
+              )}
             </div>
           ))}
         </div>

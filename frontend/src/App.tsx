@@ -133,6 +133,11 @@ export default function App() {
   }
 
   async function enqueueS3BackupCheck(input: string) {
+    if (status?.backup?.s3?.ready !== true) {
+      const err = new Error("S3 Backup Server Agent needs config before enqueue");
+      setError(err.message);
+      throw err;
+    }
     setBusy(true);
     setError("");
     try {
@@ -170,6 +175,19 @@ export default function App() {
       await refresh();
     } catch (err) {
       setError(err instanceof Error ? err.message : "Dispatch failed");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function cancelJob(id: string) {
+    setBusy(true);
+    setError("");
+    try {
+      await api.cancelJob(id, "manual cancel from console");
+      await refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Cancel job failed");
     } finally {
       setBusy(false);
     }
@@ -299,6 +317,7 @@ export default function App() {
               onJobType={setJobType}
               onInput={setJobInput}
               onAdd={enqueueJob}
+              onCancel={cancelJob}
               onDispatch={dispatchQueue}
               onDrain={drainQueue}
               busy={busy}

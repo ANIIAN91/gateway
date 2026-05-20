@@ -148,6 +148,11 @@ export const api = {
       method: "POST",
       body: JSON.stringify({ job_type: jobType, executor: "python", input }),
     }),
+  cancelJob: (id: string, reason: string) =>
+    request<{ job: Job }>(`/queue/jobs/${encodeURIComponent(id)}/cancel`, {
+      method: "POST",
+      body: JSON.stringify({ reason }),
+    }),
   dispatchQueue: () => request<{ job: Job; result: Record<string, unknown> }>("/queue/dispatch", { method: "POST" }),
   drainQueue: () => request<{ attempted: number; dispatched: Array<{ job: Job }> }>("/queue/drain", { method: "POST" }),
   capabilities: () => request<{ executor: string; capabilities: Capability[] }>("/executor/capabilities"),

@@ -100,6 +100,52 @@ func TestDrainStopsWhenNoPendingJobs(t *testing.T) {
 	}
 }
 
+func TestCancelPendingJob(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	service := NewService(st)
+	created, err := service.Enqueue(ctx, nil, "s3-backup-check", "python", "{}")
+	if err != nil {
+		t.Fatal(err)
+	}
+	canceled, err := service.CancelPending(ctx, created.ID, "operator canceled")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if canceled.Status != StatusCanceled || canceled.Error == nil || *canceled.Error != "operator canceled" {
+		t.Fatalf("unexpected canceled job: %#v", canceled)
+	}
+	if _, err := service.CancelPending(ctx, created.ID, "again"); !errors.Is(err, ErrJobNotPending) {
+		t.Fatalf("expected ErrJobNotPending, got %v", err)
+	}
+}
+
+func TestCancelRejectsNonPendingJob(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	service := NewService(st)
+	created, err := service.Enqueue(ctx, nil, "backup-check", "python", "{}")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := service.DispatchNext(ctx, fakeRunner{result: executor.Result{OK: true, Message: "ok"}}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := service.CancelPending(ctx, created.ID, "too late"); !errors.Is(err, ErrJobNotPending) {
+		t.Fatalf("expected ErrJobNotPending, got %v", err)
+	}
+}
+
 func TestDrainCapsOversizedBatch(t *testing.T) {
 	ctx := context.Background()
 	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))

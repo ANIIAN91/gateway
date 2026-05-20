@@ -193,3 +193,65 @@ func TestQueueDrainHonorsExplicitLargeLimit(t *testing.T) {
 		t.Fatalf("expected capped explicit limit, got %#v", body)
 	}
 }
+
+func TestQueueCancelPendingJob(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := New(config.Config{Name: "Test Go Gateway"}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	created, err := app.Queue.Enqueue(ctx, nil, "s3-backup-check", "python", "{}")
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp, err := http.Post(server.URL+"/queue/jobs/"+created.ID+"/cancel", "application/json", bytes.NewBufferString(`{"reason":"operator canceled"}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("cancel status = %d", resp.StatusCode)
+	}
+	var body struct {
+		Job store.Job `json:"job"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	if body.Job.Status != "canceled" || body.Job.Error == nil || *body.Job.Error != "operator canceled" {
+		t.Fatalf("unexpected canceled job: %#v", body.Job)
+	}
+}
+
+func TestQueueCancelRejectsNonPendingJob(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := New(config.Config{Name: "Test Go Gateway"}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	created, err := app.Queue.Enqueue(ctx, nil, "backup-check", "python", "{}")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := app.Store.FinishJob(ctx, created.ID, true, `{"ok":true}`, ""); err != nil {
+		t.Fatal(err)
+	}
+	resp, err := http.Post(server.URL+"/queue/jobs/"+created.ID+"/cancel", "application/json", bytes.NewBufferString(`{"reason":"too late"}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusConflict {
+		t.Fatalf("expected conflict, got %d", resp.StatusCode)
+	}
+}

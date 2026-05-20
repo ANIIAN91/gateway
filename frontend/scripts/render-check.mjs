@@ -42,6 +42,13 @@ try {
     "Save Config",
   ]);
 
+  assertRendered(App, "http://127.0.0.1:5173/#queue", [
+    "Queue",
+    "Enqueue",
+    "Drain",
+    "Action",
+  ]);
+
   assertRendered(App, "http://127.0.0.1:5173/#telegram", [
     "Telegram Bot Settings",
     "Local Check &amp; Start Command",

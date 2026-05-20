@@ -63,6 +63,7 @@
 - [x] Go core 提供 `/health`、`/ready`、`/status`
 - [x] Go core 提供 SQLite 任务创建/列表
 - [x] Go core 提供队列 jobs 与 audit logs
+- [x] Go core 可以安全取消仍处于 `pending` 的队列 job，非 pending job 不会被取消
 - [x] Go core 可以将 pending Python job 派发到 Python FastAPI executor
 - [x] Go core 可以批量 drain pending Python jobs
 - [x] Go core `/status` 和 CLI `status` 用数据库聚合展示任务/队列状态分布与 queue worker 配置
@@ -85,6 +86,7 @@
 - [x] 前端 `/#agents` 消费 Go `/agents`，提供 Agent Registry，并把 LLM、Telegram、S3 Backup Server Agent 作为全局 Agent 设置面管理
 - [x] 前端 S3 Backup Server Agent 可以通过 `Save Config` 保存 S3/OSS 配置到本地后端，不把 key 暴露到状态响应或队列输入
 - [x] 前端 `/#backup` 只保留 S3 备份证据检查入口，可以直接 enqueue `s3-backup-check`，只提交 prefix/object key，不提交 S3 secret
+- [x] 前端 S3 备份证据检查在 S3 Backup Server Agent 未 ready 时不会继续 enqueue，Queue 页可取消 pending job
 - [x] Go core 提供 `telegram check` 脱敏预检，不联网即可确认 Telegram 配置状态
 - [x] Telegram 本地预检要求 token 格式可识别，并在 `make review-status` 给出下一步提示
 - [x] Makefile 提供 `.env` 感知的 `make telegram-check` 和 `make telegram-bot`

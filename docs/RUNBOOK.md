@@ -178,6 +178,16 @@ Drain a batch:
 curl -sS -X POST 'http://127.0.0.1:18789/queue/drain?limit=5'
 ```
 
+Cancel a pending job without executing it:
+
+```bash
+curl -sS -X POST 'http://127.0.0.1:18789/queue/jobs/<job-id>/cancel' \
+  -H 'Content-Type: application/json' \
+  -d '{"reason":"manual cancel"}'
+```
+
+Only `pending` jobs can be canceled. The Queue page exposes the same action for pending rows. The S3 Backup evidence page disables enqueue until the S3 Backup Server Agent is ready, so missing S3 credentials do not create more stale `s3-backup-check` jobs from that page.
+
 If `limit` is omitted, the Go core uses `RESEARCHOPS_QUEUE_WORKER_BATCH_SIZE`. Explicit oversized limits are capped at 100.
 
 ## Optional Worker

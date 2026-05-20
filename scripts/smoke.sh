@@ -81,6 +81,7 @@ require_json_path "$status" "queue.by_status.pending"
 require_json_path "$status" "queue.by_status.running"
 require_json_path "$status" "queue.by_status.success"
 require_json_path "$status" "queue.by_status.failed"
+require_json_path "$status" "queue.by_status.canceled"
 require_json_path "$status" "queue.worker.enabled"
 require_json_path "$status" "queue.worker.batch_size"
 require_json_path "$status" "config.python_executor_url"
@@ -218,6 +219,7 @@ urls = [
     urljoin(base, "src/components/dashboard/AgentPanel.tsx"),
     urljoin(base, "src/components/dashboard/OverviewPanel.tsx"),
     urljoin(base, "src/components/dashboard/BackupPanel.tsx"),
+    urljoin(base, "src/components/dashboard/QueuePanel.tsx"),
     urljoin(base, "src/components/dashboard/LLMPanel.tsx"),
     urljoin(base, "src/components/dashboard/TelegramPanel.tsx"),
 ]
@@ -238,6 +240,7 @@ found_agent_api = False
 found_agent_panel = False
 found_s3_agent_config = False
 found_backup_panel = False
+found_queue_cancel = False
 
 for url in urls:
     try:
@@ -262,6 +265,8 @@ for url in urls:
         found_s3_agent_config = True
     if "S3 Backup Evidence" in content and "Enqueue Evidence Check" in content and "s3-backup-check" in content:
         found_backup_panel = True
+    if "XCircle" in content and "onCancel" in content and "canceled" in content:
+        found_queue_cancel = True
 
 if not found_tab:
     print("frontend Telegram tab marker not found", file=sys.stderr)
@@ -289,6 +294,9 @@ if not found_s3_agent_config:
     raise SystemExit(1)
 if not found_backup_panel:
     print("frontend S3 backup evidence check marker not found", file=sys.stderr)
+    raise SystemExit(1)
+if not found_queue_cancel:
+    print("frontend queue cancel marker not found", file=sys.stderr)
     raise SystemExit(1)
 PY
 

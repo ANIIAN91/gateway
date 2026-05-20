@@ -111,6 +111,22 @@ SET status = ?, output = ?, error = ?, finished_at = ? WHERE id = ?`, status, ou
 	return s.GetJob(ctx, id)
 }
 
+func (s *Store) CancelJob(ctx context.Context, id string, reason string) (Job, error) {
+	var reasonPtr *string
+	if reason != "" {
+		reasonPtr = &reason
+	}
+	_, err := s.db.ExecContext(ctx, `UPDATE jobs
+SET status = ?, error = ?, finished_at = ? WHERE id = ?`, "canceled", reasonPtr, Now(), id)
+	if err != nil {
+		return Job{}, err
+	}
+	if _, err := s.AddAudit(ctx, "go-core", "cancel_job", "job", &id, "allow", reason); err != nil {
+		return Job{}, err
+	}
+	return s.GetJob(ctx, id)
+}
+
 func scanJob(row scanner) (Job, error) {
 	var j Job
 	err := row.Scan(&j.ID, &j.TaskInstanceID, &j.JobType, &j.Status, &j.Executor, &j.Input, &j.Output,

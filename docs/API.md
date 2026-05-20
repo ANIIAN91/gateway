@@ -24,7 +24,7 @@ GET /status
   "tasks": {"total": 2, "by_status": {"waiting_confirm": 2}},
   "queue": {
     "total": 3,
-    "by_status": {"pending": 1, "running": 0, "success": 1, "failed": 1},
+    "by_status": {"pending": 1, "running": 0, "success": 1, "failed": 1, "canceled": 0},
     "worker": {"enabled": false, "interval_seconds": 60, "batch_size": 5}
   },
   "telegram": {"bot_token_configured": false, "chat_id_configured": false},
@@ -94,6 +94,8 @@ GET /agents
 GET /queue/jobs
 POST /queue/jobs
 {"job_type":"script","executor":"python","input":"{}"}
+POST /queue/jobs/{job_id}/cancel
+{"reason":"manual cancel"}
 POST /queue/dispatch
 POST /queue/drain
 GET /executor/capabilities
@@ -105,7 +107,7 @@ POST /agent/config/s3
 {"endpoint":"https://s3.example.com","bucket":"researchops-backups","region":"","prefix":"daily/"}
 ```
 
-`POST /queue/drain` uses `RESEARCHOPS_QUEUE_WORKER_BATCH_SIZE` when no `limit` query parameter is supplied. Explicit limits are honored up to the service cap of 100 jobs per request.
+`POST /queue/jobs/{job_id}/cancel` only cancels jobs that are still `pending`; non-pending jobs return a conflict. `POST /queue/drain` uses `RESEARCHOPS_QUEUE_WORKER_BATCH_SIZE` when no `limit` query parameter is supplied. Explicit limits are honored up to the service cap of 100 jobs per request.
 
 `/agent/config/s3` is the canonical local Agent settings path for the S3 Backup Server Agent. `/config/s3` remains available for compatibility. Read responses return endpoint, bucket, region, prefix, and readiness flags only; access key values and secret access keys are not returned.
 

@@ -66,7 +66,8 @@ Expected high-level state:
 - `ok=true`
 - `go_config_python_executor_url` matches the Python executor URL you expect
 - `go_config_python_executor_matches_expected=true`
-- queue has no pending/running/failed jobs
+- queue has no unexpected running/failed jobs; inspect any pending jobs before dispatching
+- stale `pending` jobs can be canceled from the Queue page or `POST /queue/jobs/{job_id}/cancel`
 - queue worker is disabled unless explicitly enabled
 - Telegram status shows whether bot token and chat filter are configured
 - `telegram_local_ready` shows the `.env`/shell Telegram preflight result
@@ -117,6 +118,8 @@ Do not commit `.env`.
 - Frontend Agents page consumes `GET /agents` for the registry, with a static fallback only for first render/loading
 - Frontend S3 Backup Server Agent can save S3/OSS config through the local Go `/agent/config/s3` endpoint, which writes ignored `.env` values and syncs the Python executor without returning keys
 - Frontend S3 Backup panel can enqueue `s3-backup-check` without manually editing Queue JSON
+- Frontend S3 Backup panel disables evidence enqueue until the S3 Backup Server Agent is ready
+- Frontend Queue panel can cancel pending jobs without dispatching them
 - Tracked secret scan: `make secret-scan`
 - Final handoff check: `make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Telegram CLI preflight: `make telegram-check`

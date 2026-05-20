@@ -90,10 +90,12 @@
 | Rendered Telegram settings verification | `npm run render-check` renders `/`, `/#telegram`, and `?tab=telegram` and asserts Telegram Bot Settings markers | Done |
 | Agent global settings visibility | Frontend `/#agents` renders Agent Registry, LLM, Telegram, and S3 Backup Server Agent settings | Done |
 | Backend Agent Registry | Go `GET /agents` returns redacted core, LLM, Telegram, S3 Backup Server, and planned Bitwarden SSH Ops descriptors | Done |
+| Queue pending cancel | Go API/CLI and frontend Queue page can cancel pending jobs without deleting records | Done |
 | S3 backup settings ownership | S3/OSS config save lives under `S3 Backup Server Agent`; `#backup` is evidence-check only | Done |
 | S3 backup config preflight | `make s3-check` reports redacted endpoint/bucket/credential flags and never prints the secret key | Done |
 | S3 backup evidence check | Python executor capability `s3-backup-check` performs read-only signed S3 HEAD/list checks and records sanitized evidence | Done |
 | Frontend S3 evidence enqueue | `#backup` can enqueue `s3-backup-check` with prefix/object key input | Done |
+| S3 evidence readiness gate | `#backup` disables evidence enqueue until S3 Backup Server Agent is ready | Done |
 | Stale executor guard | Local stack startup and smoke reject ready Python executors missing `s3-backup-check` | Done |
 | LLM provider/model alignment | Go defaults, `.env.example`, docs, `make llm-check`, and runtime status use `https://code.aniian.com` / `gpt-5.5` without committing a key | Done |
 | Telegram preflight strictness | `telegram check` treats unrecognized token format as not ready and `make review-status` prints `telegram_next_step` | Done |
@@ -417,6 +419,21 @@ make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 
 make review-status PYTHON=.venv/bin/python
 # printed agents_total=5, agent_s3_config_route=/agent/config/s3, agent_bitwarden_status=Planned
+
+cd go-core && go test ./internal/queue ./internal/server
+# passed after adding pending-only job cancel
+
+cd frontend && npm run build
+# passed after adding Queue cancel and S3 evidence readiness gate
+
+make frontend-render-check
+# passed after adding Queue action render marker
+
+make local-stop && make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after queue safety controls; smoke saw queue.by_status.canceled
+
+make review-status PYTHON=.venv/bin/python
+# printed queue pending/running/success/failed/canceled counts
 ```
 
 ## Residual Scope Notes
