@@ -12,7 +12,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/start-local-stack.sh`: 103 lines after Part 52.
 - `scripts/stop-local-stack.sh`: 64 lines after Part 46.
 - `scripts/local-stack-status.sh`: 86 lines after Part 53.
-- `scripts/review-status.sh`: 138 lines after Part 53.
+- `scripts/review-status.sh`: 157 lines after Part 58.
 - `scripts/telegram-check.sh`: 33 lines after Part 57.
 - `scripts/telegram-bot.sh`: 38 lines after Part 57.
 - `scripts/workflow-doctor.sh`: 78 lines after Part 45.

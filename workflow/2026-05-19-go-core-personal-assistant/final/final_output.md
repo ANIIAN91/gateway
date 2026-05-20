@@ -284,6 +284,12 @@ ENV_FILE=<temp env with empty Telegram values> RESEARCHOPS_TELEGRAM_TOKEN='12345
 
 make smoke CHECK_LLM=0 PYTHON=.venv/bin/python
 # smoke ok, including frontend generated Telegram command markers for make telegram-check and make telegram-bot
+
+make review-status PYTHON=.venv/bin/python
+# prints telegram_local_ready, telegram_local_bot_token_configured, telegram_local_chat_filter_enabled, and telegram_local_token_format
+
+ENV_FILE=<temp env with empty Telegram values> RESEARCHOPS_TELEGRAM_TOKEN='123456:dummy' RESEARCHOPS_TELEGRAM_CHAT_ID='42' make review-status PYTHON=.venv/bin/python
+# prints telegram_local_ready: true while keeping Go runtime Telegram flags separate
 ```
 
 ## Residual Scope Notes

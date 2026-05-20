@@ -50,6 +50,7 @@ fi
 
 ready="$(curl -fsS --max-time 5 "$GO_URL/ready" 2>/dev/null || true)"
 status="$(curl -fsS --max-time 5 "$GO_URL/status" 2>/dev/null || true)"
+telegram_check="$(GO="${GO:-go}" "$ROOT/scripts/telegram-check.sh" 2>/dev/null || true)"
 
 printf 'branch: %s\n' "$branch"
 printf 'latest_commit: %s\n' "$commit"
@@ -132,6 +133,24 @@ else
 	printf 'queue_worker_enabled: unknown\n'
 	printf 'telegram_bot_token_configured: unknown\n'
 	printf 'telegram_chat_id_configured: unknown\n'
+fi
+
+if [ -n "$telegram_check" ]; then
+	printf '%s' "$telegram_check" | "$PYTHON" -c '
+import json
+import sys
+
+data = json.load(sys.stdin)
+print("telegram_local_ready: " + str(data.get("ready") is True).lower())
+print("telegram_local_bot_token_configured: " + str(data.get("bot_token_configured") is True).lower())
+print("telegram_local_chat_filter_enabled: " + str(data.get("chat_filter_enabled") is True).lower())
+print("telegram_local_token_format: " + str(data.get("bot_token_format", "unknown")))
+'
+else
+	printf 'telegram_local_ready: unknown\n'
+	printf 'telegram_local_bot_token_configured: unknown\n'
+	printf 'telegram_local_chat_filter_enabled: unknown\n'
+	printf 'telegram_local_token_format: unknown\n'
 fi
 
 printf 'acceptance_command: make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python\n'

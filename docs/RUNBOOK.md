@@ -96,6 +96,14 @@ make test-all PYTHON=.venv/bin/python
 
 For user acceptance, follow `docs/REVIEW_PACKET.md`.
 
+For a compact acceptance preflight:
+
+```bash
+make review-status PYTHON=.venv/bin/python
+```
+
+The review status includes both Go runtime Telegram flags and local `.env`/shell Telegram preflight fields prefixed with `telegram_local_`.
+
 Check Go core readiness and status:
 
 ```bash

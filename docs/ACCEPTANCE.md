@@ -80,6 +80,7 @@
 - [x] Go core 提供 `telegram check` 脱敏预检，不联网即可确认 Telegram 配置状态
 - [x] Makefile 提供 `.env` 感知的 `make telegram-check` 和 `make telegram-bot`
 - [x] 前端 Telegram 设置页生成的命令使用 `make telegram-check` / `make telegram-bot`
+- [x] `make review-status` 展示 Go runtime Telegram 状态和本地 Telegram 预检状态
 - [x] 前端构建通过：`npm run build`
 - [x] Makefile 提供混合架构验证入口：`make test-all PYTHON=.venv/bin/python`
 - [x] Makefile 提供离线预检 + 测试构建入口：`make verify PYTHON=.venv/bin/python`
