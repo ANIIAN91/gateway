@@ -56,6 +56,7 @@
 | Memory scope/kind controls | Web Memory page creates scoped entries and searches with optional scope/kind filters | Done |
 | Memory recall/filter hardening | Backend tests cover `include_memory:false` and mixed-case memory kind filters | Done |
 | Memory LLM test simplification | Shared test harness keeps memory chat coverage while reducing duplicate setup | Done |
+| Final verification evidence compaction | `verification_evidence.md` now focuses on current handoff evidence and recent MAGI evidence | Done |
 | Queue and worker observability | `/status` and CLI `status` expose `queue.by_status` and `queue.worker`; frontend shows pending/running/failed job metrics | Done |
 | Database-backed status aggregation | `/status` and CLI `status` count task/job statuses with SQLite aggregates instead of bounded list scans | Done |
 | Shared status payload | HTTP, CLI, and Telegram status flows use `server.App.Status` | Done |
@@ -99,6 +100,7 @@
 | Part 104 Memory filters | Frontend render-check covers Memory scope/kind filter controls | Done |
 | Part 105 memory regression tests | Go tests cover LLM memory opt-out and normalized kind filtering | Done |
 | Part 106 memory test refactor | Memory chat tests use one fake-provider harness and remain below file-size thresholds | Done |
+| Part 107 evidence compaction | Workflow doctor checks the condensed verification evidence headings | Done |
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |
@@ -140,4 +142,4 @@
 
 ## Verification Evidence
 
-Detailed command evidence and residual scope notes are maintained in `verification_evidence.md`.
+Current command evidence and residual scope notes are maintained in `verification_evidence.md`.

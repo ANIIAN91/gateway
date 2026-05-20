@@ -128,3 +128,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 104 Memory scope/kind UI controls: the Memory page now creates scoped entries and searches with optional scope/kind filters using the existing backend contract.
 - Part 105 memory recall/filter hardening: memory kind filters normalize before querying, and tests now prove LLM memory recall can be disabled per request.
 - Part 106 memory LLM test simplification: memory chat tests share one fake-provider harness while preserving injection and opt-out assertions.
+- Part 107 final verification evidence compaction: `verification_evidence.md` now centers on current handoff evidence, recent MAGI evidence, and residual scope notes.

@@ -19,7 +19,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/secret-scan.sh`: 9 lines after Part 70.
 - `scripts/telegram-check.sh`: 33 lines after Part 57.
 - `scripts/telegram-bot.sh`: 38 lines after Part 57.
-- `scripts/workflow-doctor.sh`: 116 lines after Part 100.
+- `scripts/workflow-doctor.sh`: 118 lines after Part 107.
 - `README.md`: 317 lines after Part 89.
 - `agents/README.md`: 30 lines after Part 89.
 - `docs/API.md`: 202 lines after Part 101.
@@ -90,7 +90,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/smoke.sh`: 500 lines after Part 101.
 - `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 92 lines after Part 101.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 133 lines after Part 101.
-- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 510 lines after Part 106.
+- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 61 lines after Part 107.
 - `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 125 lines after Part 101.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
