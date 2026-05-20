@@ -94,6 +94,7 @@
 | Telegram settings de-duplication | Overview and Telegram Bot pages no longer render `Telegram Bot Settings`; Agents remains the settings owner | Done |
 | Custom Agent Profiles | SQLite `agent_profiles`, `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile` provide non-secret registry entries | Done |
 | Custom Agent Profile archive | `POST /agents/{id}/archive`, CLI `agents archive`, and frontend custom-row archive action disable custom profiles without deleting records | Done |
+| Custom Agent archive render proof | `frontend/scripts/render-check.mjs` renders `AgentPanel` with custom and built-in rows to verify archive visibility is custom-only | Done |
 | Bitwarden SSH Ops preflight | `ops.bitwarden` and `make bitwarden-check` report local SSH agent readiness without returning `BW_SESSION` | Done |
 | Queue pending cancel | Go API/CLI and frontend Queue page can cancel pending jobs without deleting records | Done |
 | S3 backup settings ownership | S3/OSS config save lives under `S3 Backup Server Agent`; `#backup` is evidence-check only | Done |
@@ -504,6 +505,12 @@ make review-status PYTHON=.venv/bin/python
 
 make secret-scan
 # secret scan ok
+
+cd frontend && npm run render-check
+# passed after adding component-level custom Agent archive render proof
+
+cd frontend && npm run build
+# passed after Part 81 verification-only change
 ```
 
 ## Residual Scope Notes

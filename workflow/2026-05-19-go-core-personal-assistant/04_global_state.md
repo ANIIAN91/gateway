@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 80 custom Agent Profile archive.
+Part 81 custom Agent archive render proof.
 
 ## Completed Work
 
@@ -94,10 +94,11 @@ Part 80 custom Agent Profile archive.
 - Part 78 Agent Registry now supports SQLite-backed custom Agent Profiles through `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile`.
 - Part 79 user review fix centralizes LLM and Telegram config saving under Agents, adds `/agent/config/llm` and `/agent/config/telegram`, and removes duplicate Telegram settings from Overview/Telegram pages.
 - Part 80 custom Agent Profiles can now be archived through API, CLI, and the Agents UI without deleting their audit trail or affecting built-in Agents.
+- Part 81 frontend render-check now directly renders `AgentPanel` with custom and built-in rows to prove archive visibility is custom-only.
 
 ## Current Work
 
-Part 80 custom Agent Profile archive.
+Part 81 custom Agent archive render proof.
 
 ## Blockers
 
@@ -105,11 +106,11 @@ None currently.
 
 ## Next Step
 
-Run full acceptance, commit custom Agent Profile archive, then run final handoff.
+Run full acceptance, commit custom Agent archive render proof, then run final handoff.
 
 ## Status Sentence
 
-第八十部分执行阶段，自定义 Agent Profile 归档已进入验收收口，目标仍待用户验收。
+第八十一部分执行阶段，自定义 Agent 归档渲染证明已进入验收收口，目标仍待用户验收。
 
 ## Last Update
 

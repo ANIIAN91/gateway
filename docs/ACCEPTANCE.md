@@ -91,6 +91,7 @@
 - [x] 前端 `/#agents` 提供 LLM base URL、API key、model 和 Telegram Bot Token、Chat ID 的保存按钮；Overview 和 Telegram Bot 页不重复渲染 Telegram 设置表单
 - [x] 前端 `/#agents` 可以创建本地自定义 Agent Profile，新增条目进入 Agent Registry 但不会直接执行远程操作
 - [x] 前端 `/#agents` 对 custom Agent Profile 提供归档操作，内置 Agent 不显示归档按钮
+- [x] 前端 render check 直接渲染含 custom 与内置条目的 Agent Registry，验证归档按钮只出现在 custom Agent Profile 行
 - [x] 前端 S3 Backup Server Agent 可以通过 `Save Config` 保存 S3/OSS 配置到本地后端，不把 key 暴露到状态响应或队列输入
 - [x] 前端 `/#backup` 只保留 S3 备份证据检查入口，可以直接 enqueue `s3-backup-check`，只提交 prefix/object key，不提交 S3 secret
 - [x] 前端 S3 备份证据检查在 S3 Backup Server Agent 未 ready 时不会继续 enqueue，Queue 页可取消 pending job

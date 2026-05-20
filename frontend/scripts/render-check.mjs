@@ -12,6 +12,7 @@ const originalWindow = globalThis.window;
 
 try {
   const { default: App } = await server.ssrLoadModule("/src/App.tsx");
+  const { AgentPanel } = await server.ssrLoadModule("/src/components/dashboard/AgentPanel.tsx");
 
   assertRendered(App, "http://127.0.0.1:5173/", [
     "ResearchOps Gateway",
@@ -81,6 +82,78 @@ try {
     "Object Key",
   ]);
 
+  assertRenderedElement(
+    React.createElement(AgentPanel, {
+      status: null,
+      agents: [
+        {
+          id: "core-gateway",
+          name: "Core Gateway Agent",
+          kind: "core",
+          capability: "tasks / queue / audit",
+          status: "Active",
+          tone: "ok",
+          ready: true,
+          configured: true,
+          available: true,
+          planned: false,
+        },
+        {
+          id: "custom-lab-server-ops",
+          name: "Lab Server Ops",
+          kind: "ops",
+          capability: "ssh maintenance",
+          status: "Profiled",
+          tone: "info",
+          ready: false,
+          configured: true,
+          available: false,
+          planned: true,
+          custom: true,
+        },
+      ],
+      llmConfig: null,
+      s3Config: null,
+      busy: false,
+      onSaveLLMConfig: async () => ({}),
+      onSaveTelegramConfig: async () => ({}),
+      onSaveS3Config: async () => ({}),
+      onCreateAgent: async () => undefined,
+      onArchiveAgent: async () => undefined,
+    }),
+    "AgentPanel custom archive row",
+    ["Archive Lab Server Ops"],
+  );
+  assertNotRenderedElement(
+    React.createElement(AgentPanel, {
+      status: null,
+      agents: [
+        {
+          id: "core-gateway",
+          name: "Core Gateway Agent",
+          kind: "core",
+          capability: "tasks / queue / audit",
+          status: "Active",
+          tone: "ok",
+          ready: true,
+          configured: true,
+          available: true,
+          planned: false,
+        },
+      ],
+      llmConfig: null,
+      s3Config: null,
+      busy: false,
+      onSaveLLMConfig: async () => ({}),
+      onSaveTelegramConfig: async () => ({}),
+      onSaveS3Config: async () => ({}),
+      onCreateAgent: async () => undefined,
+      onArchiveAgent: async () => undefined,
+    }),
+    "AgentPanel built-in archive row",
+    ["Archive Core Gateway Agent"],
+  );
+
   console.log("frontend render check ok");
 } finally {
   restoreWindow();
@@ -98,6 +171,16 @@ function assertRendered(App, url, expectedMarkers) {
   }
 }
 
+function assertRenderedElement(element, label, expectedMarkers) {
+  const html = renderToString(element);
+
+  for (const marker of expectedMarkers) {
+    if (!html.includes(marker)) {
+      throw new Error(`missing rendered marker '${marker}' for ${label}`);
+    }
+  }
+}
+
 function assertNotRendered(App, url, blockedMarkers) {
   setWindowURL(url);
   const html = renderToString(React.createElement(App));
@@ -105,6 +188,16 @@ function assertNotRendered(App, url, blockedMarkers) {
   for (const marker of blockedMarkers) {
     if (html.includes(marker)) {
       throw new Error(`unexpected rendered marker '${marker}' for ${url}`);
+    }
+  }
+}
+
+function assertNotRenderedElement(element, label, blockedMarkers) {
+  const html = renderToString(element);
+
+  for (const marker of blockedMarkers) {
+    if (html.includes(marker)) {
+      throw new Error(`unexpected rendered marker '${marker}' for ${label}`);
     }
   }
 }
