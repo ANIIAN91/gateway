@@ -101,6 +101,8 @@ Go core also exposes:
 ```http
 GET /audit
 GET /agents
+POST /agents
+{"name":"Lab Server Ops","kind":"ops","capability":"ssh maintenance"}
 GET /queue/jobs
 POST /queue/jobs
 {"job_type":"script","executor":"python","input":"{}"}
@@ -132,6 +134,8 @@ POST /agent/config/s3
   ]
 }
 ```
+
+`POST /agents` creates a local custom Agent Profile. Custom profiles are registry entries only: they are persisted in SQLite, returned with `custom: true`, and do not create work routes or execute operations.
 
 The registry includes only descriptors, readiness flags, routes, and job types. It does not return provider keys, Telegram tokens, S3 access key IDs, S3 secret keys, or Bitwarden session values.
 

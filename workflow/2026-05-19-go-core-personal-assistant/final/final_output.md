@@ -90,6 +90,7 @@
 | Rendered Telegram settings verification | `npm run render-check` renders `/`, `/#telegram`, and `?tab=telegram` and asserts Telegram Bot Settings markers | Done |
 | Agent global settings visibility | Frontend `/#agents` renders Agent Registry, LLM, Telegram, S3 Backup Server Agent, and Bitwarden SSH Ops Agent settings | Done |
 | Backend Agent Registry | Go `GET /agents` returns redacted core, LLM, Telegram, S3 Backup Server, and Bitwarden SSH Ops descriptors | Done |
+| Custom Agent Profiles | SQLite `agent_profiles`, `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile` provide non-secret registry entries | Done |
 | Bitwarden SSH Ops preflight | `ops.bitwarden` and `make bitwarden-check` report local SSH agent readiness without returning `BW_SESSION` | Done |
 | Queue pending cancel | Go API/CLI and frontend Queue page can cancel pending jobs without deleting records | Done |
 | S3 backup settings ownership | S3/OSS config save lives under `S3 Backup Server Agent`; `#backup` is evidence-check only | Done |
@@ -450,6 +451,18 @@ make review-status PYTHON=.venv/bin/python
 
 make secret-scan
 # secret scan ok
+
+cd go-core && go test ./internal/store ./internal/server ./cmd/researchops-gateway
+# passed after adding custom Agent Profiles
+
+tmpdir="$(mktemp -d)"; cd go-core && go run ./cmd/researchops-gateway --db "$tmpdir/gateway.sqlite" agents add "Lab Server Ops" ops "ssh maintenance" && go run ./cmd/researchops-gateway --db "$tmpdir/gateway.sqlite" agents list
+# passed with a temp SQLite DB
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after Part 78; smoke validated custom Agent Profile UI/API wiring markers
+
+make review-status PYTHON=.venv/bin/python
+# printed agent_custom_profiles=0 on the live DB before user-created profiles
 ```
 
 ## Residual Scope Notes

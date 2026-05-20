@@ -30,7 +30,7 @@ go run ./cmd/researchops-gateway --db ../data/gateway.sqlite --queue-worker serv
 
 The `status` command and `GET /status` expose database-backed `tasks.by_status`, `queue.by_status`, and `queue.worker`, so operators can inspect pending/running/success/failed jobs and worker settings before enabling autonomous drain behavior.
 
-`GET /agents` exposes redacted Agent descriptors. `GET /status` also includes `backup.s3` and `ops.bitwarden` readiness blocks for global Agent settings such as S3 Backup Server and Bitwarden SSH Ops.
+`GET /agents` exposes redacted Agent descriptors. `POST /agents` persists custom Agent Profiles in SQLite for registry visibility only. `GET /status` also includes `backup.s3` and `ops.bitwarden` readiness blocks for global Agent settings such as S3 Backup Server and Bitwarden SSH Ops.
 
 Default HTTP address:
 

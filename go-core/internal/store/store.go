@@ -318,7 +318,7 @@ func insertAudit(ctx context.Context, tx *sql.Tx, actor, action, targetType stri
 	return err
 }
 
-var requiredTables = []string{"task_templates", "task_instances", "task_events", "evidences", "jobs", "audit_logs"}
+var requiredTables = []string{"task_templates", "task_instances", "task_events", "evidences", "jobs", "audit_logs", "agent_profiles"}
 
 const schema = `
 CREATE TABLE IF NOT EXISTS task_templates (
@@ -399,4 +399,15 @@ CREATE TABLE IF NOT EXISTS audit_logs (
     decision TEXT NOT NULL,
     reason TEXT DEFAULT '',
     created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS agent_profiles (
+    id TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    capability TEXT NOT NULL,
+    status TEXT NOT NULL,
+    tone TEXT NOT NULL,
+    enabled INTEGER NOT NULL DEFAULT 1,
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL
 );`

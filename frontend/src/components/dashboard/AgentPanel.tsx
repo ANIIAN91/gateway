@@ -1,9 +1,12 @@
-import { Bot, CloudUpload, KeyRound, MessageCircle, Sparkles } from "lucide-react";
+import { Bot, CloudUpload, KeyRound, MessageCircle, Plus, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { useState } from "react";
 
-import type { AgentDescriptor, S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload } from "../../api";
+import type { AgentDescriptor, CreateAgentPayload, S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload } from "../../api";
 import { Badge } from "../ui/badge";
+import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
+import { Input } from "../ui/input";
 import { S3BackupAgentSettingsCard } from "./BackupPanel";
 import { LLMSettingsCard } from "./LLMPanel";
 import { BitwardenOpsSettingsCard } from "./OpsPanel";
@@ -16,12 +19,14 @@ export function AgentPanel({
   s3Config,
   busy,
   onSaveS3Config,
+  onCreateAgent,
 }: {
   status: StatusPayload | null;
   agents: AgentDescriptor[];
   s3Config: S3ConfigView | null;
   busy: boolean;
   onSaveS3Config: (config: S3ConfigPayload) => Promise<S3ConfigResponse>;
+  onCreateAgent: (config: CreateAgentPayload) => Promise<void>;
 }) {
   const registry = agents.length > 0 ? agents : fallbackAgents;
 
@@ -45,6 +50,7 @@ export function AgentPanel({
         </CardContent>
       </Card>
 
+      <CreateAgentProfileCard busy={busy} onCreateAgent={onCreateAgent} />
       <LLMSettingsCard status={status} />
       <TelegramSettingsCard status={status} />
       <S3BackupAgentSettingsCard
@@ -55,6 +61,61 @@ export function AgentPanel({
       />
       <BitwardenOpsSettingsCard status={status} />
     </div>
+  );
+}
+
+function CreateAgentProfileCard({
+  busy,
+  onCreateAgent,
+}: {
+  busy: boolean;
+  onCreateAgent: (config: CreateAgentPayload) => Promise<void>;
+}) {
+  const [name, setName] = useState("");
+  const [kind, setKind] = useState("custom");
+  const [capability, setCapability] = useState("");
+  const [createState, setCreateState] = useState<"idle" | "created" | "failed">("idle");
+
+  async function createProfile() {
+    if (!name.trim()) return;
+    setCreateState("idle");
+    try {
+      await onCreateAgent({
+        name: name.trim(),
+        kind: kind.trim() || "custom",
+        capability: capability.trim() || "manual workflow",
+      });
+      setName("");
+      setKind("custom");
+      setCapability("");
+      setCreateState("created");
+    } catch {
+      setCreateState("failed");
+    }
+  }
+
+  return (
+    <Card>
+      <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <CardTitle>Create Agent Profile</CardTitle>
+        <Badge tone="info">Registry only</Badge>
+      </CardHeader>
+      <CardContent className="grid gap-3">
+        <div className="grid gap-3 lg:grid-cols-[1fr_180px_1fr_auto] lg:items-end">
+          <Field label="Name" value={name} onChange={setName} placeholder="Server Ops Agent" />
+          <Field label="Kind" value={kind} onChange={setKind} placeholder="ops" />
+          <Field label="Capability" value={capability} onChange={setCapability} placeholder="ssh maintenance" />
+          <div className="flex items-center gap-2">
+            {createState === "created" ? <span className="text-xs text-emerald-700">Created</span> : null}
+            {createState === "failed" ? <span className="text-xs text-rose-700">Failed</span> : null}
+            <Button type="button" onClick={createProfile} disabled={busy || !name.trim()}>
+              <Plus className="h-4 w-4" aria-hidden="true" />
+              Add Agent
+            </Button>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -157,5 +218,14 @@ function AgentRow({
       </div>
       <Badge tone={tone}>{status}</Badge>
     </div>
+  );
+}
+
+function Field({ label, value, onChange, placeholder }: { label: string; value: string; onChange: (value: string) => void; placeholder: string }) {
+  return (
+    <label className="grid gap-1 text-sm">
+      <span className="font-medium text-neutral-700">{label}</span>
+      <Input value={value} onChange={(event) => onChange(event.target.value)} placeholder={placeholder} autoComplete="off" />
+    </label>
   );
 }

@@ -78,6 +78,8 @@ func run(args []string) error {
 		return serve(ctx, cfg, app)
 	case "status":
 		return printJSONResult(status(ctx, app))
+	case "agents":
+		return agentsCommand(ctx, app, rest[1:])
 	case "tasks":
 		return tasksCommand(ctx, app, rest[1:])
 	case "queue":
@@ -112,6 +114,8 @@ func usage() {
 	fmt.Println(`Usage:
   researchops-gateway [--db path] [--addr host:port] serve
   researchops-gateway [--db path] status
+  researchops-gateway [--db path] agents list
+  researchops-gateway [--db path] agents add NAME [KIND] [CAPABILITY]
   researchops-gateway [--db path] tasks list
   researchops-gateway [--db path] tasks add "title" [due_at]
   researchops-gateway [--db path] tasks transition TASK_ID STATUS
@@ -155,6 +159,35 @@ func serve(ctx context.Context, cfg config.Config, app *server.App) error {
 
 func status(ctx context.Context, app *server.App) (server.StatusPayload, error) {
 	return app.Status(ctx, server.StatusOptions{IncludeHealth: true})
+}
+
+func agentsCommand(ctx context.Context, app *server.App, args []string) error {
+	if len(args) == 0 || args[0] == "list" {
+		profiles, err := app.Store.ListAgentProfiles(ctx, 200)
+		if err != nil {
+			return err
+		}
+		return printJSON(map[string]any{"agent_profiles": profiles})
+	}
+	if args[0] != "add" {
+		return fmt.Errorf("unknown agents command: %s", args[0])
+	}
+	if len(args) < 2 {
+		return fmt.Errorf("agent name is required")
+	}
+	kind := "custom"
+	if len(args) > 2 {
+		kind = args[2]
+	}
+	capability := "manual workflow"
+	if len(args) > 3 {
+		capability = strings.Join(args[3:], " ")
+	}
+	profile, err := app.Store.CreateAgentProfile(ctx, args[1], kind, capability)
+	if err != nil {
+		return err
+	}
+	return printJSON(map[string]any{"agent_profile": profile})
 }
 
 func tasksCommand(ctx context.Context, app *server.App, args []string) error {

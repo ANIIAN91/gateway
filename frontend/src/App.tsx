@@ -1,7 +1,7 @@
 import { Activity, Bot, ClipboardList, CloudUpload, Database, ListChecks, MessageCircle, RefreshCw, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
-import { api, type AgentDescriptor, type AuditLog, type Capability, type Job, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task } from "./api";
+import { api, type AgentDescriptor, type AuditLog, type Capability, type CreateAgentPayload, type Job, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task } from "./api";
 import { AgentPanel } from "./components/dashboard/AgentPanel";
 import { AuditPanel } from "./components/dashboard/AuditPanel";
 import { BackupPanel } from "./components/dashboard/BackupPanel";
@@ -167,6 +167,20 @@ export default function App() {
     }
   }
 
+  async function createAgent(config: CreateAgentPayload) {
+    setBusy(true);
+    setError("");
+    try {
+      await api.createAgent(config);
+      await refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Create agent failed");
+      throw err;
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function dispatchQueue() {
     setBusy(true);
     setError("");
@@ -295,6 +309,7 @@ export default function App() {
               s3Config={s3Config}
               busy={busy}
               onSaveS3Config={saveS3Config}
+              onCreateAgent={createAgent}
             />
           ) : null}
           {tab === "tasks" ? (

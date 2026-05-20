@@ -79,7 +79,8 @@ Expected high-level state:
 - `bitwarden_local_ready` shows the `.env`/shell Bitwarden SSH Agent preflight result without printing `BW_SESSION`
 - `bitwarden_next_step` appears when `SSH_AUTH_SOCK` / `RESEARCHOPS_SSH_AUTH_SOCK` is missing or not a socket
 - `GET /agents` returns the backend-owned Agent Registry, including `s3-backup-server` with `config_route=/agent/config/s3` and `bitwarden-ssh-ops` with `ssh operations preflight`
-- `make review-status` prints `agents_total`, `agent_s3_status`, `agent_s3_config_route`, and `agent_bitwarden_status`
+- Custom Agent Profiles created through `POST /agents` or the frontend appear in `GET /agents` with `custom=true`
+- `make review-status` prints `agents_total`, `agent_custom_profiles`, `agent_s3_status`, `agent_s3_config_route`, and `agent_bitwarden_status`
 - `GET /agent/config/s3` returns only non-secret S3 target fields and credential-present booleans; `/config/s3` remains a compatibility path
 - `s3-backup-check` appears in executor capabilities after the Python executor is running
 - `final_user_acceptance_state=pending` remains expected until you explicitly accept the project
@@ -119,6 +120,7 @@ Do not commit `.env`.
 - Frontend generated S3 command uses `make s3-check`
 - Frontend generated Bitwarden SSH Ops command uses `make bitwarden-check`
 - Frontend Agents page consumes `GET /agents` for the registry, with a static fallback only for first render/loading
+- Frontend Agents page includes `Create Agent Profile`; created profiles are registry descriptors only and do not execute work
 - Frontend S3 Backup Server Agent can save S3/OSS config through the local Go `/agent/config/s3` endpoint, which writes ignored `.env` values and syncs the Python executor without returning keys
 - Frontend S3 Backup panel can enqueue `s3-backup-check` without manually editing Queue JSON
 - Frontend S3 Backup panel disables evidence enqueue until the S3 Backup Server Agent is ready

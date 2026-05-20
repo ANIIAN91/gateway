@@ -91,10 +91,11 @@ Part 73 frontend S3 backup config save path.
 - Part 75 Go core now owns `GET /agents`, and the frontend Agents page consumes the backend registry while retaining static fallback rows for first render.
 - Part 76 queue safety controls add pending-only job cancel and prevent the S3 Backup evidence page from enqueueing checks before S3 Agent readiness.
 - Part 77 Bitwarden SSH Ops Agent now has local redacted readiness via `ops.bitwarden`, `make bitwarden-check`, backend Agent Registry status, and an Agents page settings card.
+- Part 78 Agent Registry now supports SQLite-backed custom Agent Profiles through `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile`.
 
 ## Current Work
 
-Part 77 Bitwarden SSH Ops Agent local preflight and Agents page readiness display.
+Part 78 custom Agent Profiles for extensible multi-Agent registry.
 
 ## Blockers
 
@@ -102,11 +103,11 @@ None currently.
 
 ## Next Step
 
-Run full acceptance, commit Bitwarden SSH Ops Agent preflight, then run final handoff.
+Run full acceptance, commit custom Agent Profiles, then run final handoff.
 
 ## Status Sentence
 
-第七十七部分执行阶段，Bitwarden SSH Ops Agent 本地预检和 Agents 页面展示已进入实现，目标仍待用户验收。
+第七十八部分执行阶段，自定义 Agent Profile 已进入实现，目标仍待用户验收。
 
 ## Last Update
 

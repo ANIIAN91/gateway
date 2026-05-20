@@ -42,6 +42,7 @@ export type AgentDescriptor = {
   configured: boolean;
   available: boolean;
   planned: boolean;
+  custom?: boolean;
   config_route?: string;
   work_route?: string;
   job_type?: string;
@@ -51,6 +52,13 @@ export type AgentsResponse = {
   agents: AgentDescriptor[];
   executor?: string;
   executor_error?: string;
+  registry_error?: string;
+};
+
+export type CreateAgentPayload = {
+  name: string;
+  kind: string;
+  capability: string;
 };
 
 export type StatusCounts = {
@@ -168,6 +176,8 @@ export const api = {
   drainQueue: () => request<{ attempted: number; dispatched: Array<{ job: Job }> }>("/queue/drain", { method: "POST" }),
   capabilities: () => request<{ executor: string; capabilities: Capability[] }>("/executor/capabilities"),
   agents: () => request<AgentsResponse>("/agents"),
+  createAgent: (agent: CreateAgentPayload) =>
+    request<{ agent: AgentDescriptor }>("/agents", { method: "POST", body: JSON.stringify(agent) }),
   s3Config: () => request<S3ConfigResponse>("/agent/config/s3"),
   saveS3Config: (config: S3ConfigPayload) =>
     request<S3ConfigResponse>("/agent/config/s3", { method: "POST", body: JSON.stringify(config) }),

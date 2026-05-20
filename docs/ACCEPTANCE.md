@@ -74,6 +74,7 @@
 - [x] Go core 提供 Telegram Bot 入口
 - [x] Go core 提供 OpenAI-compatible LLM client
 - [x] Go core 提供 `/agents` 脱敏 Agent Registry，返回 core、LLM、Telegram、S3 Backup Server、Bitwarden SSH Ops 等 Agent 描述
+- [x] Go core 支持本地自定义 Agent Profile：`POST /agents` 写入 SQLite，`GET /agents` 合并返回，且不包含 secret 字段
 - [x] Go core `/status` 提供 S3/OSS 备份配置脱敏状态：`backup.s3`
 - [x] Go core `/status` 提供 Bitwarden SSH Ops Agent 本地脱敏预检状态：`ops.bitwarden`
 - [x] Go core 提供本地 `/agent/config/s3` Agent 配置保存端点，并兼容 `/config/s3`；可写入忽略提交的 `.env`、更新运行时状态并同步 Python executor，响应不返回 S3 key
@@ -85,6 +86,7 @@
 - [x] 前端 overview 直接显示完整 Telegram Bot Settings 卡片，`/#telegram` 仍可直达设置页
 - [x] 前端渲染检查会实际渲染 `/`、`/#telegram` 和 `?tab=telegram`，确认 Telegram Bot Settings 出现在页面输出中
 - [x] 前端 `/#agents` 消费 Go `/agents`，提供 Agent Registry，并把 LLM、Telegram、S3 Backup Server Agent、Bitwarden SSH Ops Agent 作为全局 Agent 设置面管理
+- [x] 前端 `/#agents` 可以创建本地自定义 Agent Profile，新增条目进入 Agent Registry 但不会直接执行远程操作
 - [x] 前端 S3 Backup Server Agent 可以通过 `Save Config` 保存 S3/OSS 配置到本地后端，不把 key 暴露到状态响应或队列输入
 - [x] 前端 `/#backup` 只保留 S3 备份证据检查入口，可以直接 enqueue `s3-backup-check`，只提交 prefix/object key，不提交 S3 secret
 - [x] 前端 S3 备份证据检查在 S3 Backup Server Agent 未 ready 时不会继续 enqueue，Queue 页可取消 pending job

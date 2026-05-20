@@ -1,6 +1,7 @@
 package server
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"net"
@@ -84,6 +85,60 @@ func TestAgentsRegistryReportsS3AgentFromExecutorCapability(t *testing.T) {
 	}
 	if strings.Contains(string(data), "secret-access-key") || strings.Contains(string(data), "llm-secret") {
 		t.Fatalf("agents response leaked secret material: %s", string(data))
+	}
+}
+
+func TestAgentsRegistryCreatesCustomAgentProfile(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := New(config.Config{Name: "Test Go Gateway", PythonExecutorURL: "http://127.0.0.1:1"}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Post(server.URL+"/agents", "application/json", bytes.NewBufferString(`{
+		"name": "Lab Server Ops",
+		"kind": "ops",
+		"capability": "ssh maintenance"
+	}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusCreated {
+		t.Fatalf("create status = %d", resp.StatusCode)
+	}
+	var created struct {
+		Agent AgentDescriptor `json:"agent"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&created); err != nil {
+		t.Fatal(err)
+	}
+	if !created.Agent.Custom || created.Agent.Name != "Lab Server Ops" || created.Agent.Capability != "ssh maintenance" {
+		t.Fatalf("unexpected created agent: %#v", created.Agent)
+	}
+
+	resp, err = http.Get(server.URL + "/agents")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("agents status = %d", resp.StatusCode)
+	}
+	var body AgentsResponse
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	agents := byAgentID(body.Agents)
+	custom, ok := agents[created.Agent.ID]
+	if !ok {
+		t.Fatalf("custom agent missing from registry: %#v", body.Agents)
+	}
+	if !custom.Custom || !custom.Configured || !custom.Planned || custom.Ready || custom.Available {
+		t.Fatalf("unexpected custom agent descriptor: %#v", custom)
 	}
 }
 

@@ -2,7 +2,7 @@
 
 ## 定位
 
-ResearchOps Gateway Agent 是一个极简常驻 Gateway。它不是完整多 Agent 协作平台，而是把任务、状态、证据、提醒、审计这条链路先做成稳定闭环，并用 Agent Registry 管理 S3 Backup Server、Bitwarden SSH Ops 等全局能力入口。
+ResearchOps Gateway Agent 是一个极简常驻 Gateway。它不是完整多 Agent 协作平台，而是把任务、状态、证据、提醒、审计这条链路先做成稳定闭环，并用 Agent Registry 管理 S3 Backup Server、Bitwarden SSH Ops 和本地自定义 Agent Profile 等全局能力入口。
 
 ## 核心链路
 

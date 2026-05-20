@@ -243,6 +243,8 @@ found_panel = False
 found_agent_tab = False
 found_agent_api = False
 found_agent_panel = False
+found_agent_profile_create = False
+found_agent_profile_api = False
 found_s3_agent_config = False
 found_bitwarden_agent_config = False
 found_backup_panel = False
@@ -267,6 +269,10 @@ for url in urls:
         found_agent_api = True
     if "Agent Registry" in content and "S3 Backup Server Agent" in content and "Bitwarden SSH Ops Agent" in content:
         found_agent_panel = True
+    if "Create Agent Profile" in content and "Add Agent" in content:
+        found_agent_profile_create = True
+    if "api.createAgent" in content and "onCreateAgent" in content:
+        found_agent_profile_api = True
     if "S3 Backup Server Agent" in content and "Endpoint URL" in content and "Secret Access Key" in content and "Save Config" in content and "S3 Runtime Config" in content and "make s3-check" in content:
         found_s3_agent_config = True
     if "Bitwarden SSH Ops Agent" in content and "SSH Agent Socket" in content and "make bitwarden-check" in content:
@@ -296,6 +302,12 @@ if not found_agent_api:
     raise SystemExit(1)
 if not found_agent_panel:
     print("frontend Agent registry marker not found", file=sys.stderr)
+    raise SystemExit(1)
+if not found_agent_profile_create:
+    print("frontend custom Agent profile create marker not found", file=sys.stderr)
+    raise SystemExit(1)
+if not found_agent_profile_api:
+    print("frontend custom Agent profile API marker not found", file=sys.stderr)
     raise SystemExit(1)
 if not found_s3_agent_config:
     print("frontend S3 backup server agent config marker not found", file=sys.stderr)

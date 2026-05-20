@@ -25,6 +25,8 @@ try {
 
   assertRendered(App, "http://127.0.0.1:5173/#agents", [
     "Agent Registry",
+    "Create Agent Profile",
+    "Add Agent",
     "Core Gateway Agent",
     "S3 Backup Server Agent",
     "Bitwarden SSH Ops Agent",

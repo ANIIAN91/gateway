@@ -99,3 +99,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 75 backend Agent Registry: Go `GET /agents` returns redacted descriptors for core, LLM, Telegram, S3 Backup Server, and planned Bitwarden SSH Ops agents; frontend Agents consumes it.
 - Part 76 queue safety controls: pending jobs can be canceled without deletion, and S3 Backup evidence enqueue is disabled until the S3 Backup Server Agent is ready.
 - Part 77 Bitwarden SSH Ops Agent preflight: Go `/status.ops.bitwarden`, `make bitwarden-check`, backend `/agents`, and frontend `/#agents` expose local SSH agent readiness without remote SSH execution or `BW_SESSION` leakage.
+- Part 78 custom Agent Profiles: SQLite `agent_profiles`, `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile` make the Agent Registry extensible without enabling execution.

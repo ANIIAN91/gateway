@@ -65,3 +65,31 @@ func TestStoreTaskQueueAudit(t *testing.T) {
 		t.Fatalf("expected audit logs, got %d", len(logs))
 	}
 }
+
+func TestStoreAgentProfiles(t *testing.T) {
+	ctx := context.Background()
+	st, err := Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	profile, err := st.CreateAgentProfile(ctx, "Server Ops Agent", "ops", "ssh maintenance")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if profile.Name != "Server Ops Agent" || profile.Kind != "ops" || profile.Capability != "ssh maintenance" {
+		t.Fatalf("unexpected profile: %#v", profile)
+	}
+	if profile.Status != "Profiled" || profile.Tone != "info" || !profile.Enabled {
+		t.Fatalf("unexpected profile defaults: %#v", profile)
+	}
+
+	profiles, err := st.ListAgentProfiles(ctx, 20)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(profiles) != 1 || profiles[0].ID != profile.ID {
+		t.Fatalf("unexpected profiles: %#v", profiles)
+	}
+}

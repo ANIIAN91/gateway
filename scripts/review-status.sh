@@ -170,6 +170,7 @@ data = json.load(sys.stdin)
 agents = data.get("agents", [])
 by_id = {item.get("id"): item for item in agents if isinstance(item, dict)}
 print("agents_total: " + str(len(agents)))
+print("agent_custom_profiles: " + str(sum(1 for item in agents if isinstance(item, dict) and item.get("custom") is True)))
 print("agent_s3_status: " + str(by_id.get("s3-backup-server", {}).get("status", "unknown")))
 print("agent_s3_config_route: " + str(by_id.get("s3-backup-server", {}).get("config_route", "unknown")))
 print("agent_bitwarden_status: " + str(by_id.get("bitwarden-ssh-ops", {}).get("status", "unknown")))

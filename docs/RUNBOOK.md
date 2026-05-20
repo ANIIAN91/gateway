@@ -116,6 +116,16 @@ curl -sS http://127.0.0.1:18789/agents
 
 The registry powers the frontend `Agents` page and should include `core-gateway`, `llm-runtime`, `telegram-interface`, `s3-backup-server`, and `bitwarden-ssh-ops` without credential fields.
 
+Create a local custom Agent Profile without storing secrets:
+
+```bash
+curl -sS -X POST http://127.0.0.1:18789/agents \
+  -H 'Content-Type: application/json' \
+  -d '{"name":"Lab Server Ops","kind":"ops","capability":"ssh maintenance"}'
+```
+
+The frontend `Agents` page has the same `Create Agent Profile` form. Custom profiles appear in the Agent Registry with `custom=true`; they do not execute work until a later audited Agent operation is added.
+
 Start the frontend console:
 
 ```bash
@@ -253,6 +263,7 @@ make test-all PYTHON=.venv/bin/python
 make frontend-render-check
 make verify PYTHON=.venv/bin/python
 make go-status
+cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents list
 make go-serve
 make go-start
 make go-stop

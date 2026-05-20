@@ -197,6 +197,8 @@ make s3-check
 make bitwarden-check
 ```
 
+前端 `/#agents` 还可以创建本地自定义 Agent Profile。Profile 只保存非密钥描述字段并出现在 `GET /agents`，不会自动执行远程操作。
+
 ## 启动前端控制台
 
 ```bash

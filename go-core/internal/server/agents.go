@@ -8,12 +8,14 @@ import (
 	"time"
 
 	"researchops-gateway-go/internal/ops"
+	"researchops-gateway-go/internal/store"
 )
 
 type AgentsResponse struct {
 	Agents        []AgentDescriptor `json:"agents"`
 	Executor      string            `json:"executor,omitempty"`
 	ExecutorError string            `json:"executor_error,omitempty"`
+	RegistryError string            `json:"registry_error,omitempty"`
 }
 
 type AgentDescriptor struct {
@@ -27,30 +29,54 @@ type AgentDescriptor struct {
 	Configured  bool   `json:"configured"`
 	Available   bool   `json:"available"`
 	Planned     bool   `json:"planned"`
+	Custom      bool   `json:"custom"`
 	ConfigRoute string `json:"config_route,omitempty"`
 	WorkRoute   string `json:"work_route,omitempty"`
 	JobType     string `json:"job_type,omitempty"`
 }
 
 func (a *App) agentsRoot(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodGet {
+	switch r.Method {
+	case http.MethodGet:
+		writeJSON(w, http.StatusOK, a.agentRegistry(r.Context()))
+	case http.MethodPost:
+		var req struct {
+			Name       string `json:"name"`
+			Kind       string `json:"kind"`
+			Capability string `json:"capability"`
+		}
+		if err := readJSON(r, &req); err != nil {
+			writeError(w, http.StatusBadRequest, err)
+			return
+		}
+		profile, err := a.Store.CreateAgentProfile(r.Context(), req.Name, req.Kind, req.Capability)
+		if err != nil {
+			writeError(w, http.StatusBadRequest, err)
+			return
+		}
+		writeJSON(w, http.StatusCreated, map[string]any{"agent": customAgentDescriptor(profile)})
+	default:
 		methodNotAllowed(w)
-		return
 	}
-	writeJSON(w, http.StatusOK, a.agentRegistry(r.Context()))
 }
 
 func (a *App) agentRegistry(ctx context.Context) AgentsResponse {
 	cfg := a.configSnapshot()
 	status, err := a.Status(ctx, StatusOptions{IncludeConfig: true})
 	if err != nil {
-		return AgentsResponse{
+		custom, customErr := a.customAgentDescriptors(ctx)
+		resp := AgentsResponse{
 			Agents: []AgentDescriptor{
 				coreGatewayAgent(),
 				bitwardenSSHAgent(ops.CheckBitwardenSSHConfig(cfg.SSHAuthSock, cfg.BWSession)),
 			},
 			ExecutorError: err.Error(),
 		}
+		resp.Agents = append(resp.Agents, custom...)
+		if customErr != nil {
+			resp.RegistryError = customErr.Error()
+		}
+		return resp
 	}
 
 	capCtx, cancel := context.WithTimeout(ctx, 3*time.Second)
@@ -68,6 +94,8 @@ func (a *App) agentRegistry(ctx context.Context) AgentsResponse {
 		s3BackupServerAgent(status, slices.Contains(jobTypes, "s3-backup-check")),
 		bitwardenSSHAgent(status.Ops.Bitwarden),
 	}
+	customAgents, customErr := a.customAgentDescriptors(ctx)
+	agents = append(agents, customAgents...)
 	resp := AgentsResponse{
 		Agents:   agents,
 		Executor: strings.TrimSpace(capabilities.Executor),
@@ -75,7 +103,36 @@ func (a *App) agentRegistry(ctx context.Context) AgentsResponse {
 	if capErr != nil {
 		resp.ExecutorError = capErr.Error()
 	}
+	if customErr != nil {
+		resp.RegistryError = customErr.Error()
+	}
 	return resp
+}
+
+func (a *App) customAgentDescriptors(ctx context.Context) ([]AgentDescriptor, error) {
+	profiles, err := a.Store.ListAgentProfiles(ctx, 200)
+	if err != nil {
+		return nil, err
+	}
+	agents := make([]AgentDescriptor, 0, len(profiles))
+	for _, profile := range profiles {
+		agents = append(agents, customAgentDescriptor(profile))
+	}
+	return agents, nil
+}
+
+func customAgentDescriptor(profile store.AgentProfile) AgentDescriptor {
+	return AgentDescriptor{
+		ID:         "custom-" + profile.ID,
+		Name:       profile.Name,
+		Kind:       profile.Kind,
+		Capability: profile.Capability,
+		Status:     profile.Status,
+		Tone:       profile.Tone,
+		Configured: true,
+		Planned:    true,
+		Custom:     true,
+	}
 }
 
 func coreGatewayAgent() AgentDescriptor {
