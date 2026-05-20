@@ -8,6 +8,7 @@ import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { AgentFileScanCard } from "./AgentFileScanCard";
 import { AgentRow, ArchivedAgentProfilesCard, CreateAgentProfileCard } from "./AgentProfileCards";
+import type { AgentAction } from "./AgentProfileCards";
 import { DashboardInlineStateText } from "./DashboardPrimitives";
 import { BitwardenOpsSettingsCard } from "./OpsPanel";
 import { S3BackupAgentSettingsCard } from "./S3AgentSettingsCard";
@@ -80,6 +81,7 @@ export function AgentPanel({
               tone={agent.tone}
               capability={agent.capability}
               custom={agent.custom === true}
+              action={actionForAgent(agent)}
               onUpdate={(config) => onUpdateAgent(agent.id, config)}
               onArchive={() => onArchiveAgent(agent.id)}
               busy={busy}
@@ -174,4 +176,13 @@ function iconForAgent(agent: AgentDescriptor): LucideIcon {
   if (agent.kind === "backup") return CloudUpload;
   if (agent.kind === "ops") return KeyRound;
   return Bot;
+}
+
+function actionForAgent(agent: AgentDescriptor): AgentAction | undefined {
+  if (agent.custom) return undefined;
+  if (agent.id === "memory-core") return { label: "Open Memory", targetHash: "memory" };
+  if (agent.id === "llm-runtime") return { label: "Open LLM", targetHash: "llm" };
+  if (agent.id === "telegram-interface") return { label: "Open Telegram", targetHash: "telegram" };
+  if (agent.job_type || agent.id === "bitwarden-ssh-ops") return { label: "Open Commands", targetHash: "commands" };
+  return undefined;
 }

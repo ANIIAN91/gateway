@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 118 dashboard status-grid simplification.
+Part 119 Agent Registry usage entry points.
 
 ## Completed Work
 
@@ -132,10 +132,11 @@ Part 118 dashboard status-grid simplification.
 - Part 116 LLM, Telegram Bot, and S3 settings now share a `DashboardConfigSection` for runtime config save scaffolding.
 - Part 117 LLM, Telegram Bot, S3, and Bitwarden settings now share a `DashboardSettingsCard` shell.
 - Part 118 LLM, Telegram Bot, S3, and Bitwarden settings now share a `DashboardStatusGrid` for repeated status row layouts.
+- Part 119 built-in Agent rows now expose safe UI entry points for Memory, LLM, Telegram Bot, and Command workflows while custom Agents remain registry-only.
 
 ## Current Work
 
-Part 118 dashboard status-grid simplification.
+Part 119 Agent Registry usage entry points.
 
 ## Blockers
 
@@ -143,11 +144,11 @@ None currently.
 
 ## Next Step
 
-Commit Part 118, run final handoff-check, and then shift the next MAGI cycle toward Agent and Memory workflow experience.
+Commit Part 119, run final handoff-check, and continue improving Agent/Memory workflow experience.
 
 ## Status Sentence
 
-第一百一十八部分执行阶段，dashboard 状态网格已抽为共享 primitive；下一轮重点转向 Agent 与 Memory 使用流程，目标仍待用户验收。
+第一百一十九部分执行阶段，Agent Registry 已增加内置 Agent 的安全使用入口，自定义 Agent 仍保持非执行边界，目标仍待用户验收。
 
 ## Last Update
 

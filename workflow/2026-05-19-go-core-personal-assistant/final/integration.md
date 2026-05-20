@@ -140,3 +140,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 116 dashboard config-section simplification: LLM, Telegram Bot, and S3 settings now share `DashboardConfigSection` for runtime-config save scaffolding while preserving per-panel handlers and disabled states.
 - Part 117 dashboard settings-card shell simplification: LLM, Telegram Bot, S3, and Bitwarden settings now share `DashboardSettingsCard` for title/status shell while preserving per-panel readiness logic.
 - Part 118 dashboard status-grid simplification: LLM, Telegram Bot, S3, and Bitwarden settings now share `DashboardStatusGrid` for repeated status-row layout while preserving per-panel status semantics.
+- Part 119 Agent Registry usage entry points: built-in Agent rows now open Memory, LLM, Telegram Bot, or Command workflows while custom Agent Profiles remain non-executing descriptors.

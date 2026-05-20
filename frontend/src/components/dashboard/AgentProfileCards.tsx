@@ -1,4 +1,4 @@
-import { Archive, Pencil, Plus, RotateCcw, Save, X } from "lucide-react";
+import { Archive, ArrowRight, Pencil, Plus, RotateCcw, Save, X } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useState } from "react";
 
@@ -8,6 +8,11 @@ import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { DashboardInlineStateText, DashboardTextField as Field } from "./DashboardPrimitives";
 import type { Tone } from "./task-tone";
+
+export type AgentAction = {
+  label: string;
+  targetHash: string;
+};
 
 export function ArchivedAgentProfilesCard({
   profiles,
@@ -109,6 +114,7 @@ export function AgentRow({
   tone,
   capability,
   custom,
+  action,
   onUpdate,
   onArchive,
   busy,
@@ -121,6 +127,7 @@ export function AgentRow({
   tone: Tone;
   capability: string;
   custom: boolean;
+  action?: AgentAction;
   onUpdate: (config: UpdateAgentPayload) => Promise<void>;
   onArchive: () => Promise<void>;
   busy: boolean;
@@ -167,6 +174,12 @@ export function AgentRow({
         </div>
       </div>
       <Badge tone={tone}>{status}</Badge>
+      {action ? (
+        <Button type="button" variant="secondary" onClick={() => openAgentAction(action)} disabled={busy} aria-label={action.label}>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          {action.label}
+        </Button>
+      ) : null}
       {custom ? (
         <Button type="button" variant="secondary" size="icon" onClick={startEditing} disabled={busy} aria-label={`Edit ${name}`} data-agent-id={id}>
           <Pencil className="h-4 w-4" aria-hidden="true" />
@@ -195,4 +208,9 @@ export function AgentRow({
       ) : null}
     </div>
   );
+}
+
+function openAgentAction(action: AgentAction) {
+  if (typeof window === "undefined") return;
+  window.location.hash = action.targetHash;
 }

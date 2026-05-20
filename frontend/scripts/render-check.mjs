@@ -34,6 +34,10 @@ try {
     "Add Agent",
     "S3 Backup Server Agent",
     "Bitwarden SSH Ops Agent",
+    "Open Memory",
+    "Open LLM",
+    "Open Telegram",
+    "Open Commands",
     "Endpoint URL",
     "Save Config",
     "S3 Runtime Config",
@@ -54,6 +58,7 @@ try {
     "Agent Registry",
     "Scan Agents",
     "Memory Core Agent",
+    "Open Memory",
     "S3 Backup Server Agent",
     "Save Config",
   ]);

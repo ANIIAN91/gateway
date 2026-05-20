@@ -112,7 +112,7 @@ def check_frontend_markers(frontend_url):
             found["agent_tab"] = True
         if "api.agents" in content and "api.scanAgents" in content and "setAgents" in content:
             found["agent_api"] = True
-        if all(marker in content for marker in ["Agent Registry", "Scan Agents", "S3 Backup Server Agent", "Bitwarden SSH Ops Agent"]):
+        if all(marker in content for marker in ["Agent Registry", "Scan Agents", "S3 Backup Server Agent", "Bitwarden SSH Ops Agent", "Open Memory", "Open LLM", "Open Telegram", "Open Commands"]):
             found["agent_panel"] = True
         if "Create Agent Profile" in content and "Add Agent" in content:
             found["agent_profile_create"] = True
