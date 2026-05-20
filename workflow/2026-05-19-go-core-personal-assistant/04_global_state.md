@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 110 dashboard primitive simplification.
+Part 111 dashboard secret-field simplification.
 
 ## Completed Work
 
@@ -124,10 +124,11 @@ Part 110 dashboard primitive simplification.
 - Part 108 frontend source-marker smoke checks are split from `scripts/smoke.sh` into `scripts/frontend-source-smoke.py`.
 - Part 109 `make frontend-source-smoke` runs the helper directly, and doctor checks its tracked executable bit.
 - Part 110 frontend dashboard text-field and status-row helpers are shared across Memory, Agent Profile, LLM, Telegram, S3, and Bitwarden panels.
+- Part 111 LLM, Telegram, and S3 settings now share the same dashboard secret-field visibility primitive.
 
 ## Current Work
 
-Part 110 dashboard primitive simplification.
+Part 111 dashboard secret-field simplification.
 
 ## Blockers
 
@@ -135,11 +136,11 @@ None currently.
 
 ## Next Step
 
-Run full no-secret acceptance, commit Part 110, and continue the MAGI review loop.
+Run full no-secret acceptance, commit Part 111, and continue the MAGI review loop.
 
 ## Status Sentence
 
-第一百一十部分执行阶段，dashboard 重复字段/状态行已抽为共享小组件，目标仍待用户验收。
+第一百一十一部分执行阶段，dashboard 密钥输入可见性逻辑已抽为共享小组件，目标仍待用户验收。
 
 ## Last Update
 

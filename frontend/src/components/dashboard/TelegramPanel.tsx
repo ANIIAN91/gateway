@@ -1,12 +1,11 @@
 import { useState } from "react";
-import { Eye, EyeOff, Save } from "lucide-react";
+import { Save } from "lucide-react";
 
 import type { StatusPayload, TelegramConfigPayload, TelegramConfigResponse } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { Input } from "../ui/input";
-import { DashboardStatusRow as StatusRow } from "./DashboardPrimitives";
+import { DashboardSecretField, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
 
 export function TelegramPanel({
   status,
@@ -38,7 +37,6 @@ export function TelegramSettingsCard({
   const chatConfigured = telegram?.chat_id_configured === true;
   const [botToken, setBotToken] = useState("");
   const [chatID, setChatID] = useState("");
-  const [showToken, setShowToken] = useState(false);
   const [saveState, setSaveState] = useState<"idle" | "saved" | "failed">("idle");
 
   async function saveRuntimeConfig() {
@@ -85,26 +83,8 @@ export function TelegramSettingsCard({
             </div>
           </div>
           <div className="grid gap-3 md:grid-cols-[1fr_220px]">
-            <label className="grid gap-1 text-sm">
-              <span className="font-medium text-neutral-700">Bot Token</span>
-              <div className="flex gap-2">
-                <Input
-                  type={showToken ? "text" : "password"}
-                  value={botToken}
-                  onChange={(event) => setBotToken(event.target.value)}
-                  placeholder="123456:ABC-DEF..."
-                  autoComplete="off"
-                />
-                <Button type="button" variant="secondary" size="icon" onClick={() => setShowToken((value) => !value)} aria-label={showToken ? "Hide bot token" : "Show bot token"}>
-                  {showToken ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
-                </Button>
-              </div>
-            </label>
-
-            <label className="grid gap-1 text-sm">
-              <span className="font-medium text-neutral-700">Allowed Chat ID</span>
-              <Input value={chatID} onChange={(event) => setChatID(event.target.value)} placeholder="Optional" autoComplete="off" />
-            </label>
+            <DashboardSecretField label="Bot Token" value={botToken} onChange={setBotToken} placeholder="123456:ABC-DEF..." secretName="bot token" />
+            <Field label="Allowed Chat ID" value={chatID} onChange={setChatID} placeholder="Optional" />
           </div>
 
         </div>

@@ -1,5 +1,9 @@
+import { Eye, EyeOff } from "lucide-react";
+import { useState } from "react";
+
 import type { Tone } from "./task-tone";
 import { Badge } from "../ui/badge";
+import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 
 export function DashboardTextField({
@@ -37,5 +41,40 @@ export function DashboardStatusRow({
       <span className="text-sm text-neutral-500">{label}</span>
       <Badge tone={tone}>{value}</Badge>
     </div>
+  );
+}
+
+export function DashboardSecretField({
+  label,
+  value,
+  onChange,
+  placeholder,
+  secretName,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  placeholder: string;
+  secretName: string;
+}) {
+  const [visible, setVisible] = useState(false);
+  const action = visible ? "Hide" : "Show";
+
+  return (
+    <label className="grid gap-1 text-sm">
+      <span className="font-medium text-neutral-700">{label}</span>
+      <div className="flex gap-2">
+        <Input
+          type={visible ? "text" : "password"}
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder={placeholder}
+          autoComplete="off"
+        />
+        <Button type="button" variant="secondary" size="icon" onClick={() => setVisible((value) => !value)} aria-label={`${action} ${secretName}`}>
+          {visible ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
+        </Button>
+      </div>
+    </label>
   );
 }

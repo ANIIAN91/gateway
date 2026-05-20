@@ -1,13 +1,12 @@
-import { Eye, EyeOff, Save, Send } from "lucide-react";
+import { Save, Send } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import type { LLMConfigPayload, LLMConfigResponse, LLMConfigView, MemoryEntry, StatusPayload } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
-import { DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
+import { DashboardSecretField, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
 
 export function LLMPanel(props: {
   prompt: string;
@@ -104,7 +103,6 @@ export function LLMSettingsCard({
   const [baseURL, setBaseURL] = useState("");
   const [model, setModel] = useState("");
   const [apiKey, setAPIKey] = useState("");
-  const [showKey, setShowKey] = useState(false);
   const [loadedConfigKey, setLoadedConfigKey] = useState("");
   const [saveState, setSaveState] = useState<"idle" | "saved" | "failed">("idle");
 
@@ -163,21 +161,9 @@ export function LLMSettingsCard({
           <div className="grid gap-3 lg:grid-cols-2">
             <Field label="Base URL" value={baseURL} onChange={setBaseURL} placeholder="https://code.aniian.com" />
             <Field label="Model" value={model} onChange={setModel} placeholder="gpt-5.5" />
-            <label className="grid gap-1 text-sm lg:col-span-2">
-              <span className="font-medium text-neutral-700">API Key</span>
-              <div className="flex gap-2">
-                <Input
-                  type={showKey ? "text" : "password"}
-                  value={apiKey}
-                  onChange={(event) => setAPIKey(event.target.value)}
-                  placeholder="Keep current if blank"
-                  autoComplete="off"
-                />
-                <Button type="button" variant="secondary" size="icon" onClick={() => setShowKey((value) => !value)} aria-label={showKey ? "Hide API key" : "Show API key"}>
-                  {showKey ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
-                </Button>
-              </div>
-            </label>
+            <div className="lg:col-span-2">
+              <DashboardSecretField label="API Key" value={apiKey} onChange={setAPIKey} placeholder="Keep current if blank" secretName="API key" />
+            </div>
           </div>
         </div>
 

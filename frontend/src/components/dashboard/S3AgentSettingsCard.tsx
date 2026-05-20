@@ -1,12 +1,11 @@
-import { CloudUpload, Eye, EyeOff, Save } from "lucide-react";
+import { CloudUpload, Save } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import type { S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { Input } from "../ui/input";
-import { DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
+import { DashboardSecretField, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
 
 export function S3BackupAgentSettingsCard({
   status,
@@ -27,7 +26,6 @@ export function S3BackupAgentSettingsCard({
   const [prefix, setPrefix] = useState("");
   const [accessKeyID, setAccessKeyID] = useState("");
   const [secretAccessKey, setSecretAccessKey] = useState("");
-  const [showSecret, setShowSecret] = useState(false);
   const [saveState, setSaveState] = useState<"idle" | "saved" | "sync-failed" | "failed">("idle");
   const [loadedConfigKey, setLoadedConfigKey] = useState("");
 
@@ -88,21 +86,13 @@ export function S3BackupAgentSettingsCard({
             <Field label="Region" value={region} onChange={setRegion} placeholder="Optional" />
             <Field label="Prefix" value={prefix} onChange={setPrefix} placeholder="Optional, e.g. daily/" />
             <Field label="Access Key ID" value={accessKeyID} onChange={setAccessKeyID} placeholder={s3?.access_key_id_configured ? "Keep current if blank" : "Access key id"} />
-            <label className="grid gap-1 text-sm">
-              <span className="font-medium text-neutral-700">Secret Access Key</span>
-              <div className="flex gap-2">
-                <Input
-                  type={showSecret ? "text" : "password"}
-                  value={secretAccessKey}
-                  onChange={(event) => setSecretAccessKey(event.target.value)}
-                  placeholder={s3?.secret_access_key_configured ? "Keep current if blank" : "Secret access key"}
-                  autoComplete="off"
-                />
-                <Button type="button" variant="secondary" size="icon" onClick={() => setShowSecret((value) => !value)} aria-label={showSecret ? "Hide secret access key" : "Show secret access key"}>
-                  {showSecret ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
-                </Button>
-              </div>
-            </label>
+            <DashboardSecretField
+              label="Secret Access Key"
+              value={secretAccessKey}
+              onChange={setSecretAccessKey}
+              placeholder={s3?.secret_access_key_configured ? "Keep current if blank" : "Secret access key"}
+              secretName="secret access key"
+            />
           </div>
         </div>
 
