@@ -44,6 +44,9 @@ func run(args []string) error {
 		usage()
 		return nil
 	}
+	if rest[0] == "telegram" && len(rest) > 1 && rest[1] == "check" {
+		return printJSON(telegram.CheckConfig(cfg.TelegramToken, cfg.TelegramChatID))
+	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
 	app, closeFn, err := server.OpenApp(ctx, cfg)
@@ -78,7 +81,7 @@ func run(args []string) error {
 	case "llm":
 		return llmCommand(ctx, app, rest[1:])
 	case "telegram":
-		return telegramCommand(ctx, cfg, app)
+		return telegramCommand(ctx, cfg, app, rest[1:])
 	default:
 		usage()
 		return fmt.Errorf("unknown command: %s", rest[0])
@@ -100,6 +103,7 @@ func usage() {
   researchops-gateway [--db path] audit
   researchops-gateway [--db path] scan
   researchops-gateway llm chat "prompt"
+  researchops-gateway telegram check
   researchops-gateway [--db path] telegram`)
 }
 
@@ -230,7 +234,10 @@ func llmCommand(ctx context.Context, app *server.App, args []string) error {
 	return printJSON(map[string]any{"message": content})
 }
 
-func telegramCommand(ctx context.Context, cfg config.Config, app *server.App) error {
+func telegramCommand(ctx context.Context, cfg config.Config, app *server.App, args []string) error {
+	if len(args) > 0 {
+		return fmt.Errorf("usage: researchops-gateway telegram [check]")
+	}
 	bot := telegram.Bot{
 		Token:  cfg.TelegramToken,
 		ChatID: cfg.TelegramChatID,

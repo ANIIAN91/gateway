@@ -76,3 +76,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 52 frontend API base alignment: local stack and `frontend-dev` inject `VITE_GATEWAY_API_URL`, and smoke verifies the served frontend API module contains the expected Go URL.
 - Part 53 status diagnostics: local-status and review-status now print `go_config_python_executor_matches_expected` and fall back to `.venv/bin/python` when plain `python` is unavailable.
 - Part 54 Telegram discoverability: the Overview page now includes a Telegram Bot status/settings card, tab state supports `#telegram`/`?tab=telegram`, and smoke verifies the Overview entry plus settings panel markers.
+- Part 55 Telegram preflight: `telegram check` reports redacted token/chat readiness without opening SQLite or starting long polling, and the frontend generated command runs it before bot startup.

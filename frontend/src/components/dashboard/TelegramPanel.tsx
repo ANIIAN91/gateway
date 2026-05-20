@@ -66,7 +66,7 @@ export function TelegramPanel({ status }: { status: StatusPayload | null }) {
 
             <div className="grid gap-1">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <span className="text-sm font-medium text-neutral-700">Local Start Command</span>
+                <span className="text-sm font-medium text-neutral-700">Local Check & Start Command</span>
                 <div className="flex items-center gap-2">
                   {copyState === "copied" ? <span className="text-xs text-emerald-700">Copied</span> : null}
                   {copyState === "failed" ? <span className="text-xs text-rose-700">Copy failed</span> : null}
@@ -107,6 +107,7 @@ function buildRuntimeCommand(botToken: string, chatID: string) {
   if (chatID.trim()) {
     lines.push(`export RESEARCHOPS_TELEGRAM_CHAT_ID=${shellQuote(chatID.trim())}`);
   }
+  lines.push("go run ./cmd/researchops-gateway telegram check");
   lines.push("go run ./cmd/researchops-gateway --db ../data/gateway.sqlite telegram");
   return lines.join("\n");
 }

@@ -116,6 +116,13 @@ RESEARCHOPS_TELEGRAM_CHAT_ID=你的chat id
 python -m researchops_gateway daemon
 ```
 
+Go core 可以先做脱敏预检：
+
+```bash
+cd go-core
+go run ./cmd/researchops-gateway telegram check
+```
+
 ## 运行健康检查
 
 `/health` 是轻量活性检查，只确认进程可响应；`/ready` 会检查 SQLite 是否可连接且核心表是否存在。

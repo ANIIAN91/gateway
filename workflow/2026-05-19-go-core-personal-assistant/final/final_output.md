@@ -266,6 +266,12 @@ cd frontend && npm run build
 
 make smoke CHECK_LLM=0 PYTHON=.venv/bin/python
 # smoke ok, including Telegram Overview entry and settings panel markers
+
+cd go-core && go run ./cmd/researchops-gateway telegram check
+# returned redacted Telegram config status with ready=false when token is missing
+
+cd go-core && RESEARCHOPS_TELEGRAM_TOKEN='123456:dummy' RESEARCHOPS_TELEGRAM_CHAT_ID='42' go run ./cmd/researchops-gateway telegram check
+# returned ready=true without printing the token or chat id
 ```
 
 ## Residual Scope Notes

@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 54 Telegram settings discoverability.
+Part 55 Telegram local preflight.
 
 ## Completed Work
 
@@ -68,10 +68,11 @@ Part 54 Telegram settings discoverability.
 - Part 52 local stack frontend startup now injects the current Go URL and smoke verifies the served frontend API base marker.
 - Part 53 local-status and review-status now report whether Go core's configured Python executor URL matches the expected acceptance URL.
 - Part 54 frontend overview now shows a Telegram Bot status/settings entry and supports direct `#telegram` deep links.
+- Part 55 Go core now has a redacted `telegram check` local preflight and the frontend generated command runs it before long polling.
 
 ## Current Work
 
-Part 54 Telegram settings discoverability and commit preparation.
+Part 55 Telegram local preflight and commit preparation.
 
 ## Blockers
 
@@ -79,11 +80,11 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the Telegram settings discoverability fix, then report why the original root page looked missing.
+Run final checks, commit the Telegram preflight, then continue acceptance hardening.
 
 ## Status Sentence
 
-第五十四部分执行阶段，Telegram Bot 设置已从 Overview 可见并支持 `#telegram` 直达，目标仍待用户验收。
+第五十五部分执行阶段，Telegram Bot 已具备脱敏本地预检命令，目标仍待用户验收。
 
 ## Last Update
 

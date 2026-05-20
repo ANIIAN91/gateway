@@ -25,8 +25,17 @@ Go 常驻核心也提供 Telegram 长轮询入口：
 
 ```bash
 cd go-core
+go run ./cmd/researchops-gateway telegram check
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite telegram
 ```
+
+`telegram check` 只检查本地环境配置，不联网、不输出 token。它会返回：
+
+- `bot_token_configured`
+- `bot_token_format`
+- `chat_id_configured`
+- `chat_filter_enabled`
+- `ready`
 
 支持：
 
