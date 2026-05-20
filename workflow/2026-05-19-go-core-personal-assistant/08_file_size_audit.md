@@ -86,15 +86,15 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/server/queue_test.go`: 195 lines after Part 27.
 - `frontend/src/components/dashboard/TelegramPanel.tsx`: 93 lines after Part 112.
 - `frontend/src/components/dashboard/OpsPanel.tsx`: 51 lines after Part 110.
-- `frontend/scripts/render-check.mjs`: 344 lines after Part 104.
+- `frontend/scripts/render-check.mjs`: 347 lines after Part 115.
 - `scripts/local-stack-status.sh`: 90 lines after Part 91.
 - `scripts/review-status.sh`: 347 lines after Part 101.
 - `scripts/smoke.sh`: 286 lines after Part 108.
 - `scripts/frontend-source-smoke.py`: 186 lines after Part 114.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 104 lines after Part 114.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 154 lines after Part 114.
-- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 184 lines after Part 114.
-- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 138 lines after Part 114.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 105 lines after Part 115.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 155 lines after Part 115.
+- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 205 lines after Part 115.
+- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 139 lines after Part 115.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions

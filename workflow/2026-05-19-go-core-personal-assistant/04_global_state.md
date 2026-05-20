@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 114 dashboard primitive smoke hardening.
+Part 115 dashboard secret-field render hardening.
 
 ## Completed Work
 
@@ -128,10 +128,11 @@ Part 114 dashboard primitive smoke hardening.
 - Part 112 settings, memory, and Agent profile panels now share inline action-status text rendering.
 - Part 113 Agent scan and Command copy feedback now also use shared inline action-status rendering.
 - Part 114 frontend source smoke now directly fetches `DashboardPrimitives.tsx` and verifies shared primitive markers.
+- Part 115 frontend render-check now asserts the shared secret-field show buttons on LLM, Telegram Bot, and Agents/S3 settings pages.
 
 ## Current Work
 
-Part 114 dashboard primitive smoke hardening.
+Part 115 dashboard secret-field render hardening.
 
 ## Blockers
 
@@ -139,12 +140,12 @@ None currently.
 
 ## Next Step
 
-Run full no-secret acceptance, commit Part 114, and continue the MAGI review loop.
+Commit Part 115, run final handoff-check, and continue the MAGI review loop.
 
 ## Status Sentence
 
-第一百一十四部分执行阶段，dashboard 共享 primitive 已纳入 source smoke 直接保护，目标仍待用户验收。
+第一百一十五部分执行阶段，dashboard 共享密钥字段已纳入 SSR render-check 保护，目标仍待用户验收。
 
 ## Last Update
 
-2026-05-20
+2026-05-21

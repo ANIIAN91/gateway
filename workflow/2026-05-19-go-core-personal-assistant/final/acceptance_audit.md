@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 114
+- Latest committed Part at this audit: Part 115
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -18,7 +18,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 | Requirement | Evidence | Current Status |
 |---|---|---|
-| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_114/*`; `make workflow-doctor` | Verified |
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_115/*`; `make workflow-doctor` | Verified |
 | Keep final acceptance audit current | `scripts/workflow-doctor.sh` requires `final/acceptance_audit.md` to mention the latest Part | Verified |
 | Make final audit discoverable from terminal status | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state` | Verified |
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
@@ -44,6 +44,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Frontend action feedback is simplified (`part_112`) | `DashboardInlineStateText` renders inline action feedback for settings, Memory, and Agent Profile panels while callers keep labels/state transitions | Verified |
 | Frontend scan/copy feedback is simplified (`part_113`) | Agent scan and Command copy feedback use `DashboardInlineStateText`; summaries and clipboard behavior remain component-owned | Verified |
 | Frontend primitive boundary is smoke-verified (`part_114`) | `make frontend-source-smoke` fetches `DashboardPrimitives.tsx` and requires shared field/status/secret/inline-state primitive markers | Verified |
+| Frontend secret-field render labels are verified (`part_115`) | `npm run render-check` asserts `Show API key`, `Show bot token`, and `Show secret access key` on the pages using `DashboardSecretField` | Verified |
 | Frontend keeps Overview free of Agent settings forms | `npm run render-check` renders `/` and asserts `Telegram Bot Settings` is absent | Verified |
 | Frontend rendered output exposes dedicated Telegram settings page | `npm run render-check` renders `/#telegram` / `?tab=telegram` with Telegram Bot Settings and asserts `/#agents` does not render that settings form | Verified |
 | Frontend exposes LLM settings/chat path | `LLMPanel` shows runtime readiness, base URL host, model, save controls, and chat; Command page owns `make llm-check` | Verified |

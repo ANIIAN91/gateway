@@ -110,6 +110,7 @@
 | Part 112 dashboard inline-state simplification | Settings, Memory, and Agent Profile action feedback uses one shared inline-state renderer with caller-owned labels | Done |
 | Part 113 dashboard inline-state completion | Agent scan and Command copy feedback now use the same inline-state renderer without changing scan/copy behavior | Done |
 | Part 114 dashboard primitive smoke hardening | Frontend source smoke directly checks `DashboardPrimitives.tsx` and its shared primitive markers | Done |
+| Part 115 dashboard secret-field render hardening | Frontend render-check asserts LLM, Telegram Bot, and S3 shared secret-field show-button labels | Done |
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |

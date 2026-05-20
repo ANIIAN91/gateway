@@ -37,6 +37,7 @@ try {
     "Endpoint URL",
     "Save Config",
     "S3 Runtime Config",
+    "Show secret access key",
     "SSH Agent Socket",
   ]);
   assertNotRendered(App, "http://127.0.0.1:5173/#agents", [
@@ -80,6 +81,7 @@ try {
     "Base URL",
     "API Key",
     "Save Config",
+    "Show API key",
     "LLM Chat",
     "Use Memory",
   ]);
@@ -103,6 +105,7 @@ try {
     "Bot Token",
     "Allowed Chat ID",
     "Save Config",
+    "Show bot token",
   ]);
   assertNotRendered(App, "http://127.0.0.1:5173/#telegram", ["Local Check Command", "make telegram-check"]);
 
