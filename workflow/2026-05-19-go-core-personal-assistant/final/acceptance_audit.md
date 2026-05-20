@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 89
+- Latest committed Part at this audit: Part 90
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -18,7 +18,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 | Requirement | Evidence | Current Status |
 |---|---|---|
-| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_89/*`; `make workflow-doctor` | Verified |
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_90/*`; `make workflow-doctor` | Verified |
 | Keep final acceptance audit current | `scripts/workflow-doctor.sh` requires `final/acceptance_audit.md` to mention the latest Part | Verified |
 | Make final audit discoverable from terminal status | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state` | Verified |
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
@@ -40,6 +40,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Go exposes backend Agent Registry (`part_75`) | `GET /agents` returns redacted descriptors for core, LLM, Telegram, S3 Backup Server, and Bitwarden SSH Ops agents | Verified |
 | Frontend exposes Agent global settings path | `AgentPanel` consumes `/agents` and renders Agent Registry plus LLM, Telegram, S3 Backup Server Agent, and Bitwarden SSH Ops Agent settings on `/#agents` | Verified |
 | Agent-owned LLM/Telegram config save works (`part_79`) | `/agent/config/llm`, `/agent/config/telegram`, and `/#agents` save controls persist ignored `.env` values without returning API keys or Bot tokens | Verified |
+| Saved S3/Telegram/LLM configs are usable (`part_90`) | Go tests prove saved S3 config is ready for local check, saved Telegram config passes preflight/status, and saved LLM config drives `/llm/chat` against a fake provider | Verified |
 | Telegram settings duplication removed (`part_79`) | Render check asserts `Telegram Bot Settings` is absent from Overview and Telegram Bot pages while present under Agents | Verified |
 | Custom Agent Profiles are supported (`part_78`) | SQLite `agent_profiles`, `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile` create non-secret non-executing registry entries | Verified |
 | Local Agent profile files can be scanned (`part_86`) | `RESEARCHOPS_AGENT_PROFILE_DIR`, `POST /agents/scan`, CLI `agents scan`, scanner tests, server tests, and frontend `Scan Agents` import descriptor-only JSON files with stable `file-*` IDs | Verified |

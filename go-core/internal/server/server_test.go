@@ -10,8 +10,10 @@ import (
 	"path/filepath"
 	"testing"
 
+	"researchops-gateway-go/internal/backup"
 	"researchops-gateway-go/internal/config"
 	"researchops-gateway-go/internal/store"
+	"researchops-gateway-go/internal/telegram"
 )
 
 func TestAPIReadinessTasksQueueAudit(t *testing.T) {
@@ -217,6 +219,11 @@ func TestS3ConfigEndpointPersistsAndRedactsSecrets(t *testing.T) {
 	if !status.Backup.S3.Ready {
 		t.Fatalf("status did not reflect runtime S3 config: %#v", status.Backup.S3)
 	}
+	saved := app.configSnapshot()
+	check := backup.CheckS3Config(saved.S3Endpoint, saved.S3Bucket, saved.S3Region, saved.S3Prefix, saved.S3AccessKeyID, saved.S3SecretAccessKey)
+	if !check.Ready || check.EndpointHost != "s3.example.test" || !check.AccessKeyIDConfigured || !check.SecretAccessKeyConfigured {
+		t.Fatalf("saved S3 config is not usable by local check: %#v", check)
+	}
 }
 
 func TestLLMConfigEndpointPersistsAndRedactsSecrets(t *testing.T) {
@@ -228,13 +235,34 @@ func TestLLMConfigEndpointPersistsAndRedactsSecrets(t *testing.T) {
 	}
 	defer st.Close()
 
+	var llmRequest struct {
+		Model string `json:"model"`
+	}
+	llmServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/chat/completions" {
+			t.Fatalf("unexpected LLM request path: %s", r.URL.Path)
+		}
+		if r.Header.Get("Authorization") != "Bearer llm-secret" {
+			t.Fatalf("LLM request did not use saved API key")
+		}
+		if err := json.NewDecoder(r.Body).Decode(&llmRequest); err != nil {
+			t.Fatal(err)
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"choices": []any{
+				map[string]any{"message": map[string]string{"role": "assistant", "content": "saved config works"}},
+			},
+		})
+	}))
+	defer llmServer.Close()
+
 	envPath := filepath.Join(tempDir, ".env")
 	app := New(config.Config{Name: "Test Go Gateway", EnvFilePath: envPath}, st)
 	server := httptest.NewServer(app.Handler())
 	defer server.Close()
 
 	resp, err := http.Post(server.URL+"/agent/config/llm", "application/json", bytes.NewBufferString(`{
-		"base_url":"https://llm.example.test",
+		"base_url":"`+llmServer.URL+`",
 		"model":"ops-model",
 		"api_key":"llm-secret"
 	}`))
@@ -272,8 +300,24 @@ func TestLLMConfigEndpointPersistsAndRedactsSecrets(t *testing.T) {
 	if !bytes.Contains(envContent, []byte("RESEARCHOPS_LLM_API_KEY='llm-secret'")) {
 		t.Fatalf("env file was not updated with LLM config: %s", string(envContent))
 	}
-	if app.LLM.BaseURL != "https://llm.example.test" || app.LLM.Model != "ops-model" || app.LLM.APIKey != "llm-secret" {
+	if app.LLM.BaseURL != llmServer.URL || app.LLM.Model != "ops-model" || app.LLM.APIKey != "llm-secret" {
 		t.Fatalf("runtime LLM client was not updated: %#v", app.LLM)
+	}
+	chatResp, err := http.Post(server.URL+"/llm/chat", "application/json", bytes.NewBufferString(`{"prompt":"verify saved config"}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if chatResp.StatusCode != http.StatusOK {
+		t.Fatalf("llm chat status = %d", chatResp.StatusCode)
+	}
+	var chatBody struct {
+		Message string `json:"message"`
+	}
+	if err := json.NewDecoder(chatResp.Body).Decode(&chatBody); err != nil {
+		t.Fatal(err)
+	}
+	if chatBody.Message != "saved config works" || llmRequest.Model != "ops-model" {
+		t.Fatalf("saved LLM config was not usable by chat: response=%#v request=%#v", chatBody, llmRequest)
 	}
 }
 
@@ -331,6 +375,27 @@ func TestTelegramConfigEndpointPersistsAndRedactsToken(t *testing.T) {
 	}
 	if !bytes.Contains(envContent, []byte("RESEARCHOPS_TELEGRAM_TOKEN='123456:token'")) {
 		t.Fatalf("env file was not updated with Telegram config: %s", string(envContent))
+	}
+	saved := app.configSnapshot()
+	check := telegram.CheckConfig(saved.TelegramToken, saved.TelegramChatID)
+	if !check.Ready || check.BotTokenFormat != "looks_valid" || !check.ChatFilterEnabled {
+		t.Fatalf("saved Telegram config is not usable by local check: %#v", check)
+	}
+	statusResp, err := http.Get(server.URL + "/status")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var status struct {
+		Telegram struct {
+			BotTokenConfigured bool `json:"bot_token_configured"`
+			ChatIDConfigured   bool `json:"chat_id_configured"`
+		} `json:"telegram"`
+	}
+	if err := json.NewDecoder(statusResp.Body).Decode(&status); err != nil {
+		t.Fatal(err)
+	}
+	if !status.Telegram.BotTokenConfigured || !status.Telegram.ChatIDConfigured {
+		t.Fatalf("status did not reflect saved Telegram config: %#v", status.Telegram)
 	}
 }
 

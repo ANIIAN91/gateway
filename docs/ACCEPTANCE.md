@@ -75,6 +75,7 @@
 - [x] Go core 提供 OpenAI-compatible LLM client
 - [x] Go core 提供 `/agents` 脱敏 Agent Registry，返回 core、LLM、Telegram、S3 Backup Server、Bitwarden SSH Ops 等 Agent 描述
 - [x] Go core 提供 `/agent/config/llm` 和 `/agent/config/telegram` 本地 Agent 配置保存端点，写入忽略提交的 `.env`，响应不返回 API key 或 Bot token
+- [x] Go tests 证明保存后的 S3、Telegram Bot、LLM 配置进入可用状态：S3 本地 readiness、Telegram preflight/status、LLM fake provider chat
 - [x] Go core 支持本地自定义 Agent Profile：`POST /agents` 写入 SQLite，`GET /agents` 合并返回，且不包含 secret 字段
 - [x] Go core 支持扫描本地 Agent Profile 文件：`GET /agents/scan` / CLI `agents preview` 只读预览，`POST /agents/scan` / CLI `agents scan` 从 `RESEARCHOPS_AGENT_PROFILE_DIR` 导入只含 `id/name/kind/capability` 的 JSON
 - [x] Go core 支持编辑本地自定义 Agent Profile：`POST /agents/{id}` / CLI `agents update` 只更新 name/kind/capability，不影响内置 Agent

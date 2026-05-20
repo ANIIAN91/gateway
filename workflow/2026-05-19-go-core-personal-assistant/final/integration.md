@@ -111,3 +111,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 87 Agent scan diagnostics preview: `GET /agents/scan`, frontend Agent File Scan diagnostics, review-status scan fields, and smoke preview checks expose local profile-file health without importing records.
 - Part 88 Agent scan preview profile list: the Agents page now renders detected preview profile rows with name, kind/capability, and source file before import.
 - Part 89 CLI Agent scan preview: `agents preview [DIR]` provides the same read-only local Agent profile scan evidence before `agents scan [DIR]` imports records.
+- Part 90 config usability tests: S3, Telegram Bot, and LLM save tests now prove local readiness/status or fake-provider chat after saving config.

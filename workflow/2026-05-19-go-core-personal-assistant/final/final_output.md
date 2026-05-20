@@ -90,7 +90,7 @@
 | Rendered page ownership verification | `npm run render-check` renders `/`, `/#agents`, `/#llm`, `/#telegram`, `/#commands`, and legacy `#backup` fallback behavior | Done |
 | Agent global settings visibility | Frontend `/#agents` renders Agent Registry, Agent scan, S3 Backup Server Agent, and Bitwarden SSH Ops Agent settings | Done |
 | Backend Agent Registry | Go `GET /agents` returns redacted core, LLM, Telegram, S3 Backup Server, and Bitwarden SSH Ops descriptors | Done |
-| LLM/Telegram config save | `/agent/config/llm` via `/#llm` and `/agent/config/telegram` via `/#telegram` save Base URL/API key/model and Bot Token/Chat ID without returning secrets | Done |
+| LLM/Telegram config save | `/agent/config/llm` and `/agent/config/telegram` save config without returning secrets; tests prove saved LLM chat and Telegram preflight/status usability | Done |
 | Settings page de-duplication | Overview and Agents do not duplicate LLM/Telegram settings; Command owns local check commands | Done |
 | Custom Agent Profiles | SQLite `agent_profiles`, `POST /agents`, CLI `agents add/list`, local JSON scan, and frontend `Create Agent Profile` provide non-secret registry entries | Done |
 | Custom Agent Profile edit | `POST /agents/{id}`, CLI `agents update`, and frontend custom-row edit action update profile descriptors without touching built-ins | Done |
@@ -103,7 +103,7 @@
 | Bitwarden SSH Ops preflight | `ops.bitwarden` and `make bitwarden-check` report local SSH agent readiness without returning `BW_SESSION` | Done |
 | Queue pending cancel | Go API/CLI and frontend Queue page can cancel pending jobs without deleting records | Done |
 | S3 backup settings ownership | S3/OSS config save lives under `S3 Backup Server Agent`; standalone `#backup` page is removed | Done |
-| S3 backup config preflight | `make s3-check` reports redacted endpoint/bucket/credential flags and never prints the secret key | Done |
+| S3 backup config preflight | `make s3-check` reports redacted endpoint/bucket/credential flags; tests prove saved S3 config is ready for local check without printing keys | Done |
 | S3 backup evidence check | Python executor capability `s3-backup-check` performs read-only signed S3 HEAD/list checks and records sanitized evidence | Done |
 | S3 evidence enqueue path | `s3-backup-check` remains available through CLI or Queue; no standalone S3 Backup page is exposed | Done |
 | S3 backup page removal | Legacy `#backup` falls back to Overview and does not render S3 Backup Evidence controls | Done |

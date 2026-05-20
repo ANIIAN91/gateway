@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 89 CLI Agent scan preview.
+Part 90 saved integration config usability tests.
 
 ## Completed Work
 
@@ -103,10 +103,11 @@ Part 89 CLI Agent scan preview.
 - Part 87 Agent scan now has a non-mutating `GET /agents/scan` preview, frontend scan diagnostics, review-status scan fields, and smoke preview shape checks.
 - Part 88 Agent scan preview now renders detected profile rows in the Agents page before import.
 - Part 89 CLI Agent scan preview adds `agents preview [DIR]` as a non-mutating terminal path before `agents scan`.
+- Part 90 S3, Telegram Bot, and LLM config save tests now prove saved config usability without external providers.
 
 ## Current Work
 
-Part 89 CLI Agent scan preview.
+Part 90 saved integration config usability tests.
 
 ## Blockers
 
@@ -114,11 +115,11 @@ None currently.
 
 ## Next Step
 
-Run Go/frontend verification, workflow doctor, live acceptance, review status, secret scan, commit CLI Agent scan preview, then run final handoff.
+Run full Go tests, workflow doctor, live acceptance, review status, secret scan, commit config usability tests, then run final handoff.
 
 ## Status Sentence
 
-第八十九部分执行阶段，CLI Agent 扫描预览正在收口，目标仍待用户验收。
+第九十部分执行阶段，S3/Telegram/LLM 保存配置可用性测试正在收口，目标仍待用户验收。
 
 ## Last Update
 

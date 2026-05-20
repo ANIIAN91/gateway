@@ -26,7 +26,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `docs/HYBRID_ARCHITECTURE.md`: 129 lines after Part 89.
 - `docs/RUNBOOK.md`: 348 lines after Part 89.
 - `docs/TELEGRAM_SETUP.md`: 45 lines after Part 63.
-- `docs/ACCEPTANCE.md`: 143 lines after Part 89.
+- `docs/ACCEPTANCE.md`: 144 lines after Part 90.
 - `docs/REVIEW_PACKET.md`: 162 lines after Part 89.
 - New Go and frontend files should be split before 500 lines.
 - `src/researchops_gateway/config.py`: 147 lines after Part 71.
@@ -70,14 +70,14 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/server/s3_config.go`: 175 lines after Part 73.
 - `scripts/start-go-core.sh`: 84 lines after Part 49.
 - `go-core/internal/server/server.go`: 367 lines after Part 73, below limit.
-- `go-core/internal/server/server_test.go`: 249 lines after Part 73.
+- `go-core/internal/server/server_test.go`: 460 lines after Part 90.
 - `go-core/internal/server/queue_test.go`: 195 lines after Part 27.
 - `frontend/src/components/dashboard/TelegramPanel.tsx`: 122 lines after Part 85.
 - `frontend/scripts/render-check.mjs`: 291 lines after Part 89.
 - `go-core/internal/server/status_test.go`: 257 lines after Part 70.
 - `scripts/smoke.sh`: 442 lines after Part 89.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 78 lines after Part 89.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 560 lines after Part 89.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 79 lines after Part 90.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 560 lines after Part 90.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions
