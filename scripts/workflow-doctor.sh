@@ -45,6 +45,7 @@ require_file "$WORKFLOW_DIR/final/integration.md"
 require_file "$WORKFLOW_DIR/final/acceptance_audit.md"
 require_file "$WORKFLOW_DIR/final/final_review.md"
 require_file "$WORKFLOW_DIR/final/final_output.md"
+require_file "$WORKFLOW_DIR/final/verification_evidence.md"
 
 shopt -s nullglob
 parts=("$WORKFLOW_DIR"/part_[0-9][0-9])
@@ -79,6 +80,7 @@ fi
 
 require_text "Frontend page ownership matches user correction" "$WORKFLOW_DIR/final/acceptance_audit.md"
 require_text "LLM settings on LLM, Telegram settings on Telegram Bot" "$WORKFLOW_DIR/final/acceptance_audit.md"
+require_text "verification_evidence.md" "$WORKFLOW_DIR/final/final_output.md"
 reject_text "Agent-owned Telegram settings" "$WORKFLOW_DIR/final/acceptance_audit.md"
 reject_text "renders \`/#agents\` with Telegram Bot Settings" "$WORKFLOW_DIR/final/acceptance_audit.md"
 reject_text "renders \`/#telegram\` / \`?tab=telegram\` without that settings form" "$WORKFLOW_DIR/final/acceptance_audit.md"

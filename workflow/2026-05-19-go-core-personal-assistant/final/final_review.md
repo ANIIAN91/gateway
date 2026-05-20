@@ -2,7 +2,7 @@
 
 ## Completion Audit
 
-See `acceptance_audit.md` for the requirement-by-requirement audit and `final_output.md` for the prompt-to-artifact checklist.
+See `acceptance_audit.md` for the requirement-by-requirement audit, `final_output.md` for the prompt-to-artifact checklist, and `verification_evidence.md` for detailed command evidence.
 
 ## Residual Risks
 

@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 92 acceptance ownership audit guard.
+Part 93 final output size split.
 
 ## Completed Work
 
@@ -106,10 +106,11 @@ Part 92 acceptance ownership audit guard.
 - Part 90 S3, Telegram Bot, and LLM config save tests now prove saved config usability without external providers.
 - Part 91 Go `/status` now exposes redacted LLM runtime readiness, and frontend/review diagnostics render it.
 - Part 92 final acceptance audit and workflow doctor now guard against stale page-ownership claims.
+- Part 93 final command evidence is split from `final_output.md` into `final/verification_evidence.md` to keep final handoff files reviewable.
 
 ## Current Work
 
-Part 92 acceptance ownership audit guard.
+Part 93 final output size split.
 
 ## Blockers
 
@@ -117,11 +118,11 @@ None currently.
 
 ## Next Step
 
-Verify the ownership-audit guard, update Part 92 handoff files, commit, and run final handoff.
+Verify the final output split, commit, and run final handoff.
 
 ## Status Sentence
 
-第九十二部分执行阶段，最终验收文档正在对齐当前页面归属，目标仍待用户验收。
+第九十三部分执行阶段，最终交付文件正在拆分以保持可审阅性，目标仍待用户验收。
 
 ## Last Update
 

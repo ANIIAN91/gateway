@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 92
+- Latest committed Part at this audit: Part 93
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -64,6 +64,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Tests and no-secret acceptance pass | `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python` | Verified |
 | Secrets are not committed | `.env` ignored; secret grep scan returns no matches | Verified |
 | Secret scan is repeatable | `make secret-scan` and `make doctor` use `scripts/secret-scan.sh` | Verified |
+| Final output remains reviewable (`part_93`) | `final_output.md` is a short checklist/index, `verification_evidence.md` holds detailed command evidence, and workflow doctor requires both | Verified |
 | Final handoff command exists | `make handoff-check` runs live acceptance, review status, secret scan, and clean worktree check | Verified |
 | Final user acceptance occurred | User has not explicitly accepted the project in this thread | Pending |
 
