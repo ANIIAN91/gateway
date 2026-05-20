@@ -6,7 +6,7 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 115
+# passed after Part 116
 ```
 
 The handoff gate currently runs:
@@ -193,6 +193,27 @@ make secret-scan
 
 git diff --check
 # passed after Part 115 dashboard secret-field render hardening
+
+cd frontend && npm run build
+# passed after Part 116 dashboard config-section simplification
+
+cd frontend && npm run render-check
+# passed after Part 116 dashboard config-section simplification
+
+make frontend-source-smoke PYTHON=.venv/bin/python
+# passed after Part 116 dashboard config-section simplification
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after Part 116 dashboard config-section simplification
+
+make workflow-doctor
+# passed after Part 116 dashboard config-section simplification
+
+make secret-scan
+# secret scan ok after Part 116 dashboard config-section simplification
+
+git diff --check
+# passed after Part 116 dashboard config-section simplification
 ```
 
 ## Residual Scope Notes

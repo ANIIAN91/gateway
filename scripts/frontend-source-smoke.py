@@ -96,11 +96,11 @@ def check_frontend_markers(frontend_url):
             found["overview_duplicate"] = True
         if url.endswith("OverviewPanel.tsx") and "Core Gateway Agent" in content:
             found["core_gateway_overview"] = True
-        if all(marker in content for marker in ["LLM Settings", "LLM Runtime Config", "Base URL", "API Key", "Save Config", "LLM Chat"]):
+        if all(marker in content for marker in ["LLM Settings", "LLM Runtime Config", "Base URL", "API Key", "LLM Chat", "DashboardConfigSection"]):
             found["llm_panel"] = True
         if ("api.saveLLMConfig" in content and "api.llmConfig" in content) or ("saveLLMConfig" in content and "/agent/config/llm" in content):
             found["llm_save_api"] = True
-        if all(marker in content for marker in ["Telegram Bot Settings", "Telegram Runtime Config", "Bot Token", "Allowed Chat ID", "Save Config"]):
+        if all(marker in content for marker in ["Telegram Bot Settings", "Telegram Runtime Config", "Bot Token", "Allowed Chat ID", "DashboardConfigSection"]):
             found["telegram_panel"] = True
         if "api.saveTelegramConfig" in content or ("saveTelegramConfig" in content and "/agent/config/telegram" in content):
             found["telegram_save_api"] = True
@@ -124,11 +124,11 @@ def check_frontend_markers(frontend_url):
             found["agent_profile_archive"] = True
         if ("api.archivedAgentProfiles" in content and "api.restoreAgent" in content) or ("Archived Agent Profiles" in content and "onRestoreAgent" in content and "Restore" in content):
             found["agent_profile_restore"] = True
-        if all(marker in content for marker in ["S3 Backup Server Agent", "Endpoint URL", "Secret Access Key", "Save Config", "S3 Runtime Config"]):
+        if all(marker in content for marker in ["S3 Backup Server Agent", "Endpoint URL", "Secret Access Key", "S3 Runtime Config", "DashboardConfigSection"]):
             found["s3_agent_config"] = True
         if "Bitwarden SSH Ops Agent" in content and "SSH Agent Socket" in content:
             found["bitwarden_agent_config"] = True
-        if all(marker in content for marker in ["DashboardTextField", "DashboardStatusRow", "DashboardSecretField", "DashboardInlineStateText"]):
+        if all(marker in content for marker in ["DashboardTextField", "DashboardStatusRow", "DashboardSecretField", "DashboardInlineStateText", "DashboardConfigSection", "Save Config"]):
             found["dashboard_primitives"] = True
         if "Memory Core" in content and "Memory Search" in content and "Remember" in content:
             found["memory_panel"] = True

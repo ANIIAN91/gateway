@@ -1,5 +1,5 @@
-import { Eye, EyeOff } from "lucide-react";
-import { useState } from "react";
+import { Eye, EyeOff, Save } from "lucide-react";
+import { useState, type ReactNode } from "react";
 
 import type { Tone } from "./task-tone";
 import { Badge } from "../ui/badge";
@@ -7,6 +7,7 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 
 export type DashboardInlineState = "idle" | "saved" | "created" | "searched" | "scanned" | "copied" | "sync-failed" | "failed";
+type DashboardInlineStateLabels = Partial<Record<Exclude<DashboardInlineState, "idle">, string>>;
 
 const inlineStateClasses: Record<Exclude<DashboardInlineState, "idle">, string> = {
   saved: "text-emerald-700",
@@ -96,10 +97,42 @@ export function DashboardInlineStateText({
   labels,
 }: {
   state: DashboardInlineState;
-  labels: Partial<Record<Exclude<DashboardInlineState, "idle">, string>>;
+  labels: DashboardInlineStateLabels;
 }) {
   if (state === "idle") return null;
   const label = labels[state];
   if (!label) return null;
   return <span className={`text-xs ${inlineStateClasses[state]}`}>{label}</span>;
+}
+
+export function DashboardConfigSection({
+  title,
+  state,
+  labels,
+  onSave,
+  disabled = false,
+  children,
+}: {
+  title: string;
+  state: DashboardInlineState;
+  labels: DashboardInlineStateLabels;
+  onSave: () => void;
+  disabled?: boolean;
+  children: ReactNode;
+}) {
+  return (
+    <div className="grid gap-3 rounded-md border border-neutral-200 p-3">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <span className="text-sm font-medium text-neutral-700">{title}</span>
+        <div className="flex items-center gap-2">
+          <DashboardInlineStateText state={state} labels={labels} />
+          <Button type="button" onClick={onSave} disabled={disabled}>
+            <Save className="h-4 w-4" aria-hidden="true" />
+            Save Config
+          </Button>
+        </div>
+      </div>
+      {children}
+    </div>
+  );
 }

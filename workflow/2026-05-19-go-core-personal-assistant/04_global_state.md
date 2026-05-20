@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 115 dashboard secret-field render hardening.
+Part 116 dashboard config-section simplification.
 
 ## Completed Work
 
@@ -129,10 +129,11 @@ Part 115 dashboard secret-field render hardening.
 - Part 113 Agent scan and Command copy feedback now also use shared inline action-status rendering.
 - Part 114 frontend source smoke now directly fetches `DashboardPrimitives.tsx` and verifies shared primitive markers.
 - Part 115 frontend render-check now asserts the shared secret-field show buttons on LLM, Telegram Bot, and Agents/S3 settings pages.
+- Part 116 LLM, Telegram Bot, and S3 settings now share a `DashboardConfigSection` for runtime config save scaffolding.
 
 ## Current Work
 
-Part 115 dashboard secret-field render hardening.
+Part 116 dashboard config-section simplification.
 
 ## Blockers
 
@@ -140,11 +141,11 @@ None currently.
 
 ## Next Step
 
-Commit Part 115, run final handoff-check, and continue the MAGI review loop.
+Commit Part 116, run final handoff-check, and continue the MAGI review loop.
 
 ## Status Sentence
 
-第一百一十五部分执行阶段，dashboard 共享密钥字段已纳入 SSR render-check 保护，目标仍待用户验收。
+第一百一十六部分执行阶段，dashboard 设置保存区已抽为共享 primitive，目标仍待用户验收。
 
 ## Last Update
 

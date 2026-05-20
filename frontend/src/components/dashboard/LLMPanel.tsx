@@ -1,4 +1,4 @@
-import { Save, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import type { LLMConfigPayload, LLMConfigResponse, LLMConfigView, MemoryEntry, StatusPayload } from "../../api";
@@ -6,7 +6,7 @@ import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Textarea } from "../ui/textarea";
-import { DashboardInlineStateText, DashboardSecretField, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
+import { DashboardConfigSection, DashboardSecretField, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
 
 export function LLMPanel(props: {
   prompt: string;
@@ -146,17 +146,13 @@ export function LLMSettingsCard({
           <StatusRow label="Base URL Host" value={runtimeHost} tone={runtimeHostTone} />
         </div>
 
-        <div className="grid gap-3 rounded-md border border-neutral-200 p-3">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <span className="text-sm font-medium text-neutral-700">LLM Runtime Config</span>
-            <div className="flex items-center gap-2">
-              <DashboardInlineStateText state={saveState} labels={{ saved: "Saved", failed: "Save failed" }} />
-              <Button type="button" onClick={saveRuntimeConfig} disabled={busy || !baseURL.trim() || !model.trim()}>
-                <Save className="h-4 w-4" aria-hidden="true" />
-                Save Config
-              </Button>
-            </div>
-          </div>
+        <DashboardConfigSection
+          title="LLM Runtime Config"
+          state={saveState}
+          labels={{ saved: "Saved", failed: "Save failed" }}
+          onSave={saveRuntimeConfig}
+          disabled={busy || !baseURL.trim() || !model.trim()}
+        >
           <div className="grid gap-3 lg:grid-cols-2">
             <Field label="Base URL" value={baseURL} onChange={setBaseURL} placeholder="https://code.aniian.com" />
             <Field label="Model" value={model} onChange={setModel} placeholder="gpt-5.5" />
@@ -164,7 +160,7 @@ export function LLMSettingsCard({
               <DashboardSecretField label="API Key" value={apiKey} onChange={setAPIKey} placeholder="Keep current if blank" secretName="API key" />
             </div>
           </div>
-        </div>
+        </DashboardConfigSection>
 
       </CardContent>
     </Card>

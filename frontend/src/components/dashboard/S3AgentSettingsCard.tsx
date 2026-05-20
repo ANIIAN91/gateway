@@ -1,11 +1,10 @@
-import { CloudUpload, Save } from "lucide-react";
+import { CloudUpload } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import type { S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload } from "../../api";
 import { Badge } from "../ui/badge";
-import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { DashboardInlineStateText, DashboardSecretField, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
+import { DashboardConfigSection, DashboardSecretField, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
 
 export function S3BackupAgentSettingsCard({
   status,
@@ -66,17 +65,13 @@ export function S3BackupAgentSettingsCard({
           <StatusRow label="Secret Key" value={s3?.secret_access_key_configured ? "Configured" : "Missing"} tone={s3?.secret_access_key_configured ? "ok" : "warn"} />
         </div>
 
-        <div className="grid gap-3 rounded-md border border-neutral-200 p-3">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <span className="text-sm font-medium text-neutral-700">S3 Runtime Config</span>
-            <div className="flex items-center gap-2">
-              <DashboardInlineStateText state={saveState} labels={{ saved: "Saved", "sync-failed": "Saved, executor sync failed", failed: "Save failed" }} />
-              <Button type="button" onClick={saveRuntimeConfig} disabled={busy}>
-                <Save className="h-4 w-4" aria-hidden="true" />
-                Save Config
-              </Button>
-            </div>
-          </div>
+        <DashboardConfigSection
+          title="S3 Runtime Config"
+          state={saveState}
+          labels={{ saved: "Saved", "sync-failed": "Saved, executor sync failed", failed: "Save failed" }}
+          onSave={saveRuntimeConfig}
+          disabled={busy}
+        >
 
           <div className="grid gap-3 lg:grid-cols-2">
             <Field label="Endpoint URL" value={endpoint} onChange={setEndpoint} placeholder="https://s3.example.com" />
@@ -92,7 +87,7 @@ export function S3BackupAgentSettingsCard({
               secretName="secret access key"
             />
           </div>
-        </div>
+        </DashboardConfigSection>
 
         <div className="flex items-start gap-2 rounded-md border border-sky-200 bg-sky-50 p-3 text-sm text-sky-900">
           <CloudUpload className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />

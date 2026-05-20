@@ -1,11 +1,9 @@
 import { useState } from "react";
-import { Save } from "lucide-react";
 
 import type { StatusPayload, TelegramConfigPayload, TelegramConfigResponse } from "../../api";
 import { Badge } from "../ui/badge";
-import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { DashboardInlineStateText, DashboardSecretField, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
+import { DashboardConfigSection, DashboardSecretField, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
 
 export function TelegramPanel({
   status,
@@ -70,23 +68,19 @@ export function TelegramSettingsCard({
           <StatusRow label="Chat Filter" value={chatConfigured ? "Configured" : "Not set"} tone={chatConfigured ? "ok" : "warn"} tall />
         </div>
 
-        <div className="grid gap-3 rounded-md border border-neutral-200 p-3">
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <span className="text-sm font-medium text-neutral-700">Telegram Runtime Config</span>
-            <div className="flex items-center gap-2">
-              <DashboardInlineStateText state={saveState} labels={{ saved: "Saved", failed: "Save failed" }} />
-              <Button type="button" onClick={saveRuntimeConfig} disabled={busy || (!botToken.trim() && !chatID.trim())}>
-                <Save className="h-4 w-4" aria-hidden="true" />
-                Save Config
-              </Button>
-            </div>
-          </div>
+        <DashboardConfigSection
+          title="Telegram Runtime Config"
+          state={saveState}
+          labels={{ saved: "Saved", failed: "Save failed" }}
+          onSave={saveRuntimeConfig}
+          disabled={busy || (!botToken.trim() && !chatID.trim())}
+        >
           <div className="grid gap-3 md:grid-cols-[1fr_220px]">
             <DashboardSecretField label="Bot Token" value={botToken} onChange={setBotToken} placeholder="123456:ABC-DEF..." secretName="bot token" />
             <Field label="Allowed Chat ID" value={chatID} onChange={setChatID} placeholder="Optional" />
           </div>
 
-        </div>
+        </DashboardConfigSection>
       </CardContent>
     </Card>
   );
