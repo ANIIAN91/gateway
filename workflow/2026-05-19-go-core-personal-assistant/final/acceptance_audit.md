@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 68
+- Latest committed Part at this audit: Part 69
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -18,7 +18,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 | Requirement | Evidence | Current Status |
 |---|---|---|
-| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_68/*`; `make workflow-doctor` | Verified |
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_69/*`; `make workflow-doctor` | Verified |
 | Keep final acceptance audit current | `scripts/workflow-doctor.sh` requires `final/acceptance_audit.md` to mention the latest Part | Verified |
 | Make final audit discoverable from terminal status | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state` | Verified |
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
@@ -34,6 +34,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Python FastAPI backend remains available | Python tests and Go executor capability smoke | Verified |
 | React/Vite frontend exists | `frontend/`, `npm run build`, live frontend smoke | Verified |
 | Frontend exposes Telegram settings on `/` | `OverviewPanel` renders `TelegramSettingsCard`; smoke checks marker | Verified |
+| Frontend rendered output exposes Telegram settings | `npm run render-check` renders `/`, `/#telegram`, and `?tab=telegram` and asserts Telegram Bot settings markers | Verified |
 | Frontend exposes LLM settings/check path | `LLMPanel` shows runtime model and `make llm-check`; smoke checks marker | Verified |
 | Tests and no-secret acceptance pass | `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python` | Verified |
 | Secrets are not committed | `.env` ignored; secret grep scan returns no matches | Verified |

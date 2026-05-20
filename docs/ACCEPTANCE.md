@@ -77,6 +77,7 @@
 - [x] 前端 overview 使用 `/status` 聚合任务/队列指标
 - [x] 前端提供 Telegram 配置状态页，不在浏览器保存 bot token
 - [x] 前端 overview 直接显示完整 Telegram Bot Settings 卡片，`/#telegram` 仍可直达设置页
+- [x] 前端渲染检查会实际渲染 `/`、`/#telegram` 和 `?tab=telegram`，确认 Telegram Bot Settings 出现在页面输出中
 - [x] Go core 提供 `telegram check` 脱敏预检，不联网即可确认 Telegram 配置状态
 - [x] Telegram 本地预检要求 token 格式可识别，并在 `make review-status` 给出下一步提示
 - [x] Makefile 提供 `.env` 感知的 `make telegram-check` 和 `make telegram-bot`
@@ -87,6 +88,7 @@
 - [x] Go core、`.env.example` 和文档默认 LLM provider 对齐到 `https://code.aniian.com` / `gpt-5.5`，密钥仍只从本地环境注入
 - [x] 前端 LLM 页展示 runtime model 和本地 `make llm-check` 命令
 - [x] 前端构建通过：`npm run build`
+- [x] 前端渲染检查通过：`npm run render-check`
 - [x] Makefile 提供混合架构验证入口：`make test-all PYTHON=.venv/bin/python`
 - [x] Makefile 提供离线预检 + 测试构建入口：`make verify PYTHON=.venv/bin/python`
 - [x] Makefile 提供统一密钥扫描入口：`make secret-scan`

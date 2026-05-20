@@ -1,4 +1,4 @@
-.PHONY: install init test test-go test-frontend test-all doctor workflow-doctor secret-scan verify smoke acceptance acceptance-live handoff-check review-status local-start local-stop local-status serve python-serve go-serve go-start go-stop go-status telegram-check telegram-bot llm-check frontend-dev frontend-build daemon command health docker
+.PHONY: install init test test-go test-frontend frontend-render-check test-all doctor workflow-doctor secret-scan verify smoke acceptance acceptance-live handoff-check review-status local-start local-stop local-status serve python-serve go-serve go-start go-stop go-status telegram-check telegram-bot llm-check frontend-dev frontend-build daemon command health docker
 
 PYTHON ?= python
 GO ?= go
@@ -29,8 +29,10 @@ test:
 test-go:
 	cd go-core && $(GO) test ./...
 
-test-frontend:
-	cd frontend && $(NPM) run build
+test-frontend: frontend-build frontend-render-check
+
+frontend-render-check:
+	cd frontend && $(NPM) run render-check
 
 test-all: test test-go test-frontend
 

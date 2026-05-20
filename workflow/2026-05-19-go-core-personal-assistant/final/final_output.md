@@ -87,6 +87,7 @@
 | Executor URL smoke match | `scripts/smoke.sh` compares `/status.config.python_executor_url` with `PYTHON_EXECUTOR_URL` | Done |
 | Frontend API base smoke match | Local Vite startup injects `VITE_GATEWAY_API_URL`, and smoke confirms the served API module contains the expected Go URL | Done |
 | Root Telegram settings visibility | `http://127.0.0.1:5173/` renders the full Telegram Bot Settings card via `TelegramSettingsCard` | Done |
+| Rendered Telegram settings verification | `npm run render-check` renders `/`, `/#telegram`, and `?tab=telegram` and asserts Telegram Bot Settings markers | Done |
 | LLM provider/model alignment | Go defaults, `.env.example`, docs, `make llm-check`, and runtime status use `https://code.aniian.com` / `gpt-5.5` without committing a key | Done |
 | Telegram preflight strictness | `telegram check` treats unrecognized token format as not ready and `make review-status` prints `telegram_next_step` | Done |
 | Final acceptance audit | `final/acceptance_audit.md` maps requirements to evidence and explicitly marks user acceptance as pending | Done |
@@ -348,7 +349,10 @@ make secret-scan
 # secret scan ok
 
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# final handoff command, intended to pass after Part 68 is committed
+# final handoff command; rerun after each commit to prove clean worktree
+
+cd frontend && npm run render-check
+# frontend render check ok
 ```
 
 ## Residual Scope Notes

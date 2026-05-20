@@ -189,6 +189,7 @@ curl -sS -X POST http://127.0.0.1:18789/llm/chat \
 
 ```bash
 make test-all PYTHON=.venv/bin/python
+make frontend-render-check
 make verify PYTHON=.venv/bin/python
 make go-status
 make go-serve
@@ -209,6 +210,8 @@ make review-status PYTHON=.venv/bin/python
 ```
 
 Use `make handoff-check` only after committing the current work. It runs live acceptance, prints review status, scans tracked files for secret-like values, and requires a clean worktree.
+
+`make frontend-render-check` uses Vite SSR to render `/`, `/#telegram`, and `?tab=telegram`; it confirms the Telegram Bot Settings card is present in rendered React output, not only in source files.
 
 `make doctor` defaults to `EXPECTED_BRANCH=feature/go-core-personal-assistant`; override it when checking a review branch.
 

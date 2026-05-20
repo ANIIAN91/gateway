@@ -90,3 +90,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 66 review-status acceptance pointer: `make review-status` now prints `acceptance_audit` and `final_user_acceptance_state: pending` for a self-contained terminal handoff.
 - Part 67 unified secret scan: `scripts/secret-scan.sh` and `make secret-scan` now provide the same tracked secret check used by doctor, including LLM/OpenAI keys and Telegram token shapes.
 - Part 68 final handoff check: `make handoff-check` runs live acceptance, review status, secret scan, and then requires a clean worktree.
+- Part 69 frontend render check: Vite SSR now renders `/`, `/#telegram`, and `?tab=telegram` to prove Telegram Bot Settings appear in React output; `make test-all` includes it.

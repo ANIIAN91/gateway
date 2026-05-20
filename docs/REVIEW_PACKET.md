@@ -49,6 +49,7 @@ This runs:
 - Python tests
 - Go tests
 - frontend production build
+- frontend rendered UI check for `/`, `/#telegram`, and `?tab=telegram`
 - live smoke against Go core, Python executor, and frontend
 - invalid LLM input smoke that does not require provider credentials
 - clean worktree check when using `make handoff-check`
@@ -102,6 +103,7 @@ Do not commit `.env`.
 - Frontend Telegram settings: `http://127.0.0.1:5173/#telegram`
 - Frontend LLM settings/check command: `http://127.0.0.1:5173/#llm`
 - Frontend overview: `http://127.0.0.1:5173/` directly shows the full Telegram Bot Settings card
+- Frontend render check: `cd frontend && npm run render-check`
 - Frontend generated Telegram command uses `make telegram-check` and `make telegram-bot`
 - Tracked secret scan: `make secret-scan`
 - Final handoff check: `make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python`

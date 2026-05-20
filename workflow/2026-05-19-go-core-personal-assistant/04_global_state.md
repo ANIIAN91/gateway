@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 68 final handoff check command.
+Part 69 rendered frontend Telegram settings check.
 
 ## Completed Work
 
@@ -82,10 +82,11 @@ Part 68 final handoff check command.
 - Part 66 review-status now prints the final acceptance audit path and the pending user acceptance state.
 - Part 67 Makefile and doctor now use a unified tracked secret scan covering LLM/OpenAI keys and Telegram bot token shapes.
 - Part 68 Makefile now provides `handoff-check`, combining live acceptance, review status, secret scan, and a clean worktree requirement.
+- Part 69 frontend verification now renders `/`, `/#telegram`, and `?tab=telegram` with Vite SSR to prove Telegram Bot Settings appears in React output.
 
 ## Current Work
 
-Part 68 final handoff check command and verification.
+Part 69 rendered frontend Telegram settings check and verification.
 
 ## Blockers
 
@@ -93,11 +94,11 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the final handoff check command, then continue acceptance hardening.
+Run final checks, commit the rendered frontend check, then continue acceptance hardening.
 
 ## Status Sentence
 
-第六十八部分执行阶段，最终交付检查命令已组合验收、状态、密钥扫描和干净工作树要求，目标仍待用户验收。
+第六十九部分执行阶段，前端根页面和 Telegram 路由已有渲染级检查，目标仍待用户验收。
 
 ## Last Update
 
