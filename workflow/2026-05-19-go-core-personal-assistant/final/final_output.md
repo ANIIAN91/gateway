@@ -46,6 +46,7 @@
 | Queue drain and optional worker | `POST /queue/drain`, CLI `queue drain`, opt-in worker config, live bounded drain | Done |
 | Frontend file-size governance | Dashboard panels are extracted from `App.tsx`, keeping the frontend shell below the workflow file-size threshold | Done |
 | Frontend dashboard orchestration split | `useGatewayDashboard` owns API state/actions while `App.tsx` owns navigation and panel composition | Done |
+| Frontend smoke hook alignment | Smoke checks `useGatewayDashboard.ts` for Agent API wiring after the App split | Done |
 | Queue and worker observability | `/status` and CLI `status` expose `queue.by_status` and `queue.worker`; frontend shows pending/running/failed job metrics | Done |
 | Database-backed status aggregation | `/status` and CLI `status` count task/job statuses with SQLite aggregates instead of bounded list scans | Done |
 | Shared status payload | HTTP, CLI, and Telegram status flows use `server.App.Status` | Done |

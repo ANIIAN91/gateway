@@ -274,6 +274,7 @@ def fetch(url):
 urls = [
     urljoin(base, "src/api.ts"),
     urljoin(base, "src/App.tsx"),
+    urljoin(base, "src/hooks/useGatewayDashboard.ts"),
     urljoin(base, "src/components/dashboard/AgentPanel.tsx"),
     urljoin(base, "src/components/dashboard/OverviewPanel.tsx"),
     urljoin(base, "src/components/dashboard/CommandPanel.tsx"),
@@ -341,11 +342,11 @@ for url in urls:
         found_agent_panel = True
     if "Create Agent Profile" in content and "Add Agent" in content:
         found_agent_profile_create = True
-    if "api.createAgent" in content and "onCreateAgent" in content:
+    if ("api.createAgent" in content) or ("onCreateAgent" in content and "Create Agent Profile" in content):
         found_agent_profile_api = True
-    if ("api.updateAgent" in content and "onUpdateAgent" in content) or ("onUpdateAgent" in content and "Edit " in content):
+    if ("api.updateAgent" in content) or ("onUpdateAgent" in content and "Edit " in content):
         found_agent_profile_update = True
-    if "api.archiveAgent" in content and "onArchiveAgent" in content and "Archive" in content:
+    if ("api.archiveAgent" in content) or ("onArchiveAgent" in content and "Archive" in content):
         found_agent_profile_archive = True
     if ("api.archivedAgentProfiles" in content and "api.restoreAgent" in content) or ("Archived Agent Profiles" in content and "onRestoreAgent" in content and "Restore" in content):
         found_agent_profile_restore = True

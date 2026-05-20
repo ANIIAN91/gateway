@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 97 frontend dashboard hook split.
+Part 98 smoke hook marker alignment.
 
 ## Completed Work
 
@@ -111,10 +111,11 @@ Part 97 frontend dashboard hook split.
 - Part 95 final handoff files now use count-agnostic Python test wording, and workflow doctor rejects stale `Python 19 passed` in current final files.
 - Part 96 final handoff files now avoid stale exact line-count claims and defer current counts to `08_file_size_audit.md`.
 - Part 97 frontend dashboard API state and action handlers are split from `App.tsx` into `useGatewayDashboard`.
+- Part 98 smoke now checks `useGatewayDashboard` for frontend Agent API wiring after the Part 97 split.
 
 ## Current Work
 
-Part 97 frontend dashboard hook split.
+Part 98 smoke hook marker alignment.
 
 ## Blockers
 
@@ -122,11 +123,11 @@ None currently.
 
 ## Next Step
 
-Verify the frontend dashboard hook split, commit, and run final handoff.
+Verify the smoke hook marker alignment, commit, and rerun final handoff.
 
 ## Status Sentence
 
-第九十七部分执行阶段，前端 App shell 与数据编排正在拆分以保持低耦合，目标仍待用户验收。
+第九十八部分执行阶段，smoke 验证正在对齐新的前端 hook 边界，目标仍待用户验收。
 
 ## Last Update
 
