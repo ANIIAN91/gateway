@@ -1,8 +1,9 @@
-import { Activity, Bot, ClipboardList, Database, ListChecks, MessageCircle, RefreshCw, ShieldCheck } from "lucide-react";
+import { Activity, Bot, ClipboardList, CloudUpload, Database, ListChecks, MessageCircle, RefreshCw, ShieldCheck } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
 import { api, type AuditLog, type Capability, type Job, type StatusPayload, type Task } from "./api";
 import { AuditPanel } from "./components/dashboard/AuditPanel";
+import { BackupPanel } from "./components/dashboard/BackupPanel";
 import { LLMPanel } from "./components/dashboard/LLMPanel";
 import { OverviewPanel } from "./components/dashboard/OverviewPanel";
 import { QueuePanel } from "./components/dashboard/QueuePanel";
@@ -11,9 +12,9 @@ import { TasksPanel } from "./components/dashboard/TasksPanel";
 import { Badge } from "./components/ui/badge";
 import { Button } from "./components/ui/button";
 
-type Tab = "overview" | "tasks" | "queue" | "audit" | "llm" | "telegram";
+type Tab = "overview" | "tasks" | "queue" | "audit" | "llm" | "telegram" | "backup";
 
-const tabIDs: Tab[] = ["overview", "tasks", "queue", "audit", "llm", "telegram"];
+const tabIDs: Tab[] = ["overview", "tasks", "queue", "audit", "llm", "telegram", "backup"];
 
 const nav = [
   { id: "overview" as const, label: "Overview", icon: Activity },
@@ -22,6 +23,7 @@ const nav = [
   { id: "audit" as const, label: "Audit", icon: ShieldCheck },
   { id: "llm" as const, label: "LLM", icon: Bot },
   { id: "telegram" as const, label: "Telegram Bot", icon: MessageCircle },
+  { id: "backup" as const, label: "S3 Backup", icon: CloudUpload },
 ];
 
 export default function App() {
@@ -258,6 +260,7 @@ export default function App() {
             <LLMPanel status={status} prompt={prompt} reply={llmReply} onPrompt={setPrompt} onSend={sendPrompt} busy={busy} />
           ) : null}
           {tab === "telegram" ? <TelegramPanel status={status} /> : null}
+          {tab === "backup" ? <BackupPanel status={status} /> : null}
         </div>
       </main>
     </div>

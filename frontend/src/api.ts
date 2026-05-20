@@ -61,6 +61,21 @@ export type StatusPayload = {
     bot_token_configured: boolean;
     chat_id_configured: boolean;
   };
+  backup: {
+    s3: {
+      endpoint_configured: boolean;
+      endpoint_host: string;
+      bucket_configured: boolean;
+      bucket?: string;
+      region_configured: boolean;
+      region?: string;
+      prefix_configured: boolean;
+      prefix?: string;
+      access_key_id_configured: boolean;
+      secret_access_key_configured: boolean;
+      ready: boolean;
+    };
+  };
 };
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {

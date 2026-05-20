@@ -52,6 +52,7 @@ ready="$(curl -fsS --max-time 5 "$GO_URL/ready" 2>/dev/null || true)"
 status="$(curl -fsS --max-time 5 "$GO_URL/status" 2>/dev/null || true)"
 telegram_check="$(GO="${GO:-go}" "$ROOT/scripts/telegram-check.sh" 2>/dev/null || true)"
 llm_check="$(GO="${GO:-go}" "$ROOT/scripts/llm-check.sh" 2>/dev/null || true)"
+s3_check="$(GO="${GO:-go}" "$ROOT/scripts/s3-check.sh" 2>/dev/null || true)"
 
 printf 'branch: %s\n' "$branch"
 printf 'latest_commit: %s\n' "$commit"
@@ -101,6 +102,8 @@ queue_by_status = queue.get("by_status", {})
 worker = queue.get("worker", {})
 tasks = data.get("tasks", {})
 telegram = data.get("telegram", {})
+backup = data.get("backup", {})
+s3 = backup.get("s3", {})
 config = data.get("config", {})
 status_ok = str(data.get("ok") is True).lower()
 print("status_ok: " + status_ok)
@@ -125,6 +128,10 @@ telegram_token_configured = str(telegram.get("bot_token_configured") is True).lo
 telegram_chat_configured = str(telegram.get("chat_id_configured") is True).lower()
 print("telegram_bot_token_configured: " + telegram_token_configured)
 print("telegram_chat_id_configured: " + telegram_chat_configured)
+s3_ready = str(s3.get("ready") is True).lower()
+print("s3_runtime_ready: " + s3_ready)
+print("s3_runtime_endpoint_host: " + str(s3.get("endpoint_host", "") or "unknown"))
+print("s3_runtime_bucket_configured: " + str(s3.get("bucket_configured") is True).lower())
 ' "$PYTHON_EXECUTOR_URL"
 else
 	printf 'status_ok: false\n'
@@ -136,6 +143,9 @@ else
 	printf 'queue_worker_enabled: unknown\n'
 	printf 'telegram_bot_token_configured: unknown\n'
 	printf 'telegram_chat_id_configured: unknown\n'
+	printf 's3_runtime_ready: unknown\n'
+	printf 's3_runtime_endpoint_host: unknown\n'
+	printf 's3_runtime_bucket_configured: unknown\n'
 fi
 
 if [ -n "$telegram_check" ]; then
@@ -184,6 +194,29 @@ else
 	printf 'llm_local_model: unknown\n'
 	printf 'llm_local_base_url_host: unknown\n'
 	printf 'llm_next_step: run make llm-check\n'
+fi
+
+if [ -n "$s3_check" ]; then
+	printf '%s' "$s3_check" | "$PYTHON" -c '
+import json
+import sys
+
+data = json.load(sys.stdin)
+print("s3_local_ready: " + str(data.get("ready") is True).lower())
+print("s3_local_endpoint_host: " + str(data.get("endpoint_host", "unknown") or "unknown"))
+print("s3_local_bucket_configured: " + str(data.get("bucket_configured") is True).lower())
+print("s3_local_access_key_id_configured: " + str(data.get("access_key_id_configured") is True).lower())
+print("s3_local_secret_access_key_configured: " + str(data.get("secret_access_key_configured") is True).lower())
+if data.get("ready") is not True:
+    print("s3_next_step: set RESEARCHOPS_S3_ENDPOINT, RESEARCHOPS_S3_BUCKET, RESEARCHOPS_S3_ACCESS_KEY_ID, and RESEARCHOPS_S3_SECRET_ACCESS_KEY in ignored .env, then run make s3-check")
+'
+else
+	printf 's3_local_ready: unknown\n'
+	printf 's3_local_endpoint_host: unknown\n'
+	printf 's3_local_bucket_configured: unknown\n'
+	printf 's3_local_access_key_id_configured: unknown\n'
+	printf 's3_local_secret_access_key_configured: unknown\n'
+	printf 's3_next_step: run make s3-check\n'
 fi
 
 printf 'acceptance_command: make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python\n'

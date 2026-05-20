@@ -44,12 +44,12 @@ If a service is ready but shows `*_managed: false`, it was started outside the l
 This runs:
 
 - `make doctor`
-- tracked secret scan for LLM/OpenAI keys and Telegram bot token shapes
+- tracked secret scan for LLM/OpenAI keys, Telegram bot token shapes, and S3 secret key shapes
 - workflow integrity checks for Part continuity, required handoff files, and file-size governance
 - Python tests
 - Go tests
 - frontend production build
-- frontend rendered UI check for `/`, `/#telegram`, and `?tab=telegram`
+- frontend rendered UI check for `/`, `/#telegram`, `?tab=telegram`, `/#backup`, and `?tab=backup`
 - live smoke against Go core, Python executor, and frontend
 - invalid LLM input smoke that does not require provider credentials
 - clean worktree check when using `make handoff-check`
@@ -73,6 +73,8 @@ Expected high-level state:
 - `telegram_next_step` appears when the token is missing or malformed
 - `make telegram-check` shows a redacted local Telegram config preflight after loading `.env`
 - `llm_local_ready` shows the `.env`/shell LLM preflight result without printing the API key
+- `s3_local_ready` shows the `.env`/shell S3 preflight result without printing the secret key
+- `s3_next_step` appears when the S3 target or credential pair is missing
 - `final_user_acceptance_state=pending` remains expected until you explicitly accept the project
 
 ## Optional LLM Provider Acceptance
@@ -102,13 +104,16 @@ Do not commit `.env`.
 - Acceptance checklist: `docs/ACCEPTANCE.md`
 - Frontend Telegram settings: `http://127.0.0.1:5173/#telegram`
 - Frontend LLM settings/check command: `http://127.0.0.1:5173/#llm`
+- Frontend S3 backup settings: `http://127.0.0.1:5173/#backup`
 - Frontend overview: `http://127.0.0.1:5173/` directly shows the full Telegram Bot Settings card
 - Frontend render check: `cd frontend && npm run render-check`
 - Frontend generated Telegram command uses `make telegram-check` and `make telegram-bot`
+- Frontend generated S3 command uses `make s3-check`
 - Tracked secret scan: `make secret-scan`
 - Final handoff check: `make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Telegram CLI preflight: `make telegram-check`
 - Telegram Bot foreground process: `make telegram-bot`
+- S3/OSS backup config preflight: `make s3-check`
 - Final acceptance audit: `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`
 - Final workflow output: `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`
 - Post-window completion audit: `workflow/2026-05-19-go-core-personal-assistant/part_39/implementation.md`

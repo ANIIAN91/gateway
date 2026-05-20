@@ -85,6 +85,9 @@ require_json_path "$status" "queue.worker.enabled"
 require_json_path "$status" "queue.worker.batch_size"
 require_json_path "$status" "config.python_executor_url"
 require_json_value "$status" "config.python_executor_url" "$PYTHON_EXECUTOR_URL"
+require_json_path "$status" "backup.s3.ready"
+require_json_path "$status" "backup.s3.endpoint_configured"
+require_json_path "$status" "backup.s3.bucket_configured"
 pending="$(json_path "$status" "queue.by_status.pending")"
 
 capabilities="$(curl -fsS --max-time 5 "$GO_URL/executor/capabilities")"
@@ -150,6 +153,7 @@ def fetch(url):
 urls = [
     urljoin(base, "src/App.tsx"),
     urljoin(base, "src/components/dashboard/OverviewPanel.tsx"),
+    urljoin(base, "src/components/dashboard/BackupPanel.tsx"),
     urljoin(base, "src/components/dashboard/LLMPanel.tsx"),
     urljoin(base, "src/components/dashboard/TelegramPanel.tsx"),
 ]
@@ -165,6 +169,8 @@ found_tab = False
 found_overview_entry = False
 found_llm_panel = False
 found_panel = False
+found_backup_entry = False
+found_backup_panel = False
 
 for url in urls:
     try:
@@ -179,6 +185,10 @@ for url in urls:
         found_llm_panel = True
     if "Telegram Bot Settings" in content and "Bot Token" in content and "Allowed Chat ID" in content and "make telegram-check" in content and "make telegram-bot" in content:
         found_panel = True
+    if "S3BackupSettingsCard" in content:
+        found_backup_entry = True
+    if "S3 Backup Settings" in content and "Endpoint URL" in content and "Secret Access Key" in content and "make s3-check" in content:
+        found_backup_panel = True
 
 if not found_tab:
     print("frontend Telegram tab marker not found", file=sys.stderr)
@@ -191,6 +201,12 @@ if not found_llm_panel:
     raise SystemExit(1)
 if not found_panel:
     print("frontend Telegram settings panel/check marker not found", file=sys.stderr)
+    raise SystemExit(1)
+if not found_backup_entry:
+    print("frontend S3 backup overview settings card marker not found", file=sys.stderr)
+    raise SystemExit(1)
+if not found_backup_panel:
+    print("frontend S3 backup settings panel/check marker not found", file=sys.stderr)
     raise SystemExit(1)
 PY
 

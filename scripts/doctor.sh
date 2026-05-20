@@ -48,11 +48,12 @@ require_path scripts/handoff-check.sh
 require_path scripts/telegram-check.sh
 require_path scripts/telegram-bot.sh
 require_path scripts/llm-check.sh
+require_path scripts/s3-check.sh
 require_path scripts/secret-scan.sh
 require_path scripts/workflow-doctor.sh
 require_path docs/RUNBOOK.md
 
-for script in scripts/doctor.sh scripts/smoke.sh scripts/start-go-core.sh scripts/stop-go-core.sh scripts/start-local-stack.sh scripts/stop-local-stack.sh scripts/local-stack-status.sh scripts/review-status.sh scripts/handoff-check.sh scripts/telegram-check.sh scripts/telegram-bot.sh scripts/llm-check.sh scripts/secret-scan.sh scripts/workflow-doctor.sh; do
+for script in scripts/doctor.sh scripts/smoke.sh scripts/start-go-core.sh scripts/stop-go-core.sh scripts/start-local-stack.sh scripts/stop-local-stack.sh scripts/local-stack-status.sh scripts/review-status.sh scripts/handoff-check.sh scripts/telegram-check.sh scripts/telegram-bot.sh scripts/llm-check.sh scripts/s3-check.sh scripts/secret-scan.sh scripts/workflow-doctor.sh; do
 	if [ ! -x "$script" ]; then
 		echo "$script is not executable" >&2
 		exit 1

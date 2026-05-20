@@ -3,6 +3,7 @@ package server
 import (
 	"context"
 
+	"researchops-gateway-go/internal/backup"
 	"researchops-gateway-go/internal/store"
 )
 
@@ -18,6 +19,7 @@ type StatusPayload struct {
 	Tasks    store.StatusCounts `json:"tasks"`
 	Queue    QueueStatus        `json:"queue"`
 	Telegram TelegramStatus     `json:"telegram"`
+	Backup   BackupStatus       `json:"backup"`
 }
 
 type StatusConfig struct {
@@ -44,6 +46,10 @@ type TelegramStatus struct {
 	ChatIDConfigured   bool `json:"chat_id_configured"`
 }
 
+type BackupStatus struct {
+	S3 backup.S3ConfigStatus `json:"s3"`
+}
+
 func (a *App) Status(ctx context.Context, opts StatusOptions) (StatusPayload, error) {
 	taskCounts, err := a.Store.CountTasksByStatus(ctx)
 	if err != nil {
@@ -68,6 +74,16 @@ func (a *App) Status(ctx context.Context, opts StatusOptions) (StatusPayload, er
 		Telegram: TelegramStatus{
 			BotTokenConfigured: a.Config.TelegramToken != "",
 			ChatIDConfigured:   a.Config.TelegramChatID != "",
+		},
+		Backup: BackupStatus{
+			S3: backup.CheckS3Config(
+				a.Config.S3Endpoint,
+				a.Config.S3Bucket,
+				a.Config.S3Region,
+				a.Config.S3Prefix,
+				a.Config.S3AccessKeyID,
+				a.Config.S3SecretAccessKey,
+			),
 		},
 	}
 	if opts.IncludeHealth {

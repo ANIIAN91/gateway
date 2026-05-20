@@ -88,6 +88,8 @@
 | Frontend API base smoke match | Local Vite startup injects `VITE_GATEWAY_API_URL`, and smoke confirms the served API module contains the expected Go URL | Done |
 | Root Telegram settings visibility | `http://127.0.0.1:5173/` renders the full Telegram Bot Settings card via `TelegramSettingsCard` | Done |
 | Rendered Telegram settings verification | `npm run render-check` renders `/`, `/#telegram`, and `?tab=telegram` and asserts Telegram Bot Settings markers | Done |
+| S3 backup settings visibility | Frontend Overview and `/#backup` render S3 Backup Settings with a generated `make s3-check` command | Done |
+| S3 backup config preflight | `make s3-check` reports redacted endpoint/bucket/credential flags and never prints the secret key | Done |
 | LLM provider/model alignment | Go defaults, `.env.example`, docs, `make llm-check`, and runtime status use `https://code.aniian.com` / `gpt-5.5` without committing a key | Done |
 | Telegram preflight strictness | `telegram check` treats unrecognized token format as not ready and `make review-status` prints `telegram_next_step` | Done |
 | Final acceptance audit | `final/acceptance_audit.md` maps requirements to evidence and explicitly marks user acceptance as pending | Done |
@@ -353,6 +355,12 @@ make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
 
 cd frontend && npm run render-check
 # frontend render check ok
+
+make s3-check
+# returned ready=false without printing S3 secret values
+
+ENV_FILE=<missing env> RESEARCHOPS_S3_ENDPOINT='https://s3.example.test' RESEARCHOPS_S3_BUCKET='researchops' RESEARCHOPS_S3_ACCESS_KEY_ID='dummy-access' RESEARCHOPS_S3_SECRET_ACCESS_KEY='<dummy secret>' make s3-check
+# returned ready=true with endpoint_host=s3.example.test and credential flags only
 ```
 
 ## Residual Scope Notes

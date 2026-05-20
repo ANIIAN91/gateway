@@ -15,6 +15,7 @@ import (
 	"syscall"
 	"time"
 
+	"researchops-gateway-go/internal/backup"
 	"researchops-gateway-go/internal/config"
 	"researchops-gateway-go/internal/llm"
 	"researchops-gateway-go/internal/server"
@@ -49,6 +50,16 @@ func run(args []string) error {
 	}
 	if rest[0] == "llm" && len(rest) > 1 && rest[1] == "check" {
 		return printJSON(llm.CheckConfig(cfg.LLMBaseURL, cfg.LLMAPIKey, cfg.LLMModel))
+	}
+	if rest[0] == "backup" && len(rest) == 3 && rest[1] == "s3" && rest[2] == "check" {
+		return printJSON(backup.CheckS3Config(
+			cfg.S3Endpoint,
+			cfg.S3Bucket,
+			cfg.S3Region,
+			cfg.S3Prefix,
+			cfg.S3AccessKeyID,
+			cfg.S3SecretAccessKey,
+		))
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -85,6 +96,8 @@ func run(args []string) error {
 		return llmCommand(ctx, app, rest[1:])
 	case "telegram":
 		return telegramCommand(ctx, cfg, app, rest[1:])
+	case "backup":
+		return backupCommand(rest[1:])
 	default:
 		usage()
 		return fmt.Errorf("unknown command: %s", rest[0])
@@ -108,7 +121,8 @@ func usage() {
   researchops-gateway llm check
   researchops-gateway llm chat "prompt"
   researchops-gateway telegram check
-  researchops-gateway [--db path] telegram`)
+  researchops-gateway [--db path] telegram
+  researchops-gateway backup s3 check`)
 }
 
 func serve(ctx context.Context, cfg config.Config, app *server.App) error {
@@ -275,6 +289,21 @@ func telegramCommand(ctx context.Context, cfg config.Config, app *server.App, ar
 		},
 	}
 	return bot.Run(ctx)
+}
+
+func backupCommand(args []string) error {
+	if len(args) == 2 && args[0] == "s3" && args[1] == "check" {
+		cfg := config.FromEnv()
+		return printJSON(backup.CheckS3Config(
+			cfg.S3Endpoint,
+			cfg.S3Bucket,
+			cfg.S3Region,
+			cfg.S3Prefix,
+			cfg.S3AccessKeyID,
+			cfg.S3SecretAccessKey,
+		))
+	}
+	return fmt.Errorf("usage: researchops-gateway backup s3 check")
 }
 
 func printJSONResult(value any, err error) error {

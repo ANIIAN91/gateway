@@ -20,6 +20,9 @@ try {
     "Allowed Chat ID",
     "make telegram-check",
     "make telegram-bot",
+    "S3 Backup Settings",
+    "Endpoint URL",
+    "make s3-check",
   ]);
 
   assertRendered(App, "http://127.0.0.1:5173/#telegram", [
@@ -30,6 +33,19 @@ try {
   assertRendered(App, "http://127.0.0.1:5173/?tab=telegram", [
     "Telegram Bot Settings",
     "Allowed Chat ID",
+  ]);
+
+  assertRendered(App, "http://127.0.0.1:5173/#backup", [
+    "S3 Backup Settings",
+    "Endpoint URL",
+    "Bucket",
+    "Secret Access Key",
+    "make s3-check",
+  ]);
+
+  assertRendered(App, "http://127.0.0.1:5173/?tab=backup", [
+    "S3 Backup Settings",
+    "Local Check Command",
   ]);
 
   console.log("frontend render check ok");

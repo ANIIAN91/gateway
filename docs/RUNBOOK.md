@@ -75,6 +75,23 @@ Start the Telegram Bot long-polling process in the foreground using the same `.e
 make telegram-bot
 ```
 
+Check S3/OSS backup target configuration without making a network request:
+
+```bash
+make s3-check
+```
+
+The S3 check loads the ignored `.env` file, preserves explicitly exported shell values, and returns only target metadata plus credential-present flags. Configure these values locally when needed:
+
+```bash
+RESEARCHOPS_S3_ENDPOINT=
+RESEARCHOPS_S3_BUCKET=
+RESEARCHOPS_S3_REGION=
+RESEARCHOPS_S3_PREFIX=
+RESEARCHOPS_S3_ACCESS_KEY_ID=
+RESEARCHOPS_S3_SECRET_ACCESS_KEY=
+```
+
 Start the frontend console:
 
 ```bash
@@ -104,7 +121,7 @@ For a compact acceptance preflight:
 make review-status PYTHON=.venv/bin/python
 ```
 
-The review status includes both Go runtime Telegram flags and local `.env`/shell Telegram preflight fields prefixed with `telegram_local_`.
+The review status includes Go runtime and local `.env`/shell preflight fields for Telegram and S3 backup configuration.
 
 Check Go core readiness and status:
 
@@ -202,6 +219,7 @@ make frontend-dev
 make python-serve PYTHON=.venv/bin/python
 make doctor PYTHON=.venv/bin/python
 make secret-scan
+make s3-check
 make smoke CHECK_LLM=1
 make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
 make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python

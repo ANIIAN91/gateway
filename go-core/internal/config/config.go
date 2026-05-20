@@ -20,6 +20,12 @@ type Config struct {
 	LLMAPIKey                  string
 	LLMModel                   string
 	PythonExecutorURL          string
+	S3Endpoint                 string
+	S3Bucket                   string
+	S3Region                   string
+	S3Prefix                   string
+	S3AccessKeyID              string
+	S3SecretAccessKey          string
 }
 
 func FromEnv() Config {
@@ -38,6 +44,12 @@ func FromEnv() Config {
 		LLMAPIKey:                  env("RESEARCHOPS_LLM_API_KEY", env("OPENAI_API_KEY", "")),
 		LLMModel:                   env("RESEARCHOPS_LLM_MODEL", env("OPENAI_MODEL", "gpt-5.5")),
 		PythonExecutorURL:          env("RESEARCHOPS_PYTHON_EXECUTOR_URL", "http://127.0.0.1:8000"),
+		S3Endpoint:                 env("RESEARCHOPS_S3_ENDPOINT", env("AWS_ENDPOINT_URL", "")),
+		S3Bucket:                   env("RESEARCHOPS_S3_BUCKET", ""),
+		S3Region:                   env("RESEARCHOPS_S3_REGION", env("AWS_REGION", "")),
+		S3Prefix:                   env("RESEARCHOPS_S3_PREFIX", ""),
+		S3AccessKeyID:              env("RESEARCHOPS_S3_ACCESS_KEY_ID", env("AWS_ACCESS_KEY_ID", "")),
+		S3SecretAccessKey:          env("RESEARCHOPS_S3_SECRET_ACCESS_KEY", env("AWS_SECRET_ACCESS_KEY", "")),
 	}
 }
 

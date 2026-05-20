@@ -4,6 +4,7 @@ import type { Job, StatusPayload } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
+import { S3BackupSettingsCard } from "./BackupPanel";
 import { TelegramSettingsCard } from "./TelegramPanel";
 import type { Tone } from "./task-tone";
 
@@ -38,6 +39,7 @@ export function OverviewPanel({
         <Metric label="Failed Jobs" value={String(jobCounts.failed ?? 0)} tone="risk" />
       </div>
       <TelegramSettingsCard status={status} />
+      <S3BackupSettingsCard status={status} />
       <Card>
         <CardHeader className="flex flex-row items-center justify-between gap-3">
           <CardTitle>Gateway Status</CardTitle>

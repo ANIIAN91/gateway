@@ -35,3 +35,20 @@ func TestFromEnvAcceptsOpenAICompatibilityVariables(t *testing.T) {
 		t.Fatalf("unexpected compatibility API key")
 	}
 }
+
+func TestFromEnvLoadsS3BackupVariables(t *testing.T) {
+	t.Setenv("RESEARCHOPS_S3_ENDPOINT", "https://s3.example.test")
+	t.Setenv("RESEARCHOPS_S3_BUCKET", "researchops")
+	t.Setenv("RESEARCHOPS_S3_REGION", "us-test-1")
+	t.Setenv("RESEARCHOPS_S3_PREFIX", "daily/")
+	t.Setenv("RESEARCHOPS_S3_ACCESS_KEY_ID", "access-key-id")
+	t.Setenv("RESEARCHOPS_S3_SECRET_ACCESS_KEY", "secret-access-key")
+
+	cfg := FromEnv()
+	if cfg.S3Endpoint != "https://s3.example.test" || cfg.S3Bucket != "researchops" {
+		t.Fatalf("unexpected S3 target: %#v", cfg)
+	}
+	if cfg.S3AccessKeyID != "access-key-id" || cfg.S3SecretAccessKey != "secret-access-key" {
+		t.Fatalf("unexpected S3 credential loading")
+	}
+}

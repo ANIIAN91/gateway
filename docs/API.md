@@ -27,7 +27,17 @@ GET /status
     "by_status": {"pending": 1, "running": 0, "success": 1, "failed": 1},
     "worker": {"enabled": false, "interval_seconds": 60, "batch_size": 5}
   },
-  "telegram": {"bot_token_configured": false, "chat_id_configured": false}
+  "telegram": {"bot_token_configured": false, "chat_id_configured": false},
+  "backup": {
+    "s3": {
+      "endpoint_configured": false,
+      "endpoint_host": "",
+      "bucket_configured": false,
+      "access_key_id_configured": false,
+      "secret_access_key_configured": false,
+      "ready": false
+    }
+  }
 }
 ```
 

@@ -205,3 +205,53 @@ func TestStatusIncludesTelegramConfigurationWithoutSecrets(t *testing.T) {
 		t.Fatalf("telegram chat id must not be exposed: %#v", body.Telegram)
 	}
 }
+
+func TestStatusIncludesS3BackupConfigurationWithoutSecrets(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := New(config.Config{
+		Name:              "Test Go Gateway",
+		S3Endpoint:        "https://s3.example.test",
+		S3Bucket:          "researchops",
+		S3Region:          "us-test-1",
+		S3Prefix:          "daily/",
+		S3AccessKeyID:     "access-key-id",
+		S3SecretAccessKey: "secret-access-key",
+	}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Get(server.URL + "/status")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("status code = %d", resp.StatusCode)
+	}
+	var body struct {
+		Backup struct {
+			S3 map[string]json.RawMessage `json:"s3"`
+		} `json:"backup"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	var ready bool
+	if err := json.Unmarshal(body.Backup.S3["ready"], &ready); err != nil {
+		t.Fatal(err)
+	}
+	if !ready {
+		t.Fatalf("unexpected S3 status: %#v", body.Backup.S3)
+	}
+	if _, ok := body.Backup.S3["secret_access_key"]; ok {
+		t.Fatalf("S3 secret key must not be exposed: %#v", body.Backup.S3)
+	}
+	if _, ok := body.Backup.S3["access_key_id"]; ok {
+		t.Fatalf("S3 access key id must not be exposed: %#v", body.Backup.S3)
+	}
+}
