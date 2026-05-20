@@ -51,6 +51,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Agent Registry usage flow is improved (`part_119`) | Built-in Agent rows expose safe UI entry points for Memory, LLM, Telegram Bot, and Command workflows; custom Agent Profiles remain registry-only | Verified |
 | Agent-scoped memory flow is improved (`part_120`) | Memory page derives `Agent Scope` shortcuts from current Agent descriptors and fills both create-memory scope and search scope without changing backend memory or Agent execution contracts | Verified |
 | Agent profile create/scan flow is easier to use (`part_121`) | Command page exposes an `Agent Profile Template Command` that creates an ignored non-secret `*.local.json` profile and runs existing scan preview/import/readback commands | Verified |
+| Agent-scoped terminal memory flow is documented (`part_122`) | Command page Memory examples include `agent:s3-backup-server` create/search commands using existing `/memory` endpoints and no secrets | Verified |
 | Frontend keeps Overview free of Agent settings forms | `npm run render-check` renders `/` and asserts `Telegram Bot Settings` is absent | Verified |
 | Frontend rendered output exposes dedicated Telegram settings page | `npm run render-check` renders `/#telegram` / `?tab=telegram` with Telegram Bot Settings and asserts `/#agents` does not render that settings form | Verified |
 | Frontend exposes LLM settings/chat path | `LLMPanel` shows runtime readiness, base URL host, model, save controls, and chat; Command page owns `make llm-check` | Verified |

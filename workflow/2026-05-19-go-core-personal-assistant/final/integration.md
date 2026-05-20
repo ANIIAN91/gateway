@@ -143,3 +143,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 119 Agent Registry usage entry points: built-in Agent rows now open Memory, LLM, Telegram Bot, or Command workflows while custom Agent Profiles remain non-executing descriptors.
 - Part 120 Memory Agent scope shortcuts: the Memory page now derives Global and `agent:<id>` scope buttons from current Agent descriptors and fills create/search scopes together.
 - Part 121 Agent profile template command: the Command page now includes a copyable safe local Agent profile template plus scan preview/import/readback commands.
+- Part 122 Agent-scoped Memory command examples: the Command page now shows create/search examples using `agent:s3-backup-server` with the existing Memory API.

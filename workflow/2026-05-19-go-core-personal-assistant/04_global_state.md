@@ -135,10 +135,11 @@ Part 119 Agent Registry usage entry points.
 - Part 119 built-in Agent rows now expose safe UI entry points for Memory, LLM, Telegram Bot, and Command workflows while custom Agents remain registry-only.
 - Part 120 Memory page now derives Agent scope shortcuts from the Agent Registry so users can quickly create and search `agent:<id>` memories without changing backend contracts.
 - Part 121 Command page now exposes a copyable safe local Agent profile template that creates an ignored `*.local.json` descriptor and runs the existing scan flow.
+- Part 122 Command page Memory examples now include Agent-scoped create/search commands using `agent:s3-backup-server`, aligning terminal usage with the Memory UI scope controls.
 
 ## Current Work
 
-Part 121 Agent profile template command.
+Part 122 Agent-scoped Memory command examples.
 
 ## Blockers
 
@@ -146,11 +147,11 @@ None currently.
 
 ## Next Step
 
-Commit Part 121, run final handoff-check, and continue improving Agent/Memory workflow experience.
+Commit Part 122, run final handoff-check, and continue improving Agent/Memory workflow experience.
 
 ## Status Sentence
 
-第一百二十一部分执行阶段，Command 页已增加本地 Agent Profile 模板命令，扫描与执行安全边界未改变，目标仍待用户验收。
+第一百二十二部分执行阶段，Command 页已补齐 Agent 作用域记忆示例，Memory/API/Agent 执行边界未改变，目标仍待用户验收。
 
 ## Last Update
 

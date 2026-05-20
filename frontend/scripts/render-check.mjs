@@ -137,6 +137,7 @@ try {
     "Acceptance Command",
     "Memory Command",
     "/memory/search",
+    "agent:s3-backup-server",
     "Agent Scan Command",
     "Agent Profile Template Command",
     "lab-server-ops.local.json",
