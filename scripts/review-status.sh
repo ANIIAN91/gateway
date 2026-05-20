@@ -60,8 +60,10 @@ queue_by_status = queue.get("by_status", {})
 worker = queue.get("worker", {})
 tasks = data.get("tasks", {})
 telegram = data.get("telegram", {})
+config = data.get("config", {})
 status_ok = str(data.get("ok") is True).lower()
 print("status_ok: " + status_ok)
+print("go_config_python_executor_url: " + str(config.get("python_executor_url", "")))
 print("tasks_total: " + str(tasks.get("total", 0)))
 print(
     "queue: "
@@ -79,6 +81,7 @@ print("telegram_chat_id_configured: " + telegram_chat_configured)
 '
 else
 	printf 'status_ok: false\n'
+	printf 'go_config_python_executor_url: unknown\n'
 	printf 'tasks_total: unknown\n'
 	printf 'queue: pending=unknown running=unknown success=unknown failed=unknown\n'
 	printf 'queue_worker_enabled: unknown\n'

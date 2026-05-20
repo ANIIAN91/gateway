@@ -86,8 +86,10 @@ start_detached \
 	"$PYTHON" -m researchops_gateway serve --host "$PYTHON_EXECUTOR_HOST" --port "$PYTHON_EXECUTOR_PORT"
 
 export GO
+export PYTHON
 export GO_URL="${GO_URL:-http://${RESEARCHOPS_GO_ADDR:-127.0.0.1:18789}}"
 export RESEARCHOPS_PYTHON_EXECUTOR_URL="${RESEARCHOPS_PYTHON_EXECUTOR_URL:-$PYTHON_EXECUTOR_URL}"
+export EXPECTED_PYTHON_EXECUTOR_URL="$RESEARCHOPS_PYTHON_EXECUTOR_URL"
 "$ROOT/scripts/start-go-core.sh"
 
 start_detached \

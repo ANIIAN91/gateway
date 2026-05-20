@@ -82,6 +82,7 @@ require_json_path "$status" "queue.by_status.success"
 require_json_path "$status" "queue.by_status.failed"
 require_json_path "$status" "queue.worker.enabled"
 require_json_path "$status" "queue.worker.batch_size"
+require_json_path "$status" "config.python_executor_url"
 pending="$(json_path "$status" "queue.by_status.pending")"
 
 capabilities="$(curl -fsS --max-time 5 "$GO_URL/executor/capabilities")"

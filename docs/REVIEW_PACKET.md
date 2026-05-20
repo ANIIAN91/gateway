@@ -51,6 +51,7 @@ curl -sS http://127.0.0.1:18789/status
 Expected high-level state:
 
 - `ok=true`
+- `go_config_python_executor_url` matches the Python executor URL you expect
 - queue has no pending/running/failed jobs
 - queue worker is disabled unless explicitly enabled
 - Telegram status shows whether bot token and chat filter are configured

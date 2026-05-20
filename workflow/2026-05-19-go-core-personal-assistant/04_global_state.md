@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 48 local stack endpoint consistency hardening.
+Part 49 Go executor configuration evidence hardening.
 
 ## Completed Work
 
@@ -62,10 +62,11 @@ Part 48 local stack endpoint consistency hardening.
 - Part 46 local stack start/stop/status scripts and self-starting acceptance target added.
 - Part 47 review-status now reports false/unknown fields instead of failing when services are unreachable.
 - Part 48 Makefile service URLs now derive from host/port variables and Go startup receives the matching bind address.
+- Part 49 Go status now exposes `config.python_executor_url`, smoke asserts it, and local stack startup refuses mismatched ready Go processes.
 
 ## Current Work
 
-Part 48 endpoint override verification and commit preparation.
+Part 49 executor configuration evidence verification and commit preparation.
 
 ## Blockers
 
@@ -73,11 +74,11 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the endpoint consistency hardening, then wait for user acceptance before marking the goal complete.
+Run final checks, commit the executor configuration evidence hardening, then wait for user acceptance before marking the goal complete.
 
 ## Status Sentence
 
-第四十八部分提升阶段，本地服务端口覆盖与 readiness URL 已保持一致，目标仍待用户验收。
+第四十九部分提升阶段，Go core 实际 Python executor 配置已可审计并纳入 smoke，目标仍待用户验收。
 
 ## Last Update
 

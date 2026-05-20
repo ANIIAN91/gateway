@@ -12,6 +12,7 @@ if [ -f "$ENV_FILE" ]; then
 fi
 
 GO="${GO:-go}"
+PYTHON="${PYTHON:-python}"
 GO_CORE_DB="${GO_CORE_DB:-${RESEARCHOPS_DB_PATH:-data/gateway.sqlite}}"
 case "$GO_CORE_DB" in
   /* | ../*) GO_CORE_DB_FOR_CMD="$GO_CORE_DB" ;;
@@ -22,10 +23,32 @@ LOG_DIR="${LOG_DIR:-$ROOT/logs}"
 PID_FILE="${GO_CORE_PID_FILE:-$LOG_DIR/go-core.pid}"
 LOG_FILE="${GO_CORE_LOG_FILE:-$LOG_DIR/go-core.log}"
 READY_TIMEOUT_SECONDS="${READY_TIMEOUT_SECONDS:-15}"
+EXPECTED_PYTHON_EXECUTOR_URL="${EXPECTED_PYTHON_EXECUTOR_URL:-}"
 
 mkdir -p "$LOG_DIR"
 
 if curl -fsS --max-time 2 "$GO_URL/ready" >/dev/null 2>&1; then
+  if [ -n "$EXPECTED_PYTHON_EXECUTOR_URL" ]; then
+    status_payload="$(curl -fsS --max-time 2 "$GO_URL/status" 2>/dev/null || true)"
+    actual_python_executor_url="$(printf '%s' "$status_payload" | "$PYTHON" -c '
+import json
+import sys
+
+try:
+    data = json.load(sys.stdin)
+except json.JSONDecodeError:
+    print("")
+    raise SystemExit(0)
+print(data.get("config", {}).get("python_executor_url", ""))
+' 2>/dev/null || true)"
+    if [ "$actual_python_executor_url" != "$EXPECTED_PYTHON_EXECUTOR_URL" ]; then
+      echo "go core already ready at $GO_URL but python executor URL does not match" >&2
+      echo "expected: $EXPECTED_PYTHON_EXECUTOR_URL" >&2
+      echo "actual: ${actual_python_executor_url:-unknown}" >&2
+      echo "stop the existing Go core before starting this stack" >&2
+      exit 1
+    fi
+  fi
   echo "go core already ready: $GO_URL"
   exit 0
 fi

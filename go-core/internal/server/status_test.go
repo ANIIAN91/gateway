@@ -20,13 +20,21 @@ func TestStatusPayloadOptions(t *testing.T) {
 	}
 	defer st.Close()
 
-	app := New(config.Config{Name: "Test Go Gateway", Timezone: "Asia/Shanghai", LLMModel: "mock"}, st)
+	app := New(config.Config{
+		Name:              "Test Go Gateway",
+		Timezone:          "Asia/Shanghai",
+		LLMModel:          "mock",
+		PythonExecutorURL: "http://127.0.0.1:8000",
+	}, st)
 	payload, err := app.Status(ctx, StatusOptions{IncludeConfig: true, IncludeHealth: true})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if payload.Config == nil || payload.Config.Name != "Test Go Gateway" {
 		t.Fatalf("expected config in payload: %#v", payload.Config)
+	}
+	if payload.Config.PythonExecutorURL != "http://127.0.0.1:8000" {
+		t.Fatalf("expected python executor URL in payload: %#v", payload.Config)
 	}
 	if payload.Health == nil || !payload.Health.OK {
 		t.Fatalf("expected health in payload: %#v", payload.Health)
@@ -119,6 +127,38 @@ func TestHTTPStatusKeepsConfigAndOmitsHealth(t *testing.T) {
 	}
 	if _, ok := raw["health"]; ok {
 		t.Fatalf("did not expect health in HTTP status: %#v", raw)
+	}
+}
+
+func TestHTTPStatusIncludesPythonExecutorURL(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := New(config.Config{Name: "Test Go Gateway", PythonExecutorURL: "http://executor.local:8000"}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Get(server.URL + "/status")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("status code = %d", resp.StatusCode)
+	}
+	var body struct {
+		Config struct {
+			PythonExecutorURL string `json:"python_executor_url"`
+		} `json:"config"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	if body.Config.PythonExecutorURL != "http://executor.local:8000" {
+		t.Fatalf("unexpected config: %#v", body.Config)
 	}
 }
 

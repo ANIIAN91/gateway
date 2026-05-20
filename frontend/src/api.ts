@@ -47,6 +47,7 @@ export type StatusPayload = {
     name: string;
     timezone: string;
     llm_model: string;
+    python_executor_url: string;
   };
   tasks: StatusCounts;
   queue: StatusCounts & {

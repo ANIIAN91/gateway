@@ -21,9 +21,10 @@ type StatusPayload struct {
 }
 
 type StatusConfig struct {
-	Name     string `json:"name"`
-	Timezone string `json:"timezone"`
-	LLMModel string `json:"llm_model"`
+	Name              string `json:"name"`
+	Timezone          string `json:"timezone"`
+	LLMModel          string `json:"llm_model"`
+	PythonExecutorURL string `json:"python_executor_url"`
 }
 
 type QueueStatus struct {
@@ -75,9 +76,10 @@ func (a *App) Status(ctx context.Context, opts StatusOptions) (StatusPayload, er
 	}
 	if opts.IncludeConfig {
 		payload.Config = &StatusConfig{
-			Name:     a.Config.Name,
-			Timezone: a.Config.Timezone,
-			LLMModel: a.Config.LLMModel,
+			Name:              a.Config.Name,
+			Timezone:          a.Config.Timezone,
+			LLMModel:          a.Config.LLMModel,
+			PythonExecutorURL: a.Config.PythonExecutorURL,
 		}
 	}
 	return payload, nil

@@ -82,6 +82,7 @@
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |
+| Go executor config evidence | `/status.config.python_executor_url`, `make review-status`, and smoke expose/verify the executor target used by Go core | Done |
 
 ## Verification Evidence
 
@@ -238,6 +239,9 @@ GO_URL=http://127.0.0.1:19999 PYTHON_EXECUTOR_URL=http://127.0.0.1:19998 FRONTEN
 
 make local-start GO_PORT=18791 PYTHON_EXECUTOR_PORT=18081 FRONTEND_PORT=15174 PYTHON=.venv/bin/python
 # starts services on derived URLs; smoke passed against the overridden stack before local-stop
+
+make review-status PYTHON=.venv/bin/python
+# prints go_config_python_executor_url matching the requested Python executor URL
 ```
 
 ## Residual Scope Notes
