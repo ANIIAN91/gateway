@@ -2,6 +2,7 @@ package store
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"strings"
 )
@@ -43,6 +44,55 @@ func (s *Store) CreateAgentProfile(ctx context.Context, name, kind, capability s
 		return AgentProfile{}, err
 	}
 	return s.GetAgentProfile(ctx, id)
+}
+
+func (s *Store) UpsertAgentProfile(ctx context.Context, id string, name string, kind string, capability string) (AgentProfile, bool, error) {
+	id = strings.TrimSpace(id)
+	name = strings.TrimSpace(name)
+	kind = strings.TrimSpace(kind)
+	capability = strings.TrimSpace(capability)
+	if id == "" {
+		return AgentProfile{}, false, errors.New("agent profile id is required")
+	}
+	if name == "" {
+		return AgentProfile{}, false, errors.New("agent name is required")
+	}
+	if kind == "" {
+		kind = "custom"
+	}
+	if capability == "" {
+		capability = "manual workflow"
+	}
+	now := Now()
+	_, err := s.GetAgentProfile(ctx, id)
+	created := errors.Is(err, sql.ErrNoRows)
+	if err != nil && !created {
+		return AgentProfile{}, false, err
+	}
+	if created {
+		if _, err := s.db.ExecContext(ctx, `INSERT INTO agent_profiles
+(id,name,kind,capability,status,tone,enabled,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?)`,
+			id, name, kind, capability, "Profiled", "info", 1, now, now,
+		); err != nil {
+			return AgentProfile{}, false, err
+		}
+	} else {
+		if _, err := s.db.ExecContext(ctx, `UPDATE agent_profiles
+SET name = ?, kind = ?, capability = ?, status = ?, tone = ?, enabled = 1, updated_at = ? WHERE id = ?`,
+			name, kind, capability, "Profiled", "info", now, id,
+		); err != nil {
+			return AgentProfile{}, false, err
+		}
+	}
+	action := "scan_agent_profile"
+	if !created {
+		action = "rescan_agent_profile"
+	}
+	if _, err := s.AddAudit(ctx, "go-core", action, "agent_profile", &id, "allow", name); err != nil {
+		return AgentProfile{}, false, err
+	}
+	profile, err := s.GetAgentProfile(ctx, id)
+	return profile, created, err
 }
 
 func (s *Store) GetAgentProfile(ctx context.Context, id string) (AgentProfile, error) {

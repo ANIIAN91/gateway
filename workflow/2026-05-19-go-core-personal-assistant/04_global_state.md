@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 85 frontend Agent page ownership correction.
+Part 86 local Agent profile file scanning.
 
 ## Completed Work
 
@@ -99,10 +99,11 @@ Part 85 frontend Agent page ownership correction.
 - Part 83 archived custom Agent Profiles can now be listed and restored through API, CLI, and the Agents UI.
 - Part 84 review-status now reports `agent_archived_profiles` and smoke validates `/agents/archived` shape.
 - Part 85 frontend page ownership now puts local commands on Command, LLM settings on LLM, Telegram settings on Telegram Bot, Core Gateway Agent on Overview, Agent scan/create lifecycle on Agents, and removes the standalone S3 Backup page.
+- Part 86 Agent scan now imports local non-secret JSON profile files through `POST /agents/scan`, CLI `agents scan`, and the frontend `Scan Agents` button.
 
 ## Current Work
 
-Part 85 frontend Agent page ownership correction.
+Part 86 local Agent profile file scanning.
 
 ## Blockers
 
@@ -110,11 +111,11 @@ None currently.
 
 ## Next Step
 
-Run render check, live acceptance, review status, secret scan, commit the page ownership correction, then run final handoff.
+Run workflow doctor, restart live stack, acceptance, review status, secret scan, commit local Agent profile scanning, then run final handoff.
 
 ## Status Sentence
 
-第八十五部分执行阶段，前端页面归属已按用户反馈重组，目标仍待用户验收。
+第八十六部分执行阶段，本地 Agent Profile 文件扫描已实现并进入验收收口，目标仍待用户验收。
 
 ## Last Update
 

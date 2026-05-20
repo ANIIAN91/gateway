@@ -2,7 +2,7 @@ import { Archive, Bot, CloudUpload, KeyRound, MessageCircle, Pencil, Plus, Refre
 import type { LucideIcon } from "lucide-react";
 import { useState } from "react";
 
-import type { AgentDescriptor, AgentProfile, CreateAgentPayload, S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload, UpdateAgentPayload } from "../../api";
+import type { AgentDescriptor, AgentProfile, AgentScanResponse, CreateAgentPayload, S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload, UpdateAgentPayload } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
@@ -30,23 +30,41 @@ export function AgentPanel({
   s3Config: S3ConfigView | null;
   busy: boolean;
   onSaveS3Config: (config: S3ConfigPayload) => Promise<S3ConfigResponse>;
-  onScanAgents: () => Promise<void> | void;
+  onScanAgents: () => Promise<AgentScanResponse>;
   onCreateAgent: (config: CreateAgentPayload) => Promise<void>;
   onUpdateAgent: (id: string, config: UpdateAgentPayload) => Promise<void>;
   onArchiveAgent: (id: string) => Promise<void>;
   onRestoreAgent: (id: string) => Promise<void>;
 }) {
   const registry = (agents.length > 0 ? agents : fallbackAgents).filter((agent) => agent.id !== "core-gateway");
+  const [scanState, setScanState] = useState<"idle" | "scanned" | "failed">("idle");
+  const [scanSummary, setScanSummary] = useState("");
+
+  async function scanProfiles() {
+    setScanState("idle");
+    setScanSummary("");
+    try {
+      const result = await onScanAgents();
+      setScanSummary(`Imported ${result.imported}, updated ${result.updated}, skipped ${result.skipped}`);
+      setScanState("scanned");
+    } catch {
+      setScanState("failed");
+    }
+  }
 
   return (
     <div className="grid gap-4">
       <Card>
         <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <CardTitle>Agent Registry</CardTitle>
-          <Button type="button" variant="secondary" onClick={() => void onScanAgents()} disabled={busy}>
-            <RefreshCw className="h-4 w-4" aria-hidden="true" />
-            Scan Agents
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            {scanState === "scanned" ? <span className="text-xs text-emerald-700">{scanSummary}</span> : null}
+            {scanState === "failed" ? <span className="text-xs text-rose-700">Scan failed</span> : null}
+            <Button type="button" variant="secondary" onClick={() => void scanProfiles()} disabled={busy}>
+              <RefreshCw className="h-4 w-4" aria-hidden="true" />
+              Scan Agents
+            </Button>
+          </div>
         </CardHeader>
         <CardContent className="grid gap-3">
           {registry.map((agent) => (

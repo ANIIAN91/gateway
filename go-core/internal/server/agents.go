@@ -8,6 +8,7 @@ import (
 	"strings"
 	"time"
 
+	"researchops-gateway-go/internal/agentscan"
 	"researchops-gateway-go/internal/ops"
 	"researchops-gateway-go/internal/store"
 )
@@ -34,6 +35,15 @@ type AgentDescriptor struct {
 	ConfigRoute string `json:"config_route,omitempty"`
 	WorkRoute   string `json:"work_route,omitempty"`
 	JobType     string `json:"job_type,omitempty"`
+}
+
+type AgentScanResponse struct {
+	Directory     string                `json:"directory"`
+	Imported      int                   `json:"imported"`
+	Updated       int                   `json:"updated"`
+	Skipped       int                   `json:"skipped"`
+	Errors        []agentscan.ScanError `json:"errors"`
+	AgentProfiles []store.AgentProfile  `json:"agent_profiles"`
 }
 
 func (a *App) agentsRoot(w http.ResponseWriter, r *http.Request) {
@@ -75,6 +85,19 @@ func (a *App) agentSubroutes(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]any{"agent_profiles": profiles})
 		return
 	}
+	if r.Method == http.MethodPost && strings.Trim(r.URL.Path, "/") == "agents/scan" {
+		if !localOriginAllowed(r.Header.Get("Origin")) {
+			writeError(w, http.StatusForbidden, errors.New("agent profile scan is limited to the local console origin"))
+			return
+		}
+		result, err := a.ScanAgentProfiles(r.Context(), a.configSnapshot().AgentProfileDir)
+		if err != nil {
+			writeError(w, http.StatusInternalServerError, err)
+			return
+		}
+		writeJSON(w, http.StatusOK, result)
+		return
+	}
 	if r.Method != http.MethodPost {
 		methodNotAllowed(w)
 		return
@@ -97,6 +120,31 @@ func (a *App) agentSubroutes(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	a.updateAgentProfile(w, r, id)
+}
+
+func (a *App) ScanAgentProfiles(ctx context.Context, dir string) (AgentScanResponse, error) {
+	scan := agentscan.ScanDir(dir)
+	response := AgentScanResponse{
+		Directory:     scan.Directory,
+		Errors:        scan.Errors,
+		Skipped:       len(scan.Errors),
+		AgentProfiles: []store.AgentProfile{},
+	}
+	for _, definition := range scan.Profiles {
+		profile, created, err := a.Store.UpsertAgentProfile(ctx, definition.ID, definition.Name, definition.Kind, definition.Capability)
+		if err != nil {
+			response.Errors = append(response.Errors, agentscan.ScanError{File: definition.Path, Error: err.Error()})
+			response.Skipped++
+			continue
+		}
+		if created {
+			response.Imported++
+		} else {
+			response.Updated++
+		}
+		response.AgentProfiles = append(response.AgentProfiles, profile)
+	}
+	return response, nil
 }
 
 func profileIDFromAgentPath(path string) (string, string) {

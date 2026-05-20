@@ -92,12 +92,13 @@
 | Backend Agent Registry | Go `GET /agents` returns redacted core, LLM, Telegram, S3 Backup Server, and Bitwarden SSH Ops descriptors | Done |
 | LLM/Telegram config save | `/agent/config/llm` via `/#llm` and `/agent/config/telegram` via `/#telegram` save Base URL/API key/model and Bot Token/Chat ID without returning secrets | Done |
 | Settings page de-duplication | Overview and Agents do not duplicate LLM/Telegram settings; Command owns local check commands | Done |
-| Custom Agent Profiles | SQLite `agent_profiles`, `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile` provide non-secret registry entries | Done |
+| Custom Agent Profiles | SQLite `agent_profiles`, `POST /agents`, CLI `agents add/list`, local JSON scan, and frontend `Create Agent Profile` provide non-secret registry entries | Done |
 | Custom Agent Profile edit | `POST /agents/{id}`, CLI `agents update`, and frontend custom-row edit action update profile descriptors without touching built-ins | Done |
 | Custom Agent Profile archive | `POST /agents/{id}/archive`, CLI `agents archive`, and frontend custom-row archive action disable custom profiles without deleting records | Done |
 | Custom Agent Profile restore | `GET /agents/archived`, `POST /agents/{id}/restore`, CLI `agents archived` / `agents restore`, and frontend Archived Agent Profiles panel restore custom profiles without duplicates | Done |
 | Archived Agent diagnostics | `make review-status` prints `agent_archived_profiles`; smoke validates `/agents/archived` list shape and secret hygiene | Done |
-| Agent scan action | Frontend `/#agents` reloads `GET /agents` and `GET /agents/archived` through `Scan Agents` | Done |
+| Agent scan action | Frontend `/#agents` calls `POST /agents/scan`, imports local non-secret JSON profile files, then reloads `GET /agents` and `GET /agents/archived` | Done |
+| Local Agent profile files | `RESEARCHOPS_AGENT_PROFILE_DIR`, CLI `agents scan`, and `agents/README.md` document how to create `*.json` / ignored `*.local.json` profiles | Done |
 | Custom Agent lifecycle render proof | `frontend/scripts/render-check.mjs` renders `AgentPanel` with custom, archived, and built-in rows to verify edit/archive/restore visibility is custom-only | Done |
 | Bitwarden SSH Ops preflight | `ops.bitwarden` and `make bitwarden-check` report local SSH agent readiness without returning `BW_SESSION` | Done |
 | Queue pending cancel | Go API/CLI and frontend Queue page can cancel pending jobs without deleting records | Done |

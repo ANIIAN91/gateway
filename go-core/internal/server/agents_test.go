@@ -7,6 +7,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -216,6 +217,97 @@ func TestAgentsRegistryCreatesCustomAgentProfile(t *testing.T) {
 	}
 }
 
+func TestAgentsScanImportsLocalProfileFiles(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	profileDir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(profileDir, "lab-server-ops.agent.json"), []byte(`{"name":"Lab Server Ops","kind":"ops","capability":"ssh maintenance"}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	app := New(config.Config{Name: "Test Go Gateway", PythonExecutorURL: "http://127.0.0.1:1", AgentProfileDir: profileDir}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Post(server.URL+"/agents/scan", "application/json", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("scan status = %d", resp.StatusCode)
+	}
+	var scanned AgentScanResponse
+	if err := json.NewDecoder(resp.Body).Decode(&scanned); err != nil {
+		t.Fatal(err)
+	}
+	if scanned.Imported != 1 || scanned.Updated != 0 || scanned.Skipped != 0 || len(scanned.AgentProfiles) != 1 {
+		t.Fatalf("unexpected scan result: %#v", scanned)
+	}
+	if scanned.AgentProfiles[0].ID != "file-lab-server-ops" {
+		t.Fatalf("unexpected scanned profile: %#v", scanned.AgentProfiles[0])
+	}
+
+	resp, err = http.Get(server.URL + "/agents")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var body AgentsResponse
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := byAgentID(body.Agents)["custom-file-lab-server-ops"]; !ok {
+		t.Fatalf("scanned custom agent missing from registry: %#v", body.Agents)
+	}
+
+	resp, err = http.Post(server.URL+"/agents/scan", "application/json", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var rescanned AgentScanResponse
+	if err := json.NewDecoder(resp.Body).Decode(&rescanned); err != nil {
+		t.Fatal(err)
+	}
+	if rescanned.Imported != 0 || rescanned.Updated != 1 {
+		t.Fatalf("second scan should update existing profile: %#v", rescanned)
+	}
+}
+
+func TestAgentsScanRejectsUnsupportedProfileFields(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	profileDir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(profileDir, "unsafe.json"), []byte(`{"name":"Unsafe","token":"secret"}`), 0o644); err != nil {
+		t.Fatal(err)
+	}
+
+	app := New(config.Config{Name: "Test Go Gateway", AgentProfileDir: profileDir}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Post(server.URL+"/agents/scan", "application/json", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("scan status = %d", resp.StatusCode)
+	}
+	var scanned AgentScanResponse
+	if err := json.NewDecoder(resp.Body).Decode(&scanned); err != nil {
+		t.Fatal(err)
+	}
+	if scanned.Imported != 0 || scanned.Updated != 0 || scanned.Skipped != 1 || len(scanned.AgentProfiles) != 0 || len(scanned.Errors) != 1 {
+		t.Fatalf("unexpected unsafe scan result: %#v", scanned)
+	}
+}
+
 func TestAgentsArchiveRejectsBuiltInAgent(t *testing.T) {
 	ctx := context.Background()
 	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
@@ -291,7 +383,7 @@ func TestAgentsProfileWritesRejectRemoteBrowserOrigin(t *testing.T) {
 	server := httptest.NewServer(app.Handler())
 	defer server.Close()
 
-	for _, path := range []string{"/agents", "/agents/custom-test", "/agents/custom-test/archive", "/agents/custom-test/restore"} {
+	for _, path := range []string{"/agents", "/agents/scan", "/agents/custom-test", "/agents/custom-test/archive", "/agents/custom-test/restore"} {
 		req, err := http.NewRequest(http.MethodPost, server.URL+path, bytes.NewBufferString(`{"name":"x"}`))
 		if err != nil {
 			t.Fatal(err)

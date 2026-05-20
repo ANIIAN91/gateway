@@ -29,6 +29,7 @@ type Config struct {
 	SSHAuthSock                string
 	BWSession                  string
 	EnvFilePath                string
+	AgentProfileDir            string
 }
 
 func FromEnv() Config {
@@ -56,6 +57,7 @@ func FromEnv() Config {
 		SSHAuthSock:                env("RESEARCHOPS_SSH_AUTH_SOCK", env("SSH_AUTH_SOCK", "")),
 		BWSession:                  env("RESEARCHOPS_BW_SESSION", env("BW_SESSION", "")),
 		EnvFilePath:                env("RESEARCHOPS_ENV_FILE", ""),
+		AgentProfileDir:            env("RESEARCHOPS_AGENT_PROFILE_DIR", "../agents"),
 	}
 }
 

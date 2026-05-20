@@ -1,7 +1,7 @@
 import { Activity, Bot, ClipboardList, Database, ListChecks, MessageCircle, RefreshCw, ShieldCheck, Sparkles, Terminal } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
-import { api, type AgentDescriptor, type AgentProfile, type AuditLog, type Capability, type CreateAgentPayload, type Job, type LLMConfigPayload, type LLMConfigResponse, type LLMConfigView, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task, type TelegramConfigPayload, type TelegramConfigResponse, type UpdateAgentPayload } from "./api";
+import { api, type AgentDescriptor, type AgentProfile, type AgentScanResponse, type AuditLog, type Capability, type CreateAgentPayload, type Job, type LLMConfigPayload, type LLMConfigResponse, type LLMConfigView, type S3ConfigPayload, type S3ConfigResponse, type S3ConfigView, type StatusPayload, type Task, type TelegramConfigPayload, type TelegramConfigResponse, type UpdateAgentPayload } from "./api";
 import { AgentPanel } from "./components/dashboard/AgentPanel";
 import { AuditPanel } from "./components/dashboard/AuditPanel";
 import { CommandPanel } from "./components/dashboard/CommandPanel";
@@ -241,6 +241,21 @@ export default function App() {
     }
   }
 
+  async function scanAgentProfiles(): Promise<AgentScanResponse> {
+    setBusy(true);
+    setError("");
+    try {
+      const scanned = await api.scanAgents();
+      await refresh();
+      return scanned;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Scan agents failed");
+      throw err;
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function dispatchQueue() {
     setBusy(true);
     setError("");
@@ -371,7 +386,7 @@ export default function App() {
               s3Config={s3Config}
               busy={busy}
               onSaveS3Config={saveS3Config}
-              onScanAgents={refresh}
+              onScanAgents={scanAgentProfiles}
               onCreateAgent={createAgent}
               onUpdateAgent={updateAgent}
               onArchiveAgent={archiveAgent}

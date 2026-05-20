@@ -60,6 +60,15 @@ export type AgentProfile = {
   updated_at: string;
 };
 
+export type AgentScanResponse = {
+  directory: string;
+  imported: number;
+  updated: number;
+  skipped: number;
+  errors: Array<{ file?: string; error: string }>;
+  agent_profiles: AgentProfile[];
+};
+
 export type AgentsResponse = {
   agents: AgentDescriptor[];
   executor?: string;
@@ -232,6 +241,7 @@ export const api = {
   drainQueue: () => request<{ attempted: number; dispatched: Array<{ job: Job }> }>("/queue/drain", { method: "POST" }),
   capabilities: () => request<{ executor: string; capabilities: Capability[] }>("/executor/capabilities"),
   agents: () => request<AgentsResponse>("/agents"),
+  scanAgents: () => request<AgentScanResponse>("/agents/scan", { method: "POST" }),
   archivedAgentProfiles: () => request<{ agent_profiles: AgentProfile[] }>("/agents/archived"),
   createAgent: (agent: CreateAgentPayload) =>
     request<{ agent: AgentDescriptor }>("/agents", { method: "POST", body: JSON.stringify(agent) }),

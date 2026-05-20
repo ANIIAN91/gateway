@@ -137,3 +137,39 @@ func TestStoreAgentProfiles(t *testing.T) {
 		t.Fatalf("restored profile should be active: %#v", profiles)
 	}
 }
+
+func TestStoreUpsertAgentProfile(t *testing.T) {
+	ctx := context.Background()
+	st, err := Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	profile, created, err := st.UpsertAgentProfile(ctx, "file-lab-server-ops", "Lab Server Ops", "ops", "ssh maintenance")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !created || profile.ID != "file-lab-server-ops" || profile.Name != "Lab Server Ops" {
+		t.Fatalf("unexpected created profile: %#v created=%v", profile, created)
+	}
+
+	profile, created, err = st.UpsertAgentProfile(ctx, "file-lab-server-ops", "Renamed Ops", "ops", "ssh maintenance updated")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if created || profile.Name != "Renamed Ops" || profile.Capability != "ssh maintenance updated" {
+		t.Fatalf("unexpected updated profile: %#v created=%v", profile, created)
+	}
+
+	if _, err := st.ArchiveAgentProfile(ctx, "file-lab-server-ops", "test archive"); err != nil {
+		t.Fatal(err)
+	}
+	profile, created, err = st.UpsertAgentProfile(ctx, "file-lab-server-ops", "Renamed Ops", "ops", "ssh maintenance updated")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if created || !profile.Enabled || profile.Status != "Profiled" {
+		t.Fatalf("rescan should restore archived profile: %#v created=%v", profile, created)
+	}
+}

@@ -1,0 +1,6 @@
+{
+  "id": "lab-server-ops",
+  "name": "Lab Server Ops",
+  "kind": "ops",
+  "capability": "ssh maintenance"
+}

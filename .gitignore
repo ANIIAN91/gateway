@@ -17,3 +17,4 @@ coverage/
 frontend/vite.config.js
 frontend/vite.config.d.ts
 bin/
+agents/*.local.json

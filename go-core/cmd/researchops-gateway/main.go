@@ -37,6 +37,7 @@ func run(args []string) error {
 	fs.StringVar(&cfg.LLMBaseURL, "llm-base-url", cfg.LLMBaseURL, "OpenAI-compatible base URL")
 	fs.StringVar(&cfg.LLMModel, "llm-model", cfg.LLMModel, "OpenAI-compatible model")
 	fs.StringVar(&cfg.PythonExecutorURL, "python-executor-url", cfg.PythonExecutorURL, "Python executor FastAPI base URL")
+	fs.StringVar(&cfg.AgentProfileDir, "agent-profile-dir", cfg.AgentProfileDir, "local Agent profile JSON directory")
 	fs.BoolVar(&cfg.QueueWorkerEnabled, "queue-worker", cfg.QueueWorkerEnabled, "enable automatic queue worker")
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -115,6 +116,7 @@ func usage() {
   researchops-gateway [--db path] [--addr host:port] serve
   researchops-gateway [--db path] status
   researchops-gateway [--db path] agents list
+  researchops-gateway [--db path] agents scan [DIR]
   researchops-gateway [--db path] agents archived
   researchops-gateway [--db path] agents add NAME [KIND] [CAPABILITY]
   researchops-gateway [--db path] agents update ID NAME [KIND] [CAPABILITY]
@@ -172,6 +174,13 @@ func agentsCommand(ctx context.Context, app *server.App, args []string) error {
 			return err
 		}
 		return printJSON(map[string]any{"agent_profiles": profiles})
+	}
+	if args[0] == "scan" {
+		dir := app.Config.AgentProfileDir
+		if len(args) > 1 {
+			dir = args[1]
+		}
+		return printJSONResult(app.ScanAgentProfiles(ctx, dir))
 	}
 	if args[0] == "archived" {
 		profiles, err := app.Store.ListArchivedAgentProfiles(ctx, 200)

@@ -35,8 +35,8 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/store/store.go`: 402 lines after Part 06 split.
 - `go-core/internal/store/aggregates.go`: 35 lines after Part 10.
 - `go-core/internal/store/jobs.go`: 119 lines after Part 06 split.
-- `go-core/cmd/researchops-gateway/main.go`: 320 lines after Part 70.
-- `go-core/internal/config/config.go`: 88 lines after Part 73.
+- `go-core/cmd/researchops-gateway/main.go`: 438 lines after Part 86.
+- `go-core/internal/config/config.go`: 94 lines after Part 86.
 - `go-core/internal/config/config_test.go`: 63 lines after Part 73.
 - `go-core/internal/config/localenv.go`: 84 lines after Part 73.
 - `go-core/internal/config/localenv_test.go`: 43 lines after Part 73.
@@ -47,13 +47,18 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/telegram/status_test.go`: 36 lines after Part 63.
 - `go-core/internal/llm/status.go`: 43 lines after Part 59.
 - `go-core/internal/llm/status_test.go`: 36 lines after Part 59.
-- `frontend/src/App.tsx`: 441 lines after Part 85.
-- `frontend/src/api.ts`: 138 lines after Part 73.
+- `go-core/internal/agentscan/scanner.go`: 142 lines after Part 86.
+- `go-core/internal/agentscan/scanner_test.go`: 50 lines after Part 86.
+- `go-core/internal/store/agents.go`: 258 lines after Part 86.
+- `go-core/internal/server/agents.go`: 401 lines after Part 86.
+- `go-core/internal/server/agents_test.go`: 499 lines after Part 86.
+- `frontend/src/App.tsx`: 456 lines after Part 86.
+- `frontend/src/api.ts`: 275 lines after Part 86.
 - `frontend/src/components/dashboard/QueuePanel.tsx`: 80 lines.
 - `frontend/src/components/dashboard/OverviewPanel.tsx`: 115 lines after Part 85.
 - `frontend/src/components/dashboard/TasksPanel.tsx`: 50 lines.
 - `frontend/src/components/dashboard/LLMPanel.tsx`: 154 lines after Part 85.
-- `frontend/src/components/dashboard/AgentPanel.tsx`: 342 lines after Part 85.
+- `frontend/src/components/dashboard/AgentPanel.tsx`: 360 lines after Part 86.
 - `frontend/src/components/dashboard/CommandPanel.tsx`: 98 lines after Part 85.
 - `frontend/src/components/dashboard/S3AgentSettingsCard.tsx`: 149 lines after Part 85.
 - `go-core/internal/queue/service.go`: 186 lines after Part 13, below limit.
@@ -66,8 +71,9 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `frontend/src/components/dashboard/TelegramPanel.tsx`: 122 lines after Part 85.
 - `frontend/scripts/render-check.mjs`: 268 lines after Part 85.
 - `go-core/internal/server/status_test.go`: 257 lines after Part 70.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 74 lines after Part 85.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 559 lines after Part 85.
+- `scripts/smoke.sh`: 419 lines after Part 86.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 75 lines after Part 86.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 560 lines after Part 86.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions

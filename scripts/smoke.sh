@@ -308,7 +308,7 @@ for url in urls:
         found_command_panel = True
     if "Agents" in content and "AgentPanel" in content:
         found_agent_tab = True
-    if "api.agents" in content and "setAgents" in content:
+    if "api.agents" in content and "api.scanAgents" in content and "setAgents" in content:
         found_agent_api = True
     if "Agent Registry" in content and "Scan Agents" in content and "S3 Backup Server Agent" in content and "Bitwarden SSH Ops Agent" in content:
         found_agent_panel = True

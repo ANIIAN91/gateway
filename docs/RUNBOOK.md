@@ -117,7 +117,20 @@ curl -sS http://127.0.0.1:18789/agents
 curl -sS http://127.0.0.1:18789/agents/archived
 ```
 
-The registry powers the frontend `Agents` page and should include `core-gateway`, `llm-runtime`, `telegram-interface`, `s3-backup-server`, and `bitwarden-ssh-ops` without credential fields. The `Scan Agents` button reloads these registry endpoints and makes newly created profiles visible.
+The registry powers the frontend `Agents` page and should include `core-gateway`, `llm-runtime`, `telegram-interface`, `s3-backup-server`, and `bitwarden-ssh-ops` without credential fields.
+
+Scan local Agent profile files:
+
+```bash
+mkdir -p agents
+cat > agents/lab-server-ops.local.json <<'JSON'
+{"id":"lab-server-ops","name":"Lab Server Ops","kind":"ops","capability":"ssh maintenance"}
+JSON
+curl -sS -X POST http://127.0.0.1:18789/agents/scan
+curl -sS http://127.0.0.1:18789/agents
+```
+
+The scanner reads `*.json` from `RESEARCHOPS_AGENT_PROFILE_DIR`, defaulting to `../agents` for the Go process started from `go-core`. The `Scan Agents` button calls the same scan endpoint, then reloads `GET /agents` and `GET /agents/archived`. Profile files may only contain `id`, `name`, `kind`, and `capability`; unsupported fields are skipped so credentials do not become Agent Registry data.
 
 Create a local custom Agent Profile without storing secrets:
 
@@ -127,7 +140,7 @@ curl -sS -X POST http://127.0.0.1:18789/agents \
   -d '{"name":"Lab Server Ops","kind":"ops","capability":"ssh maintenance"}'
 ```
 
-The frontend `Agents` page has the same `Create Agent Profile` form. A profile is scanned into the UI when `GET /agents` is refreshed, either by clicking `Scan Agents` or by reloading the page. Custom profiles appear in the Agent Registry with `custom=true`; they do not execute work until a later audited Agent operation is added.
+The frontend `Agents` page has the same `Create Agent Profile` form. Custom profiles appear in the Agent Registry with `custom=true`; they do not execute work until a later audited Agent operation is added.
 
 Update a custom Agent Profile's non-secret descriptor fields:
 
@@ -294,6 +307,7 @@ make frontend-render-check
 make verify PYTHON=.venv/bin/python
 make go-status
 cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents list
+cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents scan
 cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents archived
 cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents update <profile-id> "Renamed Ops" ops "ssh maintenance updated"
 cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents archive <profile-id>

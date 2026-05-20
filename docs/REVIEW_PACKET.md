@@ -80,7 +80,8 @@ Expected high-level state:
 - `bitwarden_next_step` appears when `SSH_AUTH_SOCK` / `RESEARCHOPS_SSH_AUTH_SOCK` is missing or not a socket
 - `GET /agents` returns the backend-owned Agent Registry, including `s3-backup-server` with `config_route=/agent/config/s3` and `bitwarden-ssh-ops` with `ssh operations preflight`
 - Custom Agent Profiles created through `POST /agents` or the frontend appear in `GET /agents` with `custom=true`
-- The frontend `Scan Agents` button refreshes `GET /agents` and `GET /agents/archived` so newly created or archived profiles are visible
+- `POST /agents/scan` and CLI `agents scan` import local non-secret `*.json` profile files from `RESEARCHOPS_AGENT_PROFILE_DIR`
+- The frontend `Scan Agents` button calls `POST /agents/scan`, then refreshes `GET /agents` and `GET /agents/archived`
 - Custom Agent Profiles can be edited through `POST /agents/{id}`, CLI `agents update`, or the frontend edit action; built-in Agents are not editable
 - Custom Agent Profiles can be archived through `POST /agents/{id}/archive`, CLI `agents archive`, or the frontend archive action; built-in Agents are not archivable
 - Archived custom Agent Profiles can be listed through `GET /agents/archived` and restored through `POST /agents/{id}/restore`, CLI `agents restore`, or the frontend restore action
@@ -123,7 +124,7 @@ Do not commit `.env`.
 - Frontend render check: `cd frontend && npm run render-check`
 - Frontend Command page includes `make llm-check`, `make telegram-check`, `make telegram-bot`, `make s3-check`, and `make bitwarden-check`
 - Frontend Agents page consumes `GET /agents` for the registry, with a static fallback only for first render/loading
-- Frontend Agents page includes `Scan Agents` for registry refresh and custom/archived profile scanning
+- Frontend Agents page includes `Scan Agents` for local file scan/import and registry refresh
 - Frontend Overview and Agents pages do not duplicate the Telegram Bot Settings form
 - Frontend Agents page includes `Create Agent Profile`; created profiles are registry descriptors only and do not execute work
 - Frontend custom Agent rows include edit and archive icon buttons; archived custom rows include restore; built-in Agent rows do not

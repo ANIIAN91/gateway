@@ -197,14 +197,20 @@ make s3-check
 make bitwarden-check
 ```
 
-前端 `/#agents` 可以扫描现有 Agent、创建、编辑、归档和恢复本地自定义 Agent Profile。Profile 只保存 `name`、`kind`、`capability` 这类非密钥描述字段；创建后刷新 `GET /agents` 或点击 `Scan Agents` 即可被扫描到，归档是软停用，不删除记录，也不会自动执行远程操作。
+前端 `/#agents` 可以扫描现有 Agent、创建、编辑、归档和恢复本地自定义 Agent Profile。Profile 只保存 `id`、`name`、`kind`、`capability` 这类非密钥描述字段；创建后刷新 `GET /agents` 或点击 `Scan Agents` 即可被扫描到，归档是软停用，不删除记录，也不会自动执行远程操作。
 
 ```bash
+cat > agents/lab-server-ops.local.json <<'JSON'
+{"id":"lab-server-ops","name":"Lab Server Ops","kind":"ops","capability":"ssh maintenance"}
+JSON
+curl -sS -X POST http://127.0.0.1:18789/agents/scan
 curl -sS -X POST http://127.0.0.1:18789/agents \
   -H 'Content-Type: application/json' \
   -d '{"name":"Lab Server Ops","kind":"ops","capability":"ssh maintenance"}'
 curl -sS http://127.0.0.1:18789/agents
 ```
+
+本地扫描目录默认是仓库根目录 `agents/`（Go 进程从 `go-core/` 启动时配置值是 `../agents`），也可以通过 `RESEARCHOPS_AGENT_PROFILE_DIR` 覆盖；`*.local.json` 已被 Git 忽略，适合放私有但仍不含密钥的本机 Agent 描述。
 
 ## 启动前端控制台
 

@@ -89,3 +89,17 @@ func TestFromEnvLoadsLocalEnvFilePath(t *testing.T) {
 		t.Fatalf("unexpected env file path: %q", cfg.EnvFilePath)
 	}
 }
+
+func TestFromEnvLoadsAgentProfileDir(t *testing.T) {
+	t.Setenv("RESEARCHOPS_AGENT_PROFILE_DIR", "")
+	cfg := FromEnv()
+	if cfg.AgentProfileDir != "../agents" {
+		t.Fatalf("unexpected default Agent profile dir: %q", cfg.AgentProfileDir)
+	}
+
+	t.Setenv("RESEARCHOPS_AGENT_PROFILE_DIR", "/tmp/researchops-agents")
+	cfg = FromEnv()
+	if cfg.AgentProfileDir != "/tmp/researchops-agents" {
+		t.Fatalf("unexpected Agent profile dir override: %q", cfg.AgentProfileDir)
+	}
+}
