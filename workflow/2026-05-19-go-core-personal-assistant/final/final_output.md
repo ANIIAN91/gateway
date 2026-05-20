@@ -89,6 +89,7 @@
 | Root Telegram settings visibility | `http://127.0.0.1:5173/` renders the full Telegram Bot Settings card via `TelegramSettingsCard` | Done |
 | LLM provider/model alignment | Go defaults, `.env.example`, docs, `make llm-check`, and runtime status use `https://code.aniian.com` / `gpt-5.5` without committing a key | Done |
 | Telegram preflight strictness | `telegram check` treats unrecognized token format as not ready and `make review-status` prints `telegram_next_step` | Done |
+| Final acceptance audit | `final/acceptance_audit.md` maps requirements to evidence and explicitly marks user acceptance as pending | Done |
 
 ## Verification Evidence
 
@@ -329,6 +330,9 @@ cd go-core && go test ./internal/telegram
 
 make review-status PYTHON=.venv/bin/python
 # prints telegram_next_step when local Telegram token is missing
+
+make workflow-doctor
+# workflow doctor ok, including required final acceptance audit
 ```
 
 ## Residual Scope Notes

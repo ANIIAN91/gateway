@@ -1,0 +1,48 @@
+# Acceptance Audit
+
+## Audit Position
+
+This audit separates engineering readiness from final user acceptance. The implementation is ready for review on the current feature branch, but the active thread goal remains open until the user explicitly accepts it.
+
+## Current Runtime Evidence
+
+- Branch: `feature/go-core-personal-assistant`
+- Latest committed Part at this audit: Part 64
+- Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
+- Review command: `make review-status PYTHON=.venv/bin/python`
+- Go core: `http://127.0.0.1:18789`
+- Python executor: `http://127.0.0.1:8000`
+- Frontend: `http://127.0.0.1:5173`
+
+## Requirement Matrix
+
+| Requirement | Evidence | Current Status |
+|---|---|---|
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_64/*`; `make workflow-doctor` | Verified |
+| Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
+| Initialize Git and use a feature branch | `git status --short --branch` reports `feature/go-core-personal-assistant` | Verified |
+| Go owns stable gateway core | `go-core/internal/*`, `go-core/cmd/researchops-gateway`, Go tests | Verified |
+| Python remains executor/tool runtime | `src/researchops_gateway/api.py`, `/executor/capabilities`, executor smoke | Verified |
+| SQLite remains durable store | Go store package, Python legacy store, `/status` task/queue counts | Verified |
+| CLI is present | `go-core/cmd/researchops-gateway/main.go`, `make go-status` | Verified |
+| Telegram Bot entry point exists | `go-core/internal/telegram`, `make telegram-check`, `make telegram-bot` | Verified with local preflight |
+| Telegram local setup is safe | `telegram check` is redacted and rejects malformed token formats | Verified |
+| OpenAI-compatible LLM client exists | `go-core/internal/llm`, `make llm-check`, `/llm/chat` validation smoke | Verified without live key |
+| User-supplied LLM provider/model reflected | `.env.example`, docs, Go defaults, `/status.config.llm_model=gpt-5.5` | Verified |
+| Python FastAPI backend remains available | Python tests and Go executor capability smoke | Verified |
+| React/Vite frontend exists | `frontend/`, `npm run build`, live frontend smoke | Verified |
+| Frontend exposes Telegram settings on `/` | `OverviewPanel` renders `TelegramSettingsCard`; smoke checks marker | Verified |
+| Frontend exposes LLM settings/check path | `LLMPanel` shows runtime model and `make llm-check`; smoke checks marker | Verified |
+| Tests and no-secret acceptance pass | `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python` | Verified |
+| Secrets are not committed | `.env` ignored; secret grep scan returns no matches | Verified |
+| Final user acceptance occurred | User has not explicitly accepted the project in this thread | Pending |
+
+## Known Pending User Inputs
+
+- `RESEARCHOPS_TELEGRAM_TOKEN` is not configured in the current local environment.
+- `RESEARCHOPS_LLM_API_KEY` is not configured in the current local environment.
+- Live Telegram polling and credentialed LLM provider calls require those local secrets and are intentionally outside no-secret automated acceptance.
+
+## Decision
+
+Engineering readiness is verified for the no-secret local acceptance path. The active goal should not be marked complete until the user explicitly accepts the result or supplies the requested credentialed acceptance scope.

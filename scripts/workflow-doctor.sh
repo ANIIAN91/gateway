@@ -26,6 +26,7 @@ require_file "$WORKFLOW_DIR/06_global_review.md"
 require_file "$WORKFLOW_DIR/07_architecture_rules.md"
 require_file "$WORKFLOW_DIR/08_file_size_audit.md"
 require_file "$WORKFLOW_DIR/final/integration.md"
+require_file "$WORKFLOW_DIR/final/acceptance_audit.md"
 require_file "$WORKFLOW_DIR/final/final_review.md"
 require_file "$WORKFLOW_DIR/final/final_output.md"
 

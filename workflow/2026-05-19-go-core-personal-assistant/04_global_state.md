@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 63 Telegram preflight strictness and next-step guidance.
+Part 64 final acceptance audit matrix.
 
 ## Completed Work
 
@@ -77,10 +77,11 @@ Part 63 Telegram preflight strictness and next-step guidance.
 - Part 61 root Overview now renders the full reusable Telegram Bot Settings card instead of only a status/link card.
 - Part 62 Go/default docs now align LLM provider defaults to code.aniian.com / gpt-5.5, and status diagnostics show the runtime model.
 - Part 63 Telegram local preflight now treats unrecognized token formats as not ready and review-status prints a redacted next step.
+- Part 64 final acceptance audit matrix now separates engineering readiness from explicit user acceptance, and workflow doctor requires it.
 
 ## Current Work
 
-Part 63 Telegram preflight strictness and verification.
+Part 64 final acceptance audit matrix and verification.
 
 ## Blockers
 
@@ -88,11 +89,11 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the Telegram preflight strictness update, then continue acceptance hardening.
+Run final checks, commit the final acceptance audit matrix, then continue acceptance hardening.
 
 ## Status Sentence
 
-第六十三部分执行阶段，Telegram 预检已严格识别 token 格式并给出下一步提示，目标仍待用户验收。
+第六十四部分执行阶段，最终验收审计矩阵已区分工程就绪和用户验收状态，目标仍待用户验收。
 
 ## Last Update
 
