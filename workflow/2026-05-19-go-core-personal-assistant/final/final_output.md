@@ -86,13 +86,14 @@
 | Local process ownership visibility | `make local-status` and `make review-status` show `*_managed` fields for Go core, Python executor, and frontend | Done |
 | Executor URL smoke match | `scripts/smoke.sh` compares `/status.config.python_executor_url` with `PYTHON_EXECUTOR_URL` | Done |
 | Frontend API base smoke match | Local Vite startup injects `VITE_GATEWAY_API_URL`, and smoke confirms the served API module contains the expected Go URL | Done |
-| Root Telegram settings visibility | `http://127.0.0.1:5173/` renders the full Telegram Bot Settings card via `TelegramSettingsCard` | Done |
-| Rendered Telegram settings verification | `npm run render-check` renders `/`, `/#telegram`, and `?tab=telegram` and asserts Telegram Bot Settings markers | Done |
+| Agent-owned Telegram settings visibility | `http://127.0.0.1:5173/#agents` renders the Telegram Bot Settings save form | Done |
+| Rendered Agent settings verification | `npm run render-check` renders `/`, `/#agents`, `/#telegram`, and `?tab=telegram`; Agents contains Telegram Bot Settings while Overview/Telegram do not | Done |
 | Agent global settings visibility | Frontend `/#agents` renders Agent Registry, LLM, Telegram, S3 Backup Server Agent, and Bitwarden SSH Ops Agent settings | Done |
 | Backend Agent Registry | Go `GET /agents` returns redacted core, LLM, Telegram, S3 Backup Server, and Bitwarden SSH Ops descriptors | Done |
 | Agent-owned LLM/Telegram config save | `/agent/config/llm`, `/agent/config/telegram`, and `/#agents` save Base URL/API key/model and Bot Token/Chat ID without returning secrets | Done |
 | Telegram settings de-duplication | Overview and Telegram Bot pages no longer render `Telegram Bot Settings`; Agents remains the settings owner | Done |
 | Custom Agent Profiles | SQLite `agent_profiles`, `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile` provide non-secret registry entries | Done |
+| Custom Agent Profile archive | `POST /agents/{id}/archive`, CLI `agents archive`, and frontend custom-row archive action disable custom profiles without deleting records | Done |
 | Bitwarden SSH Ops preflight | `ops.bitwarden` and `make bitwarden-check` report local SSH agent readiness without returning `BW_SESSION` | Done |
 | Queue pending cancel | Go API/CLI and frontend Queue page can cancel pending jobs without deleting records | Done |
 | S3 backup settings ownership | S3/OSS config save lives under `S3 Backup Server Agent`; `#backup` is evidence-check only | Done |
@@ -480,6 +481,29 @@ make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 
 make review-status PYTHON=.venv/bin/python
 # printed agent_llm_config_route=/agent/config/llm and agent_telegram_config_route=/agent/config/telegram
+
+cd go-core && go test ./internal/store ./internal/server ./cmd/researchops-gateway
+# passed after adding custom Agent Profile archive
+
+cd frontend && npm run build
+# passed after adding custom-row archive action
+
+make frontend-render-check
+# passed after keeping custom archive out of built-in/fallback rows
+
+go run ./cmd/researchops-gateway --db "$DB" agents add "CLI Archive Probe" ops "temporary lifecycle probe"
+go run ./cmd/researchops-gateway --db "$DB" agents archive "$ID" "cli lifecycle test"
+go run ./cmd/researchops-gateway --db "$DB" agents list
+# passed with a temp SQLite DB; archived profile is hidden from active list output
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after Part 80; smoke validated custom Agent Profile archive wiring markers
+
+make review-status PYTHON=.venv/bin/python
+# printed agent config routes and custom profile count without secrets
+
+make secret-scan
+# secret scan ok
 ```
 
 ## Residual Scope Notes

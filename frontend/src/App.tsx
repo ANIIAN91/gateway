@@ -215,6 +215,20 @@ export default function App() {
     }
   }
 
+  async function archiveAgent(id: string) {
+    setBusy(true);
+    setError("");
+    try {
+      await api.archiveAgent(id, "manual archive from console");
+      await refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Archive agent failed");
+      throw err;
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function dispatchQueue() {
     setBusy(true);
     setError("");
@@ -347,6 +361,7 @@ export default function App() {
               onSaveTelegramConfig={saveTelegramConfig}
               onSaveS3Config={saveS3Config}
               onCreateAgent={createAgent}
+              onArchiveAgent={archiveAgent}
             />
           ) : null}
           {tab === "tasks" ? (

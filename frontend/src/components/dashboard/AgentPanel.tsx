@@ -1,4 +1,4 @@
-import { Bot, CloudUpload, KeyRound, MessageCircle, Plus, Sparkles } from "lucide-react";
+import { Archive, Bot, CloudUpload, KeyRound, MessageCircle, Plus, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useState } from "react";
 
@@ -23,6 +23,7 @@ export function AgentPanel({
   onSaveTelegramConfig,
   onSaveS3Config,
   onCreateAgent,
+  onArchiveAgent,
 }: {
   status: StatusPayload | null;
   agents: AgentDescriptor[];
@@ -33,6 +34,7 @@ export function AgentPanel({
   onSaveTelegramConfig: (config: TelegramConfigPayload) => Promise<TelegramConfigResponse>;
   onSaveS3Config: (config: S3ConfigPayload) => Promise<S3ConfigResponse>;
   onCreateAgent: (config: CreateAgentPayload) => Promise<void>;
+  onArchiveAgent: (id: string) => Promise<void>;
 }) {
   const registry = agents.length > 0 ? agents : fallbackAgents;
 
@@ -51,6 +53,9 @@ export function AgentPanel({
               status={agent.status}
               tone={agent.tone}
               capability={agent.capability}
+              custom={agent.custom === true}
+              onArchive={() => onArchiveAgent(agent.id)}
+              busy={busy}
             />
           ))}
         </CardContent>
@@ -213,15 +218,21 @@ function AgentRow({
   status,
   tone,
   capability,
+  custom,
+  onArchive,
+  busy,
 }: {
   icon: LucideIcon;
   name: string;
   status: string;
   tone: Tone;
   capability: string;
+  custom: boolean;
+  onArchive: () => Promise<void>;
+  busy: boolean;
 }) {
   return (
-    <div className="grid min-h-16 gap-3 rounded-md border border-neutral-200 px-3 py-3 sm:grid-cols-[1fr_auto] sm:items-center">
+    <div className="grid min-h-16 gap-3 rounded-md border border-neutral-200 px-3 py-3 sm:grid-cols-[1fr_auto_auto] sm:items-center">
       <div className="flex min-w-0 items-center gap-3">
         <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-neutral-100 text-neutral-700">
           <Icon className="h-4 w-4" aria-hidden="true" />
@@ -232,6 +243,11 @@ function AgentRow({
         </div>
       </div>
       <Badge tone={tone}>{status}</Badge>
+      {custom ? (
+        <Button type="button" variant="secondary" size="icon" onClick={() => void onArchive()} disabled={busy} aria-label={`Archive ${name}`}>
+          <Archive className="h-4 w-4" aria-hidden="true" />
+        </Button>
+      ) : null}
     </div>
   );
 }

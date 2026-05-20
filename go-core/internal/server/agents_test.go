@@ -146,6 +146,76 @@ func TestAgentsRegistryCreatesCustomAgentProfile(t *testing.T) {
 	if !custom.Custom || !custom.Configured || !custom.Planned || custom.Ready || custom.Available {
 		t.Fatalf("unexpected custom agent descriptor: %#v", custom)
 	}
+
+	resp, err = http.Post(server.URL+"/agents/"+created.Agent.ID+"/archive", "application/json", bytes.NewBufferString(`{"reason":"cleanup"}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("archive status = %d", resp.StatusCode)
+	}
+	resp, err = http.Get(server.URL + "/agents")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var afterArchive AgentsResponse
+	if err := json.NewDecoder(resp.Body).Decode(&afterArchive); err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := byAgentID(afterArchive.Agents)[created.Agent.ID]; ok {
+		t.Fatalf("archived custom agent should be hidden: %#v", afterArchive.Agents)
+	}
+}
+
+func TestAgentsArchiveRejectsBuiltInAgent(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := New(config.Config{Name: "Test Go Gateway"}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Post(server.URL+"/agents/core-gateway/archive", "application/json", bytes.NewBufferString(`{"reason":"no"}`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusNotFound {
+		t.Fatalf("expected built-in archive to be rejected, got %d", resp.StatusCode)
+	}
+}
+
+func TestAgentsProfileWritesRejectRemoteBrowserOrigin(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := New(config.Config{Name: "Test Go Gateway"}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	for _, path := range []string{"/agents", "/agents/custom-test/archive"} {
+		req, err := http.NewRequest(http.MethodPost, server.URL+path, bytes.NewBufferString(`{"name":"x"}`))
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Origin", "https://example.test")
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		_ = resp.Body.Close()
+		if resp.StatusCode != http.StatusForbidden {
+			t.Fatalf("expected forbidden remote origin for %s, got %d", path, resp.StatusCode)
+		}
+	}
 }
 
 func TestAgentsRegistryReportsBitwardenSSHPreflight(t *testing.T) {

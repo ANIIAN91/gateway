@@ -2,6 +2,7 @@ package server
 
 import (
 	"context"
+	"errors"
 	"net/http"
 	"slices"
 	"strings"
@@ -40,6 +41,10 @@ func (a *App) agentsRoot(w http.ResponseWriter, r *http.Request) {
 	case http.MethodGet:
 		writeJSON(w, http.StatusOK, a.agentRegistry(r.Context()))
 	case http.MethodPost:
+		if !localOriginAllowed(r.Header.Get("Origin")) {
+			writeError(w, http.StatusForbidden, errors.New("agent profile writes are limited to the local console origin"))
+			return
+		}
 		var req struct {
 			Name       string `json:"name"`
 			Kind       string `json:"kind"`
@@ -58,6 +63,36 @@ func (a *App) agentsRoot(w http.ResponseWriter, r *http.Request) {
 	default:
 		methodNotAllowed(w)
 	}
+}
+
+func (a *App) agentSubroutes(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost || !strings.HasSuffix(r.URL.Path, "/archive") {
+		methodNotAllowed(w)
+		return
+	}
+	if !localOriginAllowed(r.Header.Get("Origin")) {
+		writeError(w, http.StatusForbidden, errors.New("agent profile writes are limited to the local console origin"))
+		return
+	}
+	id := strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/agents/"), "/archive")
+	id = strings.Trim(strings.TrimPrefix(id, "custom-"), "/")
+	if id == "" {
+		writeError(w, http.StatusBadRequest, errors.New("agent profile id is required"))
+		return
+	}
+	var req struct {
+		Reason string `json:"reason"`
+	}
+	if err := readJSON(r, &req); err != nil {
+		writeError(w, http.StatusBadRequest, err)
+		return
+	}
+	profile, err := a.Store.ArchiveAgentProfile(r.Context(), id, req.Reason)
+	if err != nil {
+		writeError(w, http.StatusNotFound, err)
+		return
+	}
+	writeJSON(w, http.StatusOK, map[string]any{"agent_profile": profile})
 }
 
 func (a *App) agentRegistry(ctx context.Context) AgentsResponse {

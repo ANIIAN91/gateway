@@ -53,6 +53,7 @@ func (a *App) Handler() http.Handler {
 	mux.HandleFunc("/ready", a.ready)
 	mux.HandleFunc("/status", a.status)
 	mux.HandleFunc("/agents", a.agentsRoot)
+	mux.HandleFunc("/agents/", a.agentSubroutes)
 	mux.HandleFunc("/agent/config/llm", a.llmConfigRoot)
 	mux.HandleFunc("/config/llm", a.llmConfigRoot)
 	mux.HandleFunc("/agent/config/telegram", a.telegramConfigRoot)

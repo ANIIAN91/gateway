@@ -72,6 +72,35 @@ FROM agent_profiles WHERE enabled = 1 ORDER BY created_at ASC LIMIT ?`, limit)
 	return profiles, rows.Err()
 }
 
+func (s *Store) ArchiveAgentProfile(ctx context.Context, id string, reason string) (AgentProfile, error) {
+	id = strings.TrimSpace(id)
+	if id == "" {
+		return AgentProfile{}, errors.New("agent profile id is required")
+	}
+	now := Now()
+	result, err := s.db.ExecContext(ctx, `UPDATE agent_profiles
+SET enabled = 0, status = ?, tone = ?, updated_at = ? WHERE id = ? AND enabled = 1`,
+		"Archived", "info", now, id,
+	)
+	if err != nil {
+		return AgentProfile{}, err
+	}
+	affected, err := result.RowsAffected()
+	if err != nil {
+		return AgentProfile{}, err
+	}
+	if affected == 0 {
+		return AgentProfile{}, errors.New("agent profile not found")
+	}
+	if strings.TrimSpace(reason) == "" {
+		reason = "manual archive"
+	}
+	if _, err := s.AddAudit(ctx, "go-core", "archive_agent_profile", "agent_profile", &id, "allow", reason); err != nil {
+		return AgentProfile{}, err
+	}
+	return s.GetAgentProfile(ctx, id)
+}
+
 func scanAgentProfile(row scanner) (AgentProfile, error) {
 	var profile AgentProfile
 	var enabled int

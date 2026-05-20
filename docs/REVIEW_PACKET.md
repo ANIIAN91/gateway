@@ -80,6 +80,7 @@ Expected high-level state:
 - `bitwarden_next_step` appears when `SSH_AUTH_SOCK` / `RESEARCHOPS_SSH_AUTH_SOCK` is missing or not a socket
 - `GET /agents` returns the backend-owned Agent Registry, including `s3-backup-server` with `config_route=/agent/config/s3` and `bitwarden-ssh-ops` with `ssh operations preflight`
 - Custom Agent Profiles created through `POST /agents` or the frontend appear in `GET /agents` with `custom=true`
+- Custom Agent Profiles can be archived through `POST /agents/{id}/archive`, CLI `agents archive`, or the frontend archive action; built-in Agents are not archivable
 - `GET /agents` returns config routes for LLM, Telegram, and S3 global Agent settings
 - `make review-status` prints `agents_total`, `agent_custom_profiles`, `agent_llm_config_route`, `agent_telegram_config_route`, `agent_s3_status`, `agent_s3_config_route`, and `agent_bitwarden_status`
 - `GET /agent/config/s3` returns only non-secret S3 target fields and credential-present booleans; `/config/s3` remains a compatibility path
@@ -111,13 +112,13 @@ Do not commit `.env`.
 - Architecture summary: `docs/HYBRID_ARCHITECTURE.md`
 - Operator runbook: `docs/RUNBOOK.md`
 - Acceptance checklist: `docs/ACCEPTANCE.md`
-- Frontend Telegram settings: `http://127.0.0.1:5173/#telegram`
-- Frontend LLM settings/check command: `http://127.0.0.1:5173/#llm`
+- Frontend Telegram runtime status: `http://127.0.0.1:5173/#telegram`
+- Frontend LLM chat page: `http://127.0.0.1:5173/#llm`
 - Frontend Agent global settings, S3 Backup Server Agent config, and Bitwarden SSH Ops Agent preflight: `http://127.0.0.1:5173/#agents`
 - Frontend LLM Runtime Agent config save: `http://127.0.0.1:5173/#agents`
 - Frontend Telegram Interface Agent config save: `http://127.0.0.1:5173/#agents`
 - Frontend S3 backup evidence check: `http://127.0.0.1:5173/#backup`
-- Frontend overview: `http://127.0.0.1:5173/` directly shows the full Telegram Bot Settings card
+- Frontend overview: `http://127.0.0.1:5173/` shows aggregate status without duplicating Agent settings forms
 - Frontend render check: `cd frontend && npm run render-check`
 - Frontend generated Telegram command uses `make telegram-check` and `make telegram-bot`
 - Frontend generated S3 command uses `make s3-check`
@@ -125,6 +126,7 @@ Do not commit `.env`.
 - Frontend Agents page consumes `GET /agents` for the registry, with a static fallback only for first render/loading
 - Frontend Overview and Telegram Bot pages do not duplicate the Telegram Bot Settings form
 - Frontend Agents page includes `Create Agent Profile`; created profiles are registry descriptors only and do not execute work
+- Frontend custom Agent rows include an archive icon button; built-in Agent rows do not
 - Frontend S3 Backup Server Agent can save S3/OSS config through the local Go `/agent/config/s3` endpoint, which writes ignored `.env` values and syncs the Python executor without returning keys
 - Frontend S3 Backup panel can enqueue `s3-backup-check` without manually editing Queue JSON
 - Frontend S3 Backup panel disables evidence enqueue until the S3 Backup Server Agent is ready

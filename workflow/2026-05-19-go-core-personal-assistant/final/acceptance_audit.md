@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 79
+- Latest committed Part at this audit: Part 80
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -18,7 +18,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 | Requirement | Evidence | Current Status |
 |---|---|---|
-| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_79/*`; `make workflow-doctor` | Verified |
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_80/*`; `make workflow-doctor` | Verified |
 | Keep final acceptance audit current | `scripts/workflow-doctor.sh` requires `final/acceptance_audit.md` to mention the latest Part | Verified |
 | Make final audit discoverable from terminal status | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state` | Verified |
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
@@ -34,14 +34,15 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Python FastAPI backend remains available | Python tests and Go executor capability smoke | Verified |
 | Pending queue jobs can be canceled (`part_76`) | `POST /queue/jobs/{id}/cancel`, CLI `queue cancel`, Queue UI cancel action, and Go tests cover pending-only cancellation | Verified |
 | React/Vite frontend exists | `frontend/`, `npm run build`, live frontend smoke | Verified |
-| Frontend exposes Telegram settings on `/` | `OverviewPanel` renders `TelegramSettingsCard`; smoke checks marker | Verified |
-| Frontend rendered output exposes Telegram settings | `npm run render-check` renders `/`, `/#telegram`, and `?tab=telegram` and asserts Telegram Bot settings markers | Verified |
+| Frontend keeps Overview free of Agent settings forms | `npm run render-check` renders `/` and asserts `Telegram Bot Settings` is absent | Verified |
+| Frontend rendered output exposes Agent-owned Telegram settings | `npm run render-check` renders `/#agents` with Telegram Bot Settings and renders `/#telegram` / `?tab=telegram` without that settings form | Verified |
 | Frontend exposes LLM settings/check path | `LLMPanel` shows runtime model and `make llm-check`; smoke checks marker | Verified |
 | Go exposes backend Agent Registry (`part_75`) | `GET /agents` returns redacted descriptors for core, LLM, Telegram, S3 Backup Server, and Bitwarden SSH Ops agents | Verified |
 | Frontend exposes Agent global settings path | `AgentPanel` consumes `/agents` and renders Agent Registry plus LLM, Telegram, S3 Backup Server Agent, and Bitwarden SSH Ops Agent settings on `/#agents` | Verified |
 | Agent-owned LLM/Telegram config save works (`part_79`) | `/agent/config/llm`, `/agent/config/telegram`, and `/#agents` save controls persist ignored `.env` values without returning API keys or Bot tokens | Verified |
 | Telegram settings duplication removed (`part_79`) | Render check asserts `Telegram Bot Settings` is absent from Overview and Telegram Bot pages while present under Agents | Verified |
 | Custom Agent Profiles are supported (`part_78`) | SQLite `agent_profiles`, `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile` create non-secret non-executing registry entries | Verified |
+| Custom Agent Profiles can be archived (`part_80`) | `POST /agents/{id}/archive`, CLI `agents archive`, frontend custom-row archive action, and Go tests disable profiles without deleting rows or affecting built-in Agents | Verified |
 | Bitwarden SSH Ops Agent preflight is safe (`part_77`) | `ops.bitwarden`, `make bitwarden-check`, and `/agents` expose SSH agent readiness flags without returning `BW_SESSION` | Verified |
 | Part 74 preserves S3 ownership boundary | S3 config save is under `S3 Backup Server Agent`; `#backup` renders only S3 evidence enqueue controls | Verified |
 | S3 backup config preflight is safe | `make s3-check` reports endpoint/bucket/credential flags without printing secret values | Verified |

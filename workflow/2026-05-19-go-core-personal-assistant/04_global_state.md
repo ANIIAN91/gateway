@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 73 frontend S3 backup config save path.
+Part 80 custom Agent Profile archive.
 
 ## Completed Work
 
@@ -93,10 +93,11 @@ Part 73 frontend S3 backup config save path.
 - Part 77 Bitwarden SSH Ops Agent now has local redacted readiness via `ops.bitwarden`, `make bitwarden-check`, backend Agent Registry status, and an Agents page settings card.
 - Part 78 Agent Registry now supports SQLite-backed custom Agent Profiles through `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile`.
 - Part 79 user review fix centralizes LLM and Telegram config saving under Agents, adds `/agent/config/llm` and `/agent/config/telegram`, and removes duplicate Telegram settings from Overview/Telegram pages.
+- Part 80 custom Agent Profiles can now be archived through API, CLI, and the Agents UI without deleting their audit trail or affecting built-in Agents.
 
 ## Current Work
 
-Part 79 Agent-owned LLM/Telegram config save and Telegram settings de-duplication.
+Part 80 custom Agent Profile archive.
 
 ## Blockers
 
@@ -104,11 +105,11 @@ None currently.
 
 ## Next Step
 
-Run full acceptance, commit Agent-owned LLM/Telegram config save, then run final handoff.
+Run full acceptance, commit custom Agent Profile archive, then run final handoff.
 
 ## Status Sentence
 
-第七十九部分执行阶段，LLM/Telegram 配置保存与 Telegram 设置去重已进入实现，目标仍待用户验收。
+第八十部分执行阶段，自定义 Agent Profile 归档已进入验收收口，目标仍待用户验收。
 
 ## Last Update
 

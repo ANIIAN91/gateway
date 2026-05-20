@@ -17,7 +17,7 @@
 - Scheduler：到期扫描、早间计划、晚间复盘、自动签到、备份检查、服务检查
 - FastAPI：命令接口、任务接口、事件、证据、审计日志
 - FastAPI executor backend：`/executor/capabilities`、`/executor/run`
-- React 控制台：`frontend/`，React + TypeScript + Vite + Tailwind + shadcn/ui-style components，overview 使用 `/status` 聚合指标，并在 `/#agents` 管理 LLM、Telegram、S3 Backup Server、Bitwarden SSH Ops 等 Agent 全局设置
+- React 控制台：`frontend/`，React + TypeScript + Vite + Tailwind + shadcn/ui-style components，Overview 使用 `/status` 聚合指标，并在 `/#agents` 管理 LLM、Telegram、S3 Backup Server、Bitwarden SSH Ops 等 Agent 全局设置
 - Telegram Bot：可选入口，没有配置 token 时不影响本地运行
 - 文档与测试：包含设计文档、状态机文档、安全策略、验收清单和 pytest 测试
 
@@ -197,7 +197,7 @@ make s3-check
 make bitwarden-check
 ```
 
-前端 `/#agents` 还可以创建本地自定义 Agent Profile。Profile 只保存非密钥描述字段并出现在 `GET /agents`，不会自动执行远程操作。
+前端 `/#agents` 还可以创建和归档本地自定义 Agent Profile。Profile 只保存非密钥描述字段并出现在 `GET /agents`，归档是软停用，不删除记录，也不会自动执行远程操作。
 
 ## 启动前端控制台
 
