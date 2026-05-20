@@ -34,6 +34,9 @@ try {
     "Save Config",
     "S3 Runtime Config",
     "make s3-check",
+    "Bitwarden SSH Ops Agent",
+    "SSH Agent Socket",
+    "make bitwarden-check",
   ]);
 
   assertRendered(App, "http://127.0.0.1:5173/?tab=agents", [

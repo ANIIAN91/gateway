@@ -8,7 +8,7 @@ ResearchOps Gateway is evolving from a Python-only MVP into a personal always-on
 
 | Layer | Owns | Does not own |
 |---|---|---|
-| Go gateway core | HTTP API, scheduler, state machine, queue/jobs, audit logs, SQLite access, CLI, Telegram Bot, OpenAI-compatible LLM client | Local shell automation internals |
+| Go gateway core | HTTP API, scheduler, state machine, queue/jobs, audit logs, SQLite access, CLI, Telegram Bot, OpenAI-compatible LLM client, Agent Registry and redacted Agent preflights | Local shell automation internals |
 | Python FastAPI executor | Existing automation, AI tools, scripts, policy-checked local checks | New stable gateway state machine |
 | React frontend | Status/tasks/queue/audit/LLM control surface | Direct tool execution |
 | SQLite | Durable task/job/evidence/audit store | Business logic |
@@ -29,6 +29,8 @@ go run ./cmd/researchops-gateway --db ../data/gateway.sqlite --queue-worker serv
 ```
 
 The `status` command and `GET /status` expose database-backed `tasks.by_status`, `queue.by_status`, and `queue.worker`, so operators can inspect pending/running/success/failed jobs and worker settings before enabling autonomous drain behavior.
+
+`GET /agents` exposes redacted Agent descriptors. `GET /status` also includes `backup.s3` and `ops.bitwarden` readiness blocks for global Agent settings such as S3 Backup Server and Bitwarden SSH Ops.
 
 Default HTTP address:
 
@@ -112,10 +114,13 @@ VITE_GATEWAY_API_URL=http://127.0.0.1:18789
 Implemented views:
 
 - Overview
+- Agents
 - Tasks
 - Queue
 - Audit
 - LLM
+- Telegram
+- S3 Backup
 
 ## Migration Rule
 

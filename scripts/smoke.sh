@@ -89,6 +89,10 @@ require_json_value "$status" "config.python_executor_url" "$PYTHON_EXECUTOR_URL"
 require_json_path "$status" "backup.s3.ready"
 require_json_path "$status" "backup.s3.endpoint_configured"
 require_json_path "$status" "backup.s3.bucket_configured"
+require_json_path "$status" "ops.bitwarden.ready"
+require_json_path "$status" "ops.bitwarden.ssh_auth_sock_configured"
+require_json_path "$status" "ops.bitwarden.ssh_auth_sock_exists"
+require_json_path "$status" "ops.bitwarden.bw_session_configured"
 pending="$(json_path "$status" "queue.by_status.pending")"
 
 s3_config="$(curl -fsS --max-time 5 "$GO_URL/agent/config/s3")"
@@ -151,11 +155,11 @@ if s3.get("config_route") != "/agent/config/s3" or s3.get("job_type") != "s3-bac
     print("unexpected S3 agent descriptor: " + json.dumps(s3, separators=(",", ":")), file=sys.stderr)
     sys.exit(1)
 bitwarden = next(item for item in agents if item.get("id") == "bitwarden-ssh-ops")
-if bitwarden.get("status") != "Planned" or bitwarden.get("planned") is not True:
+if bitwarden.get("planned") is not True or bitwarden.get("capability") != "ssh operations preflight":
     print("unexpected Bitwarden agent descriptor: " + json.dumps(bitwarden, separators=(",", ":")), file=sys.stderr)
     sys.exit(1)
 text = json.dumps(data)
-if "secret_access_key" in text or "access_key_id" in text or "api_key" in text:
+if "secret_access_key" in text or "access_key_id" in text or "api_key" in text or "bw_session" in text:
     print("agents response exposes credential field names", file=sys.stderr)
     sys.exit(1)
 '
@@ -222,6 +226,7 @@ urls = [
     urljoin(base, "src/components/dashboard/QueuePanel.tsx"),
     urljoin(base, "src/components/dashboard/LLMPanel.tsx"),
     urljoin(base, "src/components/dashboard/TelegramPanel.tsx"),
+    urljoin(base, "src/components/dashboard/OpsPanel.tsx"),
 ]
 try:
     html = fetch(base)
@@ -239,6 +244,7 @@ found_agent_tab = False
 found_agent_api = False
 found_agent_panel = False
 found_s3_agent_config = False
+found_bitwarden_agent_config = False
 found_backup_panel = False
 found_queue_cancel = False
 
@@ -263,6 +269,8 @@ for url in urls:
         found_agent_panel = True
     if "S3 Backup Server Agent" in content and "Endpoint URL" in content and "Secret Access Key" in content and "Save Config" in content and "S3 Runtime Config" in content and "make s3-check" in content:
         found_s3_agent_config = True
+    if "Bitwarden SSH Ops Agent" in content and "SSH Agent Socket" in content and "make bitwarden-check" in content:
+        found_bitwarden_agent_config = True
     if "S3 Backup Evidence" in content and "Enqueue Evidence Check" in content and "s3-backup-check" in content:
         found_backup_panel = True
     if "XCircle" in content and "onCancel" in content and "canceled" in content:
@@ -291,6 +299,9 @@ if not found_agent_panel:
     raise SystemExit(1)
 if not found_s3_agent_config:
     print("frontend S3 backup server agent config marker not found", file=sys.stderr)
+    raise SystemExit(1)
+if not found_bitwarden_agent_config:
+    print("frontend Bitwarden SSH ops agent config marker not found", file=sys.stderr)
     raise SystemExit(1)
 if not found_backup_panel:
     print("frontend S3 backup evidence check marker not found", file=sys.stderr)

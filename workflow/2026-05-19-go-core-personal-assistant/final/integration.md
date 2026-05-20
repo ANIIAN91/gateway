@@ -98,3 +98,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 74 Agent settings ownership: S3/OSS config save moved under `#agents` as `S3 Backup Server Agent`, `/agent/config/s3` became the canonical frontend path, and `#backup` now remains focused on evidence checks.
 - Part 75 backend Agent Registry: Go `GET /agents` returns redacted descriptors for core, LLM, Telegram, S3 Backup Server, and planned Bitwarden SSH Ops agents; frontend Agents consumes it.
 - Part 76 queue safety controls: pending jobs can be canceled without deletion, and S3 Backup evidence enqueue is disabled until the S3 Backup Server Agent is ready.
+- Part 77 Bitwarden SSH Ops Agent preflight: Go `/status.ops.bitwarden`, `make bitwarden-check`, backend `/agents`, and frontend `/#agents` expose local SSH agent readiness without remote SSH execution or `BW_SESSION` leakage.

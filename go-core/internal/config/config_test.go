@@ -53,6 +53,34 @@ func TestFromEnvLoadsS3BackupVariables(t *testing.T) {
 	}
 }
 
+func TestFromEnvLoadsBitwardenSSHVariables(t *testing.T) {
+	t.Setenv("SSH_AUTH_SOCK", "/tmp/ssh-agent.sock")
+	t.Setenv("BW_SESSION", "session-token")
+
+	cfg := FromEnv()
+	if cfg.SSHAuthSock != "/tmp/ssh-agent.sock" {
+		t.Fatalf("unexpected SSH_AUTH_SOCK: %q", cfg.SSHAuthSock)
+	}
+	if cfg.BWSession != "session-token" {
+		t.Fatalf("unexpected BW_SESSION loading")
+	}
+}
+
+func TestFromEnvPrefersResearchOpsBitwardenSSHVariables(t *testing.T) {
+	t.Setenv("SSH_AUTH_SOCK", "/tmp/ssh-agent.sock")
+	t.Setenv("BW_SESSION", "session-token")
+	t.Setenv("RESEARCHOPS_SSH_AUTH_SOCK", "/tmp/researchops-agent.sock")
+	t.Setenv("RESEARCHOPS_BW_SESSION", "researchops-session")
+
+	cfg := FromEnv()
+	if cfg.SSHAuthSock != "/tmp/researchops-agent.sock" {
+		t.Fatalf("unexpected ResearchOps SSH_AUTH_SOCK override: %q", cfg.SSHAuthSock)
+	}
+	if cfg.BWSession != "researchops-session" {
+		t.Fatalf("unexpected ResearchOps BW_SESSION override")
+	}
+}
+
 func TestFromEnvLoadsLocalEnvFilePath(t *testing.T) {
 	t.Setenv("RESEARCHOPS_ENV_FILE", "/tmp/researchops.env")
 

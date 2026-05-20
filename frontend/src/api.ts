@@ -98,6 +98,17 @@ export type StatusPayload = {
       ready: boolean;
     };
   };
+  ops: {
+    bitwarden: {
+      ssh_auth_sock_configured: boolean;
+      ssh_auth_sock_path?: string;
+      ssh_auth_sock_exists: boolean;
+      ssh_auth_sock_is_socket: boolean;
+      bw_session_configured: boolean;
+      bw_cli_available: boolean;
+      ready: boolean;
+    };
+  };
 };
 
 export type S3ConfigView = {

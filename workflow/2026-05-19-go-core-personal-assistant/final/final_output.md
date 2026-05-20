@@ -88,8 +88,9 @@
 | Frontend API base smoke match | Local Vite startup injects `VITE_GATEWAY_API_URL`, and smoke confirms the served API module contains the expected Go URL | Done |
 | Root Telegram settings visibility | `http://127.0.0.1:5173/` renders the full Telegram Bot Settings card via `TelegramSettingsCard` | Done |
 | Rendered Telegram settings verification | `npm run render-check` renders `/`, `/#telegram`, and `?tab=telegram` and asserts Telegram Bot Settings markers | Done |
-| Agent global settings visibility | Frontend `/#agents` renders Agent Registry, LLM, Telegram, and S3 Backup Server Agent settings | Done |
-| Backend Agent Registry | Go `GET /agents` returns redacted core, LLM, Telegram, S3 Backup Server, and planned Bitwarden SSH Ops descriptors | Done |
+| Agent global settings visibility | Frontend `/#agents` renders Agent Registry, LLM, Telegram, S3 Backup Server Agent, and Bitwarden SSH Ops Agent settings | Done |
+| Backend Agent Registry | Go `GET /agents` returns redacted core, LLM, Telegram, S3 Backup Server, and Bitwarden SSH Ops descriptors | Done |
+| Bitwarden SSH Ops preflight | `ops.bitwarden` and `make bitwarden-check` report local SSH agent readiness without returning `BW_SESSION` | Done |
 | Queue pending cancel | Go API/CLI and frontend Queue page can cancel pending jobs without deleting records | Done |
 | S3 backup settings ownership | S3/OSS config save lives under `S3 Backup Server Agent`; `#backup` is evidence-check only | Done |
 | S3 backup config preflight | `make s3-check` reports redacted endpoint/bucket/credential flags and never prints the secret key | Done |
@@ -434,6 +435,21 @@ make local-stop && make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 
 make review-status PYTHON=.venv/bin/python
 # printed queue pending/running/success/failed/canceled counts
+
+cd go-core && go test ./internal/ops ./internal/config ./internal/server ./cmd/researchops-gateway
+# passed after adding Bitwarden SSH Ops Agent preflight
+
+cd frontend && npm run build
+# passed after adding Bitwarden SSH Ops Agent card
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after Part 77; smoke validated ops.bitwarden and Bitwarden Agent UI markers
+
+make review-status PYTHON=.venv/bin/python
+# printed agent_bitwarden_status=SSH agent ready and bitwarden_local_ready=true
+
+make secret-scan
+# secret scan ok
 ```
 
 ## Residual Scope Notes

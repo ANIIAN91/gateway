@@ -26,6 +26,8 @@ type Config struct {
 	S3Prefix                   string
 	S3AccessKeyID              string
 	S3SecretAccessKey          string
+	SSHAuthSock                string
+	BWSession                  string
 	EnvFilePath                string
 }
 
@@ -51,6 +53,8 @@ func FromEnv() Config {
 		S3Prefix:                   env("RESEARCHOPS_S3_PREFIX", ""),
 		S3AccessKeyID:              env("RESEARCHOPS_S3_ACCESS_KEY_ID", env("AWS_ACCESS_KEY_ID", "")),
 		S3SecretAccessKey:          env("RESEARCHOPS_S3_SECRET_ACCESS_KEY", env("AWS_SECRET_ACCESS_KEY", "")),
+		SSHAuthSock:                env("RESEARCHOPS_SSH_AUTH_SOCK", env("SSH_AUTH_SOCK", "")),
+		BWSession:                  env("RESEARCHOPS_BW_SESSION", env("BW_SESSION", "")),
 		EnvFilePath:                env("RESEARCHOPS_ENV_FILE", ""),
 	}
 }

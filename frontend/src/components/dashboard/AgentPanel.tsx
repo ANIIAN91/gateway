@@ -6,6 +6,7 @@ import { Badge } from "../ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { S3BackupAgentSettingsCard } from "./BackupPanel";
 import { LLMSettingsCard } from "./LLMPanel";
+import { BitwardenOpsSettingsCard } from "./OpsPanel";
 import { TelegramSettingsCard } from "./TelegramPanel";
 import type { Tone } from "./task-tone";
 
@@ -52,6 +53,7 @@ export function AgentPanel({
         busy={busy}
         onSaveConfig={onSaveS3Config}
       />
+      <BitwardenOpsSettingsCard status={status} />
     </div>
   );
 }
@@ -111,9 +113,9 @@ const fallbackAgents: AgentDescriptor[] = [
     id: "bitwarden-ssh-ops",
     name: "Bitwarden SSH Ops Agent",
     kind: "ops",
-    capability: "ssh operations",
-    status: "Planned",
-    tone: "info",
+    capability: "ssh operations preflight",
+    status: "Needs SSH_AUTH_SOCK",
+    tone: "warn",
     ready: false,
     configured: false,
     available: false,

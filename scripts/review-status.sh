@@ -54,6 +54,7 @@ agents="$(curl -fsS --max-time 5 "$GO_URL/agents" 2>/dev/null || true)"
 telegram_check="$(GO="${GO:-go}" "$ROOT/scripts/telegram-check.sh" 2>/dev/null || true)"
 llm_check="$(GO="${GO:-go}" "$ROOT/scripts/llm-check.sh" 2>/dev/null || true)"
 s3_check="$(GO="${GO:-go}" "$ROOT/scripts/s3-check.sh" 2>/dev/null || true)"
+bitwarden_check="$(GO="${GO:-go}" "$ROOT/scripts/bitwarden-check.sh" 2>/dev/null || true)"
 
 printf 'branch: %s\n' "$branch"
 printf 'latest_commit: %s\n' "$commit"
@@ -105,6 +106,8 @@ tasks = data.get("tasks", {})
 telegram = data.get("telegram", {})
 backup = data.get("backup", {})
 s3 = backup.get("s3", {})
+ops = data.get("ops", {})
+bitwarden = ops.get("bitwarden", {})
 config = data.get("config", {})
 status_ok = str(data.get("ok") is True).lower()
 print("status_ok: " + status_ok)
@@ -134,6 +137,10 @@ s3_ready = str(s3.get("ready") is True).lower()
 print("s3_runtime_ready: " + s3_ready)
 print("s3_runtime_endpoint_host: " + str(s3.get("endpoint_host", "") or "unknown"))
 print("s3_runtime_bucket_configured: " + str(s3.get("bucket_configured") is True).lower())
+print("bitwarden_runtime_ready: " + str(bitwarden.get("ready") is True).lower())
+print("bitwarden_runtime_ssh_auth_sock_configured: " + str(bitwarden.get("ssh_auth_sock_configured") is True).lower())
+print("bitwarden_runtime_ssh_auth_sock_exists: " + str(bitwarden.get("ssh_auth_sock_exists") is True).lower())
+print("bitwarden_runtime_bw_session_configured: " + str(bitwarden.get("bw_session_configured") is True).lower())
 ' "$PYTHON_EXECUTOR_URL"
 else
 	printf 'status_ok: false\n'
@@ -148,6 +155,10 @@ else
 	printf 's3_runtime_ready: unknown\n'
 	printf 's3_runtime_endpoint_host: unknown\n'
 	printf 's3_runtime_bucket_configured: unknown\n'
+	printf 'bitwarden_runtime_ready: unknown\n'
+	printf 'bitwarden_runtime_ssh_auth_sock_configured: unknown\n'
+	printf 'bitwarden_runtime_ssh_auth_sock_exists: unknown\n'
+	printf 'bitwarden_runtime_bw_session_configured: unknown\n'
 fi
 
 if [ -n "$agents" ]; then
@@ -239,6 +250,31 @@ else
 	printf 's3_local_access_key_id_configured: unknown\n'
 	printf 's3_local_secret_access_key_configured: unknown\n'
 	printf 's3_next_step: run make s3-check\n'
+fi
+
+if [ -n "$bitwarden_check" ]; then
+	printf '%s' "$bitwarden_check" | "$PYTHON" -c '
+import json
+import sys
+
+data = json.load(sys.stdin)
+print("bitwarden_local_ready: " + str(data.get("ready") is True).lower())
+print("bitwarden_local_ssh_auth_sock_configured: " + str(data.get("ssh_auth_sock_configured") is True).lower())
+print("bitwarden_local_ssh_auth_sock_exists: " + str(data.get("ssh_auth_sock_exists") is True).lower())
+print("bitwarden_local_ssh_auth_sock_is_socket: " + str(data.get("ssh_auth_sock_is_socket") is True).lower())
+print("bitwarden_local_bw_session_configured: " + str(data.get("bw_session_configured") is True).lower())
+print("bitwarden_local_bw_cli_available: " + str(data.get("bw_cli_available") is True).lower())
+if data.get("ready") is not True:
+    print("bitwarden_next_step: expose Bitwarden SSH Agent via SSH_AUTH_SOCK or RESEARCHOPS_SSH_AUTH_SOCK, then run make bitwarden-check")
+'
+else
+	printf 'bitwarden_local_ready: unknown\n'
+	printf 'bitwarden_local_ssh_auth_sock_configured: unknown\n'
+	printf 'bitwarden_local_ssh_auth_sock_exists: unknown\n'
+	printf 'bitwarden_local_ssh_auth_sock_is_socket: unknown\n'
+	printf 'bitwarden_local_bw_session_configured: unknown\n'
+	printf 'bitwarden_local_bw_cli_available: unknown\n'
+	printf 'bitwarden_next_step: run make bitwarden-check\n'
 fi
 
 printf 'acceptance_command: make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python\n'

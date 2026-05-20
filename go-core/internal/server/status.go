@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"researchops-gateway-go/internal/backup"
+	"researchops-gateway-go/internal/ops"
 	"researchops-gateway-go/internal/store"
 )
 
@@ -20,6 +21,7 @@ type StatusPayload struct {
 	Queue    QueueStatus        `json:"queue"`
 	Telegram TelegramStatus     `json:"telegram"`
 	Backup   BackupStatus       `json:"backup"`
+	Ops      OpsStatus          `json:"ops"`
 }
 
 type StatusConfig struct {
@@ -48,6 +50,10 @@ type TelegramStatus struct {
 
 type BackupStatus struct {
 	S3 backup.S3ConfigStatus `json:"s3"`
+}
+
+type OpsStatus struct {
+	Bitwarden ops.BitwardenSSHStatus `json:"bitwarden"`
 }
 
 func (a *App) Status(ctx context.Context, opts StatusOptions) (StatusPayload, error) {
@@ -85,6 +91,9 @@ func (a *App) Status(ctx context.Context, opts StatusOptions) (StatusPayload, er
 				cfg.S3AccessKeyID,
 				cfg.S3SecretAccessKey,
 			),
+		},
+		Ops: OpsStatus{
+			Bitwarden: ops.CheckBitwardenSSHConfig(cfg.SSHAuthSock, cfg.BWSession),
 		},
 	}
 	if opts.IncludeHealth {

@@ -37,6 +37,16 @@ GET /status
       "secret_access_key_configured": false,
       "ready": false
     }
+  },
+  "ops": {
+    "bitwarden": {
+      "ssh_auth_sock_configured": false,
+      "ssh_auth_sock_exists": false,
+      "ssh_auth_sock_is_socket": false,
+      "bw_session_configured": false,
+      "bw_cli_available": false,
+      "ready": false
+    }
   }
 }
 ```
@@ -118,12 +128,12 @@ POST /agent/config/s3
   "agents": [
     {"id": "core-gateway", "name": "Core Gateway Agent", "status": "Active", "ready": true},
     {"id": "s3-backup-server", "name": "S3 Backup Server Agent", "config_route": "/agent/config/s3", "job_type": "s3-backup-check"},
-    {"id": "bitwarden-ssh-ops", "name": "Bitwarden SSH Ops Agent", "status": "Planned", "planned": true}
+    {"id": "bitwarden-ssh-ops", "name": "Bitwarden SSH Ops Agent", "capability": "ssh operations preflight", "status": "Needs SSH_AUTH_SOCK", "planned": true}
   ]
 }
 ```
 
-The registry includes only descriptors, readiness flags, routes, and job types. It does not return provider keys, Telegram tokens, S3 access key IDs, or S3 secret keys.
+The registry includes only descriptors, readiness flags, routes, and job types. It does not return provider keys, Telegram tokens, S3 access key IDs, S3 secret keys, or Bitwarden session values.
 
 ## Python Executor Backend
 

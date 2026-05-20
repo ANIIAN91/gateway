@@ -3,6 +3,7 @@ package server
 import (
 	"context"
 	"encoding/json"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
@@ -74,7 +75,7 @@ func TestAgentsRegistryReportsS3AgentFromExecutorCapability(t *testing.T) {
 	if !agents["llm-runtime"].Ready {
 		t.Fatalf("expected ready LLM agent: %#v", agents["llm-runtime"])
 	}
-	if agents["bitwarden-ssh-ops"].Status != "Planned" || !agents["bitwarden-ssh-ops"].Planned {
+	if agents["bitwarden-ssh-ops"].Status != "Needs SSH_AUTH_SOCK" || !agents["bitwarden-ssh-ops"].Planned {
 		t.Fatalf("unexpected Bitwarden agent: %#v", agents["bitwarden-ssh-ops"])
 	}
 	data, err := json.Marshal(body)
@@ -83,6 +84,54 @@ func TestAgentsRegistryReportsS3AgentFromExecutorCapability(t *testing.T) {
 	}
 	if strings.Contains(string(data), "secret-access-key") || strings.Contains(string(data), "llm-secret") {
 		t.Fatalf("agents response leaked secret material: %s", string(data))
+	}
+}
+
+func TestAgentsRegistryReportsBitwardenSSHPreflight(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	socketPath := filepath.Join(t.TempDir(), "agent.sock")
+	listener, err := net.Listen("unix", socketPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer listener.Close()
+
+	app := New(config.Config{
+		Name:              "Test Go Gateway",
+		PythonExecutorURL: "http://127.0.0.1:1",
+		SSHAuthSock:       socketPath,
+		BWSession:         "secret-session",
+	}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Get(server.URL + "/agents")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("agents status = %d", resp.StatusCode)
+	}
+	var body AgentsResponse
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	agent := byAgentID(body.Agents)["bitwarden-ssh-ops"]
+	if agent.Status != "SSH agent ready" || !agent.Ready || !agent.Configured || !agent.Planned {
+		t.Fatalf("unexpected Bitwarden SSH agent: %#v", agent)
+	}
+	data, err := json.Marshal(body)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(data), "secret-session") {
+		t.Fatalf("agents response leaked Bitwarden session: %s", string(data))
 	}
 }
 

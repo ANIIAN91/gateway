@@ -18,6 +18,7 @@ import (
 	"researchops-gateway-go/internal/backup"
 	"researchops-gateway-go/internal/config"
 	"researchops-gateway-go/internal/llm"
+	"researchops-gateway-go/internal/ops"
 	"researchops-gateway-go/internal/server"
 	"researchops-gateway-go/internal/telegram"
 )
@@ -60,6 +61,9 @@ func run(args []string) error {
 			cfg.S3AccessKeyID,
 			cfg.S3SecretAccessKey,
 		))
+	}
+	if rest[0] == "bitwarden" && len(rest) > 1 && rest[1] == "check" {
+		return printJSON(ops.CheckBitwardenSSHConfig(cfg.SSHAuthSock, cfg.BWSession))
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -120,9 +124,10 @@ func usage() {
   researchops-gateway [--db path] scan
   researchops-gateway llm check
   researchops-gateway llm chat "prompt"
-  researchops-gateway telegram check
-  researchops-gateway [--db path] telegram
-  researchops-gateway backup s3 check`)
+	researchops-gateway telegram check
+  researchops-gateway bitwarden check
+	researchops-gateway [--db path] telegram
+	researchops-gateway backup s3 check`)
 }
 
 func serve(ctx context.Context, cfg config.Config, app *server.App) error {

@@ -76,7 +76,9 @@ Expected high-level state:
 - `llm_local_ready` shows the `.env`/shell LLM preflight result without printing the API key
 - `s3_local_ready` shows the `.env`/shell S3 preflight result without printing the secret key
 - `s3_next_step` appears when the S3 target or credential pair is missing
-- `GET /agents` returns the backend-owned Agent Registry, including `s3-backup-server` with `config_route=/agent/config/s3` and planned `bitwarden-ssh-ops`
+- `bitwarden_local_ready` shows the `.env`/shell Bitwarden SSH Agent preflight result without printing `BW_SESSION`
+- `bitwarden_next_step` appears when `SSH_AUTH_SOCK` / `RESEARCHOPS_SSH_AUTH_SOCK` is missing or not a socket
+- `GET /agents` returns the backend-owned Agent Registry, including `s3-backup-server` with `config_route=/agent/config/s3` and `bitwarden-ssh-ops` with `ssh operations preflight`
 - `make review-status` prints `agents_total`, `agent_s3_status`, `agent_s3_config_route`, and `agent_bitwarden_status`
 - `GET /agent/config/s3` returns only non-secret S3 target fields and credential-present booleans; `/config/s3` remains a compatibility path
 - `s3-backup-check` appears in executor capabilities after the Python executor is running
@@ -109,12 +111,13 @@ Do not commit `.env`.
 - Acceptance checklist: `docs/ACCEPTANCE.md`
 - Frontend Telegram settings: `http://127.0.0.1:5173/#telegram`
 - Frontend LLM settings/check command: `http://127.0.0.1:5173/#llm`
-- Frontend Agent global settings and S3 Backup Server Agent config: `http://127.0.0.1:5173/#agents`
+- Frontend Agent global settings, S3 Backup Server Agent config, and Bitwarden SSH Ops Agent preflight: `http://127.0.0.1:5173/#agents`
 - Frontend S3 backup evidence check: `http://127.0.0.1:5173/#backup`
 - Frontend overview: `http://127.0.0.1:5173/` directly shows the full Telegram Bot Settings card
 - Frontend render check: `cd frontend && npm run render-check`
 - Frontend generated Telegram command uses `make telegram-check` and `make telegram-bot`
 - Frontend generated S3 command uses `make s3-check`
+- Frontend generated Bitwarden SSH Ops command uses `make bitwarden-check`
 - Frontend Agents page consumes `GET /agents` for the registry, with a static fallback only for first render/loading
 - Frontend S3 Backup Server Agent can save S3/OSS config through the local Go `/agent/config/s3` endpoint, which writes ignored `.env` values and syncs the Python executor without returning keys
 - Frontend S3 Backup panel can enqueue `s3-backup-check` without manually editing Queue JSON
@@ -125,6 +128,7 @@ Do not commit `.env`.
 - Telegram CLI preflight: `make telegram-check`
 - Telegram Bot foreground process: `make telegram-bot`
 - S3/OSS backup config preflight: `make s3-check`
+- Bitwarden SSH Ops Agent preflight: `make bitwarden-check`
 - S3/OSS backup executor capability: `curl -sS http://127.0.0.1:18789/executor/capabilities`
 - Final acceptance audit: `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`
 - Final workflow output: `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`

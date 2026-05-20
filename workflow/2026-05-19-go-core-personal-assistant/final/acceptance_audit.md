@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 73
+- Latest committed Part at this audit: Part 77
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -18,7 +18,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 | Requirement | Evidence | Current Status |
 |---|---|---|
-| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_73/*`; `make workflow-doctor` | Verified |
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_77/*`; `make workflow-doctor` | Verified |
 | Keep final acceptance audit current | `scripts/workflow-doctor.sh` requires `final/acceptance_audit.md` to mention the latest Part | Verified |
 | Make final audit discoverable from terminal status | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state` | Verified |
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
@@ -37,8 +37,9 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Frontend exposes Telegram settings on `/` | `OverviewPanel` renders `TelegramSettingsCard`; smoke checks marker | Verified |
 | Frontend rendered output exposes Telegram settings | `npm run render-check` renders `/`, `/#telegram`, and `?tab=telegram` and asserts Telegram Bot settings markers | Verified |
 | Frontend exposes LLM settings/check path | `LLMPanel` shows runtime model and `make llm-check`; smoke checks marker | Verified |
-| Go exposes backend Agent Registry (`part_75`) | `GET /agents` returns redacted descriptors for core, LLM, Telegram, S3 Backup Server, and planned Bitwarden SSH Ops agents | Verified |
-| Frontend exposes Agent global settings path | `AgentPanel` consumes `/agents` and renders Agent Registry plus LLM, Telegram, and S3 Backup Server Agent settings on `/#agents` | Verified |
+| Go exposes backend Agent Registry (`part_75`) | `GET /agents` returns redacted descriptors for core, LLM, Telegram, S3 Backup Server, and Bitwarden SSH Ops agents | Verified |
+| Frontend exposes Agent global settings path | `AgentPanel` consumes `/agents` and renders Agent Registry plus LLM, Telegram, S3 Backup Server Agent, and Bitwarden SSH Ops Agent settings on `/#agents` | Verified |
+| Bitwarden SSH Ops Agent preflight is safe (`part_77`) | `ops.bitwarden`, `make bitwarden-check`, and `/agents` expose SSH agent readiness flags without returning `BW_SESSION` | Verified |
 | Part 74 preserves S3 ownership boundary | S3 config save is under `S3 Backup Server Agent`; `#backup` renders only S3 evidence enqueue controls | Verified |
 | S3 backup config preflight is safe | `make s3-check` reports endpoint/bucket/credential flags without printing secret values | Verified |
 | S3 backup config can be saved from UI | Frontend `Save Config` calls Go `/agent/config/s3`; Go writes ignored `.env`, updates runtime status, and syncs Python executor while read responses omit key values | Verified |
@@ -57,7 +58,8 @@ This audit separates engineering readiness from final user acceptance. The imple
 - `RESEARCHOPS_TELEGRAM_TOKEN` is not configured in the current local environment.
 - `RESEARCHOPS_LLM_API_KEY` is not configured in the current local environment.
 - `RESEARCHOPS_S3_*` backup target credentials are not configured in the current local environment.
-- Live Telegram polling, credentialed LLM provider calls, and credentialed provider S3 checks require those local secrets and are intentionally outside no-secret automated acceptance.
+- `SSH_AUTH_SOCK` / `RESEARCHOPS_SSH_AUTH_SOCK` may not point to a Bitwarden SSH Agent socket in the current local environment.
+- Live Telegram polling, credentialed LLM provider calls, credentialed provider S3 checks, and real remote SSH operations require local secrets or operator scope and are intentionally outside no-secret automated acceptance.
 
 ## Decision
 

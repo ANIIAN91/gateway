@@ -90,10 +90,11 @@ Part 73 frontend S3 backup config save path.
 - Part 74 user correction moved S3 server config into the new Agents global settings page as S3 Backup Server Agent, added Agent Registry, and left `#backup` focused on evidence checks.
 - Part 75 Go core now owns `GET /agents`, and the frontend Agents page consumes the backend registry while retaining static fallback rows for first render.
 - Part 76 queue safety controls add pending-only job cancel and prevent the S3 Backup evidence page from enqueueing checks before S3 Agent readiness.
+- Part 77 Bitwarden SSH Ops Agent now has local redacted readiness via `ops.bitwarden`, `make bitwarden-check`, backend Agent Registry status, and an Agents page settings card.
 
 ## Current Work
 
-Part 76 pending queue cancel and S3 evidence readiness gating.
+Part 77 Bitwarden SSH Ops Agent local preflight and Agents page readiness display.
 
 ## Blockers
 
@@ -101,11 +102,11 @@ None currently.
 
 ## Next Step
 
-Run full acceptance, commit queue safety controls, then run final handoff.
+Run full acceptance, commit Bitwarden SSH Ops Agent preflight, then run final handoff.
 
 ## Status Sentence
 
-第七十六部分执行阶段，队列 pending cancel 和 S3 evidence readiness gate 已进入实现，目标仍待用户验收。
+第七十七部分执行阶段，Bitwarden SSH Ops Agent 本地预检和 Agents 页面展示已进入实现，目标仍待用户验收。
 
 ## Last Update
 

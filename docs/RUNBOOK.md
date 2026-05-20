@@ -100,13 +100,21 @@ Check the redacted saved view:
 curl -sS http://127.0.0.1:18789/agent/config/s3
 ```
 
+Check Bitwarden SSH Ops Agent local readiness:
+
+```bash
+make bitwarden-check
+```
+
+The Bitwarden check loads the ignored `.env` file, preserves explicitly exported shell values, verifies `SSH_AUTH_SOCK` / `RESEARCHOPS_SSH_AUTH_SOCK` points at a local SSH agent socket, and reports `BW_SESSION` only as a configured flag. It does not open SSH connections or query Bitwarden items.
+
 Check the backend-owned Agent Registry:
 
 ```bash
 curl -sS http://127.0.0.1:18789/agents
 ```
 
-The registry powers the frontend `Agents` page and should include `core-gateway`, `llm-runtime`, `telegram-interface`, `s3-backup-server`, and the planned `bitwarden-ssh-ops` descriptor without credential fields.
+The registry powers the frontend `Agents` page and should include `core-gateway`, `llm-runtime`, `telegram-interface`, `s3-backup-server`, and `bitwarden-ssh-ops` without credential fields.
 
 Start the frontend console:
 
@@ -137,7 +145,7 @@ For a compact acceptance preflight:
 make review-status PYTHON=.venv/bin/python
 ```
 
-The review status includes Go runtime and local `.env`/shell preflight fields for Telegram and S3 backup configuration.
+The review status includes Go runtime and local `.env`/shell preflight fields for Telegram, S3 backup configuration, and Bitwarden SSH Ops Agent readiness.
 
 Check Go core readiness and status:
 
@@ -256,6 +264,7 @@ make python-serve PYTHON=.venv/bin/python
 make doctor PYTHON=.venv/bin/python
 make secret-scan
 make s3-check
+make bitwarden-check
 make smoke CHECK_LLM=1
 make acceptance CHECK_LLM=0 PYTHON=.venv/bin/python
 make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python

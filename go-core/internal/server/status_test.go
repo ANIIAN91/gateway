@@ -3,6 +3,7 @@ package server
 import (
 	"context"
 	"encoding/json"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
@@ -41,6 +42,55 @@ func TestStatusPayloadOptions(t *testing.T) {
 	}
 	if payload.Queue.ByStatus["pending"] != 0 {
 		t.Fatalf("expected stable queue status keys: %#v", payload.Queue.ByStatus)
+	}
+}
+
+func TestStatusIncludesBitwardenSSHAgentPreflightWithoutSecrets(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	socketPath := filepath.Join(t.TempDir(), "agent.sock")
+	listener, err := net.Listen("unix", socketPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer listener.Close()
+
+	app := New(config.Config{Name: "Test Go Gateway", SSHAuthSock: socketPath, BWSession: "secret-session"}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Get(server.URL + "/status")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("status code = %d", resp.StatusCode)
+	}
+	var body struct {
+		Ops struct {
+			Bitwarden map[string]json.RawMessage `json:"bitwarden"`
+		} `json:"ops"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	var ready bool
+	if err := json.Unmarshal(body.Ops.Bitwarden["ready"], &ready); err != nil {
+		t.Fatal(err)
+	}
+	if !ready {
+		t.Fatalf("unexpected Bitwarden SSH status: %#v", body.Ops.Bitwarden)
+	}
+	if _, ok := body.Ops.Bitwarden["bw_session"]; ok {
+		t.Fatalf("Bitwarden session must not be exposed: %#v", body.Ops.Bitwarden)
+	}
+	if _, ok := body.Ops.Bitwarden["session"]; ok {
+		t.Fatalf("Bitwarden session must not be exposed: %#v", body.Ops.Bitwarden)
 	}
 }
 

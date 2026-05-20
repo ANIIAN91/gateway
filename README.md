@@ -17,7 +17,7 @@
 - Scheduler：到期扫描、早间计划、晚间复盘、自动签到、备份检查、服务检查
 - FastAPI：命令接口、任务接口、事件、证据、审计日志
 - FastAPI executor backend：`/executor/capabilities`、`/executor/run`
-- React 控制台：`frontend/`，React + TypeScript + Vite + Tailwind + shadcn/ui-style components，overview 使用 `/status` 聚合指标，并提供 Telegram 配置状态页
+- React 控制台：`frontend/`，React + TypeScript + Vite + Tailwind + shadcn/ui-style components，overview 使用 `/status` 聚合指标，并在 `/#agents` 管理 LLM、Telegram、S3 Backup Server、Bitwarden SSH Ops 等 Agent 全局设置
 - Telegram Bot：可选入口，没有配置 token 时不影响本地运行
 - 文档与测试：包含设计文档、状态机文档、安全策略、验收清单和 pytest 测试
 
@@ -81,7 +81,7 @@ make go-stop
 - `GET /audit`
 - `GET /evidences`
 - Python executor：`GET /executor/capabilities`、`POST /executor/run`
-- Go core：`GET /status`、`GET /queue/jobs`、`POST /queue/jobs`、`POST /scheduler/scan`、`POST /llm/chat`
+- Go core：`GET /status`、`GET /agents`、`GET /queue/jobs`、`POST /queue/jobs`、`POST /scheduler/scan`、`POST /llm/chat`
 - Go status observability：`GET /status` 和 CLI `status` 返回任务计数、队列状态分布和 queue worker 配置
 - Go dispatch bridge：`POST /queue/dispatch` 会把 pending Python job 派发到 Python FastAPI executor
 - Go queue drain：`POST /queue/drain` 会按批量派发 pending Python jobs；未传 `limit` 时使用 worker batch size，单次最多 100 个
@@ -187,6 +187,15 @@ make go-start
 ```
 
 `RESEARCHOPS_LLM_API_KEY` 也可以由兼容环境变量 `OPENAI_API_KEY` 提供。不要把真实 key 提交到仓库。
+
+## Agent 设置预检
+
+S3/OSS backup target 和 Bitwarden SSH 运维入口属于 Agent 全局设置。S3 Backup Server Agent 可在前端 `/#agents` 保存本地 `.env` 配置；Bitwarden SSH Ops Agent 当前提供本机 SSH agent readiness 预检，不执行远程 SSH 操作。
+
+```bash
+make s3-check
+make bitwarden-check
+```
 
 ## 启动前端控制台
 

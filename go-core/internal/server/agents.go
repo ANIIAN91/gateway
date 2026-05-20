@@ -6,6 +6,8 @@ import (
 	"slices"
 	"strings"
 	"time"
+
+	"researchops-gateway-go/internal/ops"
 )
 
 type AgentsResponse struct {
@@ -45,7 +47,7 @@ func (a *App) agentRegistry(ctx context.Context) AgentsResponse {
 		return AgentsResponse{
 			Agents: []AgentDescriptor{
 				coreGatewayAgent(),
-				plannedBitwardenAgent(),
+				bitwardenSSHAgent(ops.CheckBitwardenSSHConfig(cfg.SSHAuthSock, cfg.BWSession)),
 			},
 			ExecutorError: err.Error(),
 		}
@@ -64,7 +66,7 @@ func (a *App) agentRegistry(ctx context.Context) AgentsResponse {
 		llmRuntimeAgent(cfg.LLMBaseURL, cfg.LLMAPIKey, cfg.LLMModel),
 		telegramInterfaceAgent(status),
 		s3BackupServerAgent(status, slices.Contains(jobTypes, "s3-backup-check")),
-		plannedBitwardenAgent(),
+		bitwardenSSHAgent(status.Ops.Bitwarden),
 	}
 	resp := AgentsResponse{
 		Agents:   agents,
@@ -163,14 +165,27 @@ func s3BackupServerAgent(status StatusPayload, hasCapability bool) AgentDescript
 	}
 }
 
-func plannedBitwardenAgent() AgentDescriptor {
+func bitwardenSSHAgent(status ops.BitwardenSSHStatus) AgentDescriptor {
+	label := "Needs SSH_AUTH_SOCK"
+	tone := "warn"
+	if status.Ready {
+		label = "SSH agent ready"
+		tone = "ok"
+	} else if status.SSHAuthSockConfigured && !status.SSHAuthSockExists {
+		label = "Socket missing"
+	} else if status.SSHAuthSockExists && !status.SSHAuthSockIsSocket {
+		label = "Not a socket"
+	}
 	return AgentDescriptor{
 		ID:         "bitwarden-ssh-ops",
 		Name:       "Bitwarden SSH Ops Agent",
 		Kind:       "ops",
-		Capability: "ssh operations",
-		Status:     "Planned",
-		Tone:       "info",
+		Capability: "ssh operations preflight",
+		Status:     label,
+		Tone:       tone,
+		Ready:      status.Ready,
+		Configured: status.SSHAuthSockConfigured,
+		Available:  status.Ready,
 		Planned:    true,
 	}
 }
