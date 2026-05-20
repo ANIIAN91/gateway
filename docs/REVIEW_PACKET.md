@@ -74,6 +74,7 @@ Expected high-level state:
 - `telegram_next_step` appears when the token is missing or malformed
 - `make telegram-check` shows a redacted local Telegram config preflight after loading `.env`
 - `llm_local_ready` shows the `.env`/shell LLM preflight result without printing the API key
+- `llm_runtime_ready` shows the running Go core LLM readiness from `/status.llm` without printing the API key
 - `s3_local_ready` shows the `.env`/shell S3 preflight result without printing the secret key
 - `s3_next_step` appears when the S3 target or credential pair is missing
 - `bitwarden_local_ready` shows the `.env`/shell Bitwarden SSH Agent preflight result without printing `BW_SESSION`

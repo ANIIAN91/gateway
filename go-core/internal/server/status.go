@@ -4,6 +4,7 @@ import (
 	"context"
 
 	"researchops-gateway-go/internal/backup"
+	"researchops-gateway-go/internal/llm"
 	"researchops-gateway-go/internal/ops"
 	"researchops-gateway-go/internal/store"
 )
@@ -19,6 +20,7 @@ type StatusPayload struct {
 	Config   *StatusConfig      `json:"config,omitempty"`
 	Tasks    store.StatusCounts `json:"tasks"`
 	Queue    QueueStatus        `json:"queue"`
+	LLM      llm.ConfigStatus   `json:"llm"`
 	Telegram TelegramStatus     `json:"telegram"`
 	Backup   BackupStatus       `json:"backup"`
 	Ops      OpsStatus          `json:"ops"`
@@ -82,6 +84,7 @@ func (a *App) Status(ctx context.Context, opts StatusOptions) (StatusPayload, er
 			BotTokenConfigured: cfg.TelegramToken != "",
 			ChatIDConfigured:   cfg.TelegramChatID != "",
 		},
+		LLM: llm.CheckConfig(cfg.LLMBaseURL, cfg.LLMAPIKey, cfg.LLMModel),
 		Backup: BackupStatus{
 			S3: backup.CheckS3Config(
 				cfg.S3Endpoint,

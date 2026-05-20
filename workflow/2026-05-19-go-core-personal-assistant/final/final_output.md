@@ -90,7 +90,7 @@
 | Rendered page ownership verification | `npm run render-check` renders `/`, `/#agents`, `/#llm`, `/#telegram`, `/#commands`, and legacy `#backup` fallback behavior | Done |
 | Agent global settings visibility | Frontend `/#agents` renders Agent Registry, Agent scan, S3 Backup Server Agent, and Bitwarden SSH Ops Agent settings | Done |
 | Backend Agent Registry | Go `GET /agents` returns redacted core, LLM, Telegram, S3 Backup Server, and Bitwarden SSH Ops descriptors | Done |
-| LLM/Telegram config save | `/agent/config/llm` and `/agent/config/telegram` save config without returning secrets; tests prove saved LLM chat and Telegram preflight/status usability | Done |
+| LLM/Telegram config save | `/agent/config/llm` and `/agent/config/telegram` save config without returning secrets; tests prove saved LLM chat and Telegram preflight/status usability; `/status.llm` shows redacted runtime readiness | Done |
 | Settings page de-duplication | Overview and Agents do not duplicate LLM/Telegram settings; Command owns local check commands | Done |
 | Custom Agent Profiles | SQLite `agent_profiles`, `POST /agents`, CLI `agents add/list`, local JSON scan, and frontend `Create Agent Profile` provide non-secret registry entries | Done |
 | Custom Agent Profile edit | `POST /agents/{id}`, CLI `agents update`, and frontend custom-row edit action update profile descriptors without touching built-ins | Done |

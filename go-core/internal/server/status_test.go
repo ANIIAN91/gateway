@@ -212,6 +212,55 @@ func TestHTTPStatusIncludesPythonExecutorURL(t *testing.T) {
 	}
 }
 
+func TestStatusIncludesLLMRuntimeReadinessWithoutSecrets(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := New(config.Config{
+		Name:       "Test Go Gateway",
+		LLMBaseURL: "https://code.aniian.com",
+		LLMAPIKey:  "llm-secret",
+		LLMModel:   "gpt-5.5",
+	}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Get(server.URL + "/status")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("status code = %d", resp.StatusCode)
+	}
+	var body struct {
+		LLM map[string]json.RawMessage `json:"llm"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	var ready bool
+	if err := json.Unmarshal(body.LLM["ready"], &ready); err != nil {
+		t.Fatal(err)
+	}
+	if !ready {
+		t.Fatalf("unexpected LLM runtime status: %#v", body.LLM)
+	}
+	var host string
+	if err := json.Unmarshal(body.LLM["base_url_host"], &host); err != nil {
+		t.Fatal(err)
+	}
+	if host != "code.aniian.com" {
+		t.Fatalf("unexpected LLM host: %#v", body.LLM)
+	}
+	if _, ok := body.LLM["api_key"]; ok {
+		t.Fatalf("LLM API key must not be exposed: %#v", body.LLM)
+	}
+}
+
 func TestStatusIncludesTelegramConfigurationWithoutSecrets(t *testing.T) {
 	ctx := context.Background()
 	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))

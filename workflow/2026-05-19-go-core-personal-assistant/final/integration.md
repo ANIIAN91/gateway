@@ -112,3 +112,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 88 Agent scan preview profile list: the Agents page now renders detected preview profile rows with name, kind/capability, and source file before import.
 - Part 89 CLI Agent scan preview: `agents preview [DIR]` provides the same read-only local Agent profile scan evidence before `agents scan [DIR]` imports records.
 - Part 90 config usability tests: S3, Telegram Bot, and LLM save tests now prove local readiness/status or fake-provider chat after saving config.
+- Part 91 LLM runtime status: `/status.llm`, LLM Settings, smoke, and review-status now expose redacted LLM runtime readiness.

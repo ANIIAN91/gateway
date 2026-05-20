@@ -106,6 +106,7 @@ queue_by_status = queue.get("by_status", {})
 worker = queue.get("worker", {})
 tasks = data.get("tasks", {})
 telegram = data.get("telegram", {})
+llm = data.get("llm", {})
 backup = data.get("backup", {})
 s3 = backup.get("s3", {})
 ops = data.get("ops", {})
@@ -120,6 +121,10 @@ if not go_config_python_executor_url:
 else:
     print("go_config_python_executor_matches_expected: " + str(go_config_python_executor_url == expected_python_executor_url).lower())
 print("go_config_llm_model: " + str(config.get("llm_model", "") or "unknown"))
+print("llm_runtime_ready: " + str(llm.get("ready") is True).lower())
+print("llm_runtime_api_key_configured: " + str(llm.get("api_key_configured") is True).lower())
+print("llm_runtime_base_url_host: " + str(llm.get("base_url_host", "") or "unknown"))
+print("llm_runtime_model: " + str(llm.get("model", "") or "unknown"))
 print("tasks_total: " + str(tasks.get("total", 0)))
 print(
     "queue: "
@@ -149,6 +154,10 @@ else
 	printf 'go_config_python_executor_url: unknown\n'
 	printf 'go_config_python_executor_matches_expected: unknown\n'
 	printf 'go_config_llm_model: unknown\n'
+	printf 'llm_runtime_ready: unknown\n'
+	printf 'llm_runtime_api_key_configured: unknown\n'
+	printf 'llm_runtime_base_url_host: unknown\n'
+	printf 'llm_runtime_model: unknown\n'
 	printf 'tasks_total: unknown\n'
 	printf 'queue: pending=unknown running=unknown success=unknown failed=unknown\n'
 	printf 'queue_worker_enabled: unknown\n'

@@ -54,6 +54,17 @@ export function LLMSettingsCard({
   const runtimeModel = status?.config?.llm_model ?? "";
   const modelValue = runtimeModel || (status ? "Missing" : "Loading");
   const modelTone = runtimeModel ? "ok" : status ? "warn" : "info";
+  const runtimeReady = status?.llm?.ready === true;
+  const runtimeHost = status?.llm?.base_url_host || (status ? "Missing" : "Loading");
+  const runtimeHostTone = !status ? "info" : runtimeHost && runtimeHost !== "Missing" && runtimeHost !== "invalid" ? "ok" : "warn";
+  const runtimeReadyValue = runtimeReady
+    ? "Ready"
+    : !status
+      ? "Loading"
+      : status.llm?.base_url_configured && status.llm?.model_configured && !status.llm?.api_key_configured
+        ? "Needs key"
+        : "Needs config";
+  const runtimeReadyTone = runtimeReady ? "ok" : status ? "warn" : "info";
   const [baseURL, setBaseURL] = useState("");
   const [model, setModel] = useState("");
   const [apiKey, setAPIKey] = useState("");
@@ -95,7 +106,11 @@ export function LLMSettingsCard({
         <Badge tone={status?.config?.llm_model ? "ok" : "warn"}>{status?.config?.llm_model ? "Configured" : "Needs config"}</Badge>
       </CardHeader>
       <CardContent className="grid gap-4">
-        <StatusRow label="Runtime Model" value={modelValue} tone={modelTone} />
+        <div className="grid gap-3 md:grid-cols-3">
+          <StatusRow label="Runtime Ready" value={runtimeReadyValue} tone={runtimeReadyTone} />
+          <StatusRow label="Runtime Model" value={modelValue} tone={modelTone} />
+          <StatusRow label="Base URL Host" value={runtimeHost} tone={runtimeHostTone} />
+        </div>
 
         <div className="grid gap-3 rounded-md border border-neutral-200 p-3">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">

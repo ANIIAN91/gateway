@@ -127,6 +127,14 @@ export type StatusPayload = {
       batch_size: number;
     };
   };
+  llm: {
+    base_url_configured: boolean;
+    base_url_host: string;
+    api_key_configured: boolean;
+    model_configured: boolean;
+    model: string;
+    ready: boolean;
+  };
   telegram: {
     bot_token_configured: boolean;
     chat_id_configured: boolean;

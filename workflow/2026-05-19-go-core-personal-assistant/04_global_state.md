@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 90 saved integration config usability tests.
+Part 91 LLM runtime readiness status.
 
 ## Completed Work
 
@@ -104,10 +104,11 @@ Part 90 saved integration config usability tests.
 - Part 88 Agent scan preview now renders detected profile rows in the Agents page before import.
 - Part 89 CLI Agent scan preview adds `agents preview [DIR]` as a non-mutating terminal path before `agents scan`.
 - Part 90 S3, Telegram Bot, and LLM config save tests now prove saved config usability without external providers.
+- Part 91 Go `/status` now exposes redacted LLM runtime readiness, and frontend/review diagnostics render it.
 
 ## Current Work
 
-Part 90 saved integration config usability tests.
+Part 91 LLM runtime readiness status.
 
 ## Blockers
 
@@ -115,11 +116,11 @@ None currently.
 
 ## Next Step
 
-Run full Go tests, workflow doctor, live acceptance, review status, secret scan, commit config usability tests, then run final handoff.
+Run full Go/frontend tests, workflow doctor, live acceptance, review status, secret scan, commit LLM runtime status, then run final handoff.
 
 ## Status Sentence
 
-第九十部分执行阶段，S3/Telegram/LLM 保存配置可用性测试正在收口，目标仍待用户验收。
+第九十一部分执行阶段，LLM 运行时 readiness 状态正在收口，目标仍待用户验收。
 
 ## Last Update
 

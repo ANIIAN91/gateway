@@ -27,6 +27,14 @@ GET /status
     "by_status": {"pending": 1, "running": 0, "success": 1, "failed": 1, "canceled": 0},
     "worker": {"enabled": false, "interval_seconds": 60, "batch_size": 5}
   },
+  "llm": {
+    "base_url_configured": true,
+    "base_url_host": "code.aniian.com",
+    "api_key_configured": false,
+    "model_configured": true,
+    "model": "gpt-5.5",
+    "ready": false
+  },
   "telegram": {"bot_token_configured": false, "chat_id_configured": false},
   "backup": {
     "s3": {

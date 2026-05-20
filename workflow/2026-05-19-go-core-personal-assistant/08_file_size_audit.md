@@ -12,8 +12,8 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/handoff-check.sh`: 18 lines after Part 68.
 - `scripts/start-local-stack.sh`: 137 lines after Part 71.
 - `scripts/stop-local-stack.sh`: 64 lines after Part 46.
-- `scripts/local-stack-status.sh`: 87 lines after Part 62.
-- `scripts/review-status.sh`: 325 lines after Part 87.
+- `scripts/local-stack-status.sh`: 90 lines after Part 91.
+- `scripts/review-status.sh`: 334 lines after Part 91.
 - `scripts/llm-check.sh`: 39 lines after Part 59.
 - `scripts/s3-check.sh`: 43 lines after Part 70.
 - `scripts/secret-scan.sh`: 9 lines after Part 70.
@@ -22,12 +22,12 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/workflow-doctor.sh`: 83 lines after Part 65.
 - `README.md`: 317 lines after Part 89.
 - `agents/README.md`: 30 lines after Part 89.
-- `docs/API.md`: 185 lines after Part 89.
-- `docs/HYBRID_ARCHITECTURE.md`: 129 lines after Part 89.
+- `docs/API.md`: 193 lines after Part 91.
+- `docs/HYBRID_ARCHITECTURE.md`: 129 lines after Part 91.
 - `docs/RUNBOOK.md`: 348 lines after Part 89.
 - `docs/TELEGRAM_SETUP.md`: 45 lines after Part 63.
-- `docs/ACCEPTANCE.md`: 144 lines after Part 90.
-- `docs/REVIEW_PACKET.md`: 162 lines after Part 89.
+- `docs/ACCEPTANCE.md`: 145 lines after Part 91.
+- `docs/REVIEW_PACKET.md`: 163 lines after Part 91.
 - New Go and frontend files should be split before 500 lines.
 - `src/researchops_gateway/config.py`: 147 lines after Part 71.
 - `src/researchops_gateway/executor/local_executor.py`: 264 lines after Part 71.
@@ -57,27 +57,29 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/server/agents.go`: 451 lines after Part 87.
 - `go-core/internal/server/agents_test.go`: 540 lines after Part 87.
 - `frontend/src/App.tsx`: 462 lines after Part 87.
-- `frontend/src/api.ts`: 293 lines after Part 87.
+- `frontend/src/api.ts`: 301 lines after Part 91.
 - `frontend/src/components/dashboard/QueuePanel.tsx`: 80 lines.
 - `frontend/src/components/dashboard/OverviewPanel.tsx`: 115 lines after Part 85.
 - `frontend/src/components/dashboard/TasksPanel.tsx`: 50 lines.
-- `frontend/src/components/dashboard/LLMPanel.tsx`: 154 lines after Part 85.
+- `frontend/src/components/dashboard/LLMPanel.tsx`: 169 lines after Part 91.
 - `frontend/src/components/dashboard/AgentPanel.tsx`: 420 lines after Part 88.
 - `frontend/src/components/dashboard/CommandPanel.tsx`: 106 lines after Part 89.
 - `frontend/src/components/dashboard/S3AgentSettingsCard.tsx`: 149 lines after Part 85.
 - `go-core/internal/queue/service.go`: 186 lines after Part 13, below limit.
-- `go-core/internal/server/status.go`: 103 lines after Part 73.
+- `go-core/internal/server/status.go`: 115 lines after Part 91.
 - `go-core/internal/server/s3_config.go`: 175 lines after Part 73.
 - `scripts/start-go-core.sh`: 84 lines after Part 49.
 - `go-core/internal/server/server.go`: 367 lines after Part 73, below limit.
+- `go-core/internal/server/status_test.go`: 356 lines after Part 91.
 - `go-core/internal/server/server_test.go`: 460 lines after Part 90.
 - `go-core/internal/server/queue_test.go`: 195 lines after Part 27.
 - `frontend/src/components/dashboard/TelegramPanel.tsx`: 122 lines after Part 85.
-- `frontend/scripts/render-check.mjs`: 291 lines after Part 89.
-- `go-core/internal/server/status_test.go`: 257 lines after Part 70.
-- `scripts/smoke.sh`: 442 lines after Part 89.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 79 lines after Part 90.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 560 lines after Part 90.
+- `frontend/scripts/render-check.mjs`: 293 lines after Part 91.
+- `scripts/local-stack-status.sh`: 90 lines after Part 91.
+- `scripts/review-status.sh`: 334 lines after Part 91.
+- `scripts/smoke.sh`: 446 lines after Part 91.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 80 lines after Part 91.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 560 lines after Part 91.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions

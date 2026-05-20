@@ -57,6 +57,8 @@ try {
   assertRendered(App, "http://127.0.0.1:5173/#llm", [
     "LLM Settings",
     "LLM Runtime Config",
+    "Runtime Ready",
+    "Base URL Host",
     "Base URL",
     "API Key",
     "Save Config",
