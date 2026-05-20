@@ -83,6 +83,7 @@
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |
 | Go executor config evidence | `/status.config.python_executor_url`, `make review-status`, and smoke expose/verify the executor target used by Go core | Done |
+| Local process ownership visibility | `make local-status` and `make review-status` show `*_managed` fields for Go core, Python executor, and frontend | Done |
 
 ## Verification Evidence
 
@@ -242,6 +243,9 @@ make local-start GO_PORT=18791 PYTHON_EXECUTOR_PORT=18081 FRONTEND_PORT=15174 PY
 
 make review-status PYTHON=.venv/bin/python
 # prints go_config_python_executor_url matching the requested Python executor URL
+
+make local-status
+# prints readiness plus pid ownership fields for the local stack services
 ```
 
 ## Residual Scope Notes

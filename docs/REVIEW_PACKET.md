@@ -31,6 +31,8 @@ Check local stack state:
 make local-status
 ```
 
+If a service is ready but shows `*_managed: false`, it was started outside the local stack scripts. That is acceptable for smoke checks, but `make local-stop` will leave it running.
+
 This runs:
 
 - `make doctor`

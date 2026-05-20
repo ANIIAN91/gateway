@@ -1,9 +1,15 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+LOG_DIR="${LOG_DIR:-$ROOT/logs}"
+
 GO_URL="${GO_URL:-http://127.0.0.1:18789}"
+GO_CORE_PID_FILE="${GO_CORE_PID_FILE:-$LOG_DIR/go-core.pid}"
 PYTHON_EXECUTOR_URL="${PYTHON_EXECUTOR_URL:-http://127.0.0.1:8000}"
+PYTHON_EXECUTOR_PID_FILE="${PYTHON_EXECUTOR_PID_FILE:-$LOG_DIR/python-executor.pid}"
 FRONTEND_URL="${FRONTEND_URL:-http://127.0.0.1:5173}"
+FRONTEND_PID_FILE="${FRONTEND_PID_FILE:-$LOG_DIR/frontend.pid}"
 
 print_status() {
 	local label="$1"
@@ -15,9 +21,36 @@ print_status() {
 	fi
 }
 
+print_process_status() {
+	local label="$1"
+	local pid_file="$2"
+	local pid
+	printf '%s_pid_file: %s\n' "$label" "$pid_file"
+	if [ ! -f "$pid_file" ]; then
+		printf '%s_pid: unknown\n' "$label"
+		printf '%s_managed: false\n' "$label"
+		return
+	fi
+	pid="$(cat "$pid_file" 2>/dev/null || true)"
+	if [ -z "$pid" ]; then
+		printf '%s_pid: empty\n' "$label"
+		printf '%s_managed: false\n' "$label"
+		return
+	fi
+	printf '%s_pid: %s\n' "$label" "$pid"
+	if kill -0 "$pid" 2>/dev/null; then
+		printf '%s_managed: true\n' "$label"
+	else
+		printf '%s_managed: false\n' "$label"
+	fi
+}
+
 printf 'go_url: %s\n' "$GO_URL"
 printf 'python_executor_url: %s\n' "$PYTHON_EXECUTOR_URL"
 printf 'frontend_url: %s\n' "$FRONTEND_URL"
 print_status "go" "$GO_URL/ready"
+print_process_status "go" "$GO_CORE_PID_FILE"
 print_status "python_executor" "$PYTHON_EXECUTOR_URL/health"
+print_process_status "python_executor" "$PYTHON_EXECUTOR_PID_FILE"
 print_status "frontend" "$FRONTEND_URL/"
+print_process_status "frontend" "$FRONTEND_PID_FILE"

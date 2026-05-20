@@ -23,6 +23,8 @@ Stop the background local stack:
 make local-stop
 ```
 
+`make local-status` reports both readiness and whether each service has a live pid file managed by the local stack scripts. If a service is `*_ready: true` but `*_managed: false`, it was started outside the stack scripts and `make local-stop` will leave it running instead of killing an unknown process.
+
 Override local ports through Makefile variables. URLs are derived from the host/port values:
 
 ```bash

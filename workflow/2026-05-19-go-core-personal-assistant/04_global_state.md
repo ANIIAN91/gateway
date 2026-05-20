@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 49 Go executor configuration evidence hardening.
+Part 50 local stack process ownership diagnostics.
 
 ## Completed Work
 
@@ -63,10 +63,11 @@ Part 49 Go executor configuration evidence hardening.
 - Part 47 review-status now reports false/unknown fields instead of failing when services are unreachable.
 - Part 48 Makefile service URLs now derive from host/port variables and Go startup receives the matching bind address.
 - Part 49 Go status now exposes `config.python_executor_url`, smoke asserts it, and local stack startup refuses mismatched ready Go processes.
+- Part 50 local-status and review-status now show whether ready services are managed by local stack pid files.
 
 ## Current Work
 
-Part 49 executor configuration evidence verification and commit preparation.
+Part 50 process ownership diagnostics verification and commit preparation.
 
 ## Blockers
 
@@ -74,11 +75,11 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the executor configuration evidence hardening, then wait for user acceptance before marking the goal complete.
+Run final checks, commit the process ownership diagnostics, then wait for user acceptance before marking the goal complete.
 
 ## Status Sentence
 
-第四十九部分提升阶段，Go core 实际 Python executor 配置已可审计并纳入 smoke，目标仍待用户验收。
+第五十部分提升阶段，本地栈 ready 服务的 pid 管理归属已可见，目标仍待用户验收。
 
 ## Last Update
 
