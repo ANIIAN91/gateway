@@ -76,7 +76,7 @@
 - [x] React + TypeScript + Vite 前端已添加到 `frontend/`
 - [x] 前端 overview 使用 `/status` 聚合任务/队列指标
 - [x] 前端提供 Telegram 配置状态页，不在浏览器保存 bot token
-- [x] 前端 overview 直接显示 Telegram Bot 状态和 Settings 入口，`/#telegram` 可直达设置页
+- [x] 前端 overview 直接显示完整 Telegram Bot Settings 卡片，`/#telegram` 仍可直达设置页
 - [x] Go core 提供 `telegram check` 脱敏预检，不联网即可确认 Telegram 配置状态
 - [x] Makefile 提供 `.env` 感知的 `make telegram-check` 和 `make telegram-bot`
 - [x] 前端 Telegram 设置页生成的命令使用 `make telegram-check` / `make telegram-bot`

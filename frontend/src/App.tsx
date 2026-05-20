@@ -225,7 +225,6 @@ export default function App() {
               counts={counts}
               jobs={jobs}
               onScan={scanDue}
-              onOpenTelegram={() => selectTab("telegram")}
               busy={busy}
             />
           ) : null}

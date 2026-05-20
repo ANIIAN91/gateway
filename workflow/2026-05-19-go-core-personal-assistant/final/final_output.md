@@ -86,6 +86,7 @@
 | Local process ownership visibility | `make local-status` and `make review-status` show `*_managed` fields for Go core, Python executor, and frontend | Done |
 | Executor URL smoke match | `scripts/smoke.sh` compares `/status.config.python_executor_url` with `PYTHON_EXECUTOR_URL` | Done |
 | Frontend API base smoke match | Local Vite startup injects `VITE_GATEWAY_API_URL`, and smoke confirms the served API module contains the expected Go URL | Done |
+| Root Telegram settings visibility | `http://127.0.0.1:5173/` renders the full Telegram Bot Settings card via `TelegramSettingsCard` | Done |
 
 ## Verification Evidence
 
@@ -305,6 +306,12 @@ cd frontend && npm run build
 
 make smoke CHECK_LLM=0 PYTHON=.venv/bin/python
 # smoke ok, including LLM Settings / Runtime Model / make llm-check markers
+
+cd frontend && npm run build
+# frontend build passed after rendering the full Telegram Bot Settings card on Overview
+
+make smoke CHECK_LLM=0 PYTHON=.venv/bin/python
+# smoke ok, including the Overview TelegramSettingsCard marker
 ```
 
 ## Residual Scope Notes

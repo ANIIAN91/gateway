@@ -173,7 +173,7 @@ for url in urls:
         continue
     if "Telegram" in content and ("TelegramPanel" in content or "telegram" in content):
         found_tab = True
-    if "Telegram Bot" in content and "onOpenTelegram" in content and "Settings" in content:
+    if "TelegramSettingsCard" in content:
         found_overview_entry = True
     if "LLM Settings" in content and "Runtime Model" in content and "make llm-check" in content:
         found_llm_panel = True
@@ -184,7 +184,7 @@ if not found_tab:
     print("frontend Telegram tab marker not found", file=sys.stderr)
     raise SystemExit(1)
 if not found_overview_entry:
-    print("frontend Telegram overview settings entry marker not found", file=sys.stderr)
+    print("frontend Telegram overview settings card marker not found", file=sys.stderr)
     raise SystemExit(1)
 if not found_llm_panel:
     print("frontend LLM settings/check marker not found", file=sys.stderr)

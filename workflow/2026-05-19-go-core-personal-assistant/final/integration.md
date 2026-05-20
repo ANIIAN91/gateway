@@ -82,3 +82,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 58 review status Telegram diagnostics: `make review-status` prints `telegram_local_*` preflight fields beside Go runtime Telegram flags.
 - Part 59 LLM preflight: `llm check` / `make llm-check` report redacted local OpenAI-compatible config readiness, and review-status prints `llm_local_*` fields.
 - Part 60 frontend LLM settings: the LLM tab now shows runtime model and a copyable local check/credentialed acceptance command, with smoke coverage for the markers.
+- Part 61 root Telegram settings: the Overview page now directly renders the same full Telegram Bot Settings card as the dedicated tab, with smoke coverage for the reusable card marker.

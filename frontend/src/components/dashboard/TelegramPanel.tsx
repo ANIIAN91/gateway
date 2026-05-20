@@ -8,6 +8,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Input } from "../ui/input";
 
 export function TelegramPanel({ status }: { status: StatusPayload | null }) {
+  return (
+    <div className="grid gap-4">
+      <TelegramSettingsCard status={status} />
+    </div>
+  );
+}
+
+export function TelegramSettingsCard({ status }: { status: StatusPayload | null }) {
   const telegram = status?.telegram;
   const tokenConfigured = telegram?.bot_token_configured === true;
   const chatConfigured = telegram?.chat_id_configured === true;
@@ -28,67 +36,65 @@ export function TelegramPanel({ status }: { status: StatusPayload | null }) {
   }
 
   return (
-    <div className="grid gap-4">
-      <Card>
-        <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <CardTitle>Telegram Bot Settings</CardTitle>
-          <Badge tone={tokenConfigured ? "ok" : "warn"}>{tokenConfigured ? "Configured" : "Needs token"}</Badge>
-        </CardHeader>
-        <CardContent className="grid gap-4">
-          <div className="grid gap-3 sm:grid-cols-2">
-            <StatusRow label="Bot Token" value={tokenConfigured ? "Configured" : "Missing"} tone={tokenConfigured ? "ok" : "warn"} />
-            <StatusRow label="Chat Filter" value={chatConfigured ? "Configured" : "Not set"} tone={chatConfigured ? "ok" : "warn"} />
-          </div>
+    <Card>
+      <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <CardTitle>Telegram Bot Settings</CardTitle>
+        <Badge tone={tokenConfigured ? "ok" : "warn"}>{tokenConfigured ? "Configured" : "Needs token"}</Badge>
+      </CardHeader>
+      <CardContent className="grid gap-4">
+        <div className="grid gap-3 sm:grid-cols-2">
+          <StatusRow label="Bot Token" value={tokenConfigured ? "Configured" : "Missing"} tone={tokenConfigured ? "ok" : "warn"} />
+          <StatusRow label="Chat Filter" value={chatConfigured ? "Configured" : "Not set"} tone={chatConfigured ? "ok" : "warn"} />
+        </div>
 
-          <div className="grid gap-3 rounded-md border border-neutral-200 p-3">
-            <div className="grid gap-3 md:grid-cols-[1fr_220px]">
-              <label className="grid gap-1 text-sm">
-                <span className="font-medium text-neutral-700">Bot Token</span>
-                <div className="flex gap-2">
-                  <Input
-                    type={showToken ? "text" : "password"}
-                    value={botToken}
-                    onChange={(event) => setBotToken(event.target.value)}
-                    placeholder="123456:ABC-DEF..."
-                    autoComplete="off"
-                  />
-                  <Button type="button" variant="secondary" size="icon" onClick={() => setShowToken((value) => !value)} aria-label={showToken ? "Hide bot token" : "Show bot token"}>
-                    {showToken ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
-                  </Button>
-                </div>
-              </label>
-
-              <label className="grid gap-1 text-sm">
-                <span className="font-medium text-neutral-700">Allowed Chat ID</span>
-                <Input value={chatID} onChange={(event) => setChatID(event.target.value)} placeholder="Optional" autoComplete="off" />
-              </label>
-            </div>
-
-            <div className="grid gap-1">
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-                <span className="text-sm font-medium text-neutral-700">Local Check & Start Command</span>
-                <div className="flex items-center gap-2">
-                  {copyState === "copied" ? <span className="text-xs text-emerald-700">Copied</span> : null}
-                  {copyState === "failed" ? <span className="text-xs text-rose-700">Copy failed</span> : null}
-                  <Button type="button" variant="secondary" onClick={copyRuntimeCommand}>
-                    <Clipboard className="h-4 w-4" aria-hidden="true" />
-                    Copy
-                  </Button>
-                </div>
+        <div className="grid gap-3 rounded-md border border-neutral-200 p-3">
+          <div className="grid gap-3 md:grid-cols-[1fr_220px]">
+            <label className="grid gap-1 text-sm">
+              <span className="font-medium text-neutral-700">Bot Token</span>
+              <div className="flex gap-2">
+                <Input
+                  type={showToken ? "text" : "password"}
+                  value={botToken}
+                  onChange={(event) => setBotToken(event.target.value)}
+                  placeholder="123456:ABC-DEF..."
+                  autoComplete="off"
+                />
+                <Button type="button" variant="secondary" size="icon" onClick={() => setShowToken((value) => !value)} aria-label={showToken ? "Hide bot token" : "Show bot token"}>
+                  {showToken ? <EyeOff className="h-4 w-4" aria-hidden="true" /> : <Eye className="h-4 w-4" aria-hidden="true" />}
+                </Button>
               </div>
-              <pre className="overflow-auto rounded-md bg-neutral-950 p-3 text-xs text-neutral-50">
-                {runtimeCommand}
-              </pre>
-            </div>
+            </label>
+
+            <label className="grid gap-1 text-sm">
+              <span className="font-medium text-neutral-700">Allowed Chat ID</span>
+              <Input value={chatID} onChange={(event) => setChatID(event.target.value)} placeholder="Optional" autoComplete="off" />
+            </label>
           </div>
 
-          <div className="flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
-            <Terminal className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-            <span>The gateway status API only returns configured flags. Token values are used for this local command and are not returned by /status.</span>
+          <div className="grid gap-1">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <span className="text-sm font-medium text-neutral-700">Local Check & Start Command</span>
+              <div className="flex items-center gap-2">
+                {copyState === "copied" ? <span className="text-xs text-emerald-700">Copied</span> : null}
+                {copyState === "failed" ? <span className="text-xs text-rose-700">Copy failed</span> : null}
+                <Button type="button" variant="secondary" onClick={copyRuntimeCommand}>
+                  <Clipboard className="h-4 w-4" aria-hidden="true" />
+                  Copy
+                </Button>
+              </div>
+            </div>
+            <pre className="overflow-auto rounded-md bg-neutral-950 p-3 text-xs text-neutral-50">
+              {runtimeCommand}
+            </pre>
           </div>
-        </CardContent>
-      </Card>
-    </div>
+        </div>
+
+        <div className="flex items-start gap-2 rounded-md border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+          <Terminal className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+          <span>The gateway status API only returns configured flags. Token values are used for this local command and are not returned by /status.</span>
+        </div>
+      </CardContent>
+    </Card>
   );
 }
 
