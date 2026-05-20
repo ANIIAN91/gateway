@@ -79,7 +79,7 @@ go-status:
 	cd go-core && $(GO) run ./cmd/researchops-gateway --db $(GO_CORE_DB) status
 
 frontend-dev:
-	cd frontend && $(NPM) run dev -- --host $(FRONTEND_HOST) --port $(FRONTEND_PORT)
+	cd frontend && VITE_GATEWAY_API_URL=$(GO_URL) $(NPM) run dev -- --host $(FRONTEND_HOST) --port $(FRONTEND_PORT)
 
 frontend-build:
 	cd frontend && $(NPM) run build

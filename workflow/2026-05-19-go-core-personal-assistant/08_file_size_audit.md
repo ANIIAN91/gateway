@@ -9,13 +9,13 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - Existing `src/researchops_gateway/storage/database.py`: 363 lines, below limit.
 - `Makefile`: 97 lines after Part 51.
 - `scripts/doctor.sh`: 76 lines after Part 46.
-- `scripts/start-local-stack.sh`: 103 lines after Part 49.
+- `scripts/start-local-stack.sh`: 103 lines after Part 52.
 - `scripts/stop-local-stack.sh`: 64 lines after Part 46.
 - `scripts/local-stack-status.sh`: 56 lines after Part 50.
 - `scripts/review-status.sh`: 126 lines after Part 50.
 - `scripts/workflow-doctor.sh`: 78 lines after Part 45.
-- `scripts/smoke.sh`: 178 lines after Part 51.
-- `docs/RUNBOOK.md`: 183 lines after Part 50.
+- `scripts/smoke.sh`: 194 lines after Part 52.
+- `docs/RUNBOOK.md`: 185 lines after Part 52.
 - New Go and frontend files should be split before 500 lines.
 - `go-core/internal/store/store.go`: 402 lines after Part 06 split.
 - `go-core/internal/store/aggregates.go`: 35 lines after Part 10.

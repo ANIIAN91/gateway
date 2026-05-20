@@ -118,7 +118,7 @@ if [ "$frontend_status" != "200" ]; then
   exit 1
 fi
 
-"$PYTHON" - "$FRONTEND_URL" <<'PY'
+"$PYTHON" - "$FRONTEND_URL" "$GO_URL" <<'PY'
 from html.parser import HTMLParser
 from urllib.error import URLError
 from urllib.parse import urljoin
@@ -166,6 +166,22 @@ for url in urls:
 
 print("frontend Telegram tab marker not found", file=sys.stderr)
 raise SystemExit(1)
+PY
+
+"$PYTHON" - "$FRONTEND_URL" "$GO_URL" <<'PY'
+from urllib.parse import urljoin
+from urllib.request import urlopen
+import sys
+
+base = sys.argv[1].rstrip("/") + "/"
+expected_api_url = sys.argv[2].rstrip("/")
+
+with urlopen(urljoin(base, "src/api.ts"), timeout=5) as response:
+    content = response.read().decode("utf-8", errors="replace")
+
+if expected_api_url not in content:
+    print(f"frontend API base marker not found: expected {expected_api_url}", file=sys.stderr)
+    raise SystemExit(1)
 PY
 
 if [ "$CHECK_LLM" = "1" ]; then

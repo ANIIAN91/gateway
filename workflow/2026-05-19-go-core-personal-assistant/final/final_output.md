@@ -85,6 +85,7 @@
 | Go executor config evidence | `/status.config.python_executor_url`, `make review-status`, and smoke expose/verify the executor target used by Go core | Done |
 | Local process ownership visibility | `make local-status` and `make review-status` show `*_managed` fields for Go core, Python executor, and frontend | Done |
 | Executor URL smoke match | `scripts/smoke.sh` compares `/status.config.python_executor_url` with `PYTHON_EXECUTOR_URL` | Done |
+| Frontend API base smoke match | Local Vite startup injects `VITE_GATEWAY_API_URL`, and smoke confirms the served API module contains the expected Go URL | Done |
 
 ## Verification Evidence
 
@@ -250,6 +251,9 @@ make local-status
 
 PYTHON_EXECUTOR_URL=http://127.0.0.1:18080 ./scripts/smoke.sh
 # fails with expected/actual executor URL mismatch when Go core uses http://127.0.0.1:8000
+
+make local-start GO_PORT=18792 PYTHON_EXECUTOR_PORT=18082 FRONTEND_PORT=15175 PYTHON=.venv/bin/python
+# served /src/api.ts contained VITE_GATEWAY_API_URL http://127.0.0.1:18792 and smoke passed
 ```
 
 ## Residual Scope Notes

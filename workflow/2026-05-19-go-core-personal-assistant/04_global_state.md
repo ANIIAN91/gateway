@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 51 executor URL smoke verification hardening.
+Part 52 frontend API base alignment hardening.
 
 ## Completed Work
 
@@ -65,10 +65,11 @@ Part 51 executor URL smoke verification hardening.
 - Part 49 Go status now exposes `config.python_executor_url`, smoke asserts it, and local stack startup refuses mismatched ready Go processes.
 - Part 50 local-status and review-status now show whether ready services are managed by local stack pid files.
 - Part 51 smoke now verifies Go core's configured Python executor URL equals the expected acceptance URL.
+- Part 52 local stack frontend startup now injects the current Go URL and smoke verifies the served frontend API base marker.
 
 ## Current Work
 
-Part 51 executor URL smoke verification and commit preparation.
+Part 52 frontend API base verification and commit preparation.
 
 ## Blockers
 
@@ -76,11 +77,11 @@ None currently.
 
 ## Next Step
 
-Run final checks, commit the executor URL smoke hardening, then wait for user acceptance before marking the goal complete.
+Run final checks, commit the frontend API base hardening, then wait for user acceptance before marking the goal complete.
 
 ## Status Sentence
 
-第五十一部分提升阶段，smoke 已校验 Go core executor URL 与验收期望一致，目标仍待用户验收。
+第五十二部分提升阶段，前端 dev server 的 API base 已跟随本地栈 Go URL 并纳入 smoke，目标仍待用户验收。
 
 ## Last Update
 

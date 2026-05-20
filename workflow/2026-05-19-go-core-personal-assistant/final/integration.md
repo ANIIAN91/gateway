@@ -73,3 +73,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 49 executor config evidence: Go `/status` exposes `config.python_executor_url`, smoke requires it, and local stack startup rejects mismatched ready Go processes.
 - Part 50 process ownership diagnostics: local-status and review-status report whether ready services are managed by local stack pid files.
 - Part 51 smoke hardening: smoke now fails when Go core's configured executor URL differs from the expected `PYTHON_EXECUTOR_URL`.
+- Part 52 frontend API base alignment: local stack and `frontend-dev` inject `VITE_GATEWAY_API_URL`, and smoke verifies the served frontend API module contains the expected Go URL.

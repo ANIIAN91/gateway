@@ -98,6 +98,6 @@ start_detached \
 	"$FRONTEND_PID_FILE" \
 	"$FRONTEND_LOG_FILE" \
 	"$ROOT" \
-	"$NPM" --prefix "$ROOT/frontend" run dev -- --host "$FRONTEND_HOST" --port "$FRONTEND_PORT"
+	env VITE_GATEWAY_API_URL="$GO_URL" "$NPM" --prefix "$ROOT/frontend" run dev -- --host "$FRONTEND_HOST" --port "$FRONTEND_PORT"
 
 echo "local stack ready"

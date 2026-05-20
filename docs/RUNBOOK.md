@@ -25,6 +25,8 @@ make local-stop
 
 `make local-status` reports both readiness and whether each service has a live pid file managed by the local stack scripts. If a service is `*_ready: true` but `*_managed: false`, it was started outside the stack scripts and `make local-stop` will leave it running instead of killing an unknown process.
 
+The local stack starts the Vite frontend with `VITE_GATEWAY_API_URL` set to the current `GO_URL`, so custom Go ports are reflected in the browser API base.
+
 Override local ports through Makefile variables. URLs are derived from the host/port values:
 
 ```bash
