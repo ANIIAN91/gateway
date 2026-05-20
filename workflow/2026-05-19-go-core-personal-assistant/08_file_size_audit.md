@@ -66,14 +66,14 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `frontend/src/components/dashboard/QueuePanel.tsx`: 80 lines.
 - `frontend/src/components/dashboard/OverviewPanel.tsx`: 115 lines after Part 85.
 - `frontend/src/components/dashboard/TasksPanel.tsx`: 50 lines.
-- `frontend/src/components/dashboard/DashboardPrimitives.tsx`: 138 lines after Part 116.
-- `frontend/src/components/dashboard/LLMPanel.tsx`: 168 lines after Part 116.
+- `frontend/src/components/dashboard/DashboardPrimitives.tsx`: 161 lines after Part 117.
+- `frontend/src/components/dashboard/LLMPanel.tsx`: 166 lines after Part 117.
 - `frontend/src/components/dashboard/AgentPanel.tsx`: 177 lines after Part 113.
 - `frontend/src/components/dashboard/AgentFileScanCard.tsx`: 60 lines after Part 100.
 - `frontend/src/components/dashboard/AgentProfileCards.tsx`: 198 lines after Part 112.
 - `frontend/src/components/dashboard/CommandPanel.tsx`: 117 lines after Part 113.
 - `frontend/src/components/dashboard/MemoryPanel.tsx`: 145 lines after Part 112.
-- `frontend/src/components/dashboard/S3AgentSettingsCard.tsx`: 115 lines after Part 116.
+- `frontend/src/components/dashboard/S3AgentSettingsCard.tsx`: 111 lines after Part 117.
 - `go-core/internal/queue/service.go`: 186 lines after Part 13, below limit.
 - `go-core/internal/server/status.go`: 121 lines after Part 101.
 - `go-core/internal/server/memory.go`: 162 lines after Part 102.
@@ -84,17 +84,17 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/server/status_test.go`: 356 lines after Part 91.
 - `go-core/internal/server/server_test.go`: 460 lines after Part 90.
 - `go-core/internal/server/queue_test.go`: 195 lines after Part 27.
-- `frontend/src/components/dashboard/TelegramPanel.tsx`: 87 lines after Part 116.
-- `frontend/src/components/dashboard/OpsPanel.tsx`: 51 lines after Part 110.
+- `frontend/src/components/dashboard/TelegramPanel.tsx`: 83 lines after Part 117.
+- `frontend/src/components/dashboard/OpsPanel.tsx`: 47 lines after Part 117.
 - `frontend/scripts/render-check.mjs`: 347 lines after Part 115.
 - `scripts/local-stack-status.sh`: 90 lines after Part 91.
 - `scripts/review-status.sh`: 347 lines after Part 101.
 - `scripts/smoke.sh`: 286 lines after Part 108.
-- `scripts/frontend-source-smoke.py`: 186 lines after Part 116.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 106 lines after Part 116.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 156 lines after Part 116.
-- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 226 lines after Part 116.
-- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 140 lines after Part 116.
+- `scripts/frontend-source-smoke.py`: 186 lines after Part 117.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 107 lines after Part 117.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 157 lines after Part 117.
+- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 247 lines after Part 117.
+- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 141 lines after Part 117.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions

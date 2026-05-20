@@ -4,6 +4,7 @@ import { useState, type ReactNode } from "react";
 import type { Tone } from "./task-tone";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Input } from "../ui/input";
 
 export type DashboardInlineState = "idle" | "saved" | "created" | "searched" | "scanned" | "copied" | "sync-failed" | "failed";
@@ -134,5 +135,27 @@ export function DashboardConfigSection({
       </div>
       {children}
     </div>
+  );
+}
+
+export function DashboardSettingsCard({
+  title,
+  badgeTone,
+  badgeLabel,
+  children,
+}: {
+  title: string;
+  badgeTone: Tone;
+  badgeLabel: string;
+  children: ReactNode;
+}) {
+  return (
+    <Card>
+      <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <CardTitle>{title}</CardTitle>
+        <Badge tone={badgeTone}>{badgeLabel}</Badge>
+      </CardHeader>
+      <CardContent className="grid gap-4">{children}</CardContent>
+    </Card>
   );
 }

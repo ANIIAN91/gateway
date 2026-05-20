@@ -1,9 +1,7 @@
 import { useState } from "react";
 
 import type { StatusPayload, TelegramConfigPayload, TelegramConfigResponse } from "../../api";
-import { Badge } from "../ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { DashboardConfigSection, DashboardSecretField, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
+import { DashboardConfigSection, DashboardSecretField, DashboardSettingsCard, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
 
 export function TelegramPanel({
   status,
@@ -57,12 +55,11 @@ export function TelegramSettingsCard({
   }
 
   return (
-    <Card>
-      <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <CardTitle>Telegram Bot Settings</CardTitle>
-        <Badge tone={tokenConfigured ? "ok" : "warn"}>{tokenConfigured ? "Configured" : "Needs token"}</Badge>
-      </CardHeader>
-      <CardContent className="grid gap-4">
+    <DashboardSettingsCard
+      title="Telegram Bot Settings"
+      badgeTone={tokenConfigured ? "ok" : "warn"}
+      badgeLabel={tokenConfigured ? "Configured" : "Needs token"}
+    >
         <div className="grid gap-3 sm:grid-cols-2">
           <StatusRow label="Bot Token" value={tokenConfigured ? "Configured" : "Missing"} tone={tokenConfigured ? "ok" : "warn"} tall />
           <StatusRow label="Chat Filter" value={chatConfigured ? "Configured" : "Not set"} tone={chatConfigured ? "ok" : "warn"} tall />
@@ -81,7 +78,6 @@ export function TelegramSettingsCard({
           </div>
 
         </DashboardConfigSection>
-      </CardContent>
-    </Card>
+    </DashboardSettingsCard>
   );
 }

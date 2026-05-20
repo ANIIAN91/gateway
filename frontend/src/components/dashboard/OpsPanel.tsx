@@ -1,21 +1,18 @@
 import { KeyRound } from "lucide-react";
 
 import type { StatusPayload } from "../../api";
-import { Badge } from "../ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { DashboardStatusRow as StatusRow } from "./DashboardPrimitives";
+import { DashboardSettingsCard, DashboardStatusRow as StatusRow } from "./DashboardPrimitives";
 
 export function BitwardenOpsSettingsCard({ status }: { status: StatusPayload | null }) {
   const bitwarden = status?.ops?.bitwarden;
   const ready = bitwarden?.ready === true;
 
   return (
-    <Card>
-      <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <CardTitle>Bitwarden SSH Ops Agent</CardTitle>
-        <Badge tone={ready ? "ok" : "warn"}>{ready ? "SSH agent ready" : "Needs SSH agent"}</Badge>
-      </CardHeader>
-      <CardContent className="grid gap-4">
+    <DashboardSettingsCard
+      title="Bitwarden SSH Ops Agent"
+      badgeTone={ready ? "ok" : "warn"}
+      badgeLabel={ready ? "SSH agent ready" : "Needs SSH agent"}
+    >
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <StatusRow label="SSH_AUTH_SOCK" value={bitwarden?.ssh_auth_sock_configured ? "Configured" : "Missing"} tone={bitwarden?.ssh_auth_sock_configured ? "ok" : "warn"} />
           <StatusRow label="Socket" value={socketValue(bitwarden)} tone={ready ? "ok" : "warn"} />
@@ -36,8 +33,7 @@ export function BitwardenOpsSettingsCard({ status }: { status: StatusPayload | n
           <KeyRound className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Status responses return only local readiness flags. The Bitwarden session value is never returned by /status or /agents.</span>
         </div>
-      </CardContent>
-    </Card>
+    </DashboardSettingsCard>
   );
 }
 

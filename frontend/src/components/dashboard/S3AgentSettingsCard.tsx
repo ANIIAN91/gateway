@@ -2,9 +2,7 @@ import { CloudUpload } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import type { S3ConfigPayload, S3ConfigResponse, S3ConfigView, StatusPayload } from "../../api";
-import { Badge } from "../ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { DashboardConfigSection, DashboardSecretField, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
+import { DashboardConfigSection, DashboardSecretField, DashboardSettingsCard, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
 
 export function S3BackupAgentSettingsCard({
   status,
@@ -52,12 +50,11 @@ export function S3BackupAgentSettingsCard({
   }
 
   return (
-    <Card>
-      <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <CardTitle>S3 Backup Server Agent</CardTitle>
-        <Badge tone={ready ? "ok" : "warn"}>{ready ? "Ready" : "Needs config"}</Badge>
-      </CardHeader>
-      <CardContent className="grid gap-4">
+    <DashboardSettingsCard
+      title="S3 Backup Server Agent"
+      badgeTone={ready ? "ok" : "warn"}
+      badgeLabel={ready ? "Ready" : "Needs config"}
+    >
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <StatusRow label="Endpoint" value={s3?.endpoint_host || "Missing"} tone={s3?.endpoint_configured ? "ok" : "warn"} />
           <StatusRow label="Bucket" value={s3?.bucket_configured ? "Configured" : "Missing"} tone={s3?.bucket_configured ? "ok" : "warn"} />
@@ -93,8 +90,7 @@ export function S3BackupAgentSettingsCard({
           <CloudUpload className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Saved credentials stay in the ignored .env file. Status responses return only readiness flags and non-secret target fields.</span>
         </div>
-      </CardContent>
-    </Card>
+    </DashboardSettingsCard>
   );
 }
 

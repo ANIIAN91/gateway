@@ -6,7 +6,7 @@ import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Textarea } from "../ui/textarea";
-import { DashboardConfigSection, DashboardSecretField, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
+import { DashboardConfigSection, DashboardSecretField, DashboardSettingsCard, DashboardStatusRow as StatusRow, DashboardTextField as Field } from "./DashboardPrimitives";
 
 export function LLMPanel(props: {
   prompt: string;
@@ -134,12 +134,11 @@ export function LLMSettingsCard({
   }
 
   return (
-    <Card>
-      <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <CardTitle>LLM Settings</CardTitle>
-        <Badge tone={status?.config?.llm_model ? "ok" : "warn"}>{status?.config?.llm_model ? "Configured" : "Needs config"}</Badge>
-      </CardHeader>
-      <CardContent className="grid gap-4">
+    <DashboardSettingsCard
+      title="LLM Settings"
+      badgeTone={status?.config?.llm_model ? "ok" : "warn"}
+      badgeLabel={status?.config?.llm_model ? "Configured" : "Needs config"}
+    >
         <div className="grid gap-3 md:grid-cols-3">
           <StatusRow label="Runtime Ready" value={runtimeReadyValue} tone={runtimeReadyTone} />
           <StatusRow label="Runtime Model" value={modelValue} tone={modelTone} />
@@ -162,7 +161,6 @@ export function LLMSettingsCard({
           </div>
         </DashboardConfigSection>
 
-      </CardContent>
-    </Card>
+    </DashboardSettingsCard>
   );
 }

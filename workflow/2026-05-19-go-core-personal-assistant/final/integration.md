@@ -138,3 +138,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 114 dashboard primitive smoke hardening: frontend source smoke now directly fetches `DashboardPrimitives.tsx` and checks the shared primitive exports introduced by the simplification pass.
 - Part 115 dashboard secret-field render hardening: frontend render-check now asserts the shared LLM, Telegram Bot, and S3 secret-field show-button labels in rendered output.
 - Part 116 dashboard config-section simplification: LLM, Telegram Bot, and S3 settings now share `DashboardConfigSection` for runtime-config save scaffolding while preserving per-panel handlers and disabled states.
+- Part 117 dashboard settings-card shell simplification: LLM, Telegram Bot, S3, and Bitwarden settings now share `DashboardSettingsCard` for title/status shell while preserving per-panel readiness logic.

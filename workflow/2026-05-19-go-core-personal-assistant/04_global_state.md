@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 116 dashboard config-section simplification.
+Part 117 dashboard settings-card shell simplification.
 
 ## Completed Work
 
@@ -130,10 +130,11 @@ Part 116 dashboard config-section simplification.
 - Part 114 frontend source smoke now directly fetches `DashboardPrimitives.tsx` and verifies shared primitive markers.
 - Part 115 frontend render-check now asserts the shared secret-field show buttons on LLM, Telegram Bot, and Agents/S3 settings pages.
 - Part 116 LLM, Telegram Bot, and S3 settings now share a `DashboardConfigSection` for runtime config save scaffolding.
+- Part 117 LLM, Telegram Bot, S3, and Bitwarden settings now share a `DashboardSettingsCard` shell.
 
 ## Current Work
 
-Part 116 dashboard config-section simplification.
+Part 117 dashboard settings-card shell simplification.
 
 ## Blockers
 
@@ -141,11 +142,11 @@ None currently.
 
 ## Next Step
 
-Commit Part 116, run final handoff-check, and continue the MAGI review loop.
+Commit Part 117, run final handoff-check, and continue the MAGI review loop.
 
 ## Status Sentence
 
-第一百一十六部分执行阶段，dashboard 设置保存区已抽为共享 primitive，目标仍待用户验收。
+第一百一十七部分执行阶段，dashboard 设置卡片外壳已抽为共享 primitive，目标仍待用户验收。
 
 ## Last Update
 
