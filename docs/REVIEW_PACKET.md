@@ -110,6 +110,7 @@ Do not commit `.env`.
 - Frontend render check: `cd frontend && npm run render-check`
 - Frontend generated Telegram command uses `make telegram-check` and `make telegram-bot`
 - Frontend generated S3 command uses `make s3-check`
+- Frontend S3 panel can enqueue `s3-backup-check` without manually editing Queue JSON
 - Tracked secret scan: `make secret-scan`
 - Final handoff check: `make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Telegram CLI preflight: `make telegram-check`

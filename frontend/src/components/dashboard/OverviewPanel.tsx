@@ -14,12 +14,14 @@ export function OverviewPanel({
   jobs,
   onScan,
   busy,
+  onQueueS3BackupCheck,
 }: {
   status: StatusPayload | null;
   counts: Record<string, number>;
   jobs: Job[];
   onScan: () => void;
   busy: boolean;
+  onQueueS3BackupCheck: (input: string) => Promise<void>;
 }) {
   const fallbackJobCounts = jobs.reduce<Record<string, number>>((acc, job) => {
     acc[job.status] = (acc[job.status] ?? 0) + 1;
@@ -39,7 +41,7 @@ export function OverviewPanel({
         <Metric label="Failed Jobs" value={String(jobCounts.failed ?? 0)} tone="risk" />
       </div>
       <TelegramSettingsCard status={status} />
-      <S3BackupSettingsCard status={status} />
+      <S3BackupSettingsCard status={status} busy={busy} onQueueEvidenceCheck={onQueueS3BackupCheck} />
       <Card>
         <CardHeader className="flex flex-row items-center justify-between gap-3">
           <CardTitle>Gateway Status</CardTitle>

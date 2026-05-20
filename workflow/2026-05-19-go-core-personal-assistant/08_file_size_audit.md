@@ -20,11 +20,11 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/telegram-check.sh`: 33 lines after Part 57.
 - `scripts/telegram-bot.sh`: 38 lines after Part 57.
 - `scripts/workflow-doctor.sh`: 83 lines after Part 65.
-- `scripts/smoke.sh`: 248 lines after Part 71.
-- `docs/RUNBOOK.md`: 248 lines after Part 71.
+- `scripts/smoke.sh`: 248 lines after Part 72.
+- `docs/RUNBOOK.md`: 250 lines after Part 72.
 - `docs/TELEGRAM_SETUP.md`: 45 lines after Part 63.
-- `docs/ACCEPTANCE.md`: 119 lines after Part 71.
-- `docs/REVIEW_PACKET.md`: 138 lines after Part 71.
+- `docs/ACCEPTANCE.md`: 120 lines after Part 72.
+- `docs/REVIEW_PACKET.md`: 139 lines after Part 72.
 - New Go and frontend files should be split before 500 lines.
 - `src/researchops_gateway/config.py`: 147 lines after Part 71.
 - `src/researchops_gateway/executor/local_executor.py`: 264 lines after Part 71.
@@ -45,13 +45,13 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/telegram/status_test.go`: 36 lines after Part 63.
 - `go-core/internal/llm/status.go`: 43 lines after Part 59.
 - `go-core/internal/llm/status_test.go`: 36 lines after Part 59.
-- `frontend/src/App.tsx`: 292 lines after Part 70.
+- `frontend/src/App.tsx`: 307 lines after Part 72.
 - `frontend/src/api.ts`: 110 lines after Part 70.
 - `frontend/src/components/dashboard/QueuePanel.tsx`: 80 lines.
-- `frontend/src/components/dashboard/OverviewPanel.tsx`: 73 lines after Part 70.
+- `frontend/src/components/dashboard/OverviewPanel.tsx`: 75 lines after Part 72.
 - `frontend/src/components/dashboard/TasksPanel.tsx`: 50 lines.
 - `frontend/src/components/dashboard/LLMPanel.tsx`: 93 lines after Part 60.
-- `frontend/src/components/dashboard/BackupPanel.tsx`: 148 lines after Part 70.
+- `frontend/src/components/dashboard/BackupPanel.tsx`: 205 lines after Part 72.
 - `go-core/internal/queue/service.go`: 186 lines after Part 13, below limit.
 - `go-core/internal/server/status.go`: 102 lines after Part 70.
 - `scripts/start-go-core.sh`: 84 lines after Part 49.
@@ -59,10 +59,10 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/server/server_test.go`: 121 lines after Part 27.
 - `go-core/internal/server/queue_test.go`: 195 lines after Part 27.
 - `frontend/src/components/dashboard/TelegramPanel.tsx`: 123 lines after Part 61.
-- `frontend/scripts/render-check.mjs`: 88 lines after Part 70.
+- `frontend/scripts/render-check.mjs`: 91 lines after Part 72.
 - `go-core/internal/server/status_test.go`: 257 lines after Part 70.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 58 lines after Part 71.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 380 lines after Part 71.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 59 lines after Part 72.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 384 lines after Part 72.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions

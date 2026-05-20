@@ -1,4 +1,4 @@
-import { Clipboard, CloudUpload, Eye, EyeOff } from "lucide-react";
+import { Clipboard, CloudUpload, Eye, EyeOff, Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 
 import type { StatusPayload } from "../../api";
@@ -7,29 +7,48 @@ import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Input } from "../ui/input";
 
-export function BackupPanel({ status }: { status: StatusPayload | null }) {
+export function BackupPanel({
+  status,
+  busy,
+  onQueueEvidenceCheck,
+}: {
+  status: StatusPayload | null;
+  busy: boolean;
+  onQueueEvidenceCheck: (input: string) => Promise<void>;
+}) {
   return (
     <div className="grid gap-4">
-      <S3BackupSettingsCard status={status} />
+      <S3BackupSettingsCard status={status} busy={busy} onQueueEvidenceCheck={onQueueEvidenceCheck} />
     </div>
   );
 }
 
-export function S3BackupSettingsCard({ status }: { status: StatusPayload | null }) {
+export function S3BackupSettingsCard({
+  status,
+  busy = false,
+  onQueueEvidenceCheck,
+}: {
+  status: StatusPayload | null;
+  busy?: boolean;
+  onQueueEvidenceCheck?: (input: string) => Promise<void>;
+}) {
   const s3 = status?.backup?.s3;
   const ready = s3?.ready === true;
   const [endpoint, setEndpoint] = useState("");
   const [bucket, setBucket] = useState("");
   const [region, setRegion] = useState("");
   const [prefix, setPrefix] = useState("");
+  const [objectKey, setObjectKey] = useState("");
   const [accessKeyID, setAccessKeyID] = useState("");
   const [secretAccessKey, setSecretAccessKey] = useState("");
   const [showSecret, setShowSecret] = useState(false);
   const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+  const [queueState, setQueueState] = useState<"idle" | "queued" | "failed">("idle");
   const command = useMemo(
     () => buildRuntimeCommand(endpoint, bucket, region, prefix, accessKeyID, secretAccessKey),
     [endpoint, bucket, region, prefix, accessKeyID, secretAccessKey],
   );
+  const evidenceInput = useMemo(() => buildEvidenceInput(prefix, objectKey), [prefix, objectKey]);
 
   async function copyRuntimeCommand() {
     setCopyState("idle");
@@ -38,6 +57,17 @@ export function S3BackupSettingsCard({ status }: { status: StatusPayload | null 
       setCopyState("copied");
     } catch {
       setCopyState("failed");
+    }
+  }
+
+  async function queueEvidenceCheck() {
+    if (!onQueueEvidenceCheck) return;
+    setQueueState("idle");
+    try {
+      await onQueueEvidenceCheck(evidenceInput);
+      setQueueState("queued");
+    } catch {
+      setQueueState("failed");
     }
   }
 
@@ -61,6 +91,7 @@ export function S3BackupSettingsCard({ status }: { status: StatusPayload | null 
             <Field label="Bucket" value={bucket} onChange={setBucket} placeholder="researchops-backups" />
             <Field label="Region" value={region} onChange={setRegion} placeholder="Optional" />
             <Field label="Prefix" value={prefix} onChange={setPrefix} placeholder="Optional, e.g. daily/" />
+            <Field label="Object Key" value={objectKey} onChange={setObjectKey} placeholder="Optional, e.g. daily/backup.sqlite" />
             <Field label="Access Key ID" value={accessKeyID} onChange={setAccessKeyID} placeholder="Access key id" />
             <label className="grid gap-1 text-sm">
               <span className="font-medium text-neutral-700">Secret Access Key</span>
@@ -77,6 +108,21 @@ export function S3BackupSettingsCard({ status }: { status: StatusPayload | null 
                 </Button>
               </div>
             </label>
+          </div>
+
+          <div className="grid gap-2 rounded-md border border-neutral-200 p-3">
+            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+              <span className="text-sm font-medium text-neutral-700">S3 Evidence Check Job</span>
+              <div className="flex items-center gap-2">
+                {queueState === "queued" ? <span className="text-xs text-emerald-700">Queued</span> : null}
+                {queueState === "failed" ? <span className="text-xs text-rose-700">Queue failed</span> : null}
+                <Button type="button" onClick={queueEvidenceCheck} disabled={busy || !onQueueEvidenceCheck}>
+                  <Plus className="h-4 w-4" aria-hidden="true" />
+                  Enqueue Evidence Check
+                </Button>
+              </div>
+            </div>
+            <pre className="overflow-auto rounded-md bg-neutral-950 p-3 text-xs text-neutral-50">{`s3-backup-check ${evidenceInput}`}</pre>
           </div>
 
           <div className="grid gap-1">
@@ -137,6 +183,17 @@ function buildRuntimeCommand(endpoint: string, bucket: string, region: string, p
   }
   lines.push("make s3-check");
   return lines.join("\n");
+}
+
+function buildEvidenceInput(prefix: string, objectKey: string) {
+  const payload: Record<string, string> = {};
+  if (prefix.trim()) {
+    payload.prefix = prefix.trim();
+  }
+  if (objectKey.trim()) {
+    payload.object_key = objectKey.trim();
+  }
+  return JSON.stringify(payload);
 }
 
 function shellQuoteOrPlaceholder(value: string, placeholder: string) {

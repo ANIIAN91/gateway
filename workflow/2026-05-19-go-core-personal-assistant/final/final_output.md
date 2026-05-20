@@ -91,6 +91,7 @@
 | S3 backup settings visibility | Frontend Overview and `/#backup` render S3 Backup Settings with a generated `make s3-check` command | Done |
 | S3 backup config preflight | `make s3-check` reports redacted endpoint/bucket/credential flags and never prints the secret key | Done |
 | S3 backup evidence check | Python executor capability `s3-backup-check` performs read-only signed S3 HEAD/list checks and records sanitized evidence | Done |
+| Frontend S3 evidence enqueue | S3 Backup Settings can enqueue `s3-backup-check` with prefix/object key input | Done |
 | Stale executor guard | Local stack startup and smoke reject ready Python executors missing `s3-backup-check` | Done |
 | LLM provider/model alignment | Go defaults, `.env.example`, docs, `make llm-check`, and runtime status use `https://code.aniian.com` / `gpt-5.5` without committing a key | Done |
 | Telegram preflight strictness | `telegram check` treats unrecognized token format as not ready and `make review-status` prints `telegram_next_step` | Done |
@@ -369,6 +370,9 @@ ENV_FILE=<missing env> RESEARCHOPS_S3_ENDPOINT='https://s3.example.test' RESEARC
 
 make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 # workflow doctor ok, Python 19 passed, Go tests passed, frontend build passed, render check ok, smoke ok
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after adding frontend S3 evidence enqueue action
 ```
 
 ## Residual Scope Notes

@@ -154,6 +154,8 @@ go run ./cmd/researchops-gateway --db ../data/gateway.sqlite queue add s3-backup
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite --python-executor-url http://127.0.0.1:8000 queue dispatch
 ```
 
+The frontend S3 Backup panel can also enqueue the same `s3-backup-check` job from `http://127.0.0.1:5173/#backup`; use Queue controls to dispatch it.
+
 Drain a batch:
 
 ```bash

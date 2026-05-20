@@ -81,6 +81,7 @@
 - [x] 前端 overview 直接显示完整 Telegram Bot Settings 卡片，`/#telegram` 仍可直达设置页
 - [x] 前端渲染检查会实际渲染 `/`、`/#telegram` 和 `?tab=telegram`，确认 Telegram Bot Settings 出现在页面输出中
 - [x] 前端 overview 和 `/#backup` 提供 S3 Backup Settings 配置面板，不在浏览器持久化 S3 secret
+- [x] 前端 S3 Backup Settings 可以直接 enqueue `s3-backup-check`，只提交 prefix/object key，不提交 S3 secret
 - [x] Go core 提供 `telegram check` 脱敏预检，不联网即可确认 Telegram 配置状态
 - [x] Telegram 本地预检要求 token 格式可识别，并在 `make review-status` 给出下一步提示
 - [x] Makefile 提供 `.env` 感知的 `make telegram-check` 和 `make telegram-bot`

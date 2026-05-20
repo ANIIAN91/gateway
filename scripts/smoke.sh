@@ -199,7 +199,7 @@ for url in urls:
         found_panel = True
     if "S3BackupSettingsCard" in content:
         found_backup_entry = True
-    if "S3 Backup Settings" in content and "Endpoint URL" in content and "Secret Access Key" in content and "make s3-check" in content:
+    if "S3 Backup Settings" in content and "Endpoint URL" in content and "Secret Access Key" in content and "Enqueue Evidence Check" in content and "s3-backup-check" in content and "make s3-check" in content:
         found_backup_panel = True
 
 if not found_tab:

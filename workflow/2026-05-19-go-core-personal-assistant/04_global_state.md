@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 71 read-only S3 backup evidence check.
+Part 72 frontend S3 backup evidence enqueue action.
 
 ## Completed Work
 
@@ -85,10 +85,11 @@ Part 71 read-only S3 backup evidence check.
 - Part 69 frontend verification now renders `/`, `/#telegram`, and `?tab=telegram` with Vite SSR to prove Telegram Bot Settings appears in React output.
 - Part 70 S3/OSS backup configuration now has redacted Go status, `make s3-check`, review-status diagnostics, and frontend settings UI.
 - Part 71 Python executor now provides read-only `s3-backup-check` evidence checking and local stack startup guards against stale executors missing required capabilities.
+- Part 72 frontend S3 Backup Settings now enqueues `s3-backup-check` jobs directly with sanitized prefix/object key input.
 
 ## Current Work
 
-Part 71 read-only S3 backup evidence check and stale executor guard.
+Part 72 frontend S3 backup evidence enqueue action.
 
 ## Blockers
 
@@ -96,11 +97,11 @@ None currently.
 
 ## Next Step
 
-Run full acceptance, commit the S3 backup evidence check, then run final handoff.
+Run full acceptance, commit the S3 frontend enqueue action, then run final handoff.
 
 ## Status Sentence
 
-第七十一部分执行阶段，S3/OSS 备份配置已连接到只读 executor 证据检查，目标仍待用户验收。
+第七十二部分执行阶段，S3/OSS 备份证据检查已能从前端入队，目标仍待用户验收。
 
 ## Last Update
 

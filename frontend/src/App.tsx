@@ -122,6 +122,20 @@ export default function App() {
     }
   }
 
+  async function enqueueS3BackupCheck(input: string) {
+    setBusy(true);
+    setError("");
+    try {
+      await api.enqueueJob("s3-backup-check", input);
+      await refresh();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Enqueue S3 backup check failed");
+      throw err;
+    } finally {
+      setBusy(false);
+    }
+  }
+
   async function dispatchQueue() {
     setBusy(true);
     setError("");
@@ -228,6 +242,7 @@ export default function App() {
               jobs={jobs}
               onScan={scanDue}
               busy={busy}
+              onQueueS3BackupCheck={enqueueS3BackupCheck}
             />
           ) : null}
           {tab === "tasks" ? (
@@ -260,7 +275,7 @@ export default function App() {
             <LLMPanel status={status} prompt={prompt} reply={llmReply} onPrompt={setPrompt} onSend={sendPrompt} busy={busy} />
           ) : null}
           {tab === "telegram" ? <TelegramPanel status={status} /> : null}
-          {tab === "backup" ? <BackupPanel status={status} /> : null}
+          {tab === "backup" ? <BackupPanel status={status} busy={busy} onQueueEvidenceCheck={enqueueS3BackupCheck} /> : null}
         </div>
       </main>
     </div>
