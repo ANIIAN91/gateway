@@ -204,13 +204,22 @@ func normalizeMemoryKind(kind string) string {
 
 func deriveMemoryTitle(content string) string {
 	title := strings.TrimSpace(strings.Split(content, "\n")[0])
-	if len(title) > 80 {
-		title = strings.TrimSpace(title[:80])
-	}
+	title = strings.TrimSpace(truncateMemoryRunes(title, 80))
 	if title == "" {
 		return "Untitled memory"
 	}
 	return title
+}
+
+func truncateMemoryRunes(value string, max int) string {
+	if max <= 0 {
+		return ""
+	}
+	runes := []rune(value)
+	if len(runes) <= max {
+		return value
+	}
+	return string(runes[:max])
 }
 
 func encodeMemoryTags(tags []string) (string, error) {

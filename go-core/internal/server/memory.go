@@ -136,13 +136,17 @@ func (a *App) recallMemoryMessages(ctx context.Context, query string) ([]llm.Mes
 
 func compactMemoryContent(content string, max int) string {
 	content = strings.Join(strings.Fields(content), " ")
-	if len(content) <= max {
+	if max <= 0 {
+		return ""
+	}
+	runes := []rune(content)
+	if len(runes) <= max {
 		return content
 	}
 	if max <= 3 {
-		return content[:max]
+		return string(runes[:max])
 	}
-	return strings.TrimSpace(content[:max-3]) + "..."
+	return strings.TrimSpace(string(runes[:max-3])) + "..."
 }
 
 func memoryQuery(prompt string, messages []llm.Message) string {

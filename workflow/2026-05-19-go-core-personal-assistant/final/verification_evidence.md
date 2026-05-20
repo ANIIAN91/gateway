@@ -437,6 +437,28 @@ make review-status PYTHON=.venv/bin/python
 # printed agent_archived_profiles
 ```
 
+## Recent MAGI Spiral Evidence
+
+```bash
+cd go-core && go test ./internal/store ./internal/server
+# passed after Part 102 UTF-8 memory hardening
+
+cd go-core && go test ./...
+# passed after Part 102
+
+make workflow-doctor
+# passed with part_102 records and final acceptance audit freshness
+
+git diff --check
+# passed
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed; Python tests, Go tests, frontend build/render-check, local preflights, and smoke all completed on the local stack
+
+make secret-scan
+# secret scan ok
+```
+
 ## Residual Scope Notes
 
 - Live Telegram requires credentials and is intentionally not exercised in automated tests.

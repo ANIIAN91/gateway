@@ -9,6 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"unicode/utf8"
 
 	"researchops-gateway-go/internal/config"
 	"researchops-gateway-go/internal/llm"
@@ -74,6 +75,20 @@ func TestMemoryAPIStoresSearchesAndReportsStatus(t *testing.T) {
 	}
 	if !status.Memory.Ready || status.Memory.Total != 1 || status.Memory.ByKind["decision"] != 1 {
 		t.Fatalf("status did not include memory stats: %#v", status.Memory)
+	}
+}
+
+func TestCompactMemoryContentKeepsUTF8(t *testing.T) {
+	content := strings.Repeat("中文记忆", 80)
+	compact := compactMemoryContent(content, 25)
+	if !utf8.ValidString(compact) {
+		t.Fatalf("compact memory content is invalid utf8: %q", compact)
+	}
+	if !strings.HasSuffix(compact, "...") {
+		t.Fatalf("expected compact content suffix: %q", compact)
+	}
+	if utf8.RuneCountInString(compact) > 25 {
+		t.Fatalf("compact content exceeded rune limit: %d", utf8.RuneCountInString(compact))
 	}
 }
 
