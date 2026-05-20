@@ -38,6 +38,7 @@ require_path go-core/go.mod
 require_path frontend/package.json
 require_path pyproject.toml
 require_path scripts/smoke.sh
+require_path scripts/frontend-source-smoke.py
 require_path scripts/start-go-core.sh
 require_path scripts/stop-go-core.sh
 require_path scripts/start-local-stack.sh

@@ -49,6 +49,18 @@ make secret-scan
 
 make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 # passed after Part 107 evidence compaction
+
+PYTHON=.venv/bin/python scripts/frontend-source-smoke.py http://127.0.0.1:5173 http://127.0.0.1:18789
+# passed after Part 108 smoke split
+
+make smoke CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after Part 108 smoke split
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after Part 108 smoke split
+
+make secret-scan
+# secret scan ok
 ```
 
 ## Residual Scope Notes

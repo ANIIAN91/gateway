@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 107 final verification evidence compaction.
+Part 108 smoke frontend source check split.
 
 ## Completed Work
 
@@ -121,10 +121,11 @@ Part 107 final verification evidence compaction.
 - Part 105 memory search now normalizes kind filters, and tests prove `include_memory:false` suppresses LLM memory injection.
 - Part 106 memory LLM tests now share a fake provider/App harness, reducing duplicated setup while keeping injection and opt-out assertions.
 - Part 107 final verification evidence is condensed around current handoff evidence, recent MAGI evidence, and residual scope notes.
+- Part 108 frontend source-marker smoke checks are split from `scripts/smoke.sh` into `scripts/frontend-source-smoke.py`.
 
 ## Current Work
 
-Part 107 final verification evidence compaction.
+Part 108 smoke frontend source check split.
 
 ## Blockers
 
@@ -132,11 +133,11 @@ None currently.
 
 ## Next Step
 
-Run workflow doctor, full handoff, commit Part 107, and continue the MAGI review loop.
+Run workflow doctor, full handoff, commit Part 108, and continue the MAGI review loop.
 
 ## Status Sentence
 
-第一百零七部分执行阶段，最终验证证据文件已压缩到可审阅大小，目标仍待用户验收。
+第一百零八部分执行阶段，live smoke 前端源码检查已拆分，目标仍待用户验收。
 
 ## Last Update
 
