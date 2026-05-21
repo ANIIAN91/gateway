@@ -139,10 +139,11 @@ Part 119 Agent Registry usage entry points.
 - Part 123 LLM Chat now accepts optional `memory_scope`, can recall only one Agent's memory when requested, and shares Agent memory scope controls with the Memory page.
 - Part 124 Agent Registry descriptors now expose non-secret `memory_scope` values, and frontend Memory/LLM controls prefer the backend contract over local string construction.
 - Part 125 Memory now has an audited local Forget lifecycle through `DELETE /memory/{id}` and a two-step Memory page control for removing stale recall material.
+- Part 126 CLI now has `memory forget ID [REASON]`, aligned with the same audited Forget lifecycle as Web/API.
 
 ## Current Work
 
-Part 125 audited Memory Forget lifecycle.
+Part 126 CLI Memory Forget parity.
 
 ## Blockers
 
@@ -150,11 +151,11 @@ None currently.
 
 ## Next Step
 
-Run full acceptance for Part 125, commit, run handoff-check, and continue improving Agent/Memory workflow experience.
+Run verification for Part 126, commit, run handoff-check, and continue improving Agent/Memory workflow experience.
 
 ## Status Sentence
 
-第一百二十五部分执行阶段，Memory 已增加可审计 Forget 生命周期，默认功能和安全边界保持不变，目标仍待用户验收。
+第一百二十六部分执行阶段，CLI 正在补齐可审计 Memory Forget 入口，默认功能和安全边界保持不变，目标仍待用户验收。
 
 ## Last Update
 

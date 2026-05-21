@@ -137,6 +137,7 @@ func usage() {
   researchops-gateway [--db path] memory add KIND TITLE CONTENT [tag1,tag2]
   researchops-gateway [--db path] memory search QUERY
   researchops-gateway [--db path] memory get ID
+  researchops-gateway [--db path] memory forget ID [REASON]
   researchops-gateway [--db path] memory context QUERY
   researchops-gateway [--db path] audit
   researchops-gateway [--db path] scan

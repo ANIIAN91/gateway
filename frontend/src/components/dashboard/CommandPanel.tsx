@@ -43,6 +43,7 @@ export function CommandPanel({ status }: { status: StatusPayload | null }) {
           "curl -sS -X DELETE http://127.0.0.1:18789/memory/<memory-id>",
           "cd go-core",
           "go run ./cmd/researchops-gateway --db ../data/gateway.sqlite memory search s3",
+          "go run ./cmd/researchops-gateway --db ../data/gateway.sqlite memory forget <memory-id> \"stale recall\"",
         ].join("\n"),
       },
       {

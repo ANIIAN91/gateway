@@ -121,6 +121,7 @@
 | Part 123 LLM scoped memory recall | `/llm/chat` supports optional `memory_scope`, LLM Chat exposes shared Memory Scope controls, and default recall remains all-scope | Done |
 | Part 124 Agent Registry memory scope contract | `GET /agents` exposes non-secret `memory_scope`, and Memory/LLM controls prefer that descriptor field | Done |
 | Part 125 audited Memory Forget lifecycle | `DELETE /memory/{id}` and the Memory page two-step Forget control remove stale memories with audit evidence | Done |
+| Part 126 CLI Memory Forget parity | `memory forget ID [REASON]` gives the terminal the same audited memory hygiene path as Web/API | Done |
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |

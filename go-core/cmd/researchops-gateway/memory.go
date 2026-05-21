@@ -49,6 +49,19 @@ func memoryCommand(ctx context.Context, app *server.App, args []string) error {
 			return err
 		}
 		return printJSON(map[string]any{"memory": memory})
+	case "forget":
+		if len(args) < 2 {
+			return fmt.Errorf("memory id is required")
+		}
+		reason := "manual CLI forget"
+		if len(args) > 2 {
+			reason = strings.Join(args[2:], " ")
+		}
+		memory, err := app.Store.ForgetMemory(ctx, args[1], reason)
+		if err != nil {
+			return err
+		}
+		return printJSON(map[string]any{"memory": memory})
 	case "context":
 		if len(args) < 2 {
 			return fmt.Errorf("memory context query is required")

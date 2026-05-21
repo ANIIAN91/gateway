@@ -147,3 +147,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 123 LLM scoped memory recall: `/llm/chat` now accepts optional `memory_scope`, LLM Chat exposes shared Memory Scope controls, and omitted scope preserves existing all-memory recall.
 - Part 124 Agent Registry memory scope contract: Agent descriptors now include non-secret `memory_scope`, and Memory/LLM controls consume that registry field.
 - Part 125 audited Memory Forget lifecycle: stale memories can be removed with `DELETE /memory/{id}` and the Memory page's two-step Forget control, with audit evidence.
+- Part 126 CLI Memory Forget parity: `memory forget ID [REASON]` uses the same audited store path, keeping terminal usage aligned with Web/API memory hygiene.

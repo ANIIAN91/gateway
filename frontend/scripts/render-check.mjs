@@ -141,6 +141,7 @@ try {
     "/memory/search",
     "agent:s3-backup-server",
     "DELETE http://127.0.0.1:18789/memory/&lt;memory-id&gt;",
+    "memory forget &lt;memory-id&gt;",
     "Agent Scan Command",
     "Agent Profile Template Command",
     "lab-server-ops.local.json",

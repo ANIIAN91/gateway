@@ -108,7 +108,7 @@ def check_frontend_markers(frontend_url):
             found["telegram_save_api"] = True
         if all(marker in content for marker in ["LLM Local Check Command", "make llm-check", "Telegram Local Check Command", "make telegram-check", "S3 Local Check Command", "make s3-check", "Bitwarden Local Check Command", "make bitwarden-check", "Agent Scan Command", "Agent Profile Template Command", "lab-server-ops.local.json", "agents preview", "Memory Command", "memory search", "DELETE", "agent:s3-backup-server"]):
             found["command_panel"] = True
-        if "Memory Command" in content and "/memory/search" in content and "/memory/<memory-id>" in content:
+        if "Memory Command" in content and "/memory/search" in content and "/memory/<memory-id>" in content and "memory forget <memory-id>" in content:
             found["memory_command"] = True
         if "Agents" in content and "AgentPanel" in content:
             found["agent_tab"] = True

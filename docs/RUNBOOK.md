@@ -323,6 +323,7 @@ cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agent
 cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite memory add preference "Shell style" "Prefer explicit Make targets for local checks." ops
 cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite memory search "Make targets"
 curl -sS -X DELETE http://127.0.0.1:18789/memory/<memory-id>
+cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite memory forget <memory-id> "stale recall"
 make go-serve
 make go-start
 make go-stop
