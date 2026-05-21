@@ -1,11 +1,11 @@
-import { Plus } from "lucide-react";
+import { Plus, Trash2 } from "lucide-react";
 
 import type { Task } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Input } from "../ui/input";
-import { taskTone } from "./task-tone";
+import { taskStatusLabel, taskTone } from "./task-tone";
 
 export function TasksPanel(props: {
   tasks: Task[];
@@ -14,6 +14,7 @@ export function TasksPanel(props: {
   onTitle: (value: string) => void;
   onDue: (value: string) => void;
   onAdd: () => void;
+  onDelete: (id: string) => void;
   busy: boolean;
 }) {
   return (
@@ -31,16 +32,20 @@ export function TasksPanel(props: {
           </Button>
         </div>
         <div className="overflow-x-auto">
-          <div className="table-grid grid-cols-[minmax(220px,1fr)_140px_220px] border-b border-neutral-200 px-2 py-2 text-xs font-medium text-neutral-500">
+          <div className="table-grid grid-cols-[minmax(220px,1fr)_220px_220px_90px] border-b border-neutral-200 px-2 py-2 text-xs font-medium text-neutral-500">
             <span>Title</span>
             <span>Status</span>
             <span>Created</span>
+            <span>Action</span>
           </div>
           {props.tasks.map((task) => (
-            <div key={task.id} className="table-grid grid-cols-[minmax(220px,1fr)_140px_220px] border-b border-neutral-100 px-2 py-3 text-sm">
+            <div key={task.id} className="table-grid grid-cols-[minmax(220px,1fr)_220px_220px_90px] border-b border-neutral-100 px-2 py-3 text-sm">
               <span className="truncate font-medium">{task.title}</span>
-              <Badge tone={taskTone(task.status)}>{task.status}</Badge>
+              <Badge tone={taskTone(task.status)}>{taskStatusLabel(task.status)}</Badge>
               <span className="text-neutral-500">{task.created_at}</span>
+              <Button type="button" variant="secondary" size="icon" onClick={() => props.onDelete(task.id)} disabled={props.busy} aria-label={`Delete ${task.title}`}>
+                <Trash2 className="h-4 w-4" aria-hidden="true" />
+              </Button>
             </div>
           ))}
         </div>

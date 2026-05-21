@@ -163,3 +163,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 139 Telegram normal chat behavior: plain Telegram text now routes to the LLM chat path, and task creation is explicit through `/task <title>`.
 - Part 140 Telegram Agent-scoped memory: plain Telegram text now recalls `agent:telegram-interface` memory only, keeping Telegram conversation context isolated from unrelated Agent scopes.
 - Part 141 Telegram command menu: the long-polling bot registers slash-command suggestions with `setMyCommands`, and chat-visible `/help`, `/commands`, and `/tools` explain available actions.
+- Part 142 Task deletion and readable status: tasks can be deleted through API/UI, task states render as natural-language labels, LLM provider errors are unwrapped into guidance, and Telegram `/status` is a readable summary.

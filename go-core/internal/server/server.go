@@ -141,34 +141,48 @@ func (a *App) tasksRoot(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *App) taskSubroutes(w http.ResponseWriter, r *http.Request) {
-	if r.Method != http.MethodPost || !strings.HasSuffix(r.URL.Path, "/transition") {
-		methodNotAllowed(w)
+	if r.Method == http.MethodDelete {
+		id := strings.Trim(strings.TrimPrefix(r.URL.Path, "/tasks/"), "/")
+		if id == "" {
+			writeError(w, http.StatusBadRequest, errors.New("task id is required"))
+			return
+		}
+		task, err := a.Tasks.Delete(r.Context(), id, "console", "manual delete from console")
+		if err != nil {
+			writeError(w, http.StatusNotFound, err)
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"task": task})
 		return
 	}
-	id := strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/tasks/"), "/transition")
-	id = strings.Trim(id, "/")
-	if id == "" {
-		writeError(w, http.StatusBadRequest, errors.New("task id is required"))
+	if r.Method == http.MethodPost && strings.HasSuffix(r.URL.Path, "/transition") {
+		id := strings.TrimSuffix(strings.TrimPrefix(r.URL.Path, "/tasks/"), "/transition")
+		id = strings.Trim(id, "/")
+		if id == "" {
+			writeError(w, http.StatusBadRequest, errors.New("task id is required"))
+			return
+		}
+		var req struct {
+			Status string `json:"status"`
+			Actor  string `json:"actor"`
+			Reason string `json:"reason"`
+		}
+		if err := readJSON(r, &req); err != nil {
+			writeError(w, http.StatusBadRequest, err)
+			return
+		}
+		if req.Status == "" {
+			req.Status = state.Active
+		}
+		task, err := a.Tasks.Transition(r.Context(), id, req.Status, req.Actor, req.Reason)
+		if err != nil {
+			writeError(w, http.StatusBadRequest, err)
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"task": task})
 		return
 	}
-	var req struct {
-		Status string `json:"status"`
-		Actor  string `json:"actor"`
-		Reason string `json:"reason"`
-	}
-	if err := readJSON(r, &req); err != nil {
-		writeError(w, http.StatusBadRequest, err)
-		return
-	}
-	if req.Status == "" {
-		req.Status = state.Active
-	}
-	task, err := a.Tasks.Transition(r.Context(), id, req.Status, req.Actor, req.Reason)
-	if err != nil {
-		writeError(w, http.StatusBadRequest, err)
-		return
-	}
-	writeJSON(w, http.StatusOK, map[string]any{"task": task})
+	methodNotAllowed(w)
 }
 
 func (a *App) jobsRoot(w http.ResponseWriter, r *http.Request) {

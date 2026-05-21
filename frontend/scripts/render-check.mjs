@@ -22,6 +22,7 @@ try {
   const { AgentPanel } = await server.ssrLoadModule("/src/components/dashboard/AgentPanel.tsx");
   const { LLMPanel } = await server.ssrLoadModule("/src/components/dashboard/LLMPanel.tsx");
   const { MemoryPanel } = await server.ssrLoadModule("/src/components/dashboard/MemoryPanel.tsx");
+  const { TasksPanel } = await server.ssrLoadModule("/src/components/dashboard/TasksPanel.tsx");
 
   assertRendered(App, "http://127.0.0.1:5173/", [
     "ResearchOps Gateway",
@@ -94,7 +95,7 @@ try {
   assertRendered(App, "http://127.0.0.1:5173/#llm", [
     "LLM Settings",
     "LLM Runtime Config",
-    "Runtime Ready",
+    "Local Config Status",
     "Base URL Host",
     "Base URL",
     "API Key",
@@ -118,6 +119,8 @@ try {
     "Drain",
     "Action",
   ]);
+
+  assertRendered(App, "http://127.0.0.1:5173/#tasks", ["Tasks", "Action"]);
 
   assertRendered(App, "http://127.0.0.1:5173/#telegram", [
     "Telegram Bot Settings",
@@ -190,6 +193,21 @@ try {
     React.createElement(LLMPanel, llmPanelRecalledMemoryProps()),
     "LLMPanel recalled memory",
     ["Use Memory", "Memory Scope", "S3 Backup Server Agent", "Recalled Memory", "S3 Agent Ownership", "agent:s3-backup-server"],
+  );
+
+  assertRenderedElement(
+    React.createElement(TasksPanel, {
+      tasks: [{ id: "task-1", title: "Follow up", status: "waiting_confirm", created_at: "2026-05-21T00:00:00Z" }],
+      title: "",
+      due: "",
+      onTitle: () => undefined,
+      onDue: () => undefined,
+      onAdd: () => undefined,
+      onDelete: () => undefined,
+      busy: false,
+    }),
+    "TasksPanel natural status",
+    ["Waiting for confirmation", "Delete Follow up"],
   );
 
   assertRenderedElement(

@@ -1,9 +1,7 @@
 package main
 
 import (
-	"bytes"
 	"context"
-	"encoding/json"
 	"fmt"
 	"strings"
 	"time"
@@ -45,13 +43,11 @@ func telegramReplyHandler(app *server.App) telegram.Handler {
 		case text == "/help" || text == "/commands":
 			return telegramHelp(), nil
 		case text == "/status":
-			var buf bytes.Buffer
 			value, err := status(ctx, app)
 			if err != nil {
 				return "", err
 			}
-			_ = json.NewEncoder(&buf).Encode(value)
-			return buf.String(), nil
+			return telegramStatusSummary(value), nil
 		case text == "/today" || text == "/tasks":
 			tasks, err := app.Tasks.List(ctx, 20)
 			if err != nil {
@@ -82,6 +78,48 @@ func telegramReplyHandler(app *server.App) telegram.Handler {
 			return content, nil
 		}
 	}
+}
+
+func telegramStatusSummary(value server.StatusPayload) string {
+	llmStatus := "LLM needs configuration"
+	if value.LLM.Ready {
+		llmStatus = "LLM config is present"
+	} else if value.LLM.ModelConfigured && value.LLM.BaseURLConfigured && !value.LLM.APIKeyConfigured {
+		llmStatus = "LLM needs an API key"
+	}
+	telegramStatus := "Telegram token missing"
+	if value.Telegram.BotTokenConfigured {
+		telegramStatus = "Telegram token configured"
+	}
+	s3Status := "S3 backup needs configuration"
+	if value.Backup.S3.Ready {
+		s3Status = "S3 backup configured"
+	}
+	queue := value.Queue.ByStatus
+	return strings.Join([]string{
+		"Gateway status:",
+		fmt.Sprintf("- Core: %s", boolStatus(value.OK, "healthy", "unhealthy")),
+		fmt.Sprintf("- %s; model %s", llmStatus, emptyAs(value.LLM.Model, "unknown")),
+		fmt.Sprintf("- %s", telegramStatus),
+		fmt.Sprintf("- Memory: %d saved memories", value.Memory.Total),
+		fmt.Sprintf("- Tasks: %d total", value.Tasks.Total),
+		fmt.Sprintf("- Queue: %d pending, %d running, %d failed", queue["pending"], queue["running"], queue["failed"]),
+		fmt.Sprintf("- %s", s3Status),
+	}, "\n")
+}
+
+func boolStatus(ok bool, yes string, no string) string {
+	if ok {
+		return yes
+	}
+	return no
+}
+
+func emptyAs(value string, fallback string) string {
+	if strings.TrimSpace(value) == "" {
+		return fallback
+	}
+	return value
 }
 
 func telegramHelp() string {

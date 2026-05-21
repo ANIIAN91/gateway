@@ -114,6 +114,27 @@ func TestTelegramHelpCommandListsMenuCommands(t *testing.T) {
 	}
 }
 
+func TestTelegramStatusCommandReturnsNaturalLanguage(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := server.New(config.Config{Name: "Test Go Gateway", LLMBaseURL: "https://code.aniian.com/v1", LLMAPIKey: "test-key", LLMModel: "gpt-5.5"}, st)
+	reply, err := telegramReplyHandler(app)(ctx, "/status")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(reply, "Gateway status:") || !strings.Contains(reply, "LLM config is present") {
+		t.Fatalf("unexpected status reply: %q", reply)
+	}
+	if strings.Contains(reply, "{\"") {
+		t.Fatalf("status reply should be natural language, got JSON-looking reply: %q", reply)
+	}
+}
+
 func TestTelegramToolsCommandListsExecutorCapabilities(t *testing.T) {
 	ctx := context.Background()
 	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))

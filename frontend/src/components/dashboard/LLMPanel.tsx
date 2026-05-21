@@ -114,7 +114,7 @@ export function LLMSettingsCard({
   const runtimeHost = status?.llm?.base_url_host || (status ? "Missing" : "Loading");
   const runtimeHostTone = !status ? "info" : runtimeHost && runtimeHost !== "Missing" && runtimeHost !== "invalid" ? "ok" : "warn";
   const runtimeReadyValue = runtimeReady
-    ? "Ready"
+    ? "Configured locally"
     : !status
       ? "Loading"
       : status.llm?.base_url_configured && status.llm?.model_configured && !status.llm?.api_key_configured
@@ -161,7 +161,7 @@ export function LLMSettingsCard({
       badgeLabel={status?.config?.llm_model ? "Configured" : "Needs config"}
     >
         <DashboardStatusGrid columns="three">
-          <StatusRow label="Runtime Ready" value={runtimeReadyValue} tone={runtimeReadyTone} />
+          <StatusRow label="Local Config Status" value={runtimeReadyValue} tone={runtimeReadyTone} />
           <StatusRow label="Runtime Model" value={modelValue} tone={modelTone} />
           <StatusRow label="Base URL Host" value={runtimeHost} tone={runtimeHostTone} />
         </DashboardStatusGrid>

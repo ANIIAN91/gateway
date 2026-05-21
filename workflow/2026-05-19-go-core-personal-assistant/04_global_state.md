@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 141 Telegram command menu registration.
+Part 142 Task deletion and natural-language status.
 
 ## Completed Work
 
@@ -155,10 +155,11 @@ Part 141 Telegram command menu registration.
 - Part 139 Telegram plain text now uses the LLM chat path with memory enabled, while task creation is explicit through `/task <title>`.
 - Part 140 Telegram plain text now uses the Telegram Interface Agent memory scope `agent:telegram-interface`, preventing unrelated global or other-Agent memories from entering Telegram chat context.
 - Part 141 Telegram startup now registers slash-command menu suggestions with `setMyCommands`, and `/help`, `/commands`, and `/tools` expose command discovery inside chat.
+- Part 142 Tasks now have audited deletion through API and UI, task states render as natural-language labels, frontend LLM errors unwrap raw JSON into guidance, and Telegram `/status` returns a readable summary.
 
 ## Current Work
 
-Part 141 Telegram command menu registration.
+Part 142 Task deletion and natural-language status.
 
 ## Blockers
 
@@ -166,11 +167,11 @@ None currently.
 
 ## Next Step
 
-Run full handoff verification for Part 141, commit, and continue improving Agent/Memory/Telegram workflow experience.
+Run full handoff verification for Part 142, commit, and continue improving Agent/Memory/Telegram workflow experience.
 
 ## Status Sentence
 
-第一百四十一部分执行阶段，Telegram 命令菜单注册和聊天内命令发现已补齐，目标仍待用户验收。
+第一百四十二部分执行阶段，任务删除和自然语言状态/错误展示已补齐，目标仍待用户验收。
 
 ## Last Update
 

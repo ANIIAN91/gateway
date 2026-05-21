@@ -282,10 +282,32 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
     ...init,
   });
   if (!response.ok) {
-    const text = await response.text();
-    throw new Error(text || response.statusText);
+    throw new Error(await readableHTTPError(response));
   }
   return response.json() as Promise<T>;
+}
+
+async function readableHTTPError(response: Response): Promise<string> {
+  const text = await response.text();
+  let message = text.trim() || response.statusText;
+  if (text.trim().startsWith("{")) {
+    try {
+      const decoded = JSON.parse(text) as { error?: string };
+      message = decoded.error?.trim() || message;
+    } catch {
+      // Keep the plain response text when the server did not return JSON.
+    }
+  }
+  if (/llm request failed:\s*401 Unauthorized/i.test(message)) {
+    return "LLM provider rejected the API key. Save a valid API key in LLM Settings, then try again.";
+  }
+  if (/llm request failed:\s*403/i.test(message)) {
+    return "LLM provider refused this request. Check the API key permissions and selected model.";
+  }
+  if (/llm request failed:\s*404/i.test(message)) {
+    return "LLM provider did not find the selected model or endpoint. Check Base URL and Model.";
+  }
+  return message || `Request failed with HTTP ${response.status}`;
 }
 
 export const api = {
@@ -293,6 +315,8 @@ export const api = {
   tasks: () => request<{ tasks: Task[] }>("/tasks"),
   createTask: (title: string, dueAt: string) =>
     request<{ task: Task }>("/tasks", { method: "POST", body: JSON.stringify({ title, due_at: dueAt }) }),
+  deleteTask: (id: string) =>
+    request<{ task: Task }>(`/tasks/${encodeURIComponent(id)}`, { method: "DELETE" }),
   jobs: () => request<{ jobs: Job[] }>("/queue/jobs"),
   enqueueJob: (jobType: string, input: string) =>
     request<{ job: Job }>("/queue/jobs", {

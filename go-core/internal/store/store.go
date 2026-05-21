@@ -213,6 +213,49 @@ func (s *Store) UpdateTaskStatus(ctx context.Context, id, status, actor, reason 
 	return s.GetTask(ctx, id)
 }
 
+func (s *Store) DeleteTask(ctx context.Context, id, actor, reason string) (Task, error) {
+	task, err := s.GetTask(ctx, id)
+	if err != nil {
+		return Task{}, err
+	}
+	if actor == "" {
+		actor = "go-core"
+	}
+	if reason == "" {
+		reason = "manual task deletion"
+	}
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return Task{}, err
+	}
+	defer tx.Rollback()
+	result, err := tx.ExecContext(ctx, "DELETE FROM task_instances WHERE id = ?", id)
+	if err != nil {
+		return Task{}, err
+	}
+	affected, err := result.RowsAffected()
+	if err != nil {
+		return Task{}, err
+	}
+	if affected != 1 {
+		return Task{}, errors.New("task not found")
+	}
+	if task.TemplateID != nil {
+		_, err = tx.ExecContext(ctx, `DELETE FROM task_templates
+WHERE id = ? AND NOT EXISTS (SELECT 1 FROM task_instances WHERE template_id = ?)`, *task.TemplateID, *task.TemplateID)
+		if err != nil {
+			return Task{}, err
+		}
+	}
+	if err := insertAudit(ctx, tx, actor, "delete_task", "task_instance", &id, "allow", reason); err != nil {
+		return Task{}, err
+	}
+	if err := tx.Commit(); err != nil {
+		return Task{}, err
+	}
+	return task, nil
+}
+
 func (s *Store) AddAudit(ctx context.Context, actor, action, targetType string, targetID *string, decision, reason string) (AuditLog, error) {
 	id := NewID()
 	if _, err := s.db.ExecContext(ctx, `INSERT INTO audit_logs

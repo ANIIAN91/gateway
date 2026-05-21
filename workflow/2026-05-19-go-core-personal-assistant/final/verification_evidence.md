@@ -6,7 +6,7 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 141 Telegram command menu registration
+# passed after Part 142 Task deletion and natural-language status
 ```
 
 The handoff gate currently runs:
@@ -445,6 +445,12 @@ cd go-core && go test ./cmd/researchops-gateway ./internal/server
 
 cd go-core && go test ./cmd/researchops-gateway ./internal/telegram ./internal/server
 # passed after Part 141 Telegram command menu registration
+
+cd go-core && go test ./cmd/researchops-gateway ./internal/store ./internal/tasks ./internal/server
+# passed after Part 142 Task deletion and natural-language status
+
+cd frontend && npm run build
+# passed after Part 142 Task deletion and natural-language status
 ```
 
 ## Residual Scope Notes

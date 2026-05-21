@@ -45,3 +45,14 @@ func (s *Service) Transition(ctx context.Context, id, next, actor, reason string
 	}
 	return s.store.UpdateTaskStatus(ctx, id, next, actor, reason)
 }
+
+func (s *Service) Delete(ctx context.Context, id, actor, reason string) (store.Task, error) {
+	id = strings.TrimSpace(id)
+	if id == "" {
+		return store.Task{}, errors.New("task id is required")
+	}
+	if actor == "" {
+		actor = "go-core"
+	}
+	return s.store.DeleteTask(ctx, id, actor, reason)
+}

@@ -98,6 +98,13 @@ export function useGatewayDashboard() {
     });
   }
 
+  async function deleteTask(id: string) {
+    await runQuietDashboardAction("Delete task failed", async () => {
+      await api.deleteTask(id);
+      await refresh();
+    });
+  }
+
   async function enqueueJob() {
     if (!jobType.trim()) return;
     await runQuietDashboardAction("Enqueue failed", async () => {
@@ -261,6 +268,7 @@ export function useGatewayDashboard() {
     counts,
     refresh,
     addTask,
+    deleteTask,
     enqueueJob,
     saveS3Config,
     saveLLMConfig,

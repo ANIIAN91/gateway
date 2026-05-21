@@ -22,12 +22,12 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/workflow-doctor.sh`: 118 lines after Part 107.
 - `README.md`: 317 lines after Part 89.
 - `agents/README.md`: 30 lines after Part 89.
-- `docs/API.md`: 203 lines after Part 141.
+- `docs/API.md`: 206 lines after Part 142.
 - `docs/HYBRID_ARCHITECTURE.md`: 129 lines after Part 141.
-- `docs/RUNBOOK.md`: 362 lines after Part 141.
+- `docs/RUNBOOK.md`: 364 lines after Part 142.
 - `docs/TELEGRAM_SETUP.md`: 51 lines after Part 141.
 - `docs/ACCEPTANCE.md`: 145 lines after Part 91.
-- `docs/REVIEW_PACKET.md`: 170 lines after Part 141.
+- `docs/REVIEW_PACKET.md`: 172 lines after Part 142.
 - New Go and frontend files should be split before 500 lines.
 - `src/researchops_gateway/config.py`: 147 lines after Part 71.
 - `src/researchops_gateway/executor/local_executor.py`: 264 lines after Part 71.
@@ -35,15 +35,15 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `src/researchops_gateway/api.py`: 194 lines after Part 73.
 - `tests/test_s3_backup_executor.py`: 131 lines after Part 71.
 - `tests/test_executor_api.py`: 130 lines after Part 73.
-- `go-core/internal/store/store.go`: 429 lines after Part 101.
+- `go-core/internal/store/store.go`: 472 lines after Part 142.
 - `go-core/internal/store/memory.go`: 270 lines after Part 102.
 - `go-core/internal/store/memory_test.go`: 71 lines after Part 105.
 - `go-core/internal/store/aggregates.go`: 35 lines after Part 10.
 - `go-core/internal/store/jobs.go`: 119 lines after Part 06 split.
 - `go-core/cmd/researchops-gateway/main.go`: 318 lines after Part 139 split.
 - `go-core/cmd/researchops-gateway/agents.go`: 105 lines after Part 137 split.
-- `go-core/cmd/researchops-gateway/telegram.go`: 115 lines after Part 141.
-- `go-core/cmd/researchops-gateway/telegram_test.go`: 146 lines after Part 141.
+- `go-core/cmd/researchops-gateway/telegram.go`: 153 lines after Part 142.
+- `go-core/cmd/researchops-gateway/telegram_test.go`: 167 lines after Part 142.
 - `go-core/cmd/researchops-gateway/memory.go`: 86 lines after Part 101.
 - `go-core/cmd/researchops-gateway/main_test.go`: 70 lines after Part 89.
 - `go-core/internal/config/config.go`: 94 lines after Part 86.
@@ -66,12 +66,13 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/server/agents_registry.go`: 248 lines after Part 132 split.
 - `go-core/internal/server/agents_test.go`: 194 lines after Part 101.
 - `go-core/internal/server/agents_profiles_test.go`: 362 lines after Part 94.
-- `frontend/src/App.tsx`: 251 lines after Part 103.
-- `frontend/src/hooks/useGatewayDashboard.ts`: 278 lines after Part 104.
-- `frontend/src/api.ts`: 352 lines after Part 104.
+- `frontend/src/App.tsx`: 261 lines after Part 142.
+- `frontend/src/hooks/useGatewayDashboard.ts`: 297 lines after Part 142.
+- `frontend/src/api.ts`: 383 lines after Part 142.
 - `frontend/src/components/dashboard/QueuePanel.tsx`: 80 lines.
 - `frontend/src/components/dashboard/OverviewPanel.tsx`: 115 lines after Part 85.
-- `frontend/src/components/dashboard/TasksPanel.tsx`: 50 lines.
+- `frontend/src/components/dashboard/TasksPanel.tsx`: 55 lines after Part 142.
+- `frontend/src/components/dashboard/task-tone.ts`: 27 lines after Part 142.
 - `frontend/src/components/dashboard/DashboardPrimitives.tsx`: 178 lines after Part 118.
 - `frontend/src/components/dashboard/LLMPanel.tsx`: 173 lines after Part 118.
 - `frontend/src/components/dashboard/AgentPanel.tsx`: 195 lines after Part 135.
@@ -87,13 +88,13 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/server/memory_test.go`: 310 lines after Part 138.
 - `go-core/internal/server/s3_config.go`: 175 lines after Part 73.
 - `scripts/start-go-core.sh`: 112 lines after Part 101.
-- `go-core/internal/server/server.go`: 427 lines after Part 139, below limit.
+- `go-core/internal/server/server.go`: 441 lines after Part 142, below limit.
 - `go-core/internal/server/status_test.go`: 356 lines after Part 91.
-- `go-core/internal/server/server_test.go`: 460 lines after Part 90.
+- `go-core/internal/server/server_test.go`: 484 lines after Part 142.
 - `go-core/internal/server/queue_test.go`: 195 lines after Part 27.
 - `frontend/src/components/dashboard/TelegramPanel.tsx`: 90 lines after Part 118.
 - `frontend/src/components/dashboard/OpsPanel.tsx`: 47 lines after Part 117.
-- `frontend/scripts/render-check.mjs`: 275 lines after Part 136 split.
+- `frontend/scripts/render-check.mjs`: 293 lines after Part 142.
 - `frontend/scripts/render-check-fixtures.mjs`: 223 lines after Part 136 split.
 - `scripts/local-stack-status.sh`: 90 lines after Part 91.
 - `scripts/review-status.sh`: 347 lines after Part 101.

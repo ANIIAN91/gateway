@@ -66,6 +66,7 @@ export default function App() {
     counts,
     refresh,
     addTask,
+    deleteTask,
     enqueueJob,
     saveS3Config,
     saveLLMConfig,
@@ -196,6 +197,7 @@ export default function App() {
               onTitle={setTaskTitle}
               onDue={setTaskDue}
               onAdd={addTask}
+              onDelete={deleteTask}
               busy={busy}
             />
           ) : null}

@@ -41,8 +41,22 @@ func TestStoreTaskQueueAudit(t *testing.T) {
 	if taskCounts.Total != 1 || taskCounts.ByStatus["overdue"] != 1 {
 		t.Fatalf("unexpected task counts: %#v", taskCounts)
 	}
+	deleted, err := st.DeleteTask(ctx, task.ID, "test", "operator removed duplicate task")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if deleted.ID != task.ID {
+		t.Fatalf("unexpected deleted task: %#v", deleted)
+	}
+	taskCounts, err = st.CountTasksByStatus(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if taskCounts.Total != 0 {
+		t.Fatalf("deleted task should not be counted: %#v", taskCounts)
+	}
 
-	job, err := st.EnqueueJob(ctx, &task.ID, "script", "python", `{"name":"check"}`)
+	job, err := st.EnqueueJob(ctx, nil, "script", "python", `{"name":"check"}`)
 	if err != nil {
 		t.Fatal(err)
 	}

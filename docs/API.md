@@ -92,6 +92,7 @@ POST /tasks
 ```http
 GET /tasks
 GET /tasks/today
+DELETE /tasks/{task_id}
 POST /tasks/done
 {"query":"信用卡还款"}
 ```
@@ -150,6 +151,8 @@ POST /agent/config/s3
 ```
 
 `POST /queue/jobs/{job_id}/cancel` only cancels jobs that are still `pending`; non-pending jobs return a conflict. `POST /queue/drain` uses `RESEARCHOPS_QUEUE_WORKER_BATCH_SIZE` when no `limit` query parameter is supplied. Explicit limits are honored up to the service cap of 100 jobs per request.
+
+`DELETE /tasks/{task_id}` removes a task from the active task list and records `delete_task` audit evidence. It is intended for manual cleanup of duplicate or unwanted tasks.
 
 `/agent/config/s3` is the canonical local Agent settings path for the S3 Backup Server Agent. `/config/s3` remains available for compatibility. Read responses return endpoint, bucket, region, prefix, and readiness flags only; access key values and secret access keys are not returned.
 

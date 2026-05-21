@@ -53,6 +53,30 @@ func TestAPIReadinessTasksQueueAudit(t *testing.T) {
 	if created.Task.Status != "waiting_confirm" {
 		t.Fatalf("unexpected task status: %s", created.Task.Status)
 	}
+	req, err := http.NewRequest(http.MethodDelete, server.URL+"/tasks/"+created.Task.ID, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp, err = http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("delete task status = %d", resp.StatusCode)
+	}
+	resp, err = http.Get(server.URL + "/tasks")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var listed struct {
+		Tasks []store.Task `json:"tasks"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&listed); err != nil {
+		t.Fatal(err)
+	}
+	if len(listed.Tasks) != 0 {
+		t.Fatalf("deleted task should not be listed: %#v", listed.Tasks)
+	}
 
 	resp, err = http.Post(server.URL+"/queue/jobs", "application/json", bytes.NewBufferString(`{"job_type":"script","executor":"python"}`))
 	if err != nil {
