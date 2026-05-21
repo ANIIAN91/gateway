@@ -107,7 +107,7 @@ func TestTelegramHelpCommandListsMenuCommands(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, expected := range []string{"/help", "/commands", "/status", "/tasks", "/task", "/remember", "/memory", "/tools"} {
+	for _, expected := range []string{"/help", "/commands", "/status", "/tasks", "/task", "/remember", "/memory", "/forget", "/tools"} {
 		if !strings.Contains(reply, expected) {
 			t.Fatalf("expected help reply to include %s, got: %q", expected, reply)
 		}
@@ -146,6 +146,56 @@ func TestTelegramRememberAndMemoryUseTelegramScope(t *testing.T) {
 	}
 	if !strings.Contains(reply, "telegram scoped preference") || strings.Contains(reply, "global scope") {
 		t.Fatalf("unexpected memory search reply: %q", reply)
+	}
+}
+
+func TestTelegramForgetOnlyDeletesTelegramScopedMemoryByID(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	global, err := st.CreateMemory(ctx, "global", "note", "Global preference", "telegram delete candidate should not leak from global scope", nil, "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	scoped, err := st.CreateMemory(ctx, telegramInterfaceMemoryScope, "note", "Telegram preference", "telegram delete candidate", nil, "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	app := server.New(config.Config{Name: "Test Go Gateway", LLMModel: "mock"}, st)
+	handler := telegramReplyHandler(app)
+	listReply, err := handler(ctx, "/memory delete candidate")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(listReply, "id:"+scoped.ID[:8]) || strings.Contains(listReply, global.ID[:8]) {
+		t.Fatalf("unexpected memory list reply: %q", listReply)
+	}
+	queryReply, err := handler(ctx, "/forget delete candidate")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(queryReply, "Use /forget <id>") {
+		t.Fatalf("expected query forget to require ID, got: %q", queryReply)
+	}
+	if _, err := st.GetMemory(ctx, scoped.ID); err != nil {
+		t.Fatalf("query forget should not delete memory: %v", err)
+	}
+	forgetReply, err := handler(ctx, "/forget "+scoped.ID[:8])
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(forgetReply, "Forgot: Telegram preference") || !strings.Contains(forgetReply, telegramInterfaceMemoryScope) {
+		t.Fatalf("unexpected forget reply: %q", forgetReply)
+	}
+	if _, err := st.GetMemory(ctx, scoped.ID); err == nil {
+		t.Fatal("expected Telegram scoped memory to be forgotten")
+	}
+	if _, err := st.GetMemory(ctx, global.ID); err != nil {
+		t.Fatalf("global memory should remain untouched: %v", err)
 	}
 }
 

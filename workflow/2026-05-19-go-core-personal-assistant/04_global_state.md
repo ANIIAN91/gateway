@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 143 Telegram explicit memory commands.
+Part 144 Telegram memory forget command.
 
 ## Completed Work
 
@@ -157,10 +157,11 @@ Part 143 Telegram explicit memory commands.
 - Part 141 Telegram startup now registers slash-command menu suggestions with `setMyCommands`, and `/help`, `/commands`, and `/tools` expose command discovery inside chat.
 - Part 142 Tasks now have audited deletion through API and UI, task states render as natural-language labels, frontend LLM errors unwrap raw JSON into guidance, and Telegram `/status` returns a readable summary.
 - Part 143 Telegram now supports explicit `/remember` writes and `/memory` scoped search for `agent:telegram-interface` memories without automatically recording ordinary chat.
+- Part 144 Telegram now supports `/forget <id>` for audited deletion of `agent:telegram-interface` memories, while query text only lists candidates.
 
 ## Current Work
 
-Part 143 Telegram explicit memory commands.
+Part 144 Telegram memory forget command.
 
 ## Blockers
 
@@ -168,11 +169,11 @@ None currently.
 
 ## Next Step
 
-Run full handoff verification for Part 143, commit, and continue improving Agent/Memory/Telegram workflow experience.
+Run full handoff verification for Part 144, restart Telegram bot so `/forget` is registered, and continue simplifying growing Telegram command code if needed.
 
 ## Status Sentence
 
-第一百四十三部分执行阶段，Telegram 显式记忆写入和范围内搜索已补齐，目标仍待用户验收。
+第一百四十四部分执行阶段，Telegram 记忆删除闭环已补齐，目标仍待用户验收。
 
 ## Last Update
 

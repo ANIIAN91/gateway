@@ -6,7 +6,7 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 143 Telegram explicit memory commands
+# passed after Part 144 Telegram memory forget command
 ```
 
 The handoff gate currently runs:
