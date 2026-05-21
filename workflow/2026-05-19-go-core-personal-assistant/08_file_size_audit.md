@@ -40,7 +40,8 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/store/memory_test.go`: 71 lines after Part 105.
 - `go-core/internal/store/aggregates.go`: 35 lines after Part 10.
 - `go-core/internal/store/jobs.go`: 119 lines after Part 06 split.
-- `go-core/cmd/researchops-gateway/main.go`: 453 lines after Part 101.
+- `go-core/cmd/researchops-gateway/main.go`: 358 lines after Part 137 split.
+- `go-core/cmd/researchops-gateway/agents.go`: 105 lines after Part 137 split.
 - `go-core/cmd/researchops-gateway/memory.go`: 86 lines after Part 101.
 - `go-core/cmd/researchops-gateway/main_test.go`: 70 lines after Part 89.
 - `go-core/internal/config/config.go`: 94 lines after Part 86.
@@ -94,10 +95,10 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/review-status.sh`: 347 lines after Part 101.
 - `scripts/smoke.sh`: 339 lines after Part 134.
 - `scripts/frontend-source-smoke.py`: 193 lines after Part 135.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 126 lines after Part 136.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 176 lines after Part 136.
-- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 442 lines after Part 136.
-- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 160 lines after Part 136.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 127 lines after Part 137.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 177 lines after Part 137.
+- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 445 lines after Part 137.
+- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 161 lines after Part 137.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions

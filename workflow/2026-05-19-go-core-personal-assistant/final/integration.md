@@ -158,3 +158,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 134 self-contained Agent scan memory-scope smoke: smoke now creates a temporary non-secret Agent profile and proves CLI preview returns `agent:custom-file-lab-server-ops` even when the configured Agent directory is empty.
 - Part 135 Agent scan empty-state workflow: empty scan previews now show a distinct `No profiles` state and jump to the Commands page profile template through shared dashboard hash navigation.
 - Part 136 render-check fixture split: large Agent, LLM, and Memory SSR fixtures now live in `render-check-fixtures.mjs`, keeping `render-check.mjs` focused on assertions.
+- Part 137 Agent CLI command split: `agentsCommand` moved to `agents.go`, keeping scan/add/edit/archive/restore CLI behavior focused and out of the main command router.

@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 136 render-check fixture split.
+Part 137 Agent CLI command split.
 
 ## Completed Work
 
@@ -150,10 +150,11 @@ Part 136 render-check fixture split.
 - Part 134 smoke now uses a temporary non-secret Agent profile fixture to prove CLI scan preview produces the expected `agent:custom-file-...` memory scope even when the configured Agent directory is empty.
 - Part 135 Agent File Scan now shows a distinct empty state with an `Open Commands` action to the local Agent profile template, using a shared dashboard hash-navigation helper.
 - Part 136 frontend render-check fixtures now live in a sibling module, reducing `render-check.mjs` below the 500-line split target while preserving assertions.
+- Part 137 Agent CLI command handling now lives in `go-core/cmd/researchops-gateway/agents.go`, reducing `main.go` and giving Agent scan/lifecycle CLI expansion a focused home.
 
 ## Current Work
 
-Part 136 render-check fixture split.
+Part 137 Agent CLI command split.
 
 ## Blockers
 
@@ -161,11 +162,11 @@ None currently.
 
 ## Next Step
 
-Run full handoff verification for Part 136, commit, and continue improving Agent/Memory workflow experience.
+Run full handoff verification for Part 137, commit, and continue improving Agent/Memory workflow experience.
 
 ## Status Sentence
 
-第一百三十六部分执行阶段，frontend render-check fixture 已拆分，保持覆盖同时降低后续 Agent/Memory UI 验证的维护成本，目标仍待用户验收。
+第一百三十七部分执行阶段，Agent CLI 命令处理已经从 main.go 拆出，保持行为不变并降低后续扩展成本，目标仍待用户验收。
 
 ## Last Update
 
