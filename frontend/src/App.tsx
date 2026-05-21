@@ -245,7 +245,7 @@ function readTabFromLocation(): Tab {
   const queryTab = params.get("tab");
   if (isTab(queryTab)) return queryTab;
 
-  const hashTab = window.location.hash.replace(/^#/, "");
+  const hashTab = window.location.hash.replace(/^#/, "").split(":", 1)[0];
   if (isTab(hashTab)) return hashTab;
 
   return "overview";

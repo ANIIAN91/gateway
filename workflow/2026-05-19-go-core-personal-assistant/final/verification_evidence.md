@@ -6,7 +6,7 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 149 Store core responsibility split
+# passed after Part 150 Agent and LLM flow polish
 ```
 
 The handoff gate currently runs:

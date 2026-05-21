@@ -48,7 +48,8 @@ try {
     "Open Memory",
     "Open LLM",
     "Open Telegram",
-    "Open Commands",
+    "Open S3 Config",
+    "Open SSH Status",
     "Endpoint URL",
     "Save Config",
     "S3 Runtime Config",
@@ -63,6 +64,13 @@ try {
     "Telegram Local Check Command",
     "make s3-check",
     "make bitwarden-check",
+  ]);
+
+  assertRendered(App, "http://127.0.0.1:5173/#agents:s3-config", [
+    "Agent Registry",
+    "S3 Backup Server Agent",
+    "S3 Runtime Config",
+    "Endpoint URL",
   ]);
 
   assertRendered(App, "http://127.0.0.1:5173/?tab=agents", [
@@ -107,7 +115,7 @@ try {
     "LLM Chat",
     "Use Memory",
   ]);
-  assertNotRendered(App, "http://127.0.0.1:5173/#llm", ["Local Check Command"]);
+  assertNotRendered(App, "http://127.0.0.1:5173/#llm", ["Local Check Command", "Memory Scope", "Agent Scope"]);
 
   assertRendered(App, "http://127.0.0.1:5173/?tab=llm", [
     "LLM Settings",

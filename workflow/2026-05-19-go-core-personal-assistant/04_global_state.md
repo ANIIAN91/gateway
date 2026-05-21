@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 149 Store core responsibility split.
+Part 150 Agent and LLM flow polish.
 
 ## Completed Work
 
@@ -163,10 +163,11 @@ Part 149 Store core responsibility split.
 - Part 147 LLM provider selection now supports OpenAI Chat, OpenAI Responses, and Local Codex; the LLM page no longer exposes Agent Memory Scope controls.
 - Part 148 LLM provider implementations are split into focused OpenAI Chat, OpenAI Responses, and Local Codex files while preserving behavior.
 - Part 149 Store core is split into DB lifecycle, tasks, audit, ID helpers, and schema files while preserving public store behavior.
+- Part 150 Agent Registry S3/Bitwarden actions now target their Agents-page sections, and Local Codex 401 guidance is Codex-specific.
 
 ## Current Work
 
-Part 149 Store core responsibility split.
+Part 150 Agent and LLM flow polish.
 
 ## Blockers
 
@@ -174,11 +175,11 @@ None currently.
 
 ## Next Step
 
-Run full handoff verification for Part 149 and restart the local Go core so the running service uses the latest store split.
+Run full handoff verification for Part 150 and restart the local services so the running frontend uses the latest Agent navigation.
 
 ## Status Sentence
 
-第一百四十九部分执行阶段，Store 核心职责已拆分，目标仍待用户验收。
+第一百五十部分执行阶段，Agent 与 LLM 使用流程已收窄打磨，目标仍待用户验收。
 
 ## Last Update
 

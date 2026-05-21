@@ -311,6 +311,9 @@ async function readableHTTPError(response: Response): Promise<string> {
       // Keep the plain response text when the server did not return JSON.
     }
   }
+  if (/local codex request failed/i.test(message) && /(401|unauthorized)/i.test(message)) {
+    return "Local Codex rejected its configured credentials. Run codex login or fix the Codex provider config, then try again.";
+  }
   if (/llm request failed:\s*401 Unauthorized/i.test(message)) {
     return "LLM provider rejected the API key. Save a valid API key in LLM Settings, then try again.";
   }

@@ -95,13 +95,17 @@ export function AgentPanel({
       <CreateAgentProfileCard busy={busy} onCreateAgent={onCreateAgent} />
       <AgentFileScanCard preview={scanPreview} onOpenCommands={() => openDashboardHash("commands")} />
       <ArchivedAgentProfilesCard profiles={archivedProfiles} busy={busy} onRestoreAgent={onRestoreAgent} />
-      <S3BackupAgentSettingsCard
-        status={status}
-        s3Config={s3Config}
-        busy={busy}
-        onSaveConfig={onSaveS3Config}
-      />
-      <BitwardenOpsSettingsCard status={status} />
+      <div data-dashboard-section="s3-config">
+        <S3BackupAgentSettingsCard
+          status={status}
+          s3Config={s3Config}
+          busy={busy}
+          onSaveConfig={onSaveS3Config}
+        />
+      </div>
+      <div data-dashboard-section="bitwarden-config">
+        <BitwardenOpsSettingsCard status={status} />
+      </div>
     </div>
   );
 }
@@ -190,6 +194,8 @@ function actionForAgent(agent: AgentDescriptor): AgentAction | undefined {
   if (agent.id === "memory-core") return { label: "Open Memory", targetHash: "memory" };
   if (agent.id === "llm-runtime") return { label: "Open LLM", targetHash: "llm" };
   if (agent.id === "telegram-interface") return { label: "Open Telegram", targetHash: "telegram" };
-  if (agent.job_type || agent.id === "bitwarden-ssh-ops") return { label: "Open Commands", targetHash: "commands" };
+  if (agent.id === "s3-backup-server") return { label: "Open S3 Config", targetHash: "agents:s3-config" };
+  if (agent.id === "bitwarden-ssh-ops") return { label: "Open SSH Status", targetHash: "agents:bitwarden-config" };
+  if (agent.job_type) return { label: "Open Commands", targetHash: "commands" };
   return undefined;
 }

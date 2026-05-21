@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 149
+- Latest committed Part at this audit: Part 150
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -18,7 +18,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 | Requirement | Evidence | Current Status |
 |---|---|---|
-| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_149/*`; `make workflow-doctor` | Verified |
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_150/*`; `make workflow-doctor` | Verified |
 | Keep final acceptance audit current | `scripts/workflow-doctor.sh` requires `final/acceptance_audit.md` to mention the latest Part | Verified |
 | Make final audit discoverable from terminal status | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state` | Verified |
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
@@ -52,6 +52,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Frontend settings-card shell is simplified (`part_117`) | `DashboardSettingsCard` owns the shared settings-card title, status badge, and content grid while LLM, Telegram Bot, S3, and Bitwarden panels keep their own readiness logic | Verified |
 | Frontend settings status-grid layout is simplified (`part_118`) | `DashboardStatusGrid` owns repeated status-row grid classes while LLM, Telegram Bot, S3, and Bitwarden panels keep their own status values and readiness logic | Verified |
 | Agent Registry usage flow is improved (`part_119`) | Built-in Agent rows expose safe UI entry points for Memory, LLM, Telegram Bot, and Command workflows; custom Agent Profiles remain registry-only | Verified |
+| Agent Registry actions target owned settings (`part_150`) | S3 and Bitwarden built-in Agent rows now target `#agents:s3-config` / `#agents:bitwarden-config` sections instead of making Command the primary settings path | Verified |
 | Agent-scoped memory flow is improved (`part_120`) | Memory page derives `Agent Scope` shortcuts from current Agent descriptors and fills both create-memory scope and search scope without changing backend memory or Agent execution contracts | Verified |
 | Agent profile create/scan flow is easier to use (`part_121`) | Command page exposes an `Agent Profile Template Command` that creates an ignored non-secret `*.local.json` profile and runs existing scan preview/import/readback commands | Verified |
 | Agent-scoped terminal memory flow is documented (`part_122`) | Command page Memory examples include `agent:s3-backup-server` create/search commands using existing `/memory` endpoints and no secrets | Verified |
@@ -75,9 +76,10 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Telegram chat uses Agent-scoped memory (`part_140`) | Telegram handler tests seed global and `agent:telegram-interface` memories, then prove only the Telegram Interface Agent memory is injected into ordinary chat | Verified |
 | Telegram command menu is discoverable (`part_141`) | Bot tests prove `setMyCommands` registration payload and error reporting; handler tests prove `/help` and `/tools` replies | Verified |
 | Telegram command menu can be verified (`part_146`) | `telegram commands` / `make telegram-menu-check` calls `getMyCommands`, reports registered/expected/missing/unexpected command names, and tests prove mismatch detection plus token redaction | Verified |
-| Web LLM chat stays focused (`part_147`) | The LLM page keeps `Use Memory` and recalled-memory display but no longer exposes Agent Memory Scope controls; API callers can still send `memory_scope` | Verified |
+| Web LLM chat stays focused (`part_147`, `part_150`) | The LLM page keeps `Use Memory` and recalled-memory display but no longer exposes Agent Memory Scope controls; render-check now blocks `Memory Scope` and `Agent Scope`; API callers can still send `memory_scope` | Verified |
 | Tasks can be deleted and statuses are readable (`part_142`) | Store/server tests prove `DELETE /tasks/{id}` removes tasks with audit evidence; render-check proves task states render as natural-language labels | Verified |
 | LLM and Telegram status errors are readable (`part_142`) | Frontend API unwraps backend error JSON and maps LLM 401/403/404 to guidance; Telegram handler test proves `/status` is a readable summary | Verified |
+| Local Codex auth guidance is distinct (`part_150`) | Frontend error mapping recognizes Local Codex unauthorized output and points to Codex CLI credentials rather than LLM API key storage | Verified |
 | Telegram can explicitly manage scoped memory (`part_143`) | Telegram handler tests prove `/remember` creates `agent:telegram-interface` memory and `/memory` excludes global memories | Verified |
 | Telegram can forget scoped memory (`part_144`) | Telegram handler tests prove `/forget <id>` deletes only `agent:telegram-interface` memory and leaves similarly matched global memories untouched | Verified |
 | Telegram command code remains extensible (`part_145`) | Telegram memory helpers live in `telegram_memory.go`, keeping `telegram.go` focused on routing/status/help/tools while the same handler tests pass | Verified |
