@@ -268,6 +268,37 @@ try {
     "AgentPanel built-in archive row",
     ["Edit Core Gateway Agent", "Archive Core Gateway Agent"],
   );
+  assertRenderedElement(
+    React.createElement(AgentPanel, {
+      status: null,
+      agents: [
+        {
+          id: "core-gateway",
+          name: "Core Gateway Agent",
+          kind: "core",
+          capability: "tasks / queue / audit",
+          status: "Active",
+          tone: "ok",
+          ready: true,
+          configured: true,
+          available: true,
+          planned: false,
+        },
+      ],
+      archivedProfiles: [],
+      scanPreview: { directory: "../agents", files: 0, valid: 0, skipped: 0, errors: [], profiles: [] },
+      s3Config: null,
+      busy: false,
+      onSaveS3Config: async () => ({}),
+      onScanAgents: async () => ({ directory: "../agents", files: 0, valid: 0, imported: 0, updated: 0, skipped: 0, errors: [], agent_profiles: [] }),
+      onCreateAgent: async () => undefined,
+      onUpdateAgent: async () => undefined,
+      onArchiveAgent: async () => undefined,
+      onRestoreAgent: async () => undefined,
+    }),
+    "AgentPanel empty scan action",
+    ["No profiles", "No profiles detected", "Open Commands"],
+  );
 
   assertRenderedElement(
     React.createElement(LLMPanel, {

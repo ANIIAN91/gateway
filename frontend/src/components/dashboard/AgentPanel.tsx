@@ -10,6 +10,7 @@ import { AgentFileScanCard } from "./AgentFileScanCard";
 import { AgentRow, ArchivedAgentProfilesCard, CreateAgentProfileCard } from "./AgentProfileCards";
 import type { AgentAction } from "./AgentProfileCards";
 import { DashboardInlineStateText } from "./DashboardPrimitives";
+import { openDashboardHash } from "./dashboardNavigation";
 import { BitwardenOpsSettingsCard } from "./OpsPanel";
 import { S3BackupAgentSettingsCard } from "./S3AgentSettingsCard";
 
@@ -92,7 +93,7 @@ export function AgentPanel({
       </Card>
 
       <CreateAgentProfileCard busy={busy} onCreateAgent={onCreateAgent} />
-      <AgentFileScanCard preview={scanPreview} />
+      <AgentFileScanCard preview={scanPreview} onOpenCommands={() => openDashboardHash("commands")} />
       <ArchivedAgentProfilesCard profiles={archivedProfiles} busy={busy} onRestoreAgent={onRestoreAgent} />
       <S3BackupAgentSettingsCard
         status={status}

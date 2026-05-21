@@ -1,16 +1,28 @@
+import { Terminal } from "lucide-react";
+
 import type { AgentScanPreviewResponse } from "../../api";
 import { Badge } from "../ui/badge";
+import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { DashboardCopyValue } from "./DashboardPrimitives";
 
-export function AgentFileScanCard({ preview }: { preview: AgentScanPreviewResponse | null }) {
+export function AgentFileScanCard({
+  preview,
+  onOpenCommands,
+}: {
+  preview: AgentScanPreviewResponse | null;
+  onOpenCommands?: () => void;
+}) {
   const hasErrors = (preview?.errors.length ?? 0) > 0;
   const profiles = preview?.profiles ?? [];
+  const emptyPreview = preview !== null && profiles.length === 0 && !hasErrors;
+  const badgeLabel = preview === null ? "Preview pending" : hasErrors ? "Needs review" : profiles.length > 0 ? "Ready" : "No profiles";
+  const badgeTone = hasErrors ? "warn" : profiles.length > 0 ? "ok" : "info";
   return (
     <Card>
       <CardHeader className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <CardTitle>Agent File Scan</CardTitle>
-        <Badge tone={hasErrors ? "warn" : "ok"}>{hasErrors ? "Needs review" : "Ready"}</Badge>
+        <Badge tone={badgeTone}>{badgeLabel}</Badge>
       </CardHeader>
       <CardContent className="grid gap-3">
         <div className="grid gap-3 sm:grid-cols-4">
@@ -35,6 +47,17 @@ export function AgentFileScanCard({ preview }: { preview: AgentScanPreviewRespon
                 <div className="break-all text-xs text-neutral-500">{profile.file}</div>
               </div>
             ))}
+          </div>
+        ) : null}
+        {emptyPreview ? (
+          <div className="flex flex-col gap-3 rounded-md border border-dashed border-neutral-300 px-3 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <div className="text-sm font-medium text-neutral-700">No profiles detected</div>
+            {onOpenCommands ? (
+              <Button type="button" variant="secondary" onClick={onOpenCommands}>
+                <Terminal className="h-4 w-4" aria-hidden="true" />
+                Open Commands
+              </Button>
+            ) : null}
           </div>
         ) : null}
         {hasErrors ? (

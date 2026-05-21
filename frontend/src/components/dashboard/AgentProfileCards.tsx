@@ -7,6 +7,7 @@ import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { DashboardCopyValue, DashboardInlineStateText, DashboardTextField as Field } from "./DashboardPrimitives";
+import { openDashboardHash } from "./dashboardNavigation";
 import type { Tone } from "./task-tone";
 
 export type AgentAction = {
@@ -178,7 +179,7 @@ export function AgentRow({
       </div>
       <Badge tone={tone}>{status}</Badge>
       {action ? (
-        <Button type="button" variant="secondary" onClick={() => openAgentAction(action)} disabled={busy} aria-label={action.label}>
+        <Button type="button" variant="secondary" onClick={() => openDashboardHash(action.targetHash)} disabled={busy} aria-label={action.label}>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
           {action.label}
         </Button>
@@ -211,9 +212,4 @@ export function AgentRow({
       ) : null}
     </div>
   );
-}
-
-function openAgentAction(action: AgentAction) {
-  if (typeof window === "undefined") return;
-  window.location.hash = action.targetHash;
 }
