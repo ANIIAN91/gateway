@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 153 Web network error guidance.
+Part 154 Local Codex LLM settings payload.
 
 ## Completed Work
 
@@ -167,10 +167,11 @@ Part 153 Web network error guidance.
 - Part 151 Local Codex status now suppresses remote API key/base URL configured flags while preserving optional model override visibility.
 - Part 152 LLM provider rejection details are preserved when upstream returns them, and Web DELETE preflight now supports task deletion.
 - Part 153 Web API network failures now report the target Gateway URL and browser detail instead of only raw fetch wording.
+- Part 154 Web LLM settings now saves Local Codex without sending hidden remote API key/base URL fields.
 
 ## Current Work
 
-Part 153 Web network error guidance.
+Part 154 Local Codex LLM settings payload.
 
 ## Blockers
 
@@ -178,12 +179,12 @@ None currently.
 
 ## Next Step
 
-Run full handoff verification for Part 153 and restart the frontend so live Web requests use the improved network-failure guidance.
+Run full handoff verification for Part 154 and restart the frontend so live Web LLM settings use the provider-aware save payload.
 
 ## Status Sentence
 
-第一百五十三部分执行阶段，Web 网络错误提示已增强，目标仍待用户验收。
+第一百五十四部分执行阶段，Local Codex 的 LLM 设置保存边界已收紧，目标仍待用户验收。
 
 ## Last Update
 
-2026-05-21
+2026-05-22

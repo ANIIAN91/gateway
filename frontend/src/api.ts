@@ -230,7 +230,7 @@ export type LLMConfigView = {
 
 export type LLMConfigPayload = {
   provider: string;
-  base_url: string;
+  base_url?: string;
   model: string;
   codex_command?: string;
   codex_workdir?: string;

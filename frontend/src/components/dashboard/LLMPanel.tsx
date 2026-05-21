@@ -15,7 +15,36 @@ import {
   DashboardTextField as Field,
 } from "./DashboardPrimitives";
 
-type LLMProvider = "openai-compatible" | "openai-responses" | "local-codex";
+export type LLMProvider = "openai-compatible" | "openai-responses" | "local-codex";
+
+export function buildLLMConfigPayload(
+  provider: LLMProvider,
+  fields: {
+    baseURL: string;
+    model: string;
+    codexCommand: string;
+    codexWorkdir: string;
+    apiKey: string;
+  },
+): LLMConfigPayload {
+  if (provider === "local-codex") {
+    return {
+      provider,
+      model: fields.model.trim(),
+      codex_command: fields.codexCommand.trim(),
+      codex_workdir: fields.codexWorkdir.trim(),
+    };
+  }
+  const payload: LLMConfigPayload = {
+    provider,
+    base_url: fields.baseURL.trim(),
+    model: fields.model.trim(),
+  };
+  if (fields.apiKey.trim()) {
+    payload.api_key = fields.apiKey.trim();
+  }
+  return payload;
+}
 
 export function LLMPanel(props: {
   prompt: string;
@@ -121,13 +150,14 @@ export function LLMSettingsCard({
         ? "Needs key"
         : "Needs config";
   const runtimeReadyTone = runtimeReady ? "ok" : status ? "warn" : "info";
-  const [provider, setProvider] = useState<LLMProvider>("openai-compatible");
-  const [baseURL, setBaseURL] = useState("");
-  const [model, setModel] = useState("");
-  const [codexCommand, setCodexCommand] = useState("codex");
-  const [codexWorkdir, setCodexWorkdir] = useState("..");
+  const initialProvider = normalizeProviderForForm(llmConfig?.provider ?? runtimeProvider);
+  const [provider, setProvider] = useState<LLMProvider>(initialProvider);
+  const [baseURL, setBaseURL] = useState(llmConfig?.base_url ?? "");
+  const [model, setModel] = useState(llmConfig?.model ?? runtimeModel);
+  const [codexCommand, setCodexCommand] = useState(llmConfig?.codex_command || status?.llm?.codex_command || "codex");
+  const [codexWorkdir, setCodexWorkdir] = useState(llmConfig?.codex_workdir || "..");
   const [apiKey, setAPIKey] = useState("");
-  const [loadedConfigKey, setLoadedConfigKey] = useState("");
+  const [loadedConfigKey, setLoadedConfigKey] = useState(llmConfig ? JSON.stringify(llmConfig) : "");
   const [saveState, setSaveState] = useState<"idle" | "saved" | "failed">("idle");
 
   useEffect(() => {
@@ -145,16 +175,7 @@ export function LLMSettingsCard({
   async function saveRuntimeConfig() {
     setSaveState("idle");
     try {
-      const payload: LLMConfigPayload = {
-        provider,
-        base_url: baseURL.trim(),
-        model: model.trim(),
-        codex_command: codexCommand.trim(),
-        codex_workdir: codexWorkdir.trim(),
-      };
-      if (apiKey.trim()) {
-        payload.api_key = apiKey.trim();
-      }
+      const payload = buildLLMConfigPayload(provider, { baseURL, model, codexCommand, codexWorkdir, apiKey });
       await onSaveConfig(payload);
       setAPIKey("");
       setSaveState("saved");

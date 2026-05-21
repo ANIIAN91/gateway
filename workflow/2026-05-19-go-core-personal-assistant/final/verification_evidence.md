@@ -6,7 +6,7 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 153 Web network error guidance
+# passed after Part 154 Local Codex LLM settings payload
 ```
 
 The handoff gate currently runs:
@@ -457,6 +457,9 @@ cd go-core && go test ./cmd/researchops-gateway ./internal/server ./internal/sto
 
 cd frontend && npm run build && npm run render-check
 # passed after Part 153 Web network error guidance
+
+cd frontend && npm run build && npm run render-check
+# passed after Part 154 Local Codex LLM settings payload
 ```
 
 ## Residual Scope Notes

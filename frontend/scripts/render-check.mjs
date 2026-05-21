@@ -4,6 +4,7 @@ import { createServer } from "vite";
 import {
   agentPanelEmptyScanProps,
   agentPanelWithPreviewProps,
+  llmPanelLocalCodexProps,
   llmPanelRecalledMemoryProps,
   memoryPanelAgentScopesProps,
   memoryPanelForgetProps,
@@ -20,7 +21,7 @@ const originalWindow = globalThis.window;
 try {
   const { default: App } = await server.ssrLoadModule("/src/App.tsx");
   const { AgentPanel } = await server.ssrLoadModule("/src/components/dashboard/AgentPanel.tsx");
-  const { LLMPanel } = await server.ssrLoadModule("/src/components/dashboard/LLMPanel.tsx");
+  const { LLMPanel, buildLLMConfigPayload } = await server.ssrLoadModule("/src/components/dashboard/LLMPanel.tsx");
   const { MemoryPanel } = await server.ssrLoadModule("/src/components/dashboard/MemoryPanel.tsx");
   const { TasksPanel } = await server.ssrLoadModule("/src/components/dashboard/TasksPanel.tsx");
   const { gatewayNetworkErrorMessage } = await server.ssrLoadModule("/src/api.ts");
@@ -207,6 +208,27 @@ try {
   );
 
   assertRenderedElement(
+    React.createElement(LLMPanel, llmPanelLocalCodexProps()),
+    "LLMPanel local codex fields",
+    ["Local Codex", "Codex CLI", "Codex Command", "Codex Workdir", "Configured locally"],
+  );
+  assertNotRenderedElement(
+    React.createElement(LLMPanel, llmPanelLocalCodexProps()),
+    "LLMPanel local codex remote fields",
+    ["API Key", "Show API key", "Base URL", "Base URL Host"],
+  );
+
+  const localCodexPayload = buildLLMConfigPayload("local-codex", {
+    baseURL: "https://remote.example/v1",
+    model: "gpt-5.5",
+    codexCommand: "codex",
+    codexWorkdir: "..",
+    apiKey: "typed-but-hidden",
+  });
+  assertText(JSON.stringify(localCodexPayload), "Local Codex payload", ["local-codex", "codex"]);
+  assertNotText(JSON.stringify(localCodexPayload), "Local Codex payload remote fields", ["base_url", "api_key", "typed-but-hidden"]);
+
+  assertRenderedElement(
     React.createElement(TasksPanel, {
       tasks: [{ id: "task-1", title: "Follow up", status: "waiting_confirm", created_at: "2026-05-21T00:00:00Z" }],
       title: "",
@@ -291,6 +313,14 @@ function assertText(text, label, expectedMarkers) {
   for (const marker of expectedMarkers) {
     if (!text.includes(marker)) {
       throw new Error(`missing text marker '${marker}' for ${label}`);
+    }
+  }
+}
+
+function assertNotText(text, label, blockedMarkers) {
+  for (const marker of blockedMarkers) {
+    if (text.includes(marker)) {
+      throw new Error(`unexpected text marker '${marker}' for ${label}`);
     }
   }
 }
