@@ -6,7 +6,7 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 147 LLM provider compatibility changes
+# passed after Part 148 LLM provider implementation split
 ```
 
 The handoff gate currently runs:

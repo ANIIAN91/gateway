@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 147
+- Latest committed Part at this audit: Part 148
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -18,7 +18,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 | Requirement | Evidence | Current Status |
 |---|---|---|
-| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_147/*`; `make workflow-doctor` | Verified |
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_148/*`; `make workflow-doctor` | Verified |
 | Keep final acceptance audit current | `scripts/workflow-doctor.sh` requires `final/acceptance_audit.md` to mention the latest Part | Verified |
 | Make final audit discoverable from terminal status | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state` | Verified |
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
@@ -32,6 +32,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Telegram local setup is safe | `telegram check` is redacted and rejects malformed token formats | Verified |
 | OpenAI-compatible LLM client exists | `go-core/internal/llm`, `make llm-check`, `/llm/chat` validation smoke | Verified without live key |
 | LLM provider selection is compatible and optional (`part_147`) | LLM supports `openai-compatible` `/v1/chat/completions`, `openai-responses` `/v1/responses`, and `local-codex`; Local Codex uses read-only ephemeral `codex exec` and does not require API credentials | Verified |
+| LLM provider code remains extensible (`part_148`) | Shared dispatch stays in `client.go`, while OpenAI Chat, OpenAI Responses, and Local Codex implementations live in focused provider files | Verified |
 | LLM chat can use memory (`part_101`) | Server tests prove `/llm/chat` injects bounded relevant memory before the user prompt and supports per-request opt-out through `include_memory:false` | Verified |
 | User-supplied LLM provider/model reflected | `.env.example`, docs, Go defaults, `/status.config.llm_model=gpt-5.5` | Verified |
 | Python FastAPI backend remains available | Python tests and Go executor capability smoke | Verified |

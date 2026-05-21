@@ -55,7 +55,10 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/config/localenv_test.go`: 43 lines after Part 73.
 - `go-core/internal/backup/status.go`: 58 lines after Part 70.
 - `go-core/internal/backup/status_test.go`: 34 lines after Part 70.
-- `go-core/internal/llm/client.go`: 301 lines after Part 147.
+- `go-core/internal/llm/client.go`: 59 lines after Part 148 split.
+- `go-core/internal/llm/openai_chat.go`: 87 lines after Part 148 split.
+- `go-core/internal/llm/openai_responses.go`: 111 lines after Part 148 split.
+- `go-core/internal/llm/codex.go`: 77 lines after Part 148 split.
 - `go-core/internal/telegram/status.go`: 37 lines after Part 63.
 - `go-core/internal/telegram/status_test.go`: 36 lines after Part 63.
 - `go-core/internal/telegram/bot.go`: 287 lines after Part 146.
@@ -106,10 +109,10 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/review-status.sh`: 370 lines after Part 147.
 - `scripts/smoke.sh`: 341 lines after Part 147.
 - `scripts/frontend-source-smoke.py`: 193 lines after Part 147.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 137 lines after Part 147.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 187 lines after Part 147.
-- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 466 lines after Part 147.
-- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 171 lines after Part 147.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 138 lines after Part 148.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 188 lines after Part 148.
+- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 466 lines after Part 148.
+- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 172 lines after Part 148.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions

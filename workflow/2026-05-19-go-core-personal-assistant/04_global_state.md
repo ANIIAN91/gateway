@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 147 LLM provider compatibility and Local Codex routing.
+Part 148 LLM provider implementation split.
 
 ## Completed Work
 
@@ -161,10 +161,11 @@ Part 147 LLM provider compatibility and Local Codex routing.
 - Part 145 Telegram memory helper code moved from `telegram.go` into `telegram_memory.go`, reducing the command entry file while preserving behavior.
 - Part 146 Telegram now has `telegram commands` / `make telegram-menu-check` to compare Telegram's server-side command menu with the expected app menu without exposing the bot token.
 - Part 147 LLM provider selection now supports OpenAI Chat, OpenAI Responses, and Local Codex; the LLM page no longer exposes Agent Memory Scope controls.
+- Part 148 LLM provider implementations are split into focused OpenAI Chat, OpenAI Responses, and Local Codex files while preserving behavior.
 
 ## Current Work
 
-Part 147 LLM provider compatibility and Local Codex routing.
+Part 148 LLM provider implementation split.
 
 ## Blockers
 
@@ -172,11 +173,11 @@ None currently.
 
 ## Next Step
 
-Run full handoff verification for Part 147 and restart the local Go core so the running UI uses the new provider routing.
+Run full handoff verification for Part 148 and restart the local Go core so the running service uses the latest split implementation.
 
 ## Status Sentence
 
-第一百四十七部分执行阶段，LLM provider 兼容性和本地 Codex 路由已补齐，目标仍待用户验收。
+第一百四十八部分执行阶段，LLM provider 实现已按职责拆分，目标仍待用户验收。
 
 ## Last Update
 
