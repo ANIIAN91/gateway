@@ -6,7 +6,7 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 151 Local Codex provider-aware status
+# passed after Part 152 LLM upstream errors and DELETE CORS
 ```
 
 The handoff gate currently runs:

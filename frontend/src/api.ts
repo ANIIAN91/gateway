@@ -314,13 +314,13 @@ async function readableHTTPError(response: Response): Promise<string> {
   if (/local codex request failed/i.test(message) && /(401|unauthorized)/i.test(message)) {
     return "Local Codex rejected its configured credentials. Run codex login or fix the Codex provider config, then try again.";
   }
-  if (/llm request failed:\s*401 Unauthorized/i.test(message)) {
+  if (/^llm request failed:\s*401 Unauthorized\s*$/i.test(message)) {
     return "LLM provider rejected the API key. Save a valid API key in LLM Settings, then try again.";
   }
-  if (/llm request failed:\s*403/i.test(message)) {
+  if (/^llm request failed:\s*403\b[^:]*$/i.test(message)) {
     return "LLM provider refused this request. Check the API key permissions and selected model.";
   }
-  if (/llm request failed:\s*404/i.test(message)) {
+  if (/^llm request failed:\s*404\b[^:]*$/i.test(message)) {
     return "LLM provider did not find the selected model or endpoint. Check Base URL and Model.";
   }
   return message || `Request failed with HTTP ${response.status}`;

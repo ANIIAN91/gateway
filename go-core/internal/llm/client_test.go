@@ -111,6 +111,36 @@ func TestChatParsesOpenAIResponsesOutputArray(t *testing.T) {
 	}
 }
 
+func TestChatReturnsProviderErrorMessage(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusUnauthorized)
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"error": map[string]string{"message": "upstream says the selected key is expired"},
+		})
+	}))
+	defer server.Close()
+
+	client := Client{BaseURL: server.URL, APIKey: "test-key", Model: "test-model", HTTPClient: server.Client()}
+	_, err := client.Chat(context.Background(), []Message{{Role: "user", Content: "hello"}})
+	if err == nil || !strings.Contains(err.Error(), "upstream says the selected key is expired") {
+		t.Fatalf("expected provider error detail, got: %v", err)
+	}
+}
+
+func TestResponsesReturnsProviderErrorMessage(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.WriteHeader(http.StatusForbidden)
+		_ = json.NewEncoder(w).Encode(map[string]string{"detail": "model is disabled for this account"})
+	}))
+	defer server.Close()
+
+	client := Client{Provider: ProviderOpenAIResponses, BaseURL: server.URL, APIKey: "test-key", Model: "test-model", HTTPClient: server.Client()}
+	_, err := client.Chat(context.Background(), []Message{{Role: "user", Content: "hello"}})
+	if err == nil || !strings.Contains(err.Error(), "model is disabled for this account") {
+		t.Fatalf("expected provider error detail, got: %v", err)
+	}
+}
+
 func TestChatRequiresAPIKey(t *testing.T) {
 	client := Client{Model: "test-model"}
 	if _, err := client.Chat(context.Background(), []Message{{Role: "user", Content: "hello"}}); err == nil {

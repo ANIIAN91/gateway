@@ -24,7 +24,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `.env.example`: 43 lines after Part 147.
 - `README.md`: 317 lines after Part 89.
 - `agents/README.md`: 30 lines after Part 89.
-- `docs/API.md`: 210 lines after Part 151.
+- `docs/API.md`: 212 lines after Part 152.
 - `docs/HYBRID_ARCHITECTURE.md`: 142 lines after Part 147.
 - `docs/RUNBOOK.md`: 372 lines after Part 146.
 - `docs/TELEGRAM_SETUP.md`: 55 lines after Part 146.
@@ -60,14 +60,15 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/backup/status.go`: 58 lines after Part 70.
 - `go-core/internal/backup/status_test.go`: 34 lines after Part 70.
 - `go-core/internal/llm/client.go`: 59 lines after Part 148 split.
-- `go-core/internal/llm/openai_chat.go`: 87 lines after Part 148 split.
-- `go-core/internal/llm/openai_responses.go`: 111 lines after Part 148 split.
+- `go-core/internal/llm/http_error.go`: 55 lines after Part 152.
+- `go-core/internal/llm/openai_chat.go`: 86 lines after Part 152.
+- `go-core/internal/llm/openai_responses.go`: 110 lines after Part 152.
 - `go-core/internal/llm/codex.go`: 77 lines after Part 148 split.
 - `go-core/internal/telegram/status.go`: 37 lines after Part 63.
 - `go-core/internal/telegram/status_test.go`: 36 lines after Part 63.
 - `go-core/internal/telegram/bot.go`: 287 lines after Part 146.
 - `go-core/internal/telegram/bot_test.go`: 134 lines after Part 146.
-- `go-core/internal/llm/client_test.go`: 264 lines after Part 147.
+- `go-core/internal/llm/client_test.go`: 294 lines after Part 152.
 - `go-core/internal/llm/status.go`: 92 lines after Part 151.
 - `go-core/internal/llm/status_test.go`: 74 lines after Part 151.
 - `go-core/internal/agentscan/scanner.go`: 144 lines after Part 87.
@@ -80,7 +81,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/server/agents_profiles_test.go`: 362 lines after Part 94.
 - `frontend/src/App.tsx`: 256 lines after Part 150.
 - `frontend/src/hooks/useGatewayDashboard.ts`: 294 lines after Part 147.
-- `frontend/src/api.ts`: 399 lines after Part 150.
+- `frontend/src/api.ts`: 399 lines after Part 152.
 - `frontend/src/components/dashboard/QueuePanel.tsx`: 80 lines.
 - `frontend/src/components/dashboard/OverviewPanel.tsx`: 115 lines after Part 85.
 - `frontend/src/components/dashboard/TasksPanel.tsx`: 55 lines after Part 142.
@@ -100,9 +101,9 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/server/memory_test.go`: 310 lines after Part 138.
 - `go-core/internal/server/s3_config.go`: 175 lines after Part 73.
 - `scripts/start-go-core.sh`: 112 lines after Part 101.
-- `go-core/internal/server/server.go`: 444 lines after Part 147, below limit.
+- `go-core/internal/server/server.go`: 444 lines after Part 152, below limit.
 - `go-core/internal/server/status_test.go`: 412 lines after Part 151.
-- `go-core/internal/server/server_test.go`: 389 lines after Part 147 split.
+- `go-core/internal/server/server_test.go`: 420 lines after Part 152.
 - `go-core/internal/server/llm_config_test.go`: 251 lines after Part 147 split.
 - `go-core/internal/server/queue_test.go`: 195 lines after Part 27.
 - `frontend/src/components/dashboard/TelegramPanel.tsx`: 90 lines after Part 118.
@@ -113,10 +114,10 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/review-status.sh`: 370 lines after Part 147.
 - `scripts/smoke.sh`: 341 lines after Part 147.
 - `scripts/frontend-source-smoke.py`: 193 lines after Part 147.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 142 lines after Part 151.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 191 lines after Part 151.
-- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 466 lines after Part 151.
-- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 175 lines after Part 151.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 144 lines after Part 152.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 192 lines after Part 152.
+- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 466 lines after Part 152.
+- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 176 lines after Part 152.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions

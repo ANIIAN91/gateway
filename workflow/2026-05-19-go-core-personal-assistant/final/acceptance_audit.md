@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 151
+- Latest committed Part at this audit: Part 152
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -18,7 +18,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 | Requirement | Evidence | Current Status |
 |---|---|---|
-| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_151/*`; `make workflow-doctor` | Verified |
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_152/*`; `make workflow-doctor` | Verified |
 | Keep final acceptance audit current | `scripts/workflow-doctor.sh` requires `final/acceptance_audit.md` to mention the latest Part | Verified |
 | Make final audit discoverable from terminal status | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state` | Verified |
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
@@ -35,6 +35,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | LLM provider selection is compatible and optional (`part_147`) | LLM supports `openai-compatible` `/v1/chat/completions`, `openai-responses` `/v1/responses`, and `local-codex`; Local Codex uses read-only ephemeral `codex exec` and does not require API credentials | Verified |
 | LLM provider code remains extensible (`part_148`) | Shared dispatch stays in `client.go`, while OpenAI Chat, OpenAI Responses, and Local Codex implementations live in focused provider files | Verified |
 | Local Codex status is provider-aware (`part_151`) | `llm.CheckConfigWithProvider`, `/status.llm`, and `make llm-check` report API key/base URL flags as false for `local-codex` while keeping optional model override status | Verified |
+| LLM provider rejection reasons are preserved (`part_152`) | OpenAI Chat/Responses paths extract upstream JSON `error.message`, `message`, or `detail`; frontend generic mapping only applies to status-only errors | Verified |
 | LLM chat can use memory (`part_101`) | Server tests prove `/llm/chat` injects bounded relevant memory before the user prompt and supports per-request opt-out through `include_memory:false` | Verified |
 | User-supplied LLM provider/model reflected | `.env.example`, docs, Go defaults, `/status.config.llm_model=gpt-5.5` | Verified |
 | Python FastAPI backend remains available | Python tests and Go executor capability smoke | Verified |
@@ -79,6 +80,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Telegram command menu can be verified (`part_146`) | `telegram commands` / `make telegram-menu-check` calls `getMyCommands`, reports registered/expected/missing/unexpected command names, and tests prove mismatch detection plus token redaction | Verified |
 | Web LLM chat stays focused (`part_147`, `part_150`) | The LLM page keeps `Use Memory` and recalled-memory display but no longer exposes Agent Memory Scope controls; render-check now blocks `Memory Scope` and `Agent Scope`; API callers can still send `memory_scope` | Verified |
 | Tasks can be deleted and statuses are readable (`part_142`) | Store/server tests prove `DELETE /tasks/{id}` removes tasks with audit evidence; render-check proves task states render as natural-language labels | Verified |
+| Web task deletion passes browser preflight (`part_152`) | CORS allows `DELETE`, and server tests cover `OPTIONS /tasks/{id}` with `Access-Control-Request-Method: DELETE` | Verified |
 | LLM and Telegram status errors are readable (`part_142`) | Frontend API unwraps backend error JSON and maps LLM 401/403/404 to guidance; Telegram handler test proves `/status` is a readable summary | Verified |
 | Local Codex auth guidance is distinct (`part_150`) | Frontend error mapping recognizes Local Codex unauthorized output and points to Codex CLI credentials rather than LLM API key storage | Verified |
 | Telegram can explicitly manage scoped memory (`part_143`) | Telegram handler tests prove `/remember` creates `agent:telegram-interface` memory and `/memory` excludes global memories | Verified |

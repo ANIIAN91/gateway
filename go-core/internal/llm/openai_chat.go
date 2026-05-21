@@ -5,7 +5,6 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
-	"fmt"
 	"net/http"
 	"strings"
 	"time"
@@ -60,7 +59,7 @@ func (c Client) chatAt(ctx context.Context, client *http.Client, endpoint string
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return "", fmt.Errorf("llm request failed: %s", resp.Status)
+		return "", llmHTTPError(resp)
 	}
 	var decoded struct {
 		Choices []struct {

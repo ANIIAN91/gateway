@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 151 Local Codex provider-aware status.
+Part 152 LLM upstream errors and DELETE CORS.
 
 ## Completed Work
 
@@ -165,10 +165,11 @@ Part 151 Local Codex provider-aware status.
 - Part 149 Store core is split into DB lifecycle, tasks, audit, ID helpers, and schema files while preserving public store behavior.
 - Part 150 Agent Registry S3/Bitwarden actions now target their Agents-page sections, and Local Codex 401 guidance is Codex-specific.
 - Part 151 Local Codex status now suppresses remote API key/base URL configured flags while preserving optional model override visibility.
+- Part 152 LLM provider rejection details are preserved when upstream returns them, and Web DELETE preflight now supports task deletion.
 
 ## Current Work
 
-Part 151 Local Codex provider-aware status.
+Part 152 LLM upstream errors and DELETE CORS.
 
 ## Blockers
 
@@ -176,11 +177,11 @@ None currently.
 
 ## Next Step
 
-Restart Go core and run full handoff verification for Part 151 so live `/status` reflects provider-aware Local Codex flags.
+Restart Go core and run full handoff verification for Part 152 so live Web/API behavior includes detailed LLM errors and DELETE CORS.
 
 ## Status Sentence
 
-第一百五十一部分执行阶段，Local Codex 状态已按 provider 语义收窄，目标仍待用户验收。
+第一百五十二部分执行阶段，LLM 上游错误与 Web 删除任务预检已修复，目标仍待用户验收。
 
 ## Last Update
 
