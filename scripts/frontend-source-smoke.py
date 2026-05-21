@@ -132,7 +132,7 @@ def check_frontend_markers(frontend_url):
             found["bitwarden_agent_config"] = True
         if all(marker in content for marker in ["DashboardTextField", "DashboardStatusRow", "DashboardStatusGrid", "DashboardSecretField", "DashboardInlineStateText", "DashboardConfigSection", "DashboardSettingsCard", "Save Config"]):
             found["dashboard_primitives"] = True
-        if "Memory Core" in content and "Memory Search" in content and "Remember" in content and "Forget" in content and "onForgetMemory" in content and "AgentMemoryScopeButtons" in content:
+        if "Memory Core" in content and "Memory Search" in content and "Remember" in content and "Forget" in content and "onForgetMemory" in content and "Copy memory id" in content and "AgentMemoryScopeButtons" in content:
             found["memory_panel"] = True
         if "agentMemoryScopeOptions" in content and "memory_scope" in content and "agent:" in content:
             found["memory_scope_controls"] = True

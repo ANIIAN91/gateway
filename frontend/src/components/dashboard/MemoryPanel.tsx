@@ -1,4 +1,4 @@
-import { Plus, Search, Trash2, X } from "lucide-react";
+import { Clipboard, Plus, Search, Trash2, X } from "lucide-react";
 import { useState } from "react";
 
 import type { AgentDescriptor, CreateMemoryPayload, MemoryEntry, MemorySearchFilters, StatusPayload } from "../../api";
@@ -138,6 +138,7 @@ export function MemoryPanel({
 function MemoryRow({ memory, busy, onForgetMemory }: { memory: MemoryEntry; busy: boolean; onForgetMemory: (id: string) => Promise<void> }) {
   const [confirmForget, setConfirmForget] = useState(false);
   const [forgetState, setForgetState] = useState<"idle" | "failed">("idle");
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
 
   async function forgetMemory() {
     setForgetState("idle");
@@ -145,6 +146,16 @@ function MemoryRow({ memory, busy, onForgetMemory }: { memory: MemoryEntry; busy
       await onForgetMemory(memory.id);
     } catch {
       setForgetState("failed");
+    }
+  }
+
+  async function copyMemoryID() {
+    setCopyState("idle");
+    try {
+      await navigator.clipboard.writeText(memory.id);
+      setCopyState("copied");
+    } catch {
+      setCopyState("failed");
     }
   }
 
@@ -173,6 +184,14 @@ function MemoryRow({ memory, busy, onForgetMemory }: { memory: MemoryEntry; busy
             </Button>
           )}
         </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500">
+        <span>ID</span>
+        <code className="max-w-full overflow-auto rounded bg-neutral-100 px-1.5 py-1 text-neutral-700">{memory.id}</code>
+        <DashboardInlineStateText state={copyState} labels={{ copied: "Copied", failed: "Copy failed" }} />
+        <Button type="button" variant="secondary" size="icon" aria-label={`Copy memory id ${memory.title}`} onClick={() => void copyMemoryID()}>
+          <Clipboard className="h-4 w-4" aria-hidden="true" />
+        </Button>
       </div>
       <div className="whitespace-pre-wrap text-sm text-neutral-700">{memory.content}</div>
       {memory.tags.length > 0 ? <div className="text-xs text-neutral-500">{memory.tags.join(", ")}</div> : null}

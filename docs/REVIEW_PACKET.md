@@ -91,7 +91,7 @@ Expected high-level state:
 - `GET /agents` returns config routes for LLM, Telegram, and S3 global Agent settings
 - `make review-status` prints `agents_total`, `agent_custom_profiles`, `agent_archived_profiles`, `agent_llm_config_route`, `agent_telegram_config_route`, `agent_s3_status`, `agent_s3_config_route`, and `agent_bitwarden_status`
 - CLI memory commands can create, list, search, and format context for Agent-scoped memories through `--scope`, with `--kind` filters on list/search/context
-- Stale local memories can be removed through `DELETE /memory/{memory_id}`, CLI `memory forget ID [REASON]`, or the Memory page two-step Forget control, with `forget_memory` audit evidence
+- The Memory page shows a copyable memory ID for API/CLI use, and stale local memories can be removed through `DELETE /memory/{memory_id}`, CLI `memory forget ID [REASON]`, or the two-step Forget control, with `forget_memory` audit evidence
 - `GET /agent/config/s3` returns only non-secret S3 target fields and credential-present booleans; `/config/s3` remains a compatibility path
 - `s3-backup-check` appears in executor capabilities after the Python executor is running
 - `final_user_acceptance_state=pending` remains expected until you explicitly accept the project

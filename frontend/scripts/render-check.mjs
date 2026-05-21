@@ -373,7 +373,7 @@ try {
       onForgetMemory: async () => undefined,
     }),
     "MemoryPanel forget memory",
-    ["Stale S3 note", "agent:s3-backup-server", "Forget"],
+    ["Stale S3 note", "agent:s3-backup-server", "memory-1", "Copy memory id Stale S3 note", "Forget"],
   );
 
   console.log("frontend render check ok");
