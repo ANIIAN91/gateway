@@ -140,6 +140,8 @@ try {
     "Memory Command",
     "/memory/search",
     "agent:s3-backup-server",
+    "memory add --scope agent:s3-backup-server",
+    "memory search --scope agent:s3-backup-server --kind decision",
     "DELETE http://127.0.0.1:18789/memory/&lt;memory-id&gt;",
     "memory forget &lt;memory-id&gt;",
     "Agent Scan Command",

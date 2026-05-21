@@ -133,12 +133,12 @@ func usage() {
   researchops-gateway [--db path] queue drain [max]
   researchops-gateway [--db path] queue list
   researchops-gateway [--python-executor-url url] executor capabilities
-  researchops-gateway [--db path] memory list
-  researchops-gateway [--db path] memory add KIND TITLE CONTENT [tag1,tag2]
-  researchops-gateway [--db path] memory search QUERY
+  researchops-gateway [--db path] memory list [--scope SCOPE] [--kind KIND]
+  researchops-gateway [--db path] memory add [--scope SCOPE] KIND TITLE CONTENT [tag1,tag2]
+  researchops-gateway [--db path] memory search [--scope SCOPE] [--kind KIND] QUERY
   researchops-gateway [--db path] memory get ID
   researchops-gateway [--db path] memory forget ID [REASON]
-  researchops-gateway [--db path] memory context QUERY
+  researchops-gateway [--db path] memory context [--scope SCOPE] [--kind KIND] QUERY
   researchops-gateway [--db path] audit
   researchops-gateway [--db path] scan
   researchops-gateway llm check

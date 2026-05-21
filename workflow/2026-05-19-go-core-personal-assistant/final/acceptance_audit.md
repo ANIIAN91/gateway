@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 126
+- Latest committed Part at this audit: Part 127
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -56,6 +56,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Agent Registry exposes memory scope (`part_124`) | `GET /agents` returns non-secret `memory_scope` values for built-in and custom descriptors, smoke checks representative scopes, and frontend controls prefer the registry field | Verified |
 | Stale memories can be forgotten (`part_125`) | `DELETE /memory/{memory_id}` removes local memory with `forget_memory` audit evidence, and the Memory page exposes a two-step Forget control | Verified |
 | CLI memory forget parity exists (`part_126`) | `memory forget ID [REASON]` uses the same audited store path as Web/API, and the Command page exposes a copyable local command | Verified |
+| CLI Agent-scoped memory flow exists (`part_127`) | `memory add/list/search/context` accept `--scope`, and filter-capable commands accept `--kind`, with CLI tests and Command page examples | Verified |
 | Frontend keeps Overview free of Agent settings forms | `npm run render-check` renders `/` and asserts `Telegram Bot Settings` is absent | Verified |
 | Frontend rendered output exposes dedicated Telegram settings page | `npm run render-check` renders `/#telegram` / `?tab=telegram` with Telegram Bot Settings and asserts `/#agents` does not render that settings form | Verified |
 | Frontend exposes LLM settings/chat path | `LLMPanel` shows runtime readiness, base URL host, model, save controls, and chat; Command page owns `make llm-check` | Verified |

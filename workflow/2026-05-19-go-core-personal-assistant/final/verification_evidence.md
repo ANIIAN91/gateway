@@ -6,7 +6,7 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 126
+# passed after Part 127
 ```
 
 The handoff gate currently runs:
@@ -301,6 +301,21 @@ make secret-scan
 
 git diff --check
 # passed after Part 126 CLI Memory Forget parity
+
+cd go-core && go test ./cmd/researchops-gateway ./internal/store ./internal/server
+# passed after Part 127 CLI Agent-scoped Memory flow
+
+cd frontend && npm run build
+# passed after Part 127 CLI Agent-scoped Memory flow
+
+cd frontend && npm run render-check
+# passed after Part 127 CLI Agent-scoped Memory flow
+
+make frontend-source-smoke PYTHON=.venv/bin/python
+# passed after Part 127 CLI Agent-scoped Memory flow
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after Part 127 CLI Agent-scoped Memory flow
 ```
 
 ## Residual Scope Notes

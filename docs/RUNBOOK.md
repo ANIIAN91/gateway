@@ -321,7 +321,9 @@ cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agent
 cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents archive <profile-id>
 cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite agents restore <profile-id>
 cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite memory add preference "Shell style" "Prefer explicit Make targets for local checks." ops
+cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite memory add --scope agent:s3-backup-server decision "S3 backup owner" "Keep S3 server settings under the S3 Backup Server Agent." agent,s3
 cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite memory search "Make targets"
+cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite memory search --scope agent:s3-backup-server --kind decision s3
 curl -sS -X DELETE http://127.0.0.1:18789/memory/<memory-id>
 cd go-core && go run ./cmd/researchops-gateway --db ../data/gateway.sqlite memory forget <memory-id> "stale recall"
 make go-serve
