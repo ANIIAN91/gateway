@@ -75,7 +75,7 @@ Start the Telegram Bot long-polling process in the foreground using the same `.e
 make telegram-bot
 ```
 
-In Telegram, normal text is routed to LLM chat. Use `/task <title>` when you want to create a task; `/status`, `/tasks`, and `/today` remain command responses.
+In Telegram, normal text is routed to LLM chat with the Telegram Interface Agent memory scope (`agent:telegram-interface`). Use `/task <title>` when you want to create a task; `/status`, `/tasks`, and `/today` remain command responses.
 
 Check S3/OSS backup target configuration without making a network request:
 
@@ -119,7 +119,7 @@ curl -sS http://127.0.0.1:18789/agents
 curl -sS http://127.0.0.1:18789/agents/archived
 ```
 
-The registry powers the frontend `Agents` page and should include `core-gateway`, `llm-runtime`, `telegram-interface`, `s3-backup-server`, and `bitwarden-ssh-ops` without credential fields. Each descriptor also exposes a non-secret `memory_scope` such as `agent:s3-backup-server` for Memory and LLM Chat scope controls.
+The registry powers the frontend `Agents` page and should include `core-gateway`, `llm-runtime`, `telegram-interface`, `s3-backup-server`, and `bitwarden-ssh-ops` without credential fields. Each descriptor also exposes a non-secret `memory_scope` such as `agent:telegram-interface` or `agent:s3-backup-server` for Memory, Telegram, and LLM Chat scope controls.
 
 Scan local Agent profile files:
 

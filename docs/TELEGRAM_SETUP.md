@@ -43,4 +43,4 @@ make telegram-bot
 - `/status`
 - `/tasks` 或 `/today`
 - `/task 任务标题` 会创建新任务
-- 其他文本会作为普通 LLM 聊天处理；如果 LLM API key 没有配置，会返回本地提示而不会创建任务
+- 其他文本会作为普通 LLM 聊天处理，并只召回 `agent:telegram-interface` 范围内的记忆；如果 LLM API key 没有配置，会返回本地提示而不会创建任务

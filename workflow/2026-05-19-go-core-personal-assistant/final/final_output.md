@@ -135,6 +135,7 @@
 | Part 137 Agent CLI command split | Agent CLI lifecycle handling moved out of `main.go` into `agents.go` | Done |
 | Part 138 Memory context kind filtering | `/memory/context` now accepts `kind`, matching search and CLI context filters | Done |
 | Part 139 Telegram normal chat behavior | Plain Telegram text now chats through LLM; task creation uses `/task <title>` | Done |
+| Part 140 Telegram Agent-scoped memory | Telegram ordinary chat now recalls only `agent:telegram-interface` memory | Done |
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |

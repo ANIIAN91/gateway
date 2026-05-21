@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 133
+- Latest committed Part at this audit: Part 140
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -69,6 +69,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Agent CLI remains extensible (`part_137`) | Agent subcommands moved from `main.go` into `agents.go` without changing scan/add/edit/archive/restore behavior | Verified |
 | Memory context filters by kind (`part_138`) | `/memory/context` accepts optional `kind`, and server tests prove kind-filtered context excludes other kinds | Verified |
 | Telegram plain text is chat (`part_139`) | Telegram handler tests prove normal text calls LLM chat and does not create tasks; `/task <title>` creates tasks explicitly | Verified |
+| Telegram chat uses Agent-scoped memory (`part_140`) | Telegram handler tests seed global and `agent:telegram-interface` memories, then prove only the Telegram Interface Agent memory is injected into ordinary chat | Verified |
 | Frontend keeps Overview free of Agent settings forms | `npm run render-check` renders `/` and asserts `Telegram Bot Settings` is absent | Verified |
 | Frontend rendered output exposes dedicated Telegram settings page | `npm run render-check` renders `/#telegram` / `?tab=telegram` with Telegram Bot Settings and asserts `/#agents` does not render that settings form | Verified |
 | Frontend exposes LLM settings/chat path | `LLMPanel` shows runtime readiness, base URL host, model, save controls, and chat; Command page owns `make llm-check` | Verified |
@@ -118,11 +119,9 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 ## Known Pending User Inputs
 
-- `RESEARCHOPS_TELEGRAM_TOKEN` is not configured in the current local environment.
-- `RESEARCHOPS_LLM_API_KEY` is not configured in the current local environment.
 - `RESEARCHOPS_S3_*` backup target credentials are not configured in the current local environment.
 - `SSH_AUTH_SOCK` / `RESEARCHOPS_SSH_AUTH_SOCK` may not point to a Bitwarden SSH Agent socket in the current local environment.
-- Live Telegram polling, credentialed LLM provider calls, credentialed provider S3 checks, and real remote SSH operations require local secrets or operator scope and are intentionally outside no-secret automated acceptance.
+- Live Telegram polling, credentialed provider S3 checks, and real remote SSH operations require local secrets or operator scope and are intentionally outside no-secret automated acceptance.
 
 ## Decision
 

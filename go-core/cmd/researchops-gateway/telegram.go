@@ -12,6 +12,8 @@ import (
 	"researchops-gateway-go/internal/telegram"
 )
 
+const telegramInterfaceMemoryScope = "agent:telegram-interface"
+
 func telegramCommand(ctx context.Context, cfg config.Config, app *server.App, args []string) error {
 	if len(args) > 0 {
 		return fmt.Errorf("usage: researchops-gateway telegram [check]")
@@ -57,7 +59,7 @@ func telegramReplyHandler(app *server.App) telegram.Handler {
 		case strings.HasPrefix(text, "/"):
 			return "Unknown command. Use /status, /tasks, or /task <title>.", nil
 		default:
-			content, _, err := app.Chat(ctx, text, nil, true, "")
+			content, _, err := app.Chat(ctx, text, nil, true, telegramInterfaceMemoryScope)
 			if err != nil {
 				return "LLM chat is not ready: " + err.Error(), nil
 			}

@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 139 Telegram normal chat behavior.
+Part 140 Telegram Agent-scoped chat memory.
 
 ## Completed Work
 
@@ -153,10 +153,11 @@ Part 139 Telegram normal chat behavior.
 - Part 137 Agent CLI command handling now lives in `go-core/cmd/researchops-gateway/agents.go`, reducing `main.go` and giving Agent scan/lifecycle CLI expansion a focused home.
 - Part 138 HTTP `/memory/context` now accepts optional `kind`, matching Memory search and CLI context filters while leaving default LLM recall unchanged.
 - Part 139 Telegram plain text now uses the LLM chat path with memory enabled, while task creation is explicit through `/task <title>`.
+- Part 140 Telegram plain text now uses the Telegram Interface Agent memory scope `agent:telegram-interface`, preventing unrelated global or other-Agent memories from entering Telegram chat context.
 
 ## Current Work
 
-Part 139 Telegram normal chat behavior.
+Part 140 Telegram Agent-scoped chat memory.
 
 ## Blockers
 
@@ -164,11 +165,11 @@ None currently.
 
 ## Next Step
 
-Run full handoff verification for Part 139, commit, and continue improving Agent/Memory/Telegram workflow experience.
+Run full handoff verification for Part 140, commit, and continue improving Agent/Memory/Telegram workflow experience.
 
 ## Status Sentence
 
-第一百三十九部分执行阶段，Telegram 默认文本行为已从自动建任务改为正常 LLM 聊天，目标仍待用户验收。
+第一百四十部分执行阶段，Telegram 默认聊天已绑定 Telegram Interface Agent 记忆范围，目标仍待用户验收。
 
 ## Last Update
 

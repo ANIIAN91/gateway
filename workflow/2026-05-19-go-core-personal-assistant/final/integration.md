@@ -161,3 +161,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 137 Agent CLI command split: `agentsCommand` moved to `agents.go`, keeping scan/add/edit/archive/restore CLI behavior focused and out of the main command router.
 - Part 138 Memory context kind filtering: HTTP `/memory/context` now accepts `kind`, matching Memory search and CLI context filters while preserving default LLM recall behavior.
 - Part 139 Telegram normal chat behavior: plain Telegram text now routes to the LLM chat path, and task creation is explicit through `/task <title>`.
+- Part 140 Telegram Agent-scoped memory: plain Telegram text now recalls `agent:telegram-interface` memory only, keeping Telegram conversation context isolated from unrelated Agent scopes.

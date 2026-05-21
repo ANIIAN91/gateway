@@ -21,6 +21,12 @@ func TestTelegramDefaultMessageUsesLLMChat(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer st.Close()
+	if _, err := st.CreateMemory(ctx, "global", "decision", "Global telegram routing", "Global telegram note should not enter Telegram Interface Agent chat.", nil, "test"); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := st.CreateMemory(ctx, telegramInterfaceMemoryScope, "decision", "Telegram Interface Agent routing", "Telegram Interface Agent should answer ordinary chat without creating tasks.", nil, "test"); err != nil {
+		t.Fatal(err)
+	}
 
 	var requested struct {
 		Messages []struct {
@@ -41,15 +47,18 @@ func TestTelegramDefaultMessageUsesLLMChat(t *testing.T) {
 	defer llmServer.Close()
 
 	app := server.New(config.Config{Name: "Test Go Gateway", LLMBaseURL: llmServer.URL, LLMAPIKey: "test-key", LLMModel: "test-model"}, st)
-	reply, err := telegramReplyHandler(app)(ctx, "你是谁")
+	reply, err := telegramReplyHandler(app)(ctx, "telegram routing")
 	if err != nil {
 		t.Fatal(err)
 	}
 	if reply != "normal chat reply" {
 		t.Fatalf("unexpected chat reply: %q", reply)
 	}
-	if len(requested.Messages) != 1 || requested.Messages[0].Role != "user" || requested.Messages[0].Content != "你是谁" {
+	if len(requested.Messages) < 2 || requested.Messages[0].Role != "system" || requested.Messages[1].Role != "user" || requested.Messages[1].Content != "telegram routing" {
 		t.Fatalf("unexpected LLM messages: %#v", requested.Messages)
+	}
+	if !strings.Contains(requested.Messages[0].Content, "Telegram Interface Agent should answer") || strings.Contains(requested.Messages[0].Content, "Global telegram note") {
+		t.Fatalf("unexpected Telegram memory scope context: %q", requested.Messages[0].Content)
 	}
 	tasks, err := app.Tasks.List(ctx, 10)
 	if err != nil {
