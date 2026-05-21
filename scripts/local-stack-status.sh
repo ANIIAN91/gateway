@@ -72,9 +72,12 @@ if not actual:
 else:
     print("go_config_python_executor_matches_expected: " + str(actual == expected).lower())
 print("go_config_llm_model: " + str(data.get("config", {}).get("llm_model", "") or "unknown"))
+print("go_config_llm_provider: " + str(data.get("config", {}).get("llm_provider", "") or "unknown"))
 llm = data.get("llm", {})
 print("llm_runtime_ready: " + str(llm.get("ready") is True).lower())
+print("llm_runtime_provider: " + str(llm.get("provider", "") or "unknown"))
 print("llm_runtime_base_url_host: " + str(llm.get("base_url_host", "") or "unknown"))
+print("llm_runtime_codex_available: " + str(llm.get("codex_available") is True).lower())
 ' "$PYTHON_EXECUTOR_URL"
 }
 

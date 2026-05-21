@@ -106,20 +106,6 @@ export function agentPanelEmptyScanProps() {
 
 export function llmPanelRecalledMemoryProps() {
   return {
-    agents: [
-      {
-        id: "s3-backup-server",
-        name: "S3 Backup Server Agent",
-        kind: "backup",
-        capability: "s3-backup-check",
-        status: "Needs config",
-        tone: "warn",
-        ready: false,
-        configured: false,
-        available: true,
-        planned: false,
-      },
-    ],
     prompt: "summarize s3 backup",
     reply: "ok",
     recalledMemories: [
@@ -136,21 +122,21 @@ export function llmPanelRecalledMemoryProps() {
       },
     ],
     includeMemory: true,
-    memoryScope: "agent:s3-backup-server",
     onIncludeMemory: () => undefined,
-    onMemoryScope: () => undefined,
     onPrompt: () => undefined,
     onSend: () => undefined,
     status: null,
     llmConfig: null,
     onSaveConfig: async () => ({
-      config: { base_url: "", model: "" },
+      config: { provider: "openai-compatible", base_url: "", model: "", codex_command: "codex", codex_workdir: ".." },
       llm: {
+        provider: "openai-compatible",
         base_url_configured: false,
         base_url_host: "",
         api_key_configured: false,
         model_configured: false,
         model: "",
+        codex_available: false,
         ready: false,
       },
       env_file_configured: false,

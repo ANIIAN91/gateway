@@ -1,7 +1,7 @@
 import { Send } from "lucide-react";
 import { useEffect, useState } from "react";
 
-import type { AgentDescriptor, LLMConfigPayload, LLMConfigResponse, LLMConfigView, MemoryEntry, StatusPayload } from "../../api";
+import type { LLMConfigPayload, LLMConfigResponse, LLMConfigView, MemoryEntry, StatusPayload } from "../../api";
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
@@ -14,18 +14,16 @@ import {
   DashboardStatusRow as StatusRow,
   DashboardTextField as Field,
 } from "./DashboardPrimitives";
-import { AgentMemoryScopeButtons } from "./MemoryScopeControls";
+
+type LLMProvider = "openai-compatible" | "openai-responses" | "local-codex";
 
 export function LLMPanel(props: {
-  agents: AgentDescriptor[];
   prompt: string;
   reply: string;
   recalledMemories: MemoryEntry[];
   includeMemory: boolean;
-  memoryScope: string;
   onPrompt: (value: string) => void;
   onIncludeMemory: (value: boolean) => void;
-  onMemoryScope: (value: string) => void;
   onSend: () => void;
   status: StatusPayload | null;
   llmConfig: LLMConfigView | null;
@@ -56,15 +54,6 @@ export function LLMPanel(props: {
               Send
             </Button>
           </div>
-          {props.includeMemory ? (
-            <AgentMemoryScopeButtons
-              agents={props.agents}
-              value={props.memoryScope}
-              onChange={props.onMemoryScope}
-              label="Memory Scope"
-              includeAll
-            />
-          ) : null}
           {props.reply ? <pre className="whitespace-pre-wrap rounded-md bg-neutral-950 p-3 text-sm text-neutral-50">{props.reply}</pre> : null}
           {props.recalledMemories.length > 0 ? <RecalledMemoryList memories={props.recalledMemories} /> : null}
         </CardContent>
@@ -107,22 +96,36 @@ export function LLMSettingsCard({
   busy?: boolean;
   onSaveConfig: (config: LLMConfigPayload) => Promise<LLMConfigResponse>;
 }) {
+  const runtimeProvider = status?.llm?.provider ?? "openai-compatible";
+  const providerValue =
+    runtimeProvider === "local-codex"
+      ? "Local Codex"
+      : runtimeProvider === "openai-responses"
+        ? "OpenAI Responses"
+        : "OpenAI Chat";
   const runtimeModel = status?.config?.llm_model ?? "";
-  const modelValue = runtimeModel || (status ? "Missing" : "Loading");
-  const modelTone = runtimeModel ? "ok" : status ? "warn" : "info";
+  const modelValue = runtimeModel || (runtimeProvider === "local-codex" ? "Codex default" : status ? "Missing" : "Loading");
+  const modelTone = runtimeModel || runtimeProvider === "local-codex" ? "ok" : status ? "warn" : "info";
   const runtimeReady = status?.llm?.ready === true;
   const runtimeHost = status?.llm?.base_url_host || (status ? "Missing" : "Loading");
   const runtimeHostTone = !status ? "info" : runtimeHost && runtimeHost !== "Missing" && runtimeHost !== "invalid" ? "ok" : "warn";
+  const codexValue = status?.llm?.codex_available ? "Available" : status ? "Missing" : "Loading";
+  const codexTone = status?.llm?.codex_available ? "ok" : status ? "warn" : "info";
   const runtimeReadyValue = runtimeReady
     ? "Configured locally"
     : !status
       ? "Loading"
-      : status.llm?.base_url_configured && status.llm?.model_configured && !status.llm?.api_key_configured
+      : runtimeProvider === "local-codex" && !status.llm?.codex_available
+        ? "Needs Codex"
+        : status.llm?.base_url_configured && status.llm?.model_configured && !status.llm?.api_key_configured
         ? "Needs key"
         : "Needs config";
   const runtimeReadyTone = runtimeReady ? "ok" : status ? "warn" : "info";
+  const [provider, setProvider] = useState<LLMProvider>("openai-compatible");
   const [baseURL, setBaseURL] = useState("");
   const [model, setModel] = useState("");
+  const [codexCommand, setCodexCommand] = useState("codex");
+  const [codexWorkdir, setCodexWorkdir] = useState("..");
   const [apiKey, setAPIKey] = useState("");
   const [loadedConfigKey, setLoadedConfigKey] = useState("");
   const [saveState, setSaveState] = useState<"idle" | "saved" | "failed">("idle");
@@ -131,8 +134,11 @@ export function LLMSettingsCard({
     if (!llmConfig) return;
     const configKey = JSON.stringify(llmConfig);
     if (configKey === loadedConfigKey) return;
+    setProvider(normalizeProviderForForm(llmConfig.provider));
     setBaseURL(llmConfig.base_url);
     setModel(llmConfig.model);
+    setCodexCommand(llmConfig.codex_command || "codex");
+    setCodexWorkdir(llmConfig.codex_workdir || "..");
     setLoadedConfigKey(configKey);
   }, [llmConfig, loadedConfigKey]);
 
@@ -140,8 +146,11 @@ export function LLMSettingsCard({
     setSaveState("idle");
     try {
       const payload: LLMConfigPayload = {
+        provider,
         base_url: baseURL.trim(),
         model: model.trim(),
+        codex_command: codexCommand.trim(),
+        codex_workdir: codexWorkdir.trim(),
       };
       if (apiKey.trim()) {
         payload.api_key = apiKey.trim();
@@ -157,13 +166,18 @@ export function LLMSettingsCard({
   return (
     <DashboardSettingsCard
       title="LLM Settings"
-      badgeTone={status?.config?.llm_model ? "ok" : "warn"}
-      badgeLabel={status?.config?.llm_model ? "Configured" : "Needs config"}
+      badgeTone={runtimeReady ? "ok" : "warn"}
+      badgeLabel={runtimeReady ? "Configured" : "Needs config"}
     >
         <DashboardStatusGrid columns="three">
           <StatusRow label="Local Config Status" value={runtimeReadyValue} tone={runtimeReadyTone} />
+          <StatusRow label="Provider" value={providerValue} tone={runtimeReady ? "ok" : "info"} />
           <StatusRow label="Runtime Model" value={modelValue} tone={modelTone} />
-          <StatusRow label="Base URL Host" value={runtimeHost} tone={runtimeHostTone} />
+          {runtimeProvider === "local-codex" ? (
+            <StatusRow label="Codex CLI" value={codexValue} tone={codexTone} />
+          ) : (
+            <StatusRow label="Base URL Host" value={runtimeHost} tone={runtimeHostTone} />
+          )}
         </DashboardStatusGrid>
 
         <DashboardConfigSection
@@ -171,17 +185,42 @@ export function LLMSettingsCard({
           state={saveState}
           labels={{ saved: "Saved", failed: "Save failed" }}
           onSave={saveRuntimeConfig}
-          disabled={busy || !baseURL.trim() || !model.trim()}
+          disabled={busy || (provider === "local-codex" ? !codexCommand.trim() : !baseURL.trim() || !model.trim())}
         >
-          <div className="grid gap-3 lg:grid-cols-2">
-            <Field label="Base URL" value={baseURL} onChange={setBaseURL} placeholder="https://code.aniian.com" />
-            <Field label="Model" value={model} onChange={setModel} placeholder="gpt-5.5" />
-            <div className="lg:col-span-2">
-              <DashboardSecretField label="API Key" value={apiKey} onChange={setAPIKey} placeholder="Keep current if blank" secretName="API key" />
-            </div>
+          <div className="flex flex-wrap gap-2">
+            <Button type="button" variant={provider === "openai-compatible" ? "default" : "secondary"} onClick={() => setProvider("openai-compatible")}>
+              OpenAI (/v1/chat/completions)
+            </Button>
+            <Button type="button" variant={provider === "openai-responses" ? "default" : "secondary"} onClick={() => setProvider("openai-responses")}>
+              OpenAI Responses (/v1/responses)
+            </Button>
+            <Button type="button" variant={provider === "local-codex" ? "default" : "secondary"} onClick={() => setProvider("local-codex")}>
+              Local Codex
+            </Button>
           </div>
+          {provider === "local-codex" ? (
+            <div className="grid gap-3 lg:grid-cols-2">
+              <Field label="Codex Command" value={codexCommand} onChange={setCodexCommand} placeholder="codex" />
+              <Field label="Codex Workdir" value={codexWorkdir} onChange={setCodexWorkdir} placeholder=".." />
+              <Field label="Model" value={model} onChange={setModel} placeholder="Keep blank to use Codex default" />
+            </div>
+          ) : (
+            <div className="grid gap-3 lg:grid-cols-2">
+              <Field label="Base URL" value={baseURL} onChange={setBaseURL} placeholder="https://code.aniian.com" />
+              <Field label="Model" value={model} onChange={setModel} placeholder="gpt-5.5" />
+              <div className="lg:col-span-2">
+                <DashboardSecretField label="API Key" value={apiKey} onChange={setAPIKey} placeholder="Keep current if blank" secretName="API key" />
+              </div>
+            </div>
+          )}
         </DashboardConfigSection>
 
     </DashboardSettingsCard>
   );
+}
+
+function normalizeProviderForForm(provider: string): LLMProvider {
+  if (provider === "local-codex") return "local-codex";
+  if (provider === "openai-responses") return "openai-responses";
+  return "openai-compatible";
 }

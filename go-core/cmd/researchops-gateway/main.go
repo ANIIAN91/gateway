@@ -56,7 +56,7 @@ func run(args []string) error {
 		return printJSON(bot.CheckCommandMenu(ctx))
 	}
 	if rest[0] == "llm" && len(rest) > 1 && rest[1] == "check" {
-		return printJSON(llm.CheckConfig(cfg.LLMBaseURL, cfg.LLMAPIKey, cfg.LLMModel))
+		return printJSON(llm.CheckConfigWithProvider(cfg.LLMProvider, cfg.LLMBaseURL, cfg.LLMAPIKey, cfg.LLMModel, cfg.LLMCodexCommand))
 	}
 	if rest[0] == "backup" && len(rest) == 3 && rest[1] == "s3" && rest[2] == "check" {
 		return printJSON(backup.CheckS3Config(

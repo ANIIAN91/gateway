@@ -6,6 +6,8 @@ import (
 	"strings"
 	"time"
 
+	"researchops-gateway-go/internal/config"
+	"researchops-gateway-go/internal/llm"
 	"researchops-gateway-go/internal/ops"
 	"researchops-gateway-go/internal/store"
 )
@@ -40,7 +42,7 @@ func (a *App) agentRegistry(ctx context.Context) AgentsResponse {
 	agents := []AgentDescriptor{
 		coreGatewayAgent(),
 		memoryCoreAgent(status.Memory),
-		llmRuntimeAgent(cfg.LLMBaseURL, cfg.LLMAPIKey, cfg.LLMModel),
+		llmRuntimeAgent(cfg),
 		telegramInterfaceAgent(status),
 		s3BackupServerAgent(status, slices.Contains(jobTypes, "s3-backup-check")),
 		bitwardenSSHAgent(status.Ops.Bitwarden),
@@ -132,13 +134,21 @@ func memoryCoreAgent(status store.MemoryStats) AgentDescriptor {
 	}
 }
 
-func llmRuntimeAgent(baseURL string, apiKey string, model string) AgentDescriptor {
+func llmRuntimeAgent(cfg config.Config) AgentDescriptor {
 	id := "llm-runtime"
-	configured := strings.TrimSpace(model) != "" && strings.TrimSpace(baseURL) != ""
-	ready := configured && strings.TrimSpace(apiKey) != ""
+	status := llm.CheckConfigWithProvider(cfg.LLMProvider, cfg.LLMBaseURL, cfg.LLMAPIKey, cfg.LLMModel, cfg.LLMCodexCommand)
+	configured := status.ModelConfigured && status.BaseURLConfigured
+	ready := status.Ready
 	label := "Needs API key"
 	tone := "warn"
-	if ready {
+	if status.Provider == llm.ProviderLocalCodex {
+		configured = true
+		label = "Needs Codex CLI"
+		if ready {
+			label = "Local Codex ready"
+			tone = "ok"
+		}
+	} else if ready {
 		label = "Ready"
 		tone = "ok"
 	} else if !configured {

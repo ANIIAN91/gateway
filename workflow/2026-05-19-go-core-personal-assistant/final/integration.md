@@ -168,3 +168,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 144 Telegram memory forget command: `/memory [query]` shows IDs and `/forget <id>` deletes only Telegram-scoped memories, keeping deletion explicit and audited.
 - Part 145 Telegram memory helper split: memory-specific Telegram helpers now live in `telegram_memory.go`, reducing `telegram.go` while preserving the command behavior.
 - Part 146 Telegram menu verification: `telegram commands` / `make telegram-menu-check` compares Telegram's server-side command menu with the expected app menu using redacted JSON.
+- Part 147 LLM provider compatibility: OpenAI Chat, OpenAI Responses, and Local Codex are explicit provider choices; Local Codex uses read-only ephemeral Codex execution, and Web LLM chat no longer exposes Agent Memory Scope.

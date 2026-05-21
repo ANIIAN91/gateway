@@ -122,10 +122,13 @@ if not go_config_python_executor_url:
 else:
     print("go_config_python_executor_matches_expected: " + str(go_config_python_executor_url == expected_python_executor_url).lower())
 print("go_config_llm_model: " + str(config.get("llm_model", "") or "unknown"))
+print("go_config_llm_provider: " + str(config.get("llm_provider", "") or "unknown"))
 print("llm_runtime_ready: " + str(llm.get("ready") is True).lower())
+print("llm_runtime_provider: " + str(llm.get("provider", "") or "unknown"))
 print("llm_runtime_api_key_configured: " + str(llm.get("api_key_configured") is True).lower())
 print("llm_runtime_base_url_host: " + str(llm.get("base_url_host", "") or "unknown"))
 print("llm_runtime_model: " + str(llm.get("model", "") or "unknown"))
+print("llm_runtime_codex_available: " + str(llm.get("codex_available") is True).lower())
 print("memory_runtime_ready: " + str(memory.get("ready") is True).lower())
 print("memory_runtime_total: " + str(memory.get("total", 0)))
 print("memory_runtime_backend: " + str(memory.get("backend", "") or "unknown"))
@@ -159,10 +162,13 @@ else
 	printf 'go_config_python_executor_url: unknown\n'
 	printf 'go_config_python_executor_matches_expected: unknown\n'
 	printf 'go_config_llm_model: unknown\n'
+	printf 'go_config_llm_provider: unknown\n'
 	printf 'llm_runtime_ready: unknown\n'
+	printf 'llm_runtime_provider: unknown\n'
 	printf 'llm_runtime_api_key_configured: unknown\n'
 	printf 'llm_runtime_base_url_host: unknown\n'
 	printf 'llm_runtime_model: unknown\n'
+	printf 'llm_runtime_codex_available: unknown\n'
 	printf 'memory_runtime_ready: unknown\n'
 	printf 'memory_runtime_total: unknown\n'
 	printf 'memory_runtime_backend: unknown\n'
@@ -289,17 +295,24 @@ import sys
 
 data = json.load(sys.stdin)
 print("llm_local_ready: " + str(data.get("ready") is True).lower())
+print("llm_local_provider: " + str(data.get("provider", "unknown") or "unknown"))
 print("llm_local_api_key_configured: " + str(data.get("api_key_configured") is True).lower())
 print("llm_local_model: " + str(data.get("model", "unknown") or "unknown"))
 print("llm_local_base_url_host: " + str(data.get("base_url_host", "unknown")))
+print("llm_local_codex_available: " + str(data.get("codex_available") is True).lower())
 if data.get("ready") is not True:
-    print("llm_next_step: set RESEARCHOPS_LLM_API_KEY in ignored .env, then run make llm-check and restart Go")
+    if data.get("provider") == "local-codex":
+        print("llm_next_step: install or expose the local codex command, then run make llm-check and restart Go")
+    else:
+        print("llm_next_step: set RESEARCHOPS_LLM_API_KEY in ignored .env, then run make llm-check and restart Go")
 '
 else
 	printf 'llm_local_ready: unknown\n'
+	printf 'llm_local_provider: unknown\n'
 	printf 'llm_local_api_key_configured: unknown\n'
 	printf 'llm_local_model: unknown\n'
 	printf 'llm_local_base_url_host: unknown\n'
+	printf 'llm_local_codex_available: unknown\n'
 	printf 'llm_next_step: run make llm-check\n'
 fi
 

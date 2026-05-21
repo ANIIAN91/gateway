@@ -30,6 +30,7 @@ type StatusPayload struct {
 type StatusConfig struct {
 	Name              string `json:"name"`
 	Timezone          string `json:"timezone"`
+	LLMProvider       string `json:"llm_provider"`
 	LLMModel          string `json:"llm_model"`
 	PythonExecutorURL string `json:"python_executor_url"`
 }
@@ -90,7 +91,7 @@ func (a *App) Status(ctx context.Context, opts StatusOptions) (StatusPayload, er
 			BotTokenConfigured: cfg.TelegramToken != "",
 			ChatIDConfigured:   cfg.TelegramChatID != "",
 		},
-		LLM: llm.CheckConfig(cfg.LLMBaseURL, cfg.LLMAPIKey, cfg.LLMModel),
+		LLM: llm.CheckConfigWithProvider(cfg.LLMProvider, cfg.LLMBaseURL, cfg.LLMAPIKey, cfg.LLMModel, cfg.LLMCodexCommand),
 		Backup: BackupStatus{
 			S3: backup.CheckS3Config(
 				cfg.S3Endpoint,
@@ -113,6 +114,7 @@ func (a *App) Status(ctx context.Context, opts StatusOptions) (StatusPayload, er
 		payload.Config = &StatusConfig{
 			Name:              cfg.Name,
 			Timezone:          cfg.Timezone,
+			LLMProvider:       llm.NormalizeProvider(cfg.LLMProvider),
 			LLMModel:          cfg.LLMModel,
 			PythonExecutorURL: cfg.PythonExecutorURL,
 		}

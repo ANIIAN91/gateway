@@ -98,7 +98,7 @@ def check_frontend_markers(frontend_url):
             found["overview_duplicate"] = True
         if url.endswith("OverviewPanel.tsx") and "Core Gateway Agent" in content:
             found["core_gateway_overview"] = True
-        if all(marker in content for marker in ["LLM Settings", "LLM Runtime Config", "Base URL", "API Key", "LLM Chat", "Memory Scope", "DashboardConfigSection", "DashboardSettingsCard"]):
+        if all(marker in content for marker in ["LLM Settings", "LLM Runtime Config", "Base URL", "API Key", "OpenAI Responses", "Local Codex", "Codex Command", "LLM Chat", "DashboardConfigSection", "DashboardSettingsCard"]):
             found["llm_panel"] = True
         if ("api.saveLLMConfig" in content and "api.llmConfig" in content) or ("saveLLMConfig" in content and "/agent/config/llm" in content):
             found["llm_save_api"] = True

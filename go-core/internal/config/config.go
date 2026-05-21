@@ -16,9 +16,12 @@ type Config struct {
 	QueueWorkerBatchSize       int
 	TelegramToken              string
 	TelegramChatID             string
+	LLMProvider                string
 	LLMBaseURL                 string
 	LLMAPIKey                  string
 	LLMModel                   string
+	LLMCodexCommand            string
+	LLMCodexWorkdir            string
 	PythonExecutorURL          string
 	S3Endpoint                 string
 	S3Bucket                   string
@@ -44,9 +47,12 @@ func FromEnv() Config {
 		QueueWorkerBatchSize:       envInt("RESEARCHOPS_QUEUE_WORKER_BATCH_SIZE", 5),
 		TelegramToken:              env("RESEARCHOPS_TELEGRAM_TOKEN", ""),
 		TelegramChatID:             env("RESEARCHOPS_TELEGRAM_CHAT_ID", ""),
+		LLMProvider:                env("RESEARCHOPS_LLM_PROVIDER", "openai-compatible"),
 		LLMBaseURL:                 env("RESEARCHOPS_LLM_BASE_URL", env("OPENAI_BASE_URL", "https://code.aniian.com")),
 		LLMAPIKey:                  env("RESEARCHOPS_LLM_API_KEY", env("OPENAI_API_KEY", "")),
 		LLMModel:                   env("RESEARCHOPS_LLM_MODEL", env("OPENAI_MODEL", "gpt-5.5")),
+		LLMCodexCommand:            env("RESEARCHOPS_LLM_CODEX_COMMAND", env("CODEX_COMMAND", "codex")),
+		LLMCodexWorkdir:            env("RESEARCHOPS_LLM_CODEX_WORKDIR", ".."),
 		PythonExecutorURL:          env("RESEARCHOPS_PYTHON_EXECUTOR_URL", "http://127.0.0.1:8000"),
 		S3Endpoint:                 env("RESEARCHOPS_S3_ENDPOINT", env("AWS_ENDPOINT_URL", "")),
 		S3Bucket:                   env("RESEARCHOPS_S3_BUCKET", ""),

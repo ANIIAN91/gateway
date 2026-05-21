@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 146
+- Latest committed Part at this audit: Part 147
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -18,7 +18,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 | Requirement | Evidence | Current Status |
 |---|---|---|
-| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_119/*`; `make workflow-doctor` | Verified |
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_147/*`; `make workflow-doctor` | Verified |
 | Keep final acceptance audit current | `scripts/workflow-doctor.sh` requires `final/acceptance_audit.md` to mention the latest Part | Verified |
 | Make final audit discoverable from terminal status | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state` | Verified |
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
@@ -31,6 +31,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Telegram Bot entry point exists | `go-core/internal/telegram`, `make telegram-check`, `make telegram-bot` | Verified with local preflight |
 | Telegram local setup is safe | `telegram check` is redacted and rejects malformed token formats | Verified |
 | OpenAI-compatible LLM client exists | `go-core/internal/llm`, `make llm-check`, `/llm/chat` validation smoke | Verified without live key |
+| LLM provider selection is compatible and optional (`part_147`) | LLM supports `openai-compatible` `/v1/chat/completions`, `openai-responses` `/v1/responses`, and `local-codex`; Local Codex uses read-only ephemeral `codex exec` and does not require API credentials | Verified |
 | LLM chat can use memory (`part_101`) | Server tests prove `/llm/chat` injects bounded relevant memory before the user prompt and supports per-request opt-out through `include_memory:false` | Verified |
 | User-supplied LLM provider/model reflected | `.env.example`, docs, Go defaults, `/status.config.llm_model=gpt-5.5` | Verified |
 | Python FastAPI backend remains available | Python tests and Go executor capability smoke | Verified |
@@ -72,6 +73,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Telegram chat uses Agent-scoped memory (`part_140`) | Telegram handler tests seed global and `agent:telegram-interface` memories, then prove only the Telegram Interface Agent memory is injected into ordinary chat | Verified |
 | Telegram command menu is discoverable (`part_141`) | Bot tests prove `setMyCommands` registration payload and error reporting; handler tests prove `/help` and `/tools` replies | Verified |
 | Telegram command menu can be verified (`part_146`) | `telegram commands` / `make telegram-menu-check` calls `getMyCommands`, reports registered/expected/missing/unexpected command names, and tests prove mismatch detection plus token redaction | Verified |
+| Web LLM chat stays focused (`part_147`) | The LLM page keeps `Use Memory` and recalled-memory display but no longer exposes Agent Memory Scope controls; API callers can still send `memory_scope` | Verified |
 | Tasks can be deleted and statuses are readable (`part_142`) | Store/server tests prove `DELETE /tasks/{id}` removes tasks with audit evidence; render-check proves task states render as natural-language labels | Verified |
 | LLM and Telegram status errors are readable (`part_142`) | Frontend API unwraps backend error JSON and maps LLM 401/403/404 to guidance; Telegram handler test proves `/status` is a readable summary | Verified |
 | Telegram can explicitly manage scoped memory (`part_143`) | Telegram handler tests prove `/remember` creates `agent:telegram-interface` memory and `/memory` excludes global memories | Verified |

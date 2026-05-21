@@ -36,6 +36,20 @@ func TestFromEnvAcceptsOpenAICompatibilityVariables(t *testing.T) {
 	}
 }
 
+func TestFromEnvLoadsLocalCodexLLMVariables(t *testing.T) {
+	t.Setenv("RESEARCHOPS_LLM_PROVIDER", "local-codex")
+	t.Setenv("RESEARCHOPS_LLM_CODEX_COMMAND", "/usr/local/bin/codex")
+	t.Setenv("RESEARCHOPS_LLM_CODEX_WORKDIR", "/tmp/project")
+
+	cfg := FromEnv()
+	if cfg.LLMProvider != "local-codex" {
+		t.Fatalf("unexpected LLM provider: %q", cfg.LLMProvider)
+	}
+	if cfg.LLMCodexCommand != "/usr/local/bin/codex" || cfg.LLMCodexWorkdir != "/tmp/project" {
+		t.Fatalf("unexpected Codex config: %#v", cfg)
+	}
+}
+
 func TestFromEnvLoadsS3BackupVariables(t *testing.T) {
 	t.Setenv("RESEARCHOPS_S3_ENDPOINT", "https://s3.example.test")
 	t.Setenv("RESEARCHOPS_S3_BUCKET", "researchops")

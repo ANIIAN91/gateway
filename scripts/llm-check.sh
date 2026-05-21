@@ -19,6 +19,10 @@ capture_existing RESEARCHOPS_LLM_API_KEY >>"$existing_env"
 capture_existing OPENAI_API_KEY >>"$existing_env"
 capture_existing RESEARCHOPS_LLM_MODEL >>"$existing_env"
 capture_existing OPENAI_MODEL >>"$existing_env"
+capture_existing RESEARCHOPS_LLM_PROVIDER >>"$existing_env"
+capture_existing RESEARCHOPS_LLM_CODEX_COMMAND >>"$existing_env"
+capture_existing RESEARCHOPS_LLM_CODEX_WORKDIR >>"$existing_env"
+capture_existing CODEX_COMMAND >>"$existing_env"
 
 if [ -f "$ENV_FILE" ]; then
 	set -a

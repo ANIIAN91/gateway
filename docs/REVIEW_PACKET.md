@@ -74,6 +74,8 @@ Expected high-level state:
 - `telegram_next_step` appears when the token is missing or malformed
 - `make telegram-check` shows a redacted local Telegram config preflight after loading `.env`
 - `llm_local_ready` shows the `.env`/shell LLM preflight result without printing the API key
+- `llm_local_provider` / `llm_runtime_provider` show whether LLM is using `openai-compatible`, `openai-responses`, or `local-codex`
+- `llm_local_codex_available` / `llm_runtime_codex_available` show whether the configured local Codex command is available without running a chat
 - `llm_runtime_ready` shows the running Go core LLM readiness from `/status.llm` without printing the API key
 - `s3_local_ready` shows the `.env`/shell S3 preflight result without printing the secret key
 - `s3_next_step` appears when the S3 target or credential pair is missing
@@ -105,10 +107,21 @@ Expected high-level state:
 The current background Go core may not have provider credentials loaded. To test a real OpenAI-compatible provider call, add values to the ignored local `.env` or export them in the shell:
 
 ```bash
+RESEARCHOPS_LLM_PROVIDER=openai-compatible
 RESEARCHOPS_LLM_BASE_URL=https://code.aniian.com
 RESEARCHOPS_LLM_API_KEY=...
 RESEARCHOPS_LLM_MODEL=gpt-5.5
 ```
+
+To route LLM chat through the local Codex CLI instead:
+
+```bash
+RESEARCHOPS_LLM_PROVIDER=local-codex
+RESEARCHOPS_LLM_CODEX_COMMAND=codex
+RESEARCHOPS_LLM_CODEX_WORKDIR=..
+```
+
+Use `RESEARCHOPS_LLM_PROVIDER=openai-responses` when the provider expects `/v1/responses` rather than `/v1/chat/completions`.
 
 Then restart and run the credentialed smoke:
 

@@ -72,7 +72,7 @@
 - [x] Go core 提供集中状态机
 - [x] Go core 提供 scheduler due scan
 - [x] Go core 提供 Telegram Bot 入口
-- [x] Go core 提供 OpenAI-compatible LLM client
+- [x] Go core 提供 OpenAI-compatible LLM client，支持 `/v1/chat/completions`、`/v1/responses`，并可选择 `local-codex` provider 接入本地 Codex CLI
 - [x] Go core `/status` 提供 LLM runtime 脱敏 readiness：base URL host、model、API key configured flag、ready
 - [x] Go core 提供 `/agents` 脱敏 Agent Registry，返回 core、LLM、Telegram、S3 Backup Server、Bitwarden SSH Ops 等 Agent 描述
 - [x] Go core 提供 `/agent/config/llm` 和 `/agent/config/telegram` 本地 Agent 配置保存端点，写入忽略提交的 `.env`，响应不返回 API key 或 Bot token
@@ -91,7 +91,7 @@
 - [x] React + TypeScript + Vite 前端已添加到 `frontend/`
 - [x] 前端 overview 使用 `/status` 聚合任务/队列指标
 - [x] 前端 `/#telegram` 提供 Telegram Bot Settings 和 Bot Token / Chat ID 保存按钮，不在状态响应中暴露 bot token
-- [x] 前端 `/#llm` 提供 LLM Settings、base URL、API key、model 保存按钮和 LLM Chat
+- [x] 前端 `/#llm` 提供 LLM Settings、OpenAI Chat / OpenAI Responses / Local Codex provider 选择、base URL、API key、model、本地 Codex 命令保存按钮和 LLM Chat
 - [x] 前端 overview 显示 Core Gateway Agent，不重复显示 LLM / Telegram / S3 设置表单
 - [x] 前端 `/#commands` 集中展示 LLM、Telegram、S3、Bitwarden 等所有本地 Local Check Command
 - [x] 前端渲染检查会实际渲染 `/`、`/#agents`、`/#llm`、`/#telegram`、`/#commands`，并确认旧 `#backup` 不再渲染 S3 Backup 页面
@@ -115,7 +115,7 @@
 - [x] `make review-status` 展示 Go runtime S3 状态和本地 S3 预检状态
 - [x] Makefile 提供 `make bitwarden-check` Bitwarden SSH Ops Agent 本地脱敏预检
 - [x] `make review-status` 展示 Go runtime Bitwarden SSH 状态和本地 Bitwarden SSH 预检状态
-- [x] Go core 和 Makefile 提供 `llm check` / `make llm-check` 脱敏预检
+- [x] Go core 和 Makefile 提供 `llm check` / `make llm-check` 脱敏预检，显示 provider 和本地 Codex CLI 可用性
 - [x] `make review-status` 展示本地 LLM 预检状态，不输出 API key
 - [x] Go core、`.env.example` 和文档默认 LLM provider 对齐到 `https://code.aniian.com` / `gpt-5.5`，密钥仍只从本地环境注入
 - [x] 前端 LLM 页展示 runtime model；本地 `make llm-check` 命令集中在 Command 页

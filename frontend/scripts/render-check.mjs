@@ -96,6 +96,9 @@ try {
     "LLM Settings",
     "LLM Runtime Config",
     "Local Config Status",
+    "Provider",
+    "OpenAI Responses",
+    "Local Codex",
     "Base URL Host",
     "Base URL",
     "API Key",
@@ -103,8 +106,6 @@ try {
     "Show API key",
     "LLM Chat",
     "Use Memory",
-    "Memory Scope",
-    "All Memory",
   ]);
   assertNotRendered(App, "http://127.0.0.1:5173/#llm", ["Local Check Command"]);
 
@@ -193,7 +194,7 @@ try {
   assertRenderedElement(
     React.createElement(LLMPanel, llmPanelRecalledMemoryProps()),
     "LLMPanel recalled memory",
-    ["Use Memory", "Memory Scope", "S3 Backup Server Agent", "Recalled Memory", "S3 Agent Ownership", "agent:s3-backup-server"],
+    ["Use Memory", "Recalled Memory", "S3 Agent Ownership", "agent:s3-backup-server"],
   );
 
   assertRenderedElement(

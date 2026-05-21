@@ -75,13 +75,26 @@ export RESEARCHOPS_QUEUE_WORKER_BATCH_SIZE=5
 
 ## LLM Configuration
 
-The Go core uses an OpenAI-compatible chat completions endpoint:
+The Go core defaults to an OpenAI-compatible chat completions endpoint:
 
 ```bash
+export RESEARCHOPS_LLM_PROVIDER="openai-compatible"
 export RESEARCHOPS_LLM_BASE_URL="https://code.aniian.com"
 export RESEARCHOPS_LLM_API_KEY="..."
 export RESEARCHOPS_LLM_MODEL="gpt-5.5"
 ```
+
+Use `RESEARCHOPS_LLM_PROVIDER="openai-responses"` for OpenAI-compatible `/v1/responses` providers. The same base URL, API key, and model fields are used.
+
+It can also route `/llm/chat` through the local Codex CLI:
+
+```bash
+export RESEARCHOPS_LLM_PROVIDER="local-codex"
+export RESEARCHOPS_LLM_CODEX_COMMAND="codex"
+export RESEARCHOPS_LLM_CODEX_WORKDIR=".."
+```
+
+Local Codex chat runs with `codex exec --sandbox read-only --ephemeral`, so the gateway uses Codex as an assistant backend without granting it write access by default.
 
 Tests mock the HTTP endpoint and do not require a live key.
 

@@ -59,8 +59,6 @@ export default function App() {
     llmMemories,
     includeMemory,
     setIncludeMemory,
-    llmMemoryScope,
-    setLlmMemoryScope,
     busy,
     error,
     counts,
@@ -220,15 +218,12 @@ export default function App() {
           {tab === "llm" ? (
             <LLMPanel
               status={status}
-              agents={agents}
               llmConfig={llmConfig}
               prompt={prompt}
               reply={llmReply}
               recalledMemories={llmMemories}
               includeMemory={includeMemory}
-              memoryScope={llmMemoryScope}
               onIncludeMemory={setIncludeMemory}
-              onMemoryScope={setLlmMemoryScope}
               onPrompt={setPrompt}
               onSend={sendPrompt}
               onSaveConfig={saveLLMConfig}

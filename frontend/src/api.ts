@@ -150,6 +150,7 @@ export type StatusPayload = {
   config?: {
     name: string;
     timezone: string;
+    llm_provider: string;
     llm_model: string;
     python_executor_url: string;
   };
@@ -162,11 +163,14 @@ export type StatusPayload = {
     };
   };
   llm: {
+    provider: string;
     base_url_configured: boolean;
     base_url_host: string;
     api_key_configured: boolean;
     model_configured: boolean;
     model: string;
+    codex_command?: string;
+    codex_available: boolean;
     ready: boolean;
   };
   memory: {
@@ -217,24 +221,33 @@ export type S3ConfigView = {
 };
 
 export type LLMConfigView = {
+  provider: string;
   base_url: string;
   model: string;
+  codex_command: string;
+  codex_workdir: string;
 };
 
 export type LLMConfigPayload = {
+  provider: string;
   base_url: string;
   model: string;
+  codex_command?: string;
+  codex_workdir?: string;
   api_key?: string;
 };
 
 export type LLMConfigResponse = {
   config: LLMConfigView;
   llm: {
+    provider: string;
     base_url_configured: boolean;
     base_url_host: string;
     api_key_configured: boolean;
     model_configured: boolean;
     model: string;
+    codex_command?: string;
+    codex_available: boolean;
     ready: boolean;
   };
   env_file_configured: boolean;

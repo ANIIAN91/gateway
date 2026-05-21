@@ -22,7 +22,6 @@ export function useGatewayDashboard() {
   const [llmReply, setLlmReply] = useState("");
   const [llmMemories, setLlmMemories] = useState<MemoryEntry[]>([]);
   const [includeMemory, setIncludeMemory] = useState(true);
-  const [llmMemoryScope, setLlmMemoryScope] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
 
@@ -229,7 +228,7 @@ export function useGatewayDashboard() {
     await runQuietDashboardAction("LLM request failed", async () => {
       setLlmReply("");
       setLlmMemories([]);
-      const response = await api.chat(prompt, includeMemory, llmMemoryScope);
+      const response = await api.chat(prompt, includeMemory);
       setLlmReply(response.message);
       setLlmMemories(response.memories ?? []);
     });
@@ -261,8 +260,6 @@ export function useGatewayDashboard() {
     llmMemories,
     includeMemory,
     setIncludeMemory,
-    llmMemoryScope,
-    setLlmMemoryScope,
     busy,
     error,
     counts,

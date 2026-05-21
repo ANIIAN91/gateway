@@ -11,14 +11,20 @@ import (
 )
 
 type LLMConfigRequest struct {
-	BaseURL *string `json:"base_url"`
-	APIKey  *string `json:"api_key"`
-	Model   *string `json:"model"`
+	Provider     *string `json:"provider"`
+	BaseURL      *string `json:"base_url"`
+	APIKey       *string `json:"api_key"`
+	Model        *string `json:"model"`
+	CodexCommand *string `json:"codex_command"`
+	CodexWorkdir *string `json:"codex_workdir"`
 }
 
 type LLMConfigView struct {
-	BaseURL string `json:"base_url"`
-	Model   string `json:"model"`
+	Provider     string `json:"provider"`
+	BaseURL      string `json:"base_url"`
+	Model        string `json:"model"`
+	CodexCommand string `json:"codex_command"`
+	CodexWorkdir string `json:"codex_workdir"`
 }
 
 type LLMConfigResponse struct {
@@ -54,9 +60,12 @@ func (a *App) llmConfigRoot(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 		cfg := a.updateConfig(func(cfg *config.Config) {
+			applyString(req.Provider, &cfg.LLMProvider)
 			applyString(req.BaseURL, &cfg.LLMBaseURL)
 			applyString(req.APIKey, &cfg.LLMAPIKey)
 			applyString(req.Model, &cfg.LLMModel)
+			applyString(req.CodexCommand, &cfg.LLMCodexCommand)
+			applyString(req.CodexWorkdir, &cfg.LLMCodexWorkdir)
 		})
 		a.updateLLMClient(cfg)
 
@@ -110,10 +119,13 @@ func (a *App) telegramConfigRoot(w http.ResponseWriter, r *http.Request) {
 func (a *App) llmConfigResponse(cfg config.Config, envUpdated bool) LLMConfigResponse {
 	return LLMConfigResponse{
 		Config: LLMConfigView{
-			BaseURL: cfg.LLMBaseURL,
-			Model:   cfg.LLMModel,
+			Provider:     llm.NormalizeProvider(cfg.LLMProvider),
+			BaseURL:      cfg.LLMBaseURL,
+			Model:        cfg.LLMModel,
+			CodexCommand: cfg.LLMCodexCommand,
+			CodexWorkdir: cfg.LLMCodexWorkdir,
 		},
-		LLM:               llm.CheckConfig(cfg.LLMBaseURL, cfg.LLMAPIKey, cfg.LLMModel),
+		LLM:               llm.CheckConfigWithProvider(cfg.LLMProvider, cfg.LLMBaseURL, cfg.LLMAPIKey, cfg.LLMModel, cfg.LLMCodexCommand),
 		EnvFileConfigured: strings.TrimSpace(cfg.EnvFilePath) != "",
 		EnvFileUpdated:    envUpdated,
 	}
@@ -131,17 +143,23 @@ func (a *App) updateLLMClient(cfg config.Config) {
 	a.mu.Lock()
 	defer a.mu.Unlock()
 	a.LLM = llm.Client{
-		BaseURL: cfg.LLMBaseURL,
-		APIKey:  cfg.LLMAPIKey,
-		Model:   cfg.LLMModel,
+		Provider:     cfg.LLMProvider,
+		BaseURL:      cfg.LLMBaseURL,
+		APIKey:       cfg.LLMAPIKey,
+		Model:        cfg.LLMModel,
+		CodexCommand: cfg.LLMCodexCommand,
+		CodexWorkdir: cfg.LLMCodexWorkdir,
 	}
 }
 
 func llmEnvValues(cfg config.Config) map[string]string {
 	return map[string]string{
-		"RESEARCHOPS_LLM_API_KEY":  cfg.LLMAPIKey,
-		"RESEARCHOPS_LLM_BASE_URL": cfg.LLMBaseURL,
-		"RESEARCHOPS_LLM_MODEL":    cfg.LLMModel,
+		"RESEARCHOPS_LLM_API_KEY":       cfg.LLMAPIKey,
+		"RESEARCHOPS_LLM_BASE_URL":      cfg.LLMBaseURL,
+		"RESEARCHOPS_LLM_CODEX_COMMAND": cfg.LLMCodexCommand,
+		"RESEARCHOPS_LLM_CODEX_WORKDIR": cfg.LLMCodexWorkdir,
+		"RESEARCHOPS_LLM_MODEL":         cfg.LLMModel,
+		"RESEARCHOPS_LLM_PROVIDER":      llm.NormalizeProvider(cfg.LLMProvider),
 	}
 }
 

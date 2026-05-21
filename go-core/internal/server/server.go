@@ -39,9 +39,12 @@ func New(cfg config.Config, st *store.Store) *App {
 		Queue:     queue.NewService(st),
 		Scheduler: scheduler.NewService(st, taskService),
 		LLM: llm.Client{
-			BaseURL: cfg.LLMBaseURL,
-			APIKey:  cfg.LLMAPIKey,
-			Model:   cfg.LLMModel,
+			Provider:     cfg.LLMProvider,
+			BaseURL:      cfg.LLMBaseURL,
+			APIKey:       cfg.LLMAPIKey,
+			Model:        cfg.LLMModel,
+			CodexCommand: cfg.LLMCodexCommand,
+			CodexWorkdir: cfg.LLMCodexWorkdir,
 		},
 		Executor: executor.Client{BaseURL: cfg.PythonExecutorURL},
 	}

@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 146 Telegram command-menu verification.
+Part 147 LLM provider compatibility and Local Codex routing.
 
 ## Completed Work
 
@@ -160,10 +160,11 @@ Part 146 Telegram command-menu verification.
 - Part 144 Telegram now supports `/forget <id>` for audited deletion of `agent:telegram-interface` memories, while query text only lists candidates.
 - Part 145 Telegram memory helper code moved from `telegram.go` into `telegram_memory.go`, reducing the command entry file while preserving behavior.
 - Part 146 Telegram now has `telegram commands` / `make telegram-menu-check` to compare Telegram's server-side command menu with the expected app menu without exposing the bot token.
+- Part 147 LLM provider selection now supports OpenAI Chat, OpenAI Responses, and Local Codex; the LLM page no longer exposes Agent Memory Scope controls.
 
 ## Current Work
 
-Part 146 Telegram command-menu verification.
+Part 147 LLM provider compatibility and Local Codex routing.
 
 ## Blockers
 
@@ -171,11 +172,11 @@ None currently.
 
 ## Next Step
 
-Run full handoff verification for Part 146 and continue improving Agent/Memory operational diagnostics.
+Run full handoff verification for Part 147 and restart the local Go core so the running UI uses the new provider routing.
 
 ## Status Sentence
 
-第一百四十六部分执行阶段，Telegram 服务端命令菜单检查已补齐，目标仍待用户验收。
+第一百四十七部分执行阶段，LLM provider 兼容性和本地 Codex 路由已补齐，目标仍待用户验收。
 
 ## Last Update
 
