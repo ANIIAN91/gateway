@@ -21,6 +21,17 @@ type Command struct {
 	Description string `json:"description"`
 }
 
+type CommandMenuStatus struct {
+	BotTokenConfigured bool     `json:"bot_token_configured"`
+	APIReady           bool     `json:"api_ready"`
+	Ready              bool     `json:"ready"`
+	ExpectedCommands   []string `json:"expected_commands"`
+	RegisteredCommands []string `json:"registered_commands"`
+	MissingCommands    []string `json:"missing_commands"`
+	UnexpectedCommands []string `json:"unexpected_commands"`
+	Error              string   `json:"error,omitempty"`
+}
+
 type Bot struct {
 	Token      string
 	ChatID     string
@@ -89,7 +100,7 @@ func (b Bot) setMyCommands(ctx context.Context, client *http.Client) error {
 	req.Header.Set("Content-Type", "application/json")
 	resp, err := client.Do(req)
 	if err != nil {
-		return err
+		return redactTelegramError(err, b.Token)
 	}
 	defer resp.Body.Close()
 	data, err := io.ReadAll(resp.Body)
@@ -115,6 +126,66 @@ func (b Bot) setMyCommands(ctx context.Context, client *http.Client) error {
 	return nil
 }
 
+func (b Bot) CheckCommandMenu(ctx context.Context) CommandMenuStatus {
+	status := CommandMenuStatus{
+		BotTokenConfigured: b.Token != "",
+		ExpectedCommands:   commandNames(b.Commands),
+	}
+	if b.Token == "" {
+		status.Error = "telegram token is not configured"
+		return status
+	}
+	client := b.HTTPClient
+	if client == nil {
+		client = &http.Client{Timeout: 20 * time.Second}
+	}
+	commands, err := b.getMyCommands(ctx, client)
+	if err != nil {
+		status.Error = redactTelegramToken(err.Error(), b.Token)
+		return status
+	}
+	status.APIReady = true
+	status.RegisteredCommands = commandNames(commands)
+	status.MissingCommands = missingCommands(status.ExpectedCommands, status.RegisteredCommands)
+	status.UnexpectedCommands = missingCommands(status.RegisteredCommands, status.ExpectedCommands)
+	status.Ready = len(status.MissingCommands) == 0 && len(status.UnexpectedCommands) == 0
+	return status
+}
+
+func (b Bot) getMyCommands(ctx context.Context, client *http.Client) ([]Command, error) {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, b.endpoint("getMyCommands"), nil)
+	if err != nil {
+		return nil, err
+	}
+	resp, err := client.Do(req)
+	if err != nil {
+		return nil, redactTelegramError(err, b.Token)
+	}
+	defer resp.Body.Close()
+	data, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return nil, err
+	}
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return nil, fmt.Errorf("telegram getMyCommands failed: %s %s", resp.Status, strings.TrimSpace(string(data)))
+	}
+	var decoded struct {
+		OK          bool      `json:"ok"`
+		Result      []Command `json:"result"`
+		Description string    `json:"description"`
+	}
+	if err := json.Unmarshal(data, &decoded); err != nil {
+		return nil, err
+	}
+	if !decoded.OK {
+		if strings.TrimSpace(decoded.Description) == "" {
+			decoded.Description = "telegram getMyCommands returned ok=false"
+		}
+		return nil, errors.New(decoded.Description)
+	}
+	return decoded.Result, nil
+}
+
 func (b Bot) getUpdates(ctx context.Context, client *http.Client, offset int) ([]update, error) {
 	endpoint := fmt.Sprintf("%s?timeout=30&offset=%d", b.endpoint("getUpdates"), offset)
 	req, err := http.NewRequestWithContext(ctx, http.MethodGet, endpoint, nil)
@@ -123,7 +194,7 @@ func (b Bot) getUpdates(ctx context.Context, client *http.Client, offset int) ([
 	}
 	resp, err := client.Do(req)
 	if err != nil {
-		return nil, err
+		return nil, redactTelegramError(err, b.Token)
 	}
 	defer resp.Body.Close()
 	var decoded struct {
@@ -148,7 +219,7 @@ func (b Bot) sendMessage(ctx context.Context, client *http.Client, chatID int64,
 	req.Header.Set("Content-Type", "application/json")
 	resp, err := client.Do(req)
 	if err != nil {
-		return err
+		return redactTelegramError(err, b.Token)
 	}
 	defer resp.Body.Close()
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
@@ -163,6 +234,46 @@ func (b Bot) endpoint(method string) string {
 		base = "https://api.telegram.org"
 	}
 	return fmt.Sprintf("%s/bot%s/%s", base, url.PathEscape(b.Token), method)
+}
+
+func commandNames(commands []Command) []string {
+	names := make([]string, 0, len(commands))
+	for _, command := range commands {
+		if name := strings.TrimSpace(command.Command); name != "" {
+			names = append(names, name)
+		}
+	}
+	return names
+}
+
+func missingCommands(expected []string, actual []string) []string {
+	actualSet := map[string]bool{}
+	for _, command := range actual {
+		actualSet[command] = true
+	}
+	missing := []string{}
+	for _, command := range expected {
+		if !actualSet[command] {
+			missing = append(missing, command)
+		}
+	}
+	return missing
+}
+
+func redactTelegramError(err error, token string) error {
+	if err == nil {
+		return nil
+	}
+	return errors.New(redactTelegramToken(err.Error(), token))
+}
+
+func redactTelegramToken(value string, token string) string {
+	token = strings.TrimSpace(token)
+	if token == "" {
+		return value
+	}
+	value = strings.ReplaceAll(value, token, "<telegram-token>")
+	return strings.ReplaceAll(value, url.PathEscape(token), "<telegram-token>")
 }
 
 type update struct {

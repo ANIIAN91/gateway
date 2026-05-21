@@ -143,6 +143,7 @@ try {
     "make llm-check",
     "Telegram Local Check Command",
     "make telegram-check",
+    "make telegram-menu-check",
     "make telegram-bot",
     "S3 Local Check Command",
     "make s3-check",

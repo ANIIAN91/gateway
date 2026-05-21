@@ -52,3 +52,83 @@ func TestSetMyCommandsReportsTelegramError(t *testing.T) {
 		t.Fatalf("expected Telegram error to be reported, got: %v", err)
 	}
 }
+
+func TestCheckCommandMenuReportsRegisteredMismatch(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !strings.HasSuffix(r.URL.Path, "/getMyCommands") {
+			t.Fatalf("unexpected path: %s", r.URL.Path)
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"ok": true,
+			"result": []map[string]string{
+				{"command": "help", "description": "Show available commands."},
+				{"command": "legacy", "description": "Old command."},
+			},
+		})
+	}))
+	defer server.Close()
+
+	bot := Bot{
+		Token:      "123456:test-token",
+		APIBaseURL: server.URL,
+		HTTPClient: server.Client(),
+		Commands: []Command{
+			{Command: "help", Description: "Show available commands."},
+			{Command: "status", Description: "Show gateway status."},
+		},
+	}
+	status := bot.CheckCommandMenu(context.Background())
+	if !status.BotTokenConfigured || !status.APIReady || status.Ready {
+		t.Fatalf("unexpected command menu status: %#v", status)
+	}
+	if strings.Join(status.RegisteredCommands, ",") != "help,legacy" {
+		t.Fatalf("unexpected registered commands: %#v", status.RegisteredCommands)
+	}
+	if strings.Join(status.MissingCommands, ",") != "status" || strings.Join(status.UnexpectedCommands, ",") != "legacy" {
+		t.Fatalf("unexpected command diff: %#v", status)
+	}
+}
+
+func TestCheckCommandMenuReadyWhenRegisteredCommandsMatch(t *testing.T) {
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"ok": true,
+			"result": []map[string]string{
+				{"command": "help", "description": "Show available commands."},
+				{"command": "status", "description": "Show gateway status."},
+			},
+		})
+	}))
+	defer server.Close()
+
+	bot := Bot{
+		Token:      "123456:test-token",
+		APIBaseURL: server.URL,
+		HTTPClient: server.Client(),
+		Commands: []Command{
+			{Command: "help", Description: "Show available commands."},
+			{Command: "status", Description: "Show gateway status."},
+		},
+	}
+	status := bot.CheckCommandMenu(context.Background())
+	if !status.Ready || len(status.MissingCommands) != 0 || len(status.UnexpectedCommands) != 0 {
+		t.Fatalf("expected matching menu to be ready: %#v", status)
+	}
+}
+
+func TestCheckCommandMenuDoesNotExposeTokenOnHTTPError(t *testing.T) {
+	token := "123456:secret-token"
+	bot := Bot{
+		Token:      token,
+		APIBaseURL: "http://127.0.0.1:1",
+		HTTPClient: &http.Client{},
+		Commands:   []Command{{Command: "help", Description: "Show available commands."}},
+	}
+	status := bot.CheckCommandMenu(context.Background())
+	if status.Ready || status.Error == "" {
+		t.Fatalf("expected command menu check failure: %#v", status)
+	}
+	if strings.Contains(status.Error, token) || strings.Contains(status.Error, "123456%3Asecret-token") {
+		t.Fatalf("telegram token leaked in error: %q", status.Error)
+	}
+}

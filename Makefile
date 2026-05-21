@@ -1,4 +1,4 @@
-.PHONY: install init test test-go test-frontend frontend-render-check frontend-source-smoke test-all doctor workflow-doctor secret-scan verify smoke acceptance acceptance-live handoff-check review-status local-start local-stop local-status serve python-serve go-serve go-start go-stop go-status telegram-check telegram-bot llm-check s3-check bitwarden-check frontend-dev frontend-build daemon command health docker
+.PHONY: install init test test-go test-frontend frontend-render-check frontend-source-smoke test-all doctor workflow-doctor secret-scan verify smoke acceptance acceptance-live handoff-check review-status local-start local-stop local-status serve python-serve go-serve go-start go-stop go-status telegram-check telegram-menu-check telegram-bot llm-check s3-check bitwarden-check frontend-dev frontend-build daemon command health docker
 
 PYTHON ?= python
 GO ?= go
@@ -91,6 +91,9 @@ go-status:
 
 telegram-check:
 	GO=$(GO) ./scripts/telegram-check.sh
+
+telegram-menu-check:
+	GO=$(GO) ./scripts/telegram-menu-check.sh
 
 telegram-bot:
 	GO=$(GO) GO_CORE_DB=$(GO_CORE_DB) ./scripts/telegram-bot.sh

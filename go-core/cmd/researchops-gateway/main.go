@@ -49,6 +49,12 @@ func run(args []string) error {
 	if rest[0] == "telegram" && len(rest) > 1 && rest[1] == "check" {
 		return printJSON(telegram.CheckConfig(cfg.TelegramToken, cfg.TelegramChatID))
 	}
+	if rest[0] == "telegram" && len(rest) > 1 && rest[1] == "commands" {
+		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
+		defer cancel()
+		bot := telegram.Bot{Token: cfg.TelegramToken, Commands: telegramCommandMenu}
+		return printJSON(bot.CheckCommandMenu(ctx))
+	}
 	if rest[0] == "llm" && len(rest) > 1 && rest[1] == "check" {
 		return printJSON(llm.CheckConfig(cfg.LLMBaseURL, cfg.LLMAPIKey, cfg.LLMModel))
 	}
@@ -142,10 +148,11 @@ func usage() {
   researchops-gateway [--db path] scan
   researchops-gateway llm check
   researchops-gateway llm chat "prompt"
-	researchops-gateway telegram check
+  researchops-gateway telegram check
+  researchops-gateway telegram commands
   researchops-gateway bitwarden check
-	researchops-gateway [--db path] telegram
-	researchops-gateway backup s3 check`)
+  researchops-gateway [--db path] telegram
+  researchops-gateway backup s3 check`)
 }
 
 func serve(ctx context.Context, cfg config.Config, app *server.App) error {

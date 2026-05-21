@@ -26,7 +26,7 @@ var telegramCommandMenu = []telegram.Command{
 
 func telegramCommand(ctx context.Context, cfg config.Config, app *server.App, args []string) error {
 	if len(args) > 0 {
-		return fmt.Errorf("usage: researchops-gateway telegram [check]")
+		return fmt.Errorf("usage: researchops-gateway telegram [check|commands]")
 	}
 	bot := telegram.Bot{
 		Token:    cfg.TelegramToken,

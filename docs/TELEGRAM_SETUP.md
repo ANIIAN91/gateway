@@ -25,6 +25,7 @@ Go 常驻核心也提供 Telegram 长轮询入口：
 
 ```bash
 make telegram-check
+make telegram-menu-check
 make telegram-bot
 ```
 
@@ -38,7 +39,7 @@ make telegram-bot
 
 `ready=true` 需要 token 存在并且本地格式看起来像 `数字:密钥`。`chat_id` 是可选过滤器；设置后 bot 只处理该 chat。
 
-`make telegram-bot` 启动时会通过 Telegram Bot API `setMyCommands` 注册命令菜单。Telegram 客户端菜单不会自动从代码里的 handler 推断出来；BotFather、其他脚本、或同一 token 的旧进程再次调用 `setMyCommands` / `deleteMyCommands` 都会覆盖或清空菜单。客户端也可能缓存菜单，重启 bot 后需要重新打开聊天或等待刷新。
+`make telegram-bot` 启动时会通过 Telegram Bot API `setMyCommands` 注册命令菜单。Telegram 客户端菜单不会自动从代码里的 handler 推断出来；BotFather、其他脚本、或同一 token 的旧进程再次调用 `setMyCommands` / `deleteMyCommands` 都会覆盖或清空菜单。客户端也可能缓存菜单，重启 bot 后需要重新打开聊天或等待刷新。`make telegram-menu-check` 会联网调用 Telegram Bot API `getMyCommands`，用脱敏 JSON 显示 Telegram 服务端当前保存的命令、期望命令、缺失命令和多余命令。
 
 支持：
 

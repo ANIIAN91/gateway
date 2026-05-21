@@ -156,7 +156,7 @@ POST /agent/config/s3
 
 `/agent/config/s3` is the canonical local Agent settings path for the S3 Backup Server Agent. `/config/s3` remains available for compatibility. Read responses return endpoint, bucket, region, prefix, and readiness flags only; access key values and secret access keys are not returned.
 
-`/agent/config/llm` and `/agent/config/telegram` are the canonical local Agent settings paths for LLM Runtime Agent and Telegram Interface Agent. They write ignored `.env` values when `RESEARCHOPS_ENV_FILE` is configured and update Go runtime status. Read responses never return API keys or bot tokens. The Telegram long-polling process registers slash commands with Telegram Bot API `setMyCommands` at startup; command menus are not inferred from message handlers and can be overwritten by BotFather or any other process using the same token.
+`/agent/config/llm` and `/agent/config/telegram` are the canonical local Agent settings paths for LLM Runtime Agent and Telegram Interface Agent. They write ignored `.env` values when `RESEARCHOPS_ENV_FILE` is configured and update Go runtime status. Read responses never return API keys or bot tokens. The Telegram long-polling process registers slash commands with Telegram Bot API `setMyCommands` at startup; command menus are not inferred from message handlers and can be overwritten by BotFather or any other process using the same token. CLI `telegram commands` / `make telegram-menu-check` calls `getMyCommands` and reports the registered, expected, missing, and unexpected commands without returning the bot token.
 
 `GET /agents` returns a redacted Agent Registry used by the frontend:
 

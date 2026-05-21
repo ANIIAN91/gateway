@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 145 Telegram memory helper split.
+Part 146 Telegram command-menu verification.
 
 ## Completed Work
 
@@ -159,10 +159,11 @@ Part 145 Telegram memory helper split.
 - Part 143 Telegram now supports explicit `/remember` writes and `/memory` scoped search for `agent:telegram-interface` memories without automatically recording ordinary chat.
 - Part 144 Telegram now supports `/forget <id>` for audited deletion of `agent:telegram-interface` memories, while query text only lists candidates.
 - Part 145 Telegram memory helper code moved from `telegram.go` into `telegram_memory.go`, reducing the command entry file while preserving behavior.
+- Part 146 Telegram now has `telegram commands` / `make telegram-menu-check` to compare Telegram's server-side command menu with the expected app menu without exposing the bot token.
 
 ## Current Work
 
-Part 145 Telegram memory helper split.
+Part 146 Telegram command-menu verification.
 
 ## Blockers
 
@@ -170,11 +171,11 @@ None currently.
 
 ## Next Step
 
-Run full handoff verification for Part 145 and continue simplifying Telegram command families if they keep growing.
+Run full handoff verification for Part 146 and continue improving Agent/Memory operational diagnostics.
 
 ## Status Sentence
 
-第一百四十五部分执行阶段，Telegram 记忆 helper 已拆分，目标仍待用户验收。
+第一百四十六部分执行阶段，Telegram 服务端命令菜单检查已补齐，目标仍待用户验收。
 
 ## Last Update
 

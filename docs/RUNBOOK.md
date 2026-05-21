@@ -69,13 +69,21 @@ make telegram-check
 
 The check is local and redacted. `ready=true` requires a token that looks like `数字:密钥`; `RESEARCHOPS_TELEGRAM_CHAT_ID` is optional but recommended as a chat filter.
 
+Check the slash-command menu currently stored by Telegram:
+
+```bash
+make telegram-menu-check
+```
+
+This command calls Telegram Bot API `getMyCommands` and returns redacted JSON with `registered_commands`, `expected_commands`, `missing_commands`, and `unexpected_commands`.
+
 Start the Telegram Bot long-polling process in the foreground using the same `.env` loading behavior:
 
 ```bash
 make telegram-bot
 ```
 
-On startup, the Telegram Bot registers its slash-command menu through Telegram Bot API `setMyCommands`. Telegram command menus are stored by Telegram and can be overwritten by BotFather, another script, or another process using the same token. If the menu disappears, restart the project bot and check `logs/telegram-bot.log` for `setMyCommands` errors; Telegram clients may also need the chat reopened before cached commands refresh. Telegram memory commands are scoped to `agent:telegram-interface`: `/remember <memory>` saves, `/memory [query]` lists/searches with IDs, and `/forget <id>` deletes only that scope.
+On startup, the Telegram Bot registers its slash-command menu through Telegram Bot API `setMyCommands`. Telegram command menus are stored by Telegram and can be overwritten by BotFather, another script, or another process using the same token. If the menu disappears, restart the project bot, run `make telegram-menu-check`, and check `logs/telegram-bot.log` for `setMyCommands` errors; Telegram clients may also need the chat reopened before cached commands refresh. Telegram memory commands are scoped to `agent:telegram-interface`: `/remember <memory>` saves, `/memory [query]` lists/searches with IDs, and `/forget <id>` deletes only that scope.
 
 In Telegram, normal text is routed to LLM chat with the Telegram Interface Agent memory scope (`agent:telegram-interface`). Use `/help` or `/commands` to list commands, `/tools` to list executor tools, `/task <title>` when you want to create a task, `/remember <memory>` to save Telegram-scoped memory, and `/memory [query]` to list or search Telegram-scoped memory; `/status`, `/tasks`, and `/today` remain command responses.
 
