@@ -240,6 +240,46 @@ func TestLLMChatCanScopeMemoryRecall(t *testing.T) {
 	}
 }
 
+func TestMemoryContextAcceptsKindFilter(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	if _, err := st.CreateMemory(ctx, "agent:s3-backup-server", "note", "Backup note", "backup note should not enter decision context", nil, "test"); err != nil {
+		t.Fatal(err)
+	}
+	decision, err := st.CreateMemory(ctx, "agent:s3-backup-server", "decision", "Backup decision", "backup decision should enter context", nil, "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	app := New(config.Config{Name: "Test Go Gateway", LLMModel: "mock"}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Get(server.URL + "/memory/context?q=backup&scope=agent:s3-backup-server&kind=Decision")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("memory context status = %d", resp.StatusCode)
+	}
+	var body struct {
+		MemoryContext string              `json:"memory_context"`
+		Memories      []store.MemoryEntry `json:"memories"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	if len(body.Memories) != 1 || body.Memories[0].ID != decision.ID || body.Memories[0].Kind != "decision" {
+		t.Fatalf("unexpected kind-filtered context memories: %#v", body)
+	}
+	if !strings.Contains(body.MemoryContext, "backup decision") || strings.Contains(body.MemoryContext, "backup note") {
+		t.Fatalf("unexpected kind-filtered context text: %q", body.MemoryContext)
+	}
+}
+
 type memoryLLMChatHarness struct {
 	server  *httptest.Server
 	request struct {

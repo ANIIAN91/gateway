@@ -67,6 +67,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Empty Agent scan has a next action (`part_135`) | Empty scan previews render `No profiles detected` and an `Open Commands` action to the local Agent profile template | Verified |
 | Frontend render-check remains maintainable (`part_136`) | Large Agent/LLM/Memory SSR fixtures moved to `render-check-fixtures.mjs`; render-check still covers the same markers | Verified |
 | Agent CLI remains extensible (`part_137`) | Agent subcommands moved from `main.go` into `agents.go` without changing scan/add/edit/archive/restore behavior | Verified |
+| Memory context filters by kind (`part_138`) | `/memory/context` accepts optional `kind`, and server tests prove kind-filtered context excludes other kinds | Verified |
 | Frontend keeps Overview free of Agent settings forms | `npm run render-check` renders `/` and asserts `Telegram Bot Settings` is absent | Verified |
 | Frontend rendered output exposes dedicated Telegram settings page | `npm run render-check` renders `/#telegram` / `?tab=telegram` with Telegram Bot Settings and asserts `/#agents` does not render that settings form | Verified |
 | Frontend exposes LLM settings/chat path | `LLMPanel` shows runtime readiness, base URL host, model, save controls, and chat; Command page owns `make llm-check` | Verified |

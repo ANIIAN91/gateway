@@ -6,7 +6,7 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 137 Agent CLI command split
+# passed after Part 138 Memory context kind filtering
 ```
 
 The handoff gate currently runs:
@@ -433,6 +433,9 @@ cd frontend && npm run render-check
 
 cd go-core && go test ./cmd/researchops-gateway
 # passed after Part 137 Agent CLI command split
+
+cd go-core && go test ./internal/server
+# passed after Part 138 Memory context kind filtering
 ```
 
 ## Residual Scope Notes
