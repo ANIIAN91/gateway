@@ -6,6 +6,15 @@ PYTHON_EXECUTOR_URL="${PYTHON_EXECUTOR_URL:-http://127.0.0.1:8000}"
 FRONTEND_URL="${FRONTEND_URL:-http://127.0.0.1:5173}"
 CHECK_LLM="${CHECK_LLM:-0}"
 PYTHON="${PYTHON:-python}"
+GO="${GO:-go}"
+
+cleanup_paths=()
+cleanup() {
+  for path in "${cleanup_paths[@]}"; do
+    rm -rf "$path"
+  done
+}
+trap cleanup EXIT
 
 json_path() {
   local payload="$1"
@@ -260,6 +269,36 @@ for profile in profiles:
 text = json.dumps(data)
 if "secret_access_key" in text or "access_key_id" in text or "api_key" in text or "bw_session" in text:
     print("Agent scan preview leaked secret-shaped field names", file=sys.stderr)
+    sys.exit(1)
+'
+
+agent_preview_dir="$(mktemp -d)"
+cleanup_paths+=("$agent_preview_dir")
+cat > "$agent_preview_dir/lab-server-ops.agent.json" <<'JSON'
+{
+  "id": "lab-server-ops",
+  "name": "Lab Server Ops",
+  "kind": "ops",
+  "capability": "ssh maintenance"
+}
+JSON
+cli_agent_preview="$(
+  cd go-core
+  "$GO" run ./cmd/researchops-gateway --db "$agent_preview_dir/gateway.sqlite" agents preview "$agent_preview_dir"
+)"
+require_json_value "$cli_agent_preview" "files" "1"
+require_json_value "$cli_agent_preview" "valid" "1"
+require_json_value "$cli_agent_preview" "skipped" "0"
+require_json_value "$cli_agent_preview" "profiles.0.id" "file-lab-server-ops"
+require_json_value "$cli_agent_preview" "profiles.0.memory_scope" "agent:custom-file-lab-server-ops"
+printf '%s' "$cli_agent_preview" | "$PYTHON" -c '
+import json
+import sys
+
+data = json.load(sys.stdin)
+text = json.dumps(data)
+if "secret_access_key" in text or "access_key_id" in text or "api_key" in text or "bw_session" in text:
+    print("CLI Agent scan preview leaked secret-shaped field names", file=sys.stderr)
     sys.exit(1)
 '
 

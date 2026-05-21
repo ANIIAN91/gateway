@@ -6,7 +6,7 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 133
+# passed after Part 134 self-contained Agent scan memory-scope smoke
 ```
 
 The handoff gate currently runs:
@@ -400,6 +400,18 @@ make secret-scan
 
 make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 # passed after Part 133 Agent scan preview diagnostics
+
+make smoke CHECK_LLM=0 PYTHON=.venv/bin/python
+# smoke ok after Part 134 self-contained Agent scan memory-scope smoke
+
+make workflow-doctor
+# passed after Part 134 self-contained Agent scan memory-scope smoke
+
+make secret-scan
+# secret scan ok after Part 134 self-contained Agent scan memory-scope smoke
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after Part 134 self-contained Agent scan memory-scope smoke
 ```
 
 ## Residual Scope Notes

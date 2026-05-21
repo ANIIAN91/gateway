@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 119 Agent Registry usage entry points.
+Part 134 self-contained Agent scan memory-scope smoke coverage.
 
 ## Completed Work
 
@@ -147,10 +147,11 @@ Part 119 Agent Registry usage entry points.
 - Part 131 Agent scan preview now exposes copyable resulting `memory_scope` values before import.
 - Part 132 Agent server code now splits route/scan handlers from Registry descriptor construction in `agents_registry.go`.
 - Part 133 live smoke and review-status now cover Agent scan preview `memory_scope` diagnostics.
+- Part 134 smoke now uses a temporary non-secret Agent profile fixture to prove CLI scan preview produces the expected `agent:custom-file-...` memory scope even when the configured Agent directory is empty.
 
 ## Current Work
 
-Part 133 Agent scan preview diagnostics.
+Part 134 self-contained Agent scan memory-scope smoke coverage.
 
 ## Blockers
 
@@ -158,11 +159,11 @@ None currently.
 
 ## Next Step
 
-Run verification for Part 133, commit, run handoff-check, and continue improving Agent/Memory workflow experience.
+Run full handoff verification for Part 134, commit, and continue improving Agent/Memory workflow experience.
 
 ## Status Sentence
 
-第一百三十三部分执行阶段，Agent scan preview 的 memory_scope 正在纳入 live diagnostics，默认功能和安全边界保持不变，目标仍待用户验收。
+第一百三十四部分执行阶段，Agent scan preview 的 memory_scope 验收正在从依赖本地文件变为自包含 smoke fixture，默认功能和安全边界保持不变，目标仍待用户验收。
 
 ## Last Update
 

@@ -51,7 +51,7 @@ secret-scan:
 verify: doctor test-all
 
 smoke:
-	PYTHON=$(PYTHON) GO_URL=$(GO_URL) PYTHON_EXECUTOR_URL=$(PYTHON_EXECUTOR_URL) FRONTEND_URL=$(FRONTEND_URL) CHECK_LLM=$(CHECK_LLM) ./scripts/smoke.sh
+	PYTHON=$(PYTHON) GO=$(GO) GO_URL=$(GO_URL) PYTHON_EXECUTOR_URL=$(PYTHON_EXECUTOR_URL) FRONTEND_URL=$(FRONTEND_URL) CHECK_LLM=$(CHECK_LLM) ./scripts/smoke.sh
 
 acceptance: verify telegram-check llm-check s3-check bitwarden-check smoke
 

@@ -7,7 +7,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 ## Current Watch List
 
 - Existing `src/researchops_gateway/storage/database.py`: 363 lines, below limit.
-- `Makefile`: 123 lines after Part 109.
+- `Makefile`: 123 lines after Part 134.
 - `scripts/doctor.sh`: 79 lines after Part 109.
 - `scripts/handoff-check.sh`: 18 lines after Part 68.
 - `scripts/start-local-stack.sh`: 137 lines after Part 71.
@@ -27,7 +27,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `docs/RUNBOOK.md`: 350 lines after Part 101.
 - `docs/TELEGRAM_SETUP.md`: 45 lines after Part 63.
 - `docs/ACCEPTANCE.md`: 145 lines after Part 91.
-- `docs/REVIEW_PACKET.md`: 164 lines after Part 93.
+- `docs/REVIEW_PACKET.md`: 168 lines after Part 134.
 - New Go and frontend files should be split before 500 lines.
 - `src/researchops_gateway/config.py`: 147 lines after Part 71.
 - `src/researchops_gateway/executor/local_executor.py`: 264 lines after Part 71.
@@ -90,12 +90,12 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `frontend/scripts/render-check.mjs`: 352 lines after Part 119.
 - `scripts/local-stack-status.sh`: 90 lines after Part 91.
 - `scripts/review-status.sh`: 347 lines after Part 101.
-- `scripts/smoke.sh`: 286 lines after Part 108.
+- `scripts/smoke.sh`: 339 lines after Part 134.
 - `scripts/frontend-source-smoke.py`: 186 lines after Part 118.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 109 lines after Part 119.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 159 lines after Part 119.
-- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 289 lines after Part 119.
-- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 143 lines after Part 119.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 124 lines after Part 134.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 174 lines after Part 134.
+- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 424 lines after Part 134.
+- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 158 lines after Part 134.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions

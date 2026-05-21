@@ -83,6 +83,7 @@ Expected high-level state:
 - Custom Agent Profiles created through `POST /agents` or the frontend appear in `GET /agents` with `custom=true`
 - The Agents page shows copyable Agent `memory_scope` values so custom and built-in Agents can be used directly from Memory, LLM, API, and CLI flows
 - `GET /agents/scan` and CLI `agents preview` preview local non-secret `*.json` profile files from `RESEARCHOPS_AGENT_PROFILE_DIR` without importing them, and the Web preview shows the resulting copyable `memory_scope`
+- `make smoke` also creates a temporary non-secret Agent profile fixture and asserts CLI `agents preview` returns `agent:custom-file-lab-server-ops`, so memory-scope preview coverage does not depend on existing local Agent files
 - `POST /agents/scan` and CLI `agents scan` import local non-secret profile files from the same directory
 - The frontend `Scan Agents` button calls `POST /agents/scan`, then refreshes `GET /agents` and `GET /agents/archived`
 - `make review-status` prints `agent_scan_directory`, `agent_scan_files`, `agent_scan_valid_profiles`, `agent_scan_memory_scopes`, `agent_scan_first_memory_scope`, and `agent_scan_errors`

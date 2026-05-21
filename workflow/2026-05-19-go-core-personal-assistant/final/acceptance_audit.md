@@ -63,6 +63,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Agent scan preview exposes memory scopes (`part_131`) | `GET /agents/scan` and CLI `agents preview` include resulting non-secret `memory_scope`, and the scan card renders it copyable | Verified |
 | Agent server code remains reviewable (`part_132`) | `agents.go` route/scan handlers are split from `agents_registry.go` descriptor construction | Verified |
 | Agent scan preview memory scopes are live-diagnosed (`part_133`) | Smoke validates preview `memory_scope` shape when profiles exist, and review-status reports preview scope fields | Verified |
+| Agent scan memory-scope smoke is self-contained (`part_134`) | Smoke creates a temporary non-secret Agent profile fixture and asserts CLI preview returns `agent:custom-file-lab-server-ops` without importing it | Verified |
 | Frontend keeps Overview free of Agent settings forms | `npm run render-check` renders `/` and asserts `Telegram Bot Settings` is absent | Verified |
 | Frontend rendered output exposes dedicated Telegram settings page | `npm run render-check` renders `/#telegram` / `?tab=telegram` with Telegram Bot Settings and asserts `/#agents` does not render that settings form | Verified |
 | Frontend exposes LLM settings/chat path | `LLMPanel` shows runtime readiness, base URL host, model, save controls, and chat; Command page owns `make llm-check` | Verified |
