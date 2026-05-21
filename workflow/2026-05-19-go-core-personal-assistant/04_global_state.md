@@ -146,10 +146,11 @@ Part 119 Agent Registry usage entry points.
 - Part 130 CLI Memory command tests are split into `memory_cli_test.go`, keeping CLI test responsibilities more reviewable.
 - Part 131 Agent scan preview now exposes copyable resulting `memory_scope` values before import.
 - Part 132 Agent server code now splits route/scan handlers from Registry descriptor construction in `agents_registry.go`.
+- Part 133 live smoke and review-status now cover Agent scan preview `memory_scope` diagnostics.
 
 ## Current Work
 
-Part 132 Agent Registry code split.
+Part 133 Agent scan preview diagnostics.
 
 ## Blockers
 
@@ -157,11 +158,11 @@ None currently.
 
 ## Next Step
 
-Run verification for Part 132, commit, run handoff-check, and continue improving Agent/Memory workflow experience.
+Run verification for Part 133, commit, run handoff-check, and continue improving Agent/Memory workflow experience.
 
 ## Status Sentence
 
-第一百三十二部分执行阶段，Agent server 代码正在拆分 Registry 构造边界，默认功能和安全边界保持不变，目标仍待用户验收。
+第一百三十三部分执行阶段，Agent scan preview 的 memory_scope 正在纳入 live diagnostics，默认功能和安全边界保持不变，目标仍待用户验收。
 
 ## Last Update
 

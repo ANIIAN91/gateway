@@ -128,6 +128,7 @@
 | Part 130 CLI test split | Memory CLI tests live in `memory_cli_test.go`, separate from Agent preview tests | Done |
 | Part 131 Agent scan preview memory scopes | Scan preview profiles show the resulting copyable `memory_scope` before import | Done |
 | Part 132 Agent Registry code split | Agent routes/scan handlers are separated from Registry descriptor construction | Done |
+| Part 133 Agent scan preview diagnostics | Smoke and review-status now cover preview `memory_scope` diagnostics | Done |
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |

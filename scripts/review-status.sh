@@ -234,6 +234,10 @@ data = json.load(sys.stdin)
 print("agent_scan_directory: " + str(data.get("directory", "") or "unknown"))
 print("agent_scan_files: " + str(data.get("files", 0)))
 print("agent_scan_valid_profiles: " + str(data.get("valid", 0)))
+profiles = [item for item in (data.get("profiles") or []) if isinstance(item, dict)]
+scopes = [str(item.get("memory_scope")) for item in profiles if str(item.get("memory_scope", "")).startswith("agent:custom-")]
+print("agent_scan_memory_scopes: " + str(len(scopes)))
+print("agent_scan_first_memory_scope: " + (scopes[0] if scopes else "none"))
 errors = data.get("errors") or []
 print("agent_scan_errors: " + str(len(errors)))
 if errors:
@@ -246,6 +250,8 @@ else
 	printf 'agent_scan_directory: unknown\n'
 	printf 'agent_scan_files: unknown\n'
 	printf 'agent_scan_valid_profiles: unknown\n'
+	printf 'agent_scan_memory_scopes: unknown\n'
+	printf 'agent_scan_first_memory_scope: unknown\n'
 	printf 'agent_scan_errors: unknown\n'
 fi
 

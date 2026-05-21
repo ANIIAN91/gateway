@@ -249,6 +249,14 @@ errors = data.get("errors")
 if not isinstance(profiles, list) or not isinstance(errors, list):
     print("expected Agent scan profiles/errors arrays", file=sys.stderr)
     sys.exit(1)
+for profile in profiles:
+    if not isinstance(profile, dict):
+        print("expected Agent scan profile objects", file=sys.stderr)
+        sys.exit(1)
+    scope = profile.get("memory_scope")
+    if not isinstance(scope, str) or not scope.startswith("agent:custom-"):
+        print("unexpected Agent scan preview memory_scope: " + json.dumps(profile, separators=(",", ":")), file=sys.stderr)
+        sys.exit(1)
 text = json.dumps(data)
 if "secret_access_key" in text or "access_key_id" in text or "api_key" in text or "bw_session" in text:
     print("Agent scan preview leaked secret-shaped field names", file=sys.stderr)

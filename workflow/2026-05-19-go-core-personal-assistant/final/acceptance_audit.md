@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 132
+- Latest committed Part at this audit: Part 133
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -62,6 +62,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | CLI tests remain reviewable (`part_130`) | Memory CLI tests live in `memory_cli_test.go`, separate from Agent preview tests | Verified |
 | Agent scan preview exposes memory scopes (`part_131`) | `GET /agents/scan` and CLI `agents preview` include resulting non-secret `memory_scope`, and the scan card renders it copyable | Verified |
 | Agent server code remains reviewable (`part_132`) | `agents.go` route/scan handlers are split from `agents_registry.go` descriptor construction | Verified |
+| Agent scan preview memory scopes are live-diagnosed (`part_133`) | Smoke validates preview `memory_scope` shape when profiles exist, and review-status reports preview scope fields | Verified |
 | Frontend keeps Overview free of Agent settings forms | `npm run render-check` renders `/` and asserts `Telegram Bot Settings` is absent | Verified |
 | Frontend rendered output exposes dedicated Telegram settings page | `npm run render-check` renders `/#telegram` / `?tab=telegram` with Telegram Bot Settings and asserts `/#agents` does not render that settings form | Verified |
 | Frontend exposes LLM settings/chat path | `LLMPanel` shows runtime readiness, base URL host, model, save controls, and chat; Command page owns `make llm-check` | Verified |
