@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 140
+- Latest committed Part at this audit: Part 141
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -70,6 +70,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Memory context filters by kind (`part_138`) | `/memory/context` accepts optional `kind`, and server tests prove kind-filtered context excludes other kinds | Verified |
 | Telegram plain text is chat (`part_139`) | Telegram handler tests prove normal text calls LLM chat and does not create tasks; `/task <title>` creates tasks explicitly | Verified |
 | Telegram chat uses Agent-scoped memory (`part_140`) | Telegram handler tests seed global and `agent:telegram-interface` memories, then prove only the Telegram Interface Agent memory is injected into ordinary chat | Verified |
+| Telegram command menu is discoverable (`part_141`) | Bot tests prove `setMyCommands` registration payload and error reporting; handler tests prove `/help` and `/tools` replies | Verified |
 | Frontend keeps Overview free of Agent settings forms | `npm run render-check` renders `/` and asserts `Telegram Bot Settings` is absent | Verified |
 | Frontend rendered output exposes dedicated Telegram settings page | `npm run render-check` renders `/#telegram` / `?tab=telegram` with Telegram Bot Settings and asserts `/#agents` does not render that settings form | Verified |
 | Frontend exposes LLM settings/chat path | `LLMPanel` shows runtime readiness, base URL host, model, save controls, and chat; Command page owns `make llm-check` | Verified |

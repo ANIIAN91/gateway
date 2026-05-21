@@ -38,9 +38,14 @@ make telegram-bot
 
 `ready=true` 需要 token 存在并且本地格式看起来像 `数字:密钥`。`chat_id` 是可选过滤器；设置后 bot 只处理该 chat。
 
+`make telegram-bot` 启动时会通过 Telegram Bot API `setMyCommands` 注册命令菜单。Telegram 客户端菜单不会自动从代码里的 handler 推断出来；BotFather、其他脚本、或同一 token 的旧进程再次调用 `setMyCommands` / `deleteMyCommands` 都会覆盖或清空菜单。客户端也可能缓存菜单，重启 bot 后需要重新打开聊天或等待刷新。
+
 支持：
 
+- `/help`
+- `/commands`
 - `/status`
 - `/tasks` 或 `/today`
 - `/task 任务标题` 会创建新任务
+- `/tools` 会列出当前 Python executor 暴露的运行工具
 - 其他文本会作为普通 LLM 聊天处理，并只召回 `agent:telegram-interface` 范围内的记忆；如果 LLM API key 没有配置，会返回本地提示而不会创建任务

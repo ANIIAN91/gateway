@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 140 Telegram Agent-scoped chat memory.
+Part 141 Telegram command menu registration.
 
 ## Completed Work
 
@@ -154,10 +154,11 @@ Part 140 Telegram Agent-scoped chat memory.
 - Part 138 HTTP `/memory/context` now accepts optional `kind`, matching Memory search and CLI context filters while leaving default LLM recall unchanged.
 - Part 139 Telegram plain text now uses the LLM chat path with memory enabled, while task creation is explicit through `/task <title>`.
 - Part 140 Telegram plain text now uses the Telegram Interface Agent memory scope `agent:telegram-interface`, preventing unrelated global or other-Agent memories from entering Telegram chat context.
+- Part 141 Telegram startup now registers slash-command menu suggestions with `setMyCommands`, and `/help`, `/commands`, and `/tools` expose command discovery inside chat.
 
 ## Current Work
 
-Part 140 Telegram Agent-scoped chat memory.
+Part 141 Telegram command menu registration.
 
 ## Blockers
 
@@ -165,11 +166,11 @@ None currently.
 
 ## Next Step
 
-Run full handoff verification for Part 140, commit, and continue improving Agent/Memory/Telegram workflow experience.
+Run full handoff verification for Part 141, commit, and continue improving Agent/Memory/Telegram workflow experience.
 
 ## Status Sentence
 
-第一百四十部分执行阶段，Telegram 默认聊天已绑定 Telegram Interface Agent 记忆范围，目标仍待用户验收。
+第一百四十一部分执行阶段，Telegram 命令菜单注册和聊天内命令发现已补齐，目标仍待用户验收。
 
 ## Last Update
 

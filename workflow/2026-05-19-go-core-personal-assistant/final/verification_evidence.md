@@ -6,7 +6,7 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 140 Telegram Agent-scoped chat memory
+# passed after Part 141 Telegram command menu registration
 ```
 
 The handoff gate currently runs:
@@ -442,6 +442,9 @@ cd go-core && go test ./cmd/researchops-gateway ./internal/server
 
 cd go-core && go test ./cmd/researchops-gateway ./internal/server
 # passed after Part 140 Telegram Agent-scoped chat memory
+
+cd go-core && go test ./cmd/researchops-gateway ./internal/telegram ./internal/server
+# passed after Part 141 Telegram command menu registration
 ```
 
 ## Residual Scope Notes

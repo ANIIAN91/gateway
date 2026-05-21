@@ -75,7 +75,9 @@ Start the Telegram Bot long-polling process in the foreground using the same `.e
 make telegram-bot
 ```
 
-In Telegram, normal text is routed to LLM chat with the Telegram Interface Agent memory scope (`agent:telegram-interface`). Use `/task <title>` when you want to create a task; `/status`, `/tasks`, and `/today` remain command responses.
+On startup, the Telegram Bot registers its slash-command menu through Telegram Bot API `setMyCommands`. Telegram command menus are stored by Telegram and can be overwritten by BotFather, another script, or another process using the same token. If the menu disappears, restart the project bot and check `logs/telegram-bot.log` for `setMyCommands` errors; Telegram clients may also need the chat reopened before cached commands refresh.
+
+In Telegram, normal text is routed to LLM chat with the Telegram Interface Agent memory scope (`agent:telegram-interface`). Use `/help` or `/commands` to list commands, `/tools` to list executor tools, and `/task <title>` when you want to create a task; `/status`, `/tasks`, and `/today` remain command responses.
 
 Check S3/OSS backup target configuration without making a network request:
 

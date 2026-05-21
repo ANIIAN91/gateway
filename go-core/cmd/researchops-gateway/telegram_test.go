@@ -93,3 +93,54 @@ func TestTelegramTaskCommandCreatesTask(t *testing.T) {
 		t.Fatalf("expected task command to create one task: %#v", tasks)
 	}
 }
+
+func TestTelegramHelpCommandListsMenuCommands(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := server.New(config.Config{Name: "Test Go Gateway", LLMModel: "mock"}, st)
+	reply, err := telegramReplyHandler(app)(ctx, "/help")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, expected := range []string{"/help", "/commands", "/status", "/tasks", "/task", "/tools"} {
+		if !strings.Contains(reply, expected) {
+			t.Fatalf("expected help reply to include %s, got: %q", expected, reply)
+		}
+	}
+}
+
+func TestTelegramToolsCommandListsExecutorCapabilities(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	executorServer := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/executor/capabilities" {
+			t.Fatalf("unexpected path: %s", r.URL.Path)
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"executor": "python-local",
+			"capabilities": []map[string]string{
+				{"job_type": "s3-backup-check", "description": "Check S3 backup credentials."},
+			},
+		})
+	}))
+	defer executorServer.Close()
+
+	app := server.New(config.Config{Name: "Test Go Gateway", LLMModel: "mock", PythonExecutorURL: executorServer.URL}, st)
+	reply, err := telegramReplyHandler(app)(ctx, "/tools")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(reply, "s3-backup-check") || !strings.Contains(reply, "Check S3 backup credentials.") {
+		t.Fatalf("unexpected tools reply: %q", reply)
+	}
+}

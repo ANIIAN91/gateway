@@ -95,7 +95,7 @@ export RESEARCHOPS_TELEGRAM_CHAT_ID="..."
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite telegram
 ```
 
-Messages from the configured chat use the LLM chat path by default with the Telegram Interface Agent memory scope (`agent:telegram-interface`). `/status` and `/tasks` return summaries, and `/task <title>` explicitly creates a task.
+Messages from the configured chat use the LLM chat path by default with the Telegram Interface Agent memory scope (`agent:telegram-interface`). Bot startup registers Telegram slash-command suggestions through `setMyCommands`; `/help` and `/commands` list the same commands in chat. `/status` and `/tasks` return summaries, `/tools` lists executor capabilities, and `/task <title>` explicitly creates a task.
 
 ## Frontend Console
 
