@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 148
+- Latest committed Part at this audit: Part 149
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -18,7 +18,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 
 | Requirement | Evidence | Current Status |
 |---|---|---|
-| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_148/*`; `make workflow-doctor` | Verified |
+| Use outline-guided incremental workflow | `workflow/2026-05-19-go-core-personal-assistant/00_goal.md` through `part_149/*`; `make workflow-doctor` | Verified |
 | Keep final acceptance audit current | `scripts/workflow-doctor.sh` requires `final/acceptance_audit.md` to mention the latest Part | Verified |
 | Make final audit discoverable from terminal status | `make review-status` prints `acceptance_audit` and `final_user_acceptance_state` | Verified |
 | Follow MAGI inspect/execute/improve loop | Every Part has `contract.md`, `task.md`, `implementation.md`, `review.md`, and `summary.md` | Verified |
@@ -27,6 +27,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Go test files remain reviewable (`part_94`) | `agents_test.go` was split into built-in registry tests and `agents_profiles_test.go` profile lifecycle/scan tests; Go tests pass | Verified |
 | Python remains executor/tool runtime | `src/researchops_gateway/api.py`, `/executor/capabilities`, executor smoke | Verified |
 | SQLite remains durable store | Go store package, Python legacy store, `/status` task/queue counts | Verified |
+| Store package remains extensible (`part_149`) | `store.go` owns DB lifecycle/health while `tasks.go`, `audit.go`, `ids.go`, and `schema.go` own focused storage responsibilities | Verified |
 | CLI is present | `go-core/cmd/researchops-gateway/main.go`, `make go-status` | Verified |
 | Telegram Bot entry point exists | `go-core/internal/telegram`, `make telegram-check`, `make telegram-bot` | Verified with local preflight |
 | Telegram local setup is safe | `telegram check` is redacted and rejects malformed token formats | Verified |

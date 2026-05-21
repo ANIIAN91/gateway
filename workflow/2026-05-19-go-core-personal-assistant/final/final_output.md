@@ -144,6 +144,7 @@
 | Part 146 Telegram menu verification | `make telegram-menu-check` compares Telegram server-side commands with the expected app menu | Done |
 | Part 147 LLM provider compatibility | LLM can choose OpenAI Chat, OpenAI Responses, or Local Codex; Web LLM chat no longer exposes Agent Memory Scope | Done |
 | Part 148 LLM provider code split | LLM dispatch remains in `client.go`, while OpenAI Chat, OpenAI Responses, and Local Codex implementations live in focused files | Done |
+| Part 149 Store core split | Store lifecycle, tasks, audit, schema, and ID helpers now live in focused files without changing schema or APIs | Done |
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |

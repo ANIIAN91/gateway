@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 148 LLM provider implementation split.
+Part 149 Store core responsibility split.
 
 ## Completed Work
 
@@ -162,10 +162,11 @@ Part 148 LLM provider implementation split.
 - Part 146 Telegram now has `telegram commands` / `make telegram-menu-check` to compare Telegram's server-side command menu with the expected app menu without exposing the bot token.
 - Part 147 LLM provider selection now supports OpenAI Chat, OpenAI Responses, and Local Codex; the LLM page no longer exposes Agent Memory Scope controls.
 - Part 148 LLM provider implementations are split into focused OpenAI Chat, OpenAI Responses, and Local Codex files while preserving behavior.
+- Part 149 Store core is split into DB lifecycle, tasks, audit, ID helpers, and schema files while preserving public store behavior.
 
 ## Current Work
 
-Part 148 LLM provider implementation split.
+Part 149 Store core responsibility split.
 
 ## Blockers
 
@@ -173,11 +174,11 @@ None currently.
 
 ## Next Step
 
-Run full handoff verification for Part 148 and restart the local Go core so the running service uses the latest split implementation.
+Run full handoff verification for Part 149 and restart the local Go core so the running service uses the latest store split.
 
 ## Status Sentence
 
-第一百四十八部分执行阶段，LLM provider 实现已按职责拆分，目标仍待用户验收。
+第一百四十九部分执行阶段，Store 核心职责已拆分，目标仍待用户验收。
 
 ## Last Update
 

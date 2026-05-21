@@ -170,3 +170,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 146 Telegram menu verification: `telegram commands` / `make telegram-menu-check` compares Telegram's server-side command menu with the expected app menu using redacted JSON.
 - Part 147 LLM provider compatibility: OpenAI Chat, OpenAI Responses, and Local Codex are explicit provider choices; Local Codex uses read-only ephemeral Codex execution, and Web LLM chat no longer exposes Agent Memory Scope.
 - Part 148 LLM provider code split: `client.go` now owns shared dispatch/validation while `openai_chat.go`, `openai_responses.go`, and `codex.go` own provider-specific behavior.
+- Part 149 Store core split: database lifecycle, task behavior, audit behavior, ID helpers, and schema now live in focused store package files without changing public APIs or schema.
