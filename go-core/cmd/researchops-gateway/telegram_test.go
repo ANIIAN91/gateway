@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
@@ -107,10 +108,57 @@ func TestTelegramHelpCommandListsMenuCommands(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, expected := range []string{"/help", "/commands", "/status", "/tasks", "/task", "/remember", "/memory", "/forget", "/tools"} {
+	for _, expected := range []string{"/help", "/commands", "/status", "/tasks", "/task", "/remember", "/memory", "/forget", "/restart", "/tools"} {
 		if !strings.Contains(reply, expected) {
 			t.Fatalf("expected help reply to include %s, got: %q", expected, reply)
 		}
+	}
+}
+
+func TestTelegramRestartCommandRunsConfiguredRestarter(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := server.New(config.Config{Name: "Test Go Gateway", LLMModel: "mock"}, st)
+	called := false
+	reply, err := telegramReplyHandlerWithRestart(app, func(context.Context) (string, error) {
+		called = true
+		return "All local services restarted.", nil
+	})(ctx, "/restart")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !called || !strings.Contains(reply, "All local services restarted") {
+		t.Fatalf("unexpected restart reply/call: called=%v reply=%q", called, reply)
+	}
+}
+
+func TestTelegramRestartCommandExplainsMissingRestarter(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	app := server.New(config.Config{Name: "Test Go Gateway", LLMModel: "mock"}, st)
+	reply, err := telegramReplyHandler(app)(ctx, "/restart")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(reply, "Restart is not available") || !strings.Contains(reply, "make telegram-bot") {
+		t.Fatalf("unexpected restart unavailable reply: %q", reply)
+	}
+}
+
+func TestTelegramLLMErrorMapsUnauthorizedProviderFailure(t *testing.T) {
+	reply := telegramLLMError(errors.New("llm request failed: 401 Unauthorized"))
+	if !strings.Contains(reply, "LLM provider rejected the API key") || strings.Contains(reply, "401 Unauthorized") || !strings.Contains(reply, "/restart") {
+		t.Fatalf("unexpected LLM error reply: %q", reply)
 	}
 }
 

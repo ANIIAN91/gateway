@@ -6,7 +6,7 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 154 Local Codex LLM settings payload
+# passed after Part 155 Telegram restart recovery
 ```
 
 The handoff gate currently runs:
@@ -460,6 +460,15 @@ cd frontend && npm run build && npm run render-check
 
 cd frontend && npm run build && npm run render-check
 # passed after Part 154 Local Codex LLM settings payload
+
+cd go-core && go test ./cmd/researchops-gateway ./internal/config ./internal/server ./internal/telegram
+# passed after Part 155 Telegram restart recovery
+
+cd frontend && npm run build && npm run render-check
+# passed after Part 155 Telegram restart recovery
+
+make telegram-menu-sync
+# passed; registered includes restart and no missing/unexpected commands
 ```
 
 ## Residual Scope Notes

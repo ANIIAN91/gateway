@@ -22,4 +22,4 @@ fi
 GO="${GO:-go}"
 
 cd "$ROOT/go-core"
-"$GO" run ./cmd/researchops-gateway telegram commands
+"$GO" run ./cmd/researchops-gateway telegram commands "$@"

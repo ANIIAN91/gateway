@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 154 Local Codex LLM settings payload.
+Part 155 Telegram restart and LLM error recovery.
 
 ## Completed Work
 
@@ -168,10 +168,11 @@ Part 154 Local Codex LLM settings payload.
 - Part 152 LLM provider rejection details are preserved when upstream returns them, and Web DELETE preflight now supports task deletion.
 - Part 153 Web API network failures now report the target Gateway URL and browser detail instead of only raw fetch wording.
 - Part 154 Web LLM settings now saves Local Codex without sending hidden remote API key/base URL fields.
+- Part 155 Telegram now registers `/restart`, can restart managed local services, refreshes its LLM config/menu, and maps status-only LLM auth errors to readable guidance.
 
 ## Current Work
 
-Part 154 Local Codex LLM settings payload.
+Part 155 Telegram restart and LLM error recovery.
 
 ## Blockers
 
@@ -179,11 +180,11 @@ None currently.
 
 ## Next Step
 
-Run full handoff verification for Part 154 and restart the frontend so live Web LLM settings use the provider-aware save payload.
+Run full handoff verification for Part 155 and restart managed services so Telegram/Web/Go all use the latest recovery behavior.
 
 ## Status Sentence
 
-第一百五十四部分执行阶段，Local Codex 的 LLM 设置保存边界已收紧，目标仍待用户验收。
+第一百五十五部分执行阶段，Telegram 重启与 LLM 错误恢复已增强，目标仍待用户验收。
 
 ## Last Update
 

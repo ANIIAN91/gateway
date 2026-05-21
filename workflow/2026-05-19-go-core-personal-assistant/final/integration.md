@@ -176,3 +176,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 152 LLM upstream errors and DELETE CORS: remote provider error details are preserved in LLM failures, and browser preflight now permits DELETE for Web task and memory cleanup.
 - Part 153 Web network error guidance: frontend `fetch` exceptions now identify the Gateway URL and original browser detail while HTTP/provider responses continue through the existing readable error path.
 - Part 154 Local Codex settings boundary: Web LLM settings initialize from Local Codex config/status and omit remote API key/base URL fields from Local Codex save payloads.
+- Part 155 Telegram restart recovery: Telegram registers `/restart`, restarts managed local services, refreshes in-process LLM config/menu, and turns raw status-only LLM auth failures into actionable chat guidance.

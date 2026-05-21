@@ -35,4 +35,4 @@ case "$GO_CORE_DB" in
 esac
 
 cd "$ROOT/go-core"
-exec "$GO" run ./cmd/researchops-gateway --db "$GO_CORE_DB_FOR_CMD" telegram
+exec env RESEARCHOPS_ENV_FILE="$ENV_FILE" "$GO" run ./cmd/researchops-gateway --db "$GO_CORE_DB_FOR_CMD" telegram

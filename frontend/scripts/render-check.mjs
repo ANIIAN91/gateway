@@ -155,6 +155,8 @@ try {
     "Telegram Local Check Command",
     "make telegram-check",
     "make telegram-menu-check",
+    "make telegram-menu-sync",
+    "make local-restart PYTHON=.venv/bin/python",
     "make telegram-bot",
     "S3 Local Check Command",
     "make s3-check",

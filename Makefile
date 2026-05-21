@@ -1,4 +1,4 @@
-.PHONY: install init test test-go test-frontend frontend-render-check frontend-source-smoke test-all doctor workflow-doctor secret-scan verify smoke acceptance acceptance-live handoff-check review-status local-start local-stop local-status serve python-serve go-serve go-start go-stop go-status telegram-check telegram-menu-check telegram-bot llm-check s3-check bitwarden-check frontend-dev frontend-build daemon command health docker
+.PHONY: install init test test-go test-frontend frontend-render-check frontend-source-smoke test-all doctor workflow-doctor secret-scan verify smoke acceptance acceptance-live handoff-check review-status local-start local-stop local-restart local-status serve python-serve go-serve go-start go-stop go-status telegram-check telegram-menu-check telegram-menu-sync telegram-bot llm-check s3-check bitwarden-check frontend-dev frontend-build daemon command health docker
 
 PYTHON ?= python
 GO ?= go
@@ -69,6 +69,8 @@ local-start:
 local-stop:
 	GO_URL=$(GO_URL) PYTHON_EXECUTOR_URL=$(PYTHON_EXECUTOR_URL) FRONTEND_URL=$(FRONTEND_URL) ./scripts/stop-local-stack.sh
 
+local-restart: local-stop local-start
+
 local-status:
 	PYTHON=$(PYTHON) GO_URL=$(GO_URL) PYTHON_EXECUTOR_URL=$(PYTHON_EXECUTOR_URL) FRONTEND_URL=$(FRONTEND_URL) ./scripts/local-stack-status.sh
 
@@ -94,6 +96,9 @@ telegram-check:
 
 telegram-menu-check:
 	GO=$(GO) ./scripts/telegram-menu-check.sh
+
+telegram-menu-sync:
+	GO=$(GO) ./scripts/telegram-menu-check.sh sync
 
 telegram-bot:
 	GO=$(GO) GO_CORE_DB=$(GO_CORE_DB) ./scripts/telegram-bot.sh

@@ -41,3 +41,32 @@ func TestWriteEnvValuesRequiresPath(t *testing.T) {
 		t.Fatal("expected missing env path error")
 	}
 }
+
+func TestReadEnvValuesParsesWrittenQuotedValues(t *testing.T) {
+	path := filepath.Join(t.TempDir(), ".env")
+	if err := WriteEnvValues(path, map[string]string{
+		"RESEARCHOPS_LLM_PROVIDER": "openai-responses",
+		"RESEARCHOPS_LLM_API_KEY":  "secret'value",
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(path, []byte("# keep\nexport OPENAI_MODEL=\"gpt-5.5\"\n"+mustReadString(t, path)), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	values, err := ReadEnvValues(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if values["RESEARCHOPS_LLM_PROVIDER"] != "openai-responses" || values["RESEARCHOPS_LLM_API_KEY"] != "secret'value" || values["OPENAI_MODEL"] != "gpt-5.5" {
+		t.Fatalf("unexpected env values: %#v", values)
+	}
+}
+
+func mustReadString(t *testing.T, path string) string {
+	t.Helper()
+	data, err := os.ReadFile(path)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(data)
+}

@@ -8,6 +8,30 @@ import (
 	"strings"
 )
 
+func ReadEnvValues(path string) (map[string]string, error) {
+	path = strings.TrimSpace(path)
+	if path == "" {
+		return nil, errors.New("env file path is not configured")
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	values := map[string]string{}
+	for _, line := range splitEnvLines(string(data)) {
+		key, ok := envLineKey(line)
+		if !ok {
+			continue
+		}
+		parts := strings.SplitN(strings.TrimSpace(strings.TrimPrefix(strings.TrimSpace(line), "export ")), "=", 2)
+		if len(parts) != 2 {
+			continue
+		}
+		values[key] = parseEnvValue(parts[1])
+	}
+	return values, nil
+}
+
 func WriteEnvValues(path string, values map[string]string) error {
 	path = strings.TrimSpace(path)
 	if path == "" {
@@ -81,4 +105,16 @@ func envLineKey(line string) (string, bool) {
 
 func shellQuote(value string) string {
 	return "'" + strings.ReplaceAll(value, "'", "'\\''") + "'"
+}
+
+func parseEnvValue(value string) string {
+	value = strings.TrimSpace(value)
+	if len(value) >= 2 && strings.HasPrefix(value, "'") && strings.HasSuffix(value, "'") {
+		return strings.ReplaceAll(value[1:len(value)-1], "'\\''", "'")
+	}
+	if len(value) >= 2 && strings.HasPrefix(value, "\"") && strings.HasSuffix(value, "\"") {
+		value = strings.ReplaceAll(value[1:len(value)-1], `\"`, `"`)
+		return strings.ReplaceAll(value, `\\`, `\`)
+	}
+	return value
 }

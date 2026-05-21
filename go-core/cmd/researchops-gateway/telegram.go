@@ -3,6 +3,10 @@ package main
 import (
 	"context"
 	"fmt"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"regexp"
 	"strings"
 	"time"
 
@@ -21,8 +25,11 @@ var telegramCommandMenu = []telegram.Command{
 	{Command: "remember", Description: "Save Telegram-scoped memory."},
 	{Command: "memory", Description: "Search Telegram-scoped memory."},
 	{Command: "forget", Description: "Delete Telegram-scoped memory by ID."},
+	{Command: "restart", Description: "Restart all local services."},
 	{Command: "tools", Description: "List available runtime tools."},
 }
+
+type telegramRestartHandler func(ctx context.Context) (string, error)
 
 func telegramCommand(ctx context.Context, cfg config.Config, app *server.App, args []string) error {
 	if len(args) > 0 {
@@ -31,13 +38,19 @@ func telegramCommand(ctx context.Context, cfg config.Config, app *server.App, ar
 	bot := telegram.Bot{
 		Token:    cfg.TelegramToken,
 		ChatID:   cfg.TelegramChatID,
-		Handler:  telegramReplyHandler(app),
 		Commands: telegramCommandMenu,
 	}
+	bot.Handler = telegramReplyHandlerWithRestart(app, func(ctx context.Context) (string, error) {
+		return telegramRestartAllServices(ctx, cfg, app, bot)
+	})
 	return bot.Run(ctx)
 }
 
 func telegramReplyHandler(app *server.App) telegram.Handler {
+	return telegramReplyHandlerWithRestart(app, nil)
+}
+
+func telegramReplyHandlerWithRestart(app *server.App, restart telegramRestartHandler) telegram.Handler {
 	return func(ctx context.Context, text string) (string, error) {
 		text = strings.TrimSpace(text)
 		switch {
@@ -81,6 +94,11 @@ func telegramReplyHandler(app *server.App) telegram.Handler {
 			return "Usage: /forget <memory-id>. Use /memory [query] to find IDs.", nil
 		case strings.HasPrefix(text, "/forget "):
 			return telegramForgetMemory(ctx, app, strings.TrimSpace(strings.TrimPrefix(text, "/forget ")))
+		case text == "/restart":
+			if restart == nil {
+				return "Restart is not available in this process. Start Telegram with make telegram-bot, then send /restart again.", nil
+			}
+			return restart(ctx)
 		case text == "/tools":
 			return telegramTools(ctx, app), nil
 		case strings.HasPrefix(text, "/"):
@@ -88,11 +106,85 @@ func telegramReplyHandler(app *server.App) telegram.Handler {
 		default:
 			content, _, err := app.Chat(ctx, text, nil, true, telegramInterfaceMemoryScope)
 			if err != nil {
-				return "LLM chat is not ready: " + err.Error(), nil
+				return telegramLLMError(err), nil
 			}
 			return content, nil
 		}
 	}
+}
+
+func telegramRestartAllServices(ctx context.Context, cfg config.Config, app *server.App, bot telegram.Bot) (string, error) {
+	output, restartErr := restartManagedLocalServices(ctx, cfg)
+	if restartErr != nil {
+		return "Restart failed: " + trimCommandOutput(output), nil
+	}
+	cfg, err := app.ReloadLLMConfigFromEnvFile()
+	if err != nil {
+		return "Restart failed: services restarted but Telegram could not reload LLM config: " + err.Error(), nil
+	}
+	if menuErr := bot.RegisterCommands(ctx); menuErr != nil {
+		return "Restart failed: services restarted but Telegram menu sync failed: " + menuErr.Error(), nil
+	}
+	status, err := app.Status(ctx, server.StatusOptions{IncludeHealth: false})
+	if err != nil {
+		return "", err
+	}
+	llmState := "not ready"
+	if status.LLM.Ready {
+		llmState = "ready"
+	}
+	return strings.Join([]string{
+		"All local services restarted.",
+		"- Go core, Python executor, and Web frontend restarted.",
+		"- Telegram bot runtime config reloaded and command menu synced.",
+		fmt.Sprintf("- LLM provider: %s", status.LLM.Provider),
+		fmt.Sprintf("- LLM model: %s", emptyAs(cfg.LLMModel, "default")),
+		fmt.Sprintf("- LLM status: %s", llmState),
+	}, "\n"), nil
+}
+
+func restartManagedLocalServices(ctx context.Context, cfg config.Config) (string, error) {
+	repoRoot, err := localServiceRepoRoot(cfg)
+	if err != nil {
+		return "", err
+	}
+	restartCtx, cancel := context.WithTimeout(ctx, 90*time.Second)
+	defer cancel()
+	cmd := exec.CommandContext(restartCtx, "make", "local-restart", "PYTHON="+pythonForRestart(repoRoot))
+	cmd.Dir = repoRoot
+	output, err := cmd.CombinedOutput()
+	if restartCtx.Err() == context.DeadlineExceeded {
+		return string(output), fmt.Errorf("local service restart timed out")
+	}
+	return string(output), err
+}
+
+func localServiceRepoRoot(cfg config.Config) (string, error) {
+	if strings.TrimSpace(cfg.EnvFilePath) != "" {
+		return filepath.Abs(filepath.Dir(cfg.EnvFilePath))
+	}
+	return filepath.Abs("..")
+}
+
+func pythonForRestart(repoRoot string) string {
+	if value := strings.TrimSpace(os.Getenv("PYTHON")); value != "" {
+		return value
+	}
+	if _, err := os.Stat(filepath.Join(repoRoot, ".venv/bin/python")); err == nil {
+		return ".venv/bin/python"
+	}
+	return "python"
+}
+
+func trimCommandOutput(output string) string {
+	output = strings.TrimSpace(output)
+	if output == "" {
+		return "local service restart command failed without output"
+	}
+	if len(output) > 1200 {
+		return output[len(output)-1200:]
+	}
+	return output
 }
 
 func telegramStatusSummary(value server.StatusPayload) string {
@@ -121,6 +213,25 @@ func telegramStatusSummary(value server.StatusPayload) string {
 		fmt.Sprintf("- Queue: %d pending, %d running, %d failed", queue["pending"], queue["running"], queue["failed"]),
 		fmt.Sprintf("- %s", s3Status),
 	}, "\n")
+}
+
+var llmStatusOnlyError = regexp.MustCompile(`(?i)^llm request failed:\s*(401 Unauthorized|403[^:]*|404[^:]*)\s*$`)
+
+func telegramLLMError(err error) string {
+	message := strings.TrimSpace(err.Error())
+	lower := strings.ToLower(message)
+	switch {
+	case strings.Contains(lower, "local codex request failed") && (strings.Contains(lower, "401") || strings.Contains(lower, "unauthorized")):
+		return "LLM chat is not ready: Local Codex rejected its configured credentials. Run codex login or fix the Codex provider config, then send /restart."
+	case llmStatusOnlyError.MatchString(message) && strings.Contains(lower, "401"):
+		return "LLM chat is not ready: LLM provider rejected the API key. Save a valid API key in LLM Settings, then send /restart."
+	case llmStatusOnlyError.MatchString(message) && strings.Contains(lower, "403"):
+		return "LLM chat is not ready: LLM provider refused this request. Check API key permissions and the selected model, then send /restart."
+	case llmStatusOnlyError.MatchString(message) && strings.Contains(lower, "404"):
+		return "LLM chat is not ready: LLM provider did not find the selected model or endpoint. Check Base URL and Model, then send /restart."
+	default:
+		return "LLM chat is not ready: " + message
+	}
 }
 
 func boolStatus(ok bool, yes string, no string) string {

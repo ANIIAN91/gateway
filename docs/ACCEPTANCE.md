@@ -106,10 +106,10 @@
 - [x] 前端 S3 Backup Server Agent 可以通过 `Save Config` 保存 S3/OSS 配置到本地后端，不把 key 暴露到状态响应或队列输入
 - [x] 前端已删除独立 S3 Backup 页面；S3 配置留在 `/#agents` 的 S3 Backup Server Agent 下，证据检查通过 CLI 或 Queue enqueue
 - [x] Go core 提供 `telegram check` 脱敏预检，不联网即可确认 Telegram 配置状态
-- [x] Go core 提供 `telegram commands` / `make telegram-menu-check` 脱敏联网检查，可定位 Telegram 服务端命令菜单是否被覆盖、删除或缓存为旧版本
+- [x] Go core 提供 `telegram commands` / `make telegram-menu-check` 脱敏联网检查，可定位 Telegram 服务端命令菜单是否被覆盖、删除或缓存为旧版本；`make telegram-menu-sync` 可重新注册后再检查
 - [x] Telegram 本地预检要求 token 格式可识别，并在 `make review-status` 给出下一步提示
-- [x] Makefile 提供 `.env` 感知的 `make telegram-check`、`make telegram-menu-check` 和 `make telegram-bot`
-- [x] 前端 Command 页提供 `make telegram-check` / `make telegram-menu-check` / `make telegram-bot`
+- [x] Makefile 提供 `.env` 感知的 `make telegram-check`、`make telegram-menu-check`、`make telegram-menu-sync` 和 `make telegram-bot`
+- [x] 前端 Command 页提供 `make telegram-check` / `make telegram-menu-check` / `make telegram-menu-sync` / `make telegram-bot`
 - [x] `make review-status` 展示 Go runtime Telegram 状态和本地 Telegram 预检状态
 - [x] Makefile 提供 `make s3-check` S3/OSS 备份配置脱敏预检
 - [x] `make review-status` 展示 Go runtime S3 状态和本地 S3 预检状态

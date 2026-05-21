@@ -50,7 +50,7 @@ func (b Bot) Run(ctx context.Context) error {
 		client = &http.Client{Timeout: 60 * time.Second}
 	}
 	if len(b.Commands) > 0 {
-		if err := b.setMyCommands(ctx, client); err != nil {
+		if err := b.registerCommands(ctx, client); err != nil {
 			return err
 		}
 	}
@@ -86,6 +86,21 @@ func (b Bot) Run(ctx context.Context) error {
 			_ = b.sendMessage(ctx, client, update.Message.Chat.ID, reply)
 		}
 	}
+}
+
+func (b Bot) RegisterCommands(ctx context.Context) error {
+	client := b.HTTPClient
+	if client == nil {
+		client = &http.Client{Timeout: 20 * time.Second}
+	}
+	return b.registerCommands(ctx, client)
+}
+
+func (b Bot) registerCommands(ctx context.Context, client *http.Client) error {
+	if len(b.Commands) == 0 {
+		return nil
+	}
+	return b.setMyCommands(ctx, client)
 }
 
 func (b Bot) setMyCommands(ctx context.Context, client *http.Client) error {

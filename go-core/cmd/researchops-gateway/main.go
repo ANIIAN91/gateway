@@ -53,6 +53,11 @@ func run(args []string) error {
 		ctx, cancel := context.WithTimeout(context.Background(), 20*time.Second)
 		defer cancel()
 		bot := telegram.Bot{Token: cfg.TelegramToken, Commands: telegramCommandMenu}
+		if len(rest) > 2 && rest[2] == "sync" {
+			if err := bot.RegisterCommands(ctx); err != nil {
+				return err
+			}
+		}
 		return printJSON(bot.CheckCommandMenu(ctx))
 	}
 	if rest[0] == "llm" && len(rest) > 1 && rest[1] == "check" {
@@ -149,7 +154,7 @@ func usage() {
   researchops-gateway llm check
   researchops-gateway llm chat "prompt"
   researchops-gateway telegram check
-  researchops-gateway telegram commands
+  researchops-gateway telegram commands [sync]
   researchops-gateway bitwarden check
   researchops-gateway [--db path] telegram
   researchops-gateway backup s3 check`)

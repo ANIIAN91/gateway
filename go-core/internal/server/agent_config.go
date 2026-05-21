@@ -116,6 +116,28 @@ func (a *App) telegramConfigRoot(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+func (a *App) ReloadLLMConfigFromEnvFile() (config.Config, error) {
+	current := a.configSnapshot()
+	path := strings.TrimSpace(current.EnvFilePath)
+	if path == "" {
+		return current, errors.New("RESEARCHOPS_ENV_FILE is not configured for this process")
+	}
+	values, err := config.ReadEnvValues(path)
+	if err != nil {
+		return current, err
+	}
+	cfg := a.updateConfig(func(cfg *config.Config) {
+		cfg.LLMProvider = firstEnvValue(values, cfg.LLMProvider, "RESEARCHOPS_LLM_PROVIDER")
+		cfg.LLMBaseURL = firstEnvValue(values, cfg.LLMBaseURL, "RESEARCHOPS_LLM_BASE_URL", "OPENAI_BASE_URL")
+		cfg.LLMAPIKey = firstEnvValue(values, cfg.LLMAPIKey, "RESEARCHOPS_LLM_API_KEY", "OPENAI_API_KEY")
+		cfg.LLMModel = firstEnvValue(values, cfg.LLMModel, "RESEARCHOPS_LLM_MODEL", "OPENAI_MODEL")
+		cfg.LLMCodexCommand = firstEnvValue(values, cfg.LLMCodexCommand, "RESEARCHOPS_LLM_CODEX_COMMAND", "CODEX_COMMAND")
+		cfg.LLMCodexWorkdir = firstEnvValue(values, cfg.LLMCodexWorkdir, "RESEARCHOPS_LLM_CODEX_WORKDIR")
+	})
+	a.updateLLMClient(cfg)
+	return cfg, nil
+}
+
 func (a *App) llmConfigResponse(cfg config.Config, envUpdated bool) LLMConfigResponse {
 	return LLMConfigResponse{
 		Config: LLMConfigView{
@@ -161,6 +183,15 @@ func llmEnvValues(cfg config.Config) map[string]string {
 		"RESEARCHOPS_LLM_MODEL":         cfg.LLMModel,
 		"RESEARCHOPS_LLM_PROVIDER":      llm.NormalizeProvider(cfg.LLMProvider),
 	}
+}
+
+func firstEnvValue(values map[string]string, fallback string, keys ...string) string {
+	for _, key := range keys {
+		if value, ok := values[key]; ok {
+			return value
+		}
+	}
+	return fallback
 }
 
 func telegramEnvValues(cfg config.Config) map[string]string {
