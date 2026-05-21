@@ -88,15 +88,16 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/server/queue_test.go`: 195 lines after Part 27.
 - `frontend/src/components/dashboard/TelegramPanel.tsx`: 90 lines after Part 118.
 - `frontend/src/components/dashboard/OpsPanel.tsx`: 47 lines after Part 117.
-- `frontend/scripts/render-check.mjs`: 483 lines after Part 135; near the 500-line split target and should be split before further growth.
+- `frontend/scripts/render-check.mjs`: 275 lines after Part 136 split.
+- `frontend/scripts/render-check-fixtures.mjs`: 223 lines after Part 136 split.
 - `scripts/local-stack-status.sh`: 90 lines after Part 91.
 - `scripts/review-status.sh`: 347 lines after Part 101.
 - `scripts/smoke.sh`: 339 lines after Part 134.
 - `scripts/frontend-source-smoke.py`: 193 lines after Part 135.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 125 lines after Part 135.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 175 lines after Part 135.
-- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 439 lines after Part 135.
-- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 159 lines after Part 135.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 126 lines after Part 136.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 176 lines after Part 136.
+- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 442 lines after Part 136.
+- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 160 lines after Part 136.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions

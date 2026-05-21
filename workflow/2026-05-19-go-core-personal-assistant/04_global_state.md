@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 135 Agent scan empty-state workflow.
+Part 136 render-check fixture split.
 
 ## Completed Work
 
@@ -149,10 +149,11 @@ Part 135 Agent scan empty-state workflow.
 - Part 133 live smoke and review-status now cover Agent scan preview `memory_scope` diagnostics.
 - Part 134 smoke now uses a temporary non-secret Agent profile fixture to prove CLI scan preview produces the expected `agent:custom-file-...` memory scope even when the configured Agent directory is empty.
 - Part 135 Agent File Scan now shows a distinct empty state with an `Open Commands` action to the local Agent profile template, using a shared dashboard hash-navigation helper.
+- Part 136 frontend render-check fixtures now live in a sibling module, reducing `render-check.mjs` below the 500-line split target while preserving assertions.
 
 ## Current Work
 
-Part 135 Agent scan empty-state workflow.
+Part 136 render-check fixture split.
 
 ## Blockers
 
@@ -160,11 +161,11 @@ None currently.
 
 ## Next Step
 
-Run full handoff verification for Part 135, commit, and continue improving Agent/Memory workflow experience.
+Run full handoff verification for Part 136, commit, and continue improving Agent/Memory workflow experience.
 
 ## Status Sentence
 
-第一百三十五部分执行阶段，Agent scan 空目录体验已经连接到 Commands 模板入口，默认功能和安全边界保持不变，目标仍待用户验收。
+第一百三十六部分执行阶段，frontend render-check fixture 已拆分，保持覆盖同时降低后续 Agent/Memory UI 验证的维护成本，目标仍待用户验收。
 
 ## Last Update
 

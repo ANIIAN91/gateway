@@ -131,6 +131,7 @@
 | Part 133 Agent scan preview diagnostics | Smoke and review-status now cover preview `memory_scope` diagnostics | Done |
 | Part 134 self-contained Agent scan smoke | Smoke now proves CLI `agents preview` produces the expected custom Agent memory scope from a temporary non-secret profile | Done |
 | Part 135 Agent scan empty-state workflow | Empty scan previews show `No profiles detected` and open the Commands page profile template path | Done |
+| Part 136 render-check fixture split | Frontend SSR fixtures moved out of `render-check.mjs` so UI verification stays reviewable | Done |
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |

@@ -6,7 +6,7 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 135 Agent scan empty-state workflow
+# passed after Part 136 render-check fixture split
 ```
 
 The handoff gate currently runs:
@@ -427,6 +427,9 @@ make secret-scan
 
 make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 # passed after Part 135 Agent scan empty-state workflow
+
+cd frontend && npm run render-check
+# passed after Part 136 render-check fixture split
 ```
 
 ## Residual Scope Notes
