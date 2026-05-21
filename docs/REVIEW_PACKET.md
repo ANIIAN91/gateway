@@ -146,6 +146,7 @@ Do not commit `.env`.
 - Telegram Bot foreground process: `make telegram-bot`
 - Telegram startup registers slash-command suggestions with `setMyCommands`; `/help` and `/commands` list the same commands in chat
 - Telegram default text path is LLM chat with `agent:telegram-interface` memory; task creation is explicit through `/task <title>`
+- Telegram `/remember <memory>` creates `agent:telegram-interface` memory, and `/memory [query]` searches only that scope
 - S3/OSS backup config preflight: `make s3-check`
 - Bitwarden SSH Ops Agent preflight: `make bitwarden-check`
 - S3/OSS backup executor capability: `curl -sS http://127.0.0.1:18789/executor/capabilities`

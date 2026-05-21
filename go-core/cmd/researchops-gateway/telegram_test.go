@@ -107,10 +107,45 @@ func TestTelegramHelpCommandListsMenuCommands(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, expected := range []string{"/help", "/commands", "/status", "/tasks", "/task", "/tools"} {
+	for _, expected := range []string{"/help", "/commands", "/status", "/tasks", "/task", "/remember", "/memory", "/tools"} {
 		if !strings.Contains(reply, expected) {
 			t.Fatalf("expected help reply to include %s, got: %q", expected, reply)
 		}
+	}
+}
+
+func TestTelegramRememberAndMemoryUseTelegramScope(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	if _, err := st.CreateMemory(ctx, "global", "note", "Global note", "telegram scoped preference should not leak from global scope", nil, "test"); err != nil {
+		t.Fatal(err)
+	}
+
+	app := server.New(config.Config{Name: "Test Go Gateway", LLMModel: "mock"}, st)
+	remembered, err := telegramReplyHandler(app)(ctx, "/remember telegram scoped preference")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(remembered, "Remembered: telegram scoped preference") || !strings.Contains(remembered, telegramInterfaceMemoryScope) {
+		t.Fatalf("unexpected remember reply: %q", remembered)
+	}
+	memories, err := st.SearchMemories(ctx, store.MemoryFilter{Scope: telegramInterfaceMemoryScope, Query: "preference", Limit: 10})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(memories) != 1 || memories[0].Source != "telegram" {
+		t.Fatalf("expected Telegram-scoped memory: %#v", memories)
+	}
+	reply, err := telegramReplyHandler(app)(ctx, "/memory preference")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(reply, "telegram scoped preference") || strings.Contains(reply, "global scope") {
+		t.Fatalf("unexpected memory search reply: %q", reply)
 	}
 }
 

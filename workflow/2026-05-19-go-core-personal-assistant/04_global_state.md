@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 142 Task deletion and natural-language status.
+Part 143 Telegram explicit memory commands.
 
 ## Completed Work
 
@@ -156,10 +156,11 @@ Part 142 Task deletion and natural-language status.
 - Part 140 Telegram plain text now uses the Telegram Interface Agent memory scope `agent:telegram-interface`, preventing unrelated global or other-Agent memories from entering Telegram chat context.
 - Part 141 Telegram startup now registers slash-command menu suggestions with `setMyCommands`, and `/help`, `/commands`, and `/tools` expose command discovery inside chat.
 - Part 142 Tasks now have audited deletion through API and UI, task states render as natural-language labels, frontend LLM errors unwrap raw JSON into guidance, and Telegram `/status` returns a readable summary.
+- Part 143 Telegram now supports explicit `/remember` writes and `/memory` scoped search for `agent:telegram-interface` memories without automatically recording ordinary chat.
 
 ## Current Work
 
-Part 142 Task deletion and natural-language status.
+Part 143 Telegram explicit memory commands.
 
 ## Blockers
 
@@ -167,11 +168,11 @@ None currently.
 
 ## Next Step
 
-Run full handoff verification for Part 142, commit, and continue improving Agent/Memory/Telegram workflow experience.
+Run full handoff verification for Part 143, commit, and continue improving Agent/Memory/Telegram workflow experience.
 
 ## Status Sentence
 
-第一百四十二部分执行阶段，任务删除和自然语言状态/错误展示已补齐，目标仍待用户验收。
+第一百四十三部分执行阶段，Telegram 显式记忆写入和范围内搜索已补齐，目标仍待用户验收。
 
 ## Last Update
 

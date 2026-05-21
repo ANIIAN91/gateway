@@ -8,6 +8,7 @@ import (
 
 	"researchops-gateway-go/internal/config"
 	"researchops-gateway-go/internal/server"
+	"researchops-gateway-go/internal/store"
 	"researchops-gateway-go/internal/telegram"
 )
 
@@ -20,6 +21,8 @@ var telegramCommandMenu = []telegram.Command{
 	{Command: "tasks", Description: "List recent tasks."},
 	{Command: "today", Description: "List recent tasks."},
 	{Command: "task", Description: "Create a task with /task title."},
+	{Command: "remember", Description: "Save Telegram-scoped memory."},
+	{Command: "memory", Description: "Search Telegram-scoped memory."},
 	{Command: "tools", Description: "List available runtime tools."},
 }
 
@@ -66,6 +69,16 @@ func telegramReplyHandler(app *server.App) telegram.Handler {
 				return "", err
 			}
 			return "Added task: " + task.Title, nil
+		case text == "/remember":
+			return "Usage: /remember <memory>", nil
+		case strings.HasPrefix(text, "/remember "):
+			return telegramRemember(ctx, app, strings.TrimSpace(strings.TrimPrefix(text, "/remember ")))
+		case text == "/memory" || text == "/memories":
+			return telegramMemorySearch(ctx, app, "")
+		case strings.HasPrefix(text, "/memory "):
+			return telegramMemorySearch(ctx, app, strings.TrimSpace(strings.TrimPrefix(text, "/memory ")))
+		case strings.HasPrefix(text, "/memories "):
+			return telegramMemorySearch(ctx, app, strings.TrimSpace(strings.TrimPrefix(text, "/memories ")))
 		case text == "/tools":
 			return telegramTools(ctx, app), nil
 		case strings.HasPrefix(text, "/"):
@@ -120,6 +133,54 @@ func emptyAs(value string, fallback string) string {
 		return fallback
 	}
 	return value
+}
+
+func telegramRemember(ctx context.Context, app *server.App, content string) (string, error) {
+	if strings.TrimSpace(content) == "" {
+		return "Usage: /remember <memory>", nil
+	}
+	memory, err := app.Store.CreateMemory(ctx, telegramInterfaceMemoryScope, "note", "", content, []string{"telegram"}, "telegram")
+	if err != nil {
+		return "", err
+	}
+	return fmt.Sprintf("Remembered: %s\nScope: %s", memory.Title, memory.Scope), nil
+}
+
+func telegramMemorySearch(ctx context.Context, app *server.App, query string) (string, error) {
+	memories, err := app.Store.SearchMemories(ctx, store.MemoryFilter{Query: query, Scope: telegramInterfaceMemoryScope, Limit: 5})
+	if err != nil {
+		return "", err
+	}
+	if len(memories) == 0 {
+		if strings.TrimSpace(query) == "" {
+			return "No Telegram memories yet. Use /remember <memory> to save one.", nil
+		}
+		return "No Telegram memories matched: " + query, nil
+	}
+	header := "Telegram memories:"
+	if strings.TrimSpace(query) != "" {
+		header = "Telegram memories matching \"" + query + "\":"
+	}
+	lines := []string{header}
+	for _, memory := range memories {
+		lines = append(lines, fmt.Sprintf("- %s [%s]: %s", memory.Title, memory.Kind, telegramCompact(memory.Content, 160)))
+	}
+	return strings.Join(lines, "\n"), nil
+}
+
+func telegramCompact(content string, max int) string {
+	content = strings.Join(strings.Fields(content), " ")
+	if max <= 0 {
+		return ""
+	}
+	runes := []rune(content)
+	if len(runes) <= max {
+		return content
+	}
+	if max <= 3 {
+		return string(runes[:max])
+	}
+	return strings.TrimSpace(string(runes[:max-3])) + "..."
 }
 
 func telegramHelp() string {

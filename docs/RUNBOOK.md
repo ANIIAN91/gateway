@@ -77,7 +77,7 @@ make telegram-bot
 
 On startup, the Telegram Bot registers its slash-command menu through Telegram Bot API `setMyCommands`. Telegram command menus are stored by Telegram and can be overwritten by BotFather, another script, or another process using the same token. If the menu disappears, restart the project bot and check `logs/telegram-bot.log` for `setMyCommands` errors; Telegram clients may also need the chat reopened before cached commands refresh.
 
-In Telegram, normal text is routed to LLM chat with the Telegram Interface Agent memory scope (`agent:telegram-interface`). Use `/help` or `/commands` to list commands, `/tools` to list executor tools, and `/task <title>` when you want to create a task; `/status`, `/tasks`, and `/today` remain command responses.
+In Telegram, normal text is routed to LLM chat with the Telegram Interface Agent memory scope (`agent:telegram-interface`). Use `/help` or `/commands` to list commands, `/tools` to list executor tools, `/task <title>` when you want to create a task, `/remember <memory>` to save Telegram-scoped memory, and `/memory [query]` to list or search Telegram-scoped memory; `/status`, `/tasks`, and `/today` remain command responses.
 
 Task cleanup is available from the Tasks page delete action or `DELETE /tasks/<task-id>`. The UI renders task states as natural-language labels, while audit logs keep the underlying state-machine values.
 

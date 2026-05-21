@@ -47,5 +47,7 @@ make telegram-bot
 - `/status`
 - `/tasks` 或 `/today`
 - `/task 任务标题` 会创建新任务
+- `/remember 记忆内容` 会写入 `agent:telegram-interface` 范围的记忆
+- `/memory 查询词` 会只搜索 Telegram Interface Agent 的记忆；不带查询词时列出最近记忆
 - `/tools` 会列出当前 Python executor 暴露的运行工具
 - 其他文本会作为普通 LLM 聊天处理，并只召回 `agent:telegram-interface` 范围内的记忆；如果 LLM API key 没有配置，会返回本地提示而不会创建任务
