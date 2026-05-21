@@ -1,4 +1,4 @@
-import { Eye, EyeOff, Save } from "lucide-react";
+import { Clipboard, Eye, EyeOff, Save } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
 import type { Tone } from "./task-tone";
@@ -121,6 +121,39 @@ export function DashboardInlineStateText({
   const label = labels[state];
   if (!label) return null;
   return <span className={`text-xs ${inlineStateClasses[state]}`}>{label}</span>;
+}
+
+export function DashboardCopyValue({
+  label,
+  value,
+  copyLabel,
+}: {
+  label: string;
+  value: string;
+  copyLabel: string;
+}) {
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "failed">("idle");
+
+  async function copyValue() {
+    setCopyState("idle");
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopyState("copied");
+    } catch {
+      setCopyState("failed");
+    }
+  }
+
+  return (
+    <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500">
+      <span>{label}</span>
+      <code className="max-w-full overflow-auto rounded bg-neutral-100 px-1.5 py-1 text-neutral-700">{value}</code>
+      <DashboardInlineStateText state={copyState} labels={{ copied: "Copied", failed: "Copy failed" }} />
+      <Button type="button" variant="secondary" size="icon" aria-label={copyLabel} onClick={() => void copyValue()}>
+        <Clipboard className="h-4 w-4" aria-hidden="true" />
+      </Button>
+    </div>
+  );
 }
 
 export function DashboardConfigSection({

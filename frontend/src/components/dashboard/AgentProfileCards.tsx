@@ -6,7 +6,7 @@ import type { AgentProfile, CreateAgentPayload, UpdateAgentPayload } from "../..
 import { Badge } from "../ui/badge";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { DashboardInlineStateText, DashboardTextField as Field } from "./DashboardPrimitives";
+import { DashboardCopyValue, DashboardInlineStateText, DashboardTextField as Field } from "./DashboardPrimitives";
 import type { Tone } from "./task-tone";
 
 export type AgentAction = {
@@ -113,6 +113,7 @@ export function AgentRow({
   status,
   tone,
   capability,
+  memoryScope,
   custom,
   action,
   onUpdate,
@@ -126,6 +127,7 @@ export function AgentRow({
   status: string;
   tone: Tone;
   capability: string;
+  memoryScope?: string;
   custom: boolean;
   action?: AgentAction;
   onUpdate: (config: UpdateAgentPayload) => Promise<void>;
@@ -171,6 +173,7 @@ export function AgentRow({
         <div className="min-w-0">
           <div className="font-medium text-neutral-950">{name}</div>
           <div className="truncate text-sm text-neutral-500">{kind} / {capability}</div>
+          {memoryScope ? <DashboardCopyValue label="Memory Scope" value={memoryScope} copyLabel={`Copy memory scope ${name}`} /> : null}
         </div>
       </div>
       <Badge tone={tone}>{status}</Badge>

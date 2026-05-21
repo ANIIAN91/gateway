@@ -142,10 +142,11 @@ Part 119 Agent Registry usage entry points.
 - Part 126 CLI now has `memory forget ID [REASON]`, aligned with the same audited Forget lifecycle as Web/API.
 - Part 127 CLI Memory commands now accept `--scope` and filter-capable commands accept `--kind`, so Agent-scoped terminal workflows no longer require curl.
 - Part 128 Memory page now shows copyable Memory IDs so Web results can be used directly in API/CLI commands.
+- Part 129 Agent Registry rows now show copyable `memory_scope` values through a shared dashboard copy-value primitive.
 
 ## Current Work
 
-Part 128 copyable Memory IDs in Web UI.
+Part 129 copyable Agent memory scopes.
 
 ## Blockers
 
@@ -153,11 +154,11 @@ None currently.
 
 ## Next Step
 
-Run verification for Part 128, commit, run handoff-check, and continue improving Agent/Memory workflow experience.
+Run verification for Part 129, commit, run handoff-check, and continue improving Agent/Memory workflow experience.
 
 ## Status Sentence
 
-第一百二十八部分执行阶段，Memory 页面正在补齐可复制 ID，默认功能和安全边界保持不变，目标仍待用户验收。
+第一百二十九部分执行阶段，Agent Registry 正在补齐可复制 memory_scope，并复用共享复制控件，默认功能和安全边界保持不变，目标仍待用户验收。
 
 ## Last Update
 

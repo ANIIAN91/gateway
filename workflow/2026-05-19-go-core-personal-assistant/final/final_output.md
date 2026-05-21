@@ -124,6 +124,7 @@
 | Part 126 CLI Memory Forget parity | `memory forget ID [REASON]` gives the terminal the same audited memory hygiene path as Web/API | Done |
 | Part 127 CLI Agent-scoped Memory flow | `memory add/list/search/context` can target Agent scopes from the terminal with `--scope` and `--kind` filters | Done |
 | Part 128 copyable Memory IDs | Memory rows show the full ID and a copy button so Web search results can drive API/CLI commands | Done |
+| Part 129 copyable Agent memory scopes | Agent Registry rows show copyable `memory_scope` values through shared copy UI | Done |
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |

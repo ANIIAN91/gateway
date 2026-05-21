@@ -6,7 +6,7 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 128
+# passed after Part 129
 ```
 
 The handoff gate currently runs:
@@ -328,6 +328,18 @@ make frontend-source-smoke PYTHON=.venv/bin/python
 
 make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 # passed after Part 128 copyable Memory IDs
+
+cd frontend && npm run build
+# passed after Part 129 copyable Agent memory scopes
+
+cd frontend && npm run render-check
+# passed after Part 129 copyable Agent memory scopes
+
+make frontend-source-smoke PYTHON=.venv/bin/python
+# passed after Part 129 copyable Agent memory scopes
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after Part 129 copyable Agent memory scopes
 ```
 
 ## Residual Scope Notes

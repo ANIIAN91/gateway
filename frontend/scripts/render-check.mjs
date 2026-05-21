@@ -35,6 +35,8 @@ try {
     "Add Agent",
     "S3 Backup Server Agent",
     "Bitwarden SSH Ops Agent",
+    "Memory Scope",
+    "agent:memory-core",
     "Open Memory",
     "Open LLM",
     "Open Telegram",
@@ -176,6 +178,7 @@ try {
           configured: true,
           available: true,
           planned: false,
+          memory_scope: "agent:memory-core",
         },
         {
           id: "custom-lab-server-ops",
@@ -189,6 +192,7 @@ try {
           available: false,
           planned: true,
           custom: true,
+          memory_scope: "agent:custom-lab-server-ops",
         },
       ],
       archivedProfiles: [
@@ -230,7 +234,7 @@ try {
       onRestoreAgent: async () => undefined,
     }),
     "AgentPanel custom archive row",
-    ["Edit Lab Server Ops", "Archive Lab Server Ops", "Restore Old Lab Server Ops", "Detected Profiles", "Preview Lab Server Ops", "lab-server-ops.agent.json"],
+    ["agent:custom-lab-server-ops", "Copy memory scope Lab Server Ops", "Edit Lab Server Ops", "Archive Lab Server Ops", "Restore Old Lab Server Ops", "Detected Profiles", "Preview Lab Server Ops", "lab-server-ops.agent.json"],
   );
   assertNotRenderedElement(
     React.createElement(AgentPanel, {

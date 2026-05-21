@@ -80,6 +80,7 @@ export function AgentPanel({
               status={agent.status}
               tone={agent.tone}
               capability={agent.capability}
+              memoryScope={agent.memory_scope}
               custom={agent.custom === true}
               action={actionForAgent(agent)}
               onUpdate={(config) => onUpdateAgent(agent.id, config)}
@@ -117,6 +118,7 @@ const fallbackAgents: AgentDescriptor[] = [
     available: true,
     planned: false,
     work_route: "/memory",
+    memory_scope: "agent:memory-core",
   },
   {
     id: "llm-runtime",
@@ -129,6 +131,7 @@ const fallbackAgents: AgentDescriptor[] = [
     configured: true,
     available: true,
     planned: false,
+    memory_scope: "agent:llm-runtime",
   },
   {
     id: "telegram-interface",
@@ -141,6 +144,7 @@ const fallbackAgents: AgentDescriptor[] = [
     configured: false,
     available: true,
     planned: false,
+    memory_scope: "agent:telegram-interface",
   },
   {
     id: "s3-backup-server",
@@ -155,6 +159,7 @@ const fallbackAgents: AgentDescriptor[] = [
     planned: false,
     config_route: "/agent/config/s3",
     job_type: "s3-backup-check",
+    memory_scope: "agent:s3-backup-server",
   },
   {
     id: "bitwarden-ssh-ops",
@@ -167,6 +172,7 @@ const fallbackAgents: AgentDescriptor[] = [
     configured: false,
     available: false,
     planned: true,
+    memory_scope: "agent:bitwarden-ssh-ops",
   },
 ];
 
