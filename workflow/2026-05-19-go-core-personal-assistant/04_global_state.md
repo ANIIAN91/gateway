@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 138 Memory context kind filtering.
+Part 139 Telegram normal chat behavior.
 
 ## Completed Work
 
@@ -152,10 +152,11 @@ Part 138 Memory context kind filtering.
 - Part 136 frontend render-check fixtures now live in a sibling module, reducing `render-check.mjs` below the 500-line split target while preserving assertions.
 - Part 137 Agent CLI command handling now lives in `go-core/cmd/researchops-gateway/agents.go`, reducing `main.go` and giving Agent scan/lifecycle CLI expansion a focused home.
 - Part 138 HTTP `/memory/context` now accepts optional `kind`, matching Memory search and CLI context filters while leaving default LLM recall unchanged.
+- Part 139 Telegram plain text now uses the LLM chat path with memory enabled, while task creation is explicit through `/task <title>`.
 
 ## Current Work
 
-Part 138 Memory context kind filtering.
+Part 139 Telegram normal chat behavior.
 
 ## Blockers
 
@@ -163,11 +164,11 @@ None currently.
 
 ## Next Step
 
-Run full handoff verification for Part 138, commit, and continue improving Agent/Memory workflow experience.
+Run full handoff verification for Part 139, commit, and continue improving Agent/Memory/Telegram workflow experience.
 
 ## Status Sentence
 
-第一百三十八部分执行阶段，Memory context API 已补齐 kind 过滤并保持 LLM 默认召回不变，目标仍待用户验收。
+第一百三十九部分执行阶段，Telegram 默认文本行为已从自动建任务改为正常 LLM 聊天，目标仍待用户验收。
 
 ## Last Update
 

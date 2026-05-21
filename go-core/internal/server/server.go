@@ -333,24 +333,8 @@ func (a *App) llmChat(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, err)
 		return
 	}
-	if len(req.Messages) == 0 && req.Prompt != "" {
-		req.Messages = []llm.Message{{Role: "user", Content: req.Prompt}}
-	}
-	recalledMemories := []store.MemoryEntry{}
 	includeMemory := req.IncludeMemory == nil || *req.IncludeMemory
-	if includeMemory {
-		query := memoryQuery(req.Prompt, req.Messages)
-		if query != "" {
-			memoryMessages, memories, err := a.recallMemoryMessages(r.Context(), query, req.MemoryScope)
-			if err != nil {
-				writeError(w, http.StatusInternalServerError, err)
-				return
-			}
-			recalledMemories = memories
-			req.Messages = append(memoryMessages, req.Messages...)
-		}
-	}
-	content, err := a.LLM.Chat(r.Context(), req.Messages)
+	content, recalledMemories, err := a.Chat(r.Context(), req.Prompt, req.Messages, includeMemory, req.MemoryScope)
 	if errors.Is(err, llm.ErrInvalidMessages) {
 		writeError(w, http.StatusBadRequest, err)
 		return
@@ -360,6 +344,26 @@ func (a *App) llmChat(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"message": content, "memories": recalledMemories})
+}
+
+func (a *App) Chat(ctx context.Context, prompt string, messages []llm.Message, includeMemory bool, memoryScope string) (string, []store.MemoryEntry, error) {
+	if len(messages) == 0 && prompt != "" {
+		messages = []llm.Message{{Role: "user", Content: prompt}}
+	}
+	recalledMemories := []store.MemoryEntry{}
+	if includeMemory {
+		query := memoryQuery(prompt, messages)
+		if query != "" {
+			memoryMessages, memories, err := a.recallMemoryMessages(ctx, query, memoryScope)
+			if err != nil {
+				return "", recalledMemories, err
+			}
+			recalledMemories = memories
+			messages = append(memoryMessages, messages...)
+		}
+	}
+	content, err := a.LLM.Chat(ctx, messages)
+	return content, recalledMemories, err
 }
 
 func readJSON(r *http.Request, out any) error {

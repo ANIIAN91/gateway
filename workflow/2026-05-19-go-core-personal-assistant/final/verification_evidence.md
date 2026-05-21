@@ -6,7 +6,7 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 138 Memory context kind filtering
+# passed after Part 139 Telegram normal chat behavior
 ```
 
 The handoff gate currently runs:
@@ -436,6 +436,9 @@ cd go-core && go test ./cmd/researchops-gateway
 
 cd go-core && go test ./internal/server
 # passed after Part 138 Memory context kind filtering
+
+cd go-core && go test ./cmd/researchops-gateway ./internal/server
+# passed after Part 139 Telegram normal chat behavior
 ```
 
 ## Residual Scope Notes

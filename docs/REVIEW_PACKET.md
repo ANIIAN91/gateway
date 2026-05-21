@@ -142,6 +142,7 @@ Do not commit `.env`.
 - Final handoff check: `make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Telegram CLI preflight: `make telegram-check`
 - Telegram Bot foreground process: `make telegram-bot`
+- Telegram default text path is LLM chat; task creation is explicit through `/task <title>`
 - S3/OSS backup config preflight: `make s3-check`
 - Bitwarden SSH Ops Agent preflight: `make bitwarden-check`
 - S3/OSS backup executor capability: `curl -sS http://127.0.0.1:18789/executor/capabilities`

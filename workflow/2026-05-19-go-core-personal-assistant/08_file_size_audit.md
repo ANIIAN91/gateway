@@ -23,11 +23,11 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `README.md`: 317 lines after Part 89.
 - `agents/README.md`: 30 lines after Part 89.
 - `docs/API.md`: 203 lines after Part 138.
-- `docs/HYBRID_ARCHITECTURE.md`: 129 lines after Part 91.
-- `docs/RUNBOOK.md`: 350 lines after Part 101.
-- `docs/TELEGRAM_SETUP.md`: 45 lines after Part 63.
+- `docs/HYBRID_ARCHITECTURE.md`: 129 lines after Part 139.
+- `docs/RUNBOOK.md`: 360 lines after Part 139.
+- `docs/TELEGRAM_SETUP.md`: 46 lines after Part 139.
 - `docs/ACCEPTANCE.md`: 145 lines after Part 91.
-- `docs/REVIEW_PACKET.md`: 168 lines after Part 134.
+- `docs/REVIEW_PACKET.md`: 169 lines after Part 139.
 - New Go and frontend files should be split before 500 lines.
 - `src/researchops_gateway/config.py`: 147 lines after Part 71.
 - `src/researchops_gateway/executor/local_executor.py`: 264 lines after Part 71.
@@ -40,8 +40,10 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/store/memory_test.go`: 71 lines after Part 105.
 - `go-core/internal/store/aggregates.go`: 35 lines after Part 10.
 - `go-core/internal/store/jobs.go`: 119 lines after Part 06 split.
-- `go-core/cmd/researchops-gateway/main.go`: 358 lines after Part 137 split.
+- `go-core/cmd/researchops-gateway/main.go`: 318 lines after Part 139 split.
 - `go-core/cmd/researchops-gateway/agents.go`: 105 lines after Part 137 split.
+- `go-core/cmd/researchops-gateway/telegram.go`: 67 lines after Part 139 split.
+- `go-core/cmd/researchops-gateway/telegram_test.go`: 86 lines after Part 139.
 - `go-core/cmd/researchops-gateway/memory.go`: 86 lines after Part 101.
 - `go-core/cmd/researchops-gateway/main_test.go`: 70 lines after Part 89.
 - `go-core/internal/config/config.go`: 94 lines after Part 86.
@@ -83,7 +85,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/server/memory_test.go`: 310 lines after Part 138.
 - `go-core/internal/server/s3_config.go`: 175 lines after Part 73.
 - `scripts/start-go-core.sh`: 112 lines after Part 101.
-- `go-core/internal/server/server.go`: 422 lines after Part 101, below limit.
+- `go-core/internal/server/server.go`: 427 lines after Part 139, below limit.
 - `go-core/internal/server/status_test.go`: 356 lines after Part 91.
 - `go-core/internal/server/server_test.go`: 460 lines after Part 90.
 - `go-core/internal/server/queue_test.go`: 195 lines after Part 27.

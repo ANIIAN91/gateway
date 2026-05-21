@@ -95,7 +95,7 @@ export RESEARCHOPS_TELEGRAM_CHAT_ID="..."
 go run ./cmd/researchops-gateway --db ../data/gateway.sqlite telegram
 ```
 
-Messages from the configured chat can add tasks. `/status` and `/tasks` return summaries.
+Messages from the configured chat use the LLM chat path by default. `/status` and `/tasks` return summaries, and `/task <title>` explicitly creates a task.
 
 ## Frontend Console
 

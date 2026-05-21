@@ -75,6 +75,8 @@ Start the Telegram Bot long-polling process in the foreground using the same `.e
 make telegram-bot
 ```
 
+In Telegram, normal text is routed to LLM chat. Use `/task <title>` when you want to create a task; `/status`, `/tasks`, and `/today` remain command responses.
+
 Check S3/OSS backup target configuration without making a network request:
 
 ```bash
