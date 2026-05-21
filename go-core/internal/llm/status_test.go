@@ -51,12 +51,18 @@ func TestCheckConfigWithLocalCodexProvider(t *testing.T) {
 	if err := os.WriteFile(script, []byte("#!/usr/bin/env sh\nexit 0\n"), 0o755); err != nil {
 		t.Fatal(err)
 	}
-	status := CheckConfigWithProvider("local-codex", "", "", "", script)
+	status := CheckConfigWithProvider("local-codex", "https://api.example.com/v1", "stale-secret", "gpt-5.5", script)
 	if !status.Ready || !status.CodexAvailable || status.Provider != ProviderLocalCodex {
 		t.Fatalf("unexpected local codex status: %#v", status)
 	}
 	if status.APIKeyConfigured {
 		t.Fatalf("local codex should not require API key: %#v", status)
+	}
+	if status.BaseURLConfigured || status.BaseURLHost != "missing" {
+		t.Fatalf("local codex should not require a base URL: %#v", status)
+	}
+	if !status.ModelConfigured || status.Model != "gpt-5.5" {
+		t.Fatalf("local codex model override should still be visible: %#v", status)
 	}
 }
 

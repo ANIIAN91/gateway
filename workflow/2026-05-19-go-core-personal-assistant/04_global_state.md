@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 150 Agent and LLM flow polish.
+Part 151 Local Codex provider-aware status.
 
 ## Completed Work
 
@@ -164,10 +164,11 @@ Part 150 Agent and LLM flow polish.
 - Part 148 LLM provider implementations are split into focused OpenAI Chat, OpenAI Responses, and Local Codex files while preserving behavior.
 - Part 149 Store core is split into DB lifecycle, tasks, audit, ID helpers, and schema files while preserving public store behavior.
 - Part 150 Agent Registry S3/Bitwarden actions now target their Agents-page sections, and Local Codex 401 guidance is Codex-specific.
+- Part 151 Local Codex status now suppresses remote API key/base URL configured flags while preserving optional model override visibility.
 
 ## Current Work
 
-Part 150 Agent and LLM flow polish.
+Part 151 Local Codex provider-aware status.
 
 ## Blockers
 
@@ -175,11 +176,11 @@ None currently.
 
 ## Next Step
 
-Run full handoff verification for Part 150 and restart the local services so the running frontend uses the latest Agent navigation.
+Restart Go core and run full handoff verification for Part 151 so live `/status` reflects provider-aware Local Codex flags.
 
 ## Status Sentence
 
-第一百五十部分执行阶段，Agent 与 LLM 使用流程已收窄打磨，目标仍待用户验收。
+第一百五十一部分执行阶段，Local Codex 状态已按 provider 语义收窄，目标仍待用户验收。
 
 ## Last Update
 

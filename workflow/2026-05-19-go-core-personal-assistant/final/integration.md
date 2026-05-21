@@ -172,3 +172,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 148 LLM provider code split: `client.go` now owns shared dispatch/validation while `openai_chat.go`, `openai_responses.go`, and `codex.go` own provider-specific behavior.
 - Part 149 Store core split: database lifecycle, task behavior, audit behavior, ID helpers, and schema now live in focused store package files without changing public APIs or schema.
 - Part 150 Agent and LLM flow polish: S3 and Bitwarden Agent actions target their Agents-page sections, `#agents:s3-config` resolves through the dashboard router, and Local Codex unauthorized errors point to Codex CLI credentials.
+- Part 151 Local Codex provider-aware status: Local Codex readiness now ignores stale remote API key/base URL configured flags while preserving optional model override visibility.

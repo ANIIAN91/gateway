@@ -18,6 +18,7 @@ GET /status
   "config": {
     "name": "ResearchOps Go Gateway",
     "timezone": "Asia/Shanghai",
+    "llm_provider": "openai-compatible",
     "llm_model": "gpt-5.5",
     "python_executor_url": "http://127.0.0.1:8000"
   },
@@ -28,6 +29,7 @@ GET /status
     "worker": {"enabled": false, "interval_seconds": 60, "batch_size": 5}
   },
   "llm": {
+    "provider": "openai-compatible",
     "base_url_configured": true,
     "base_url_host": "code.aniian.com",
     "api_key_configured": false,
@@ -158,7 +160,7 @@ POST /agent/config/s3
 
 `/agent/config/s3` is the canonical local Agent settings path for the S3 Backup Server Agent. `/config/s3` remains available for compatibility. Read responses return endpoint, bucket, region, prefix, and readiness flags only; access key values and secret access keys are not returned.
 
-`/agent/config/llm` and `/agent/config/telegram` are the canonical local Agent settings paths for LLM Runtime Agent and Telegram Interface Agent. They write ignored `.env` values when `RESEARCHOPS_ENV_FILE` is configured and update Go runtime status. LLM provider can be `openai-compatible` for `/v1/chat/completions`, `openai-responses` for `/v1/responses`, or `local-codex`; local Codex uses `codex exec --sandbox read-only --ephemeral` and requires the configured Codex command to be available on PATH or as an absolute executable. Read responses never return API keys or bot tokens. The Telegram long-polling process registers slash commands with Telegram Bot API `setMyCommands` at startup; command menus are not inferred from message handlers and can be overwritten by BotFather or any other process using the same token. CLI `telegram commands` / `make telegram-menu-check` calls `getMyCommands` and reports the registered, expected, missing, and unexpected commands without returning the bot token.
+`/agent/config/llm` and `/agent/config/telegram` are the canonical local Agent settings paths for LLM Runtime Agent and Telegram Interface Agent. They write ignored `.env` values when `RESEARCHOPS_ENV_FILE` is configured and update Go runtime status. LLM provider can be `openai-compatible` for `/v1/chat/completions`, `openai-responses` for `/v1/responses`, or `local-codex`; local Codex uses `codex exec --sandbox read-only --ephemeral` and requires the configured Codex command to be available on PATH or as an absolute executable. In `local-codex` mode, status reports API key and base URL as not configured because they are not required for that provider. Read responses never return API keys or bot tokens. The Telegram long-polling process registers slash commands with Telegram Bot API `setMyCommands` at startup; command menus are not inferred from message handlers and can be overwritten by BotFather or any other process using the same token. CLI `telegram commands` / `make telegram-menu-check` calls `getMyCommands` and reports the registered, expected, missing, and unexpected commands without returning the bot token.
 
 `GET /agents` returns a redacted Agent Registry used by the frontend:
 

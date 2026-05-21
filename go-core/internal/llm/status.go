@@ -41,6 +41,9 @@ func CheckConfigWithProvider(provider string, baseURL string, apiKey string, mod
 	codexAvailable := codexErr == nil
 	ready := baseConfigured && modelConfigured && apiKeyConfigured
 	if provider == ProviderLocalCodex {
+		baseConfigured = false
+		apiKeyConfigured = false
+		baseURL = ""
 		ready = codexAvailable
 	}
 	return ConfigStatus{

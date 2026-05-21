@@ -6,6 +6,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"path/filepath"
 	"testing"
 
@@ -258,6 +259,61 @@ func TestStatusIncludesLLMRuntimeReadinessWithoutSecrets(t *testing.T) {
 	}
 	if _, ok := body.LLM["api_key"]; ok {
 		t.Fatalf("LLM API key must not be exposed: %#v", body.LLM)
+	}
+}
+
+func TestStatusLocalCodexIgnoresRemoteCredentialFlags(t *testing.T) {
+	ctx := context.Background()
+	tempDir := t.TempDir()
+	st, err := store.Open(ctx, filepath.Join(tempDir, "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	codexScript := filepath.Join(tempDir, "codex")
+	if err := os.WriteFile(codexScript, []byte("#!/usr/bin/env sh\nexit 0\n"), 0o755); err != nil {
+		t.Fatal(err)
+	}
+
+	app := New(config.Config{
+		Name:            "Test Go Gateway",
+		LLMProvider:     "local-codex",
+		LLMBaseURL:      "https://api.example.com/v1",
+		LLMAPIKey:       "stale-remote-value",
+		LLMModel:        "gpt-5.5",
+		LLMCodexCommand: codexScript,
+	}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	resp, err := http.Get(server.URL + "/status")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("status code = %d", resp.StatusCode)
+	}
+	var body struct {
+		LLM struct {
+			Provider          string `json:"provider"`
+			BaseURLConfigured bool   `json:"base_url_configured"`
+			BaseURLHost       string `json:"base_url_host"`
+			APIKeyConfigured  bool   `json:"api_key_configured"`
+			ModelConfigured   bool   `json:"model_configured"`
+			Ready             bool   `json:"ready"`
+		} `json:"llm"`
+	}
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatal(err)
+	}
+	if body.LLM.Provider != "local-codex" || !body.LLM.Ready {
+		t.Fatalf("unexpected local Codex status: %#v", body.LLM)
+	}
+	if body.LLM.BaseURLConfigured || body.LLM.BaseURLHost != "missing" || body.LLM.APIKeyConfigured {
+		t.Fatalf("local Codex status should not report remote credential requirements: %#v", body.LLM)
+	}
+	if !body.LLM.ModelConfigured {
+		t.Fatalf("local Codex model override should remain visible: %#v", body.LLM)
 	}
 }
 
