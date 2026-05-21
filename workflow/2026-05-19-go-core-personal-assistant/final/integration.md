@@ -153,3 +153,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 129 copyable Agent memory scopes: Agent Registry rows expose `memory_scope` through shared copy UI, and Memory rows reuse the same primitive.
 - Part 130 CLI test split: Memory CLI tests now live in `memory_cli_test.go`, leaving `main_test.go` focused on Agent preview and shared test helpers.
 - Part 131 Agent scan preview memory scopes: read-only scan preview profiles include the resulting `memory_scope`, and the scan card renders it copyable before import.
+- Part 132 Agent Registry code split: `agents.go` owns routes/scan/lifecycle handlers, while `agents_registry.go` owns Registry assembly and descriptor construction.

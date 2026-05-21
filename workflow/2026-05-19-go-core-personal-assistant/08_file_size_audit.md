@@ -57,7 +57,8 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/agentscan/scanner.go`: 144 lines after Part 87.
 - `go-core/internal/agentscan/scanner_test.go`: 50 lines after Part 87.
 - `go-core/internal/store/agents.go`: 258 lines after Part 86.
-- `go-core/internal/server/agents.go`: 473 lines after Part 101.
+- `go-core/internal/server/agents.go`: 262 lines after Part 132 split.
+- `go-core/internal/server/agents_registry.go`: 248 lines after Part 132 split.
 - `go-core/internal/server/agents_test.go`: 194 lines after Part 101.
 - `go-core/internal/server/agents_profiles_test.go`: 362 lines after Part 94.
 - `frontend/src/App.tsx`: 251 lines after Part 103.

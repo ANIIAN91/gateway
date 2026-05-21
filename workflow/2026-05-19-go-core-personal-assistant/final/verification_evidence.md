@@ -6,7 +6,7 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 131
+# passed after Part 132
 ```
 
 The handoff gate currently runs:
@@ -373,6 +373,18 @@ make secret-scan
 
 make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
 # passed after Part 131 Agent scan preview memory scopes
+
+cd go-core && go test ./internal/server
+# passed after Part 132 Agent Registry code split
+
+make workflow-doctor
+# passed after Part 132 Agent Registry code split
+
+make secret-scan
+# secret scan ok after Part 132 Agent Registry code split
+
+make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python
+# passed after Part 132 Agent Registry code split
 ```
 
 ## Residual Scope Notes
