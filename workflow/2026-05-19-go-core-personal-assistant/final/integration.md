@@ -166,3 +166,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 142 Task deletion and readable status: tasks can be deleted through API/UI, task states render as natural-language labels, LLM provider errors are unwrapped into guidance, and Telegram `/status` is a readable summary.
 - Part 143 Telegram explicit memory commands: `/remember <memory>` writes `agent:telegram-interface` memories and `/memory [query]` searches only that scope, preserving explicit consent for durable memory.
 - Part 144 Telegram memory forget command: `/memory [query]` shows IDs and `/forget <id>` deletes only Telegram-scoped memories, keeping deletion explicit and audited.
+- Part 145 Telegram memory helper split: memory-specific Telegram helpers now live in `telegram_memory.go`, reducing `telegram.go` while preserving the command behavior.

@@ -140,6 +140,7 @@
 | Part 142 Task deletion and readable status | Tasks can be deleted; task states, LLM errors, and Telegram `/status` now use readable text | Done |
 | Part 143 Telegram memory commands | `/remember` and `/memory` manage Telegram-scoped memories without auto-recording chat | Done |
 | Part 144 Telegram memory forget | `/memory` shows IDs and `/forget <id>` deletes only Telegram-scoped memories | Done |
+| Part 145 Telegram memory helper split | Memory-specific Telegram helpers moved into `telegram_memory.go` to keep command routing small | Done |
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |

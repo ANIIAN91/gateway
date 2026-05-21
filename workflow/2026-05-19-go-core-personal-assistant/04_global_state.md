@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 144 Telegram memory forget command.
+Part 145 Telegram memory helper split.
 
 ## Completed Work
 
@@ -158,10 +158,11 @@ Part 144 Telegram memory forget command.
 - Part 142 Tasks now have audited deletion through API and UI, task states render as natural-language labels, frontend LLM errors unwrap raw JSON into guidance, and Telegram `/status` returns a readable summary.
 - Part 143 Telegram now supports explicit `/remember` writes and `/memory` scoped search for `agent:telegram-interface` memories without automatically recording ordinary chat.
 - Part 144 Telegram now supports `/forget <id>` for audited deletion of `agent:telegram-interface` memories, while query text only lists candidates.
+- Part 145 Telegram memory helper code moved from `telegram.go` into `telegram_memory.go`, reducing the command entry file while preserving behavior.
 
 ## Current Work
 
-Part 144 Telegram memory forget command.
+Part 145 Telegram memory helper split.
 
 ## Blockers
 
@@ -169,11 +170,11 @@ None currently.
 
 ## Next Step
 
-Run full handoff verification for Part 144, restart Telegram bot so `/forget` is registered, and continue simplifying growing Telegram command code if needed.
+Run full handoff verification for Part 145 and continue simplifying Telegram command families if they keep growing.
 
 ## Status Sentence
 
-第一百四十四部分执行阶段，Telegram 记忆删除闭环已补齐，目标仍待用户验收。
+第一百四十五部分执行阶段，Telegram 记忆 helper 已拆分，目标仍待用户验收。
 
 ## Last Update
 

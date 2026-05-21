@@ -42,8 +42,9 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/store/jobs.go`: 119 lines after Part 06 split.
 - `go-core/cmd/researchops-gateway/main.go`: 318 lines after Part 139 split.
 - `go-core/cmd/researchops-gateway/agents.go`: 105 lines after Part 137 split.
-- `go-core/cmd/researchops-gateway/telegram.go`: 295 lines after Part 144.
-- `go-core/cmd/researchops-gateway/telegram_test.go`: 252 lines after Part 144.
+- `go-core/cmd/researchops-gateway/telegram.go`: 168 lines after Part 145 split.
+- `go-core/cmd/researchops-gateway/telegram_memory.go`: 136 lines after Part 145 split.
+- `go-core/cmd/researchops-gateway/telegram_test.go`: 252 lines after Part 145.
 - `go-core/cmd/researchops-gateway/memory.go`: 86 lines after Part 101.
 - `go-core/cmd/researchops-gateway/main_test.go`: 70 lines after Part 89.
 - `go-core/internal/config/config.go`: 94 lines after Part 86.
@@ -100,10 +101,10 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/review-status.sh`: 347 lines after Part 101.
 - `scripts/smoke.sh`: 339 lines after Part 134.
 - `scripts/frontend-source-smoke.py`: 193 lines after Part 135.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 133 lines after Part 144.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 184 lines after Part 144.
-- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 466 lines after Part 144.
-- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 168 lines after Part 144.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 134 lines after Part 145.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 185 lines after Part 145.
+- `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 466 lines after Part 145.
+- `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 169 lines after Part 145.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_review.md`: 16 lines after Part 64.
 
 ## Exceptions
