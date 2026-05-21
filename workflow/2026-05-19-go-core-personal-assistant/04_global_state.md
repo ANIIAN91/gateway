@@ -143,10 +143,11 @@ Part 119 Agent Registry usage entry points.
 - Part 127 CLI Memory commands now accept `--scope` and filter-capable commands accept `--kind`, so Agent-scoped terminal workflows no longer require curl.
 - Part 128 Memory page now shows copyable Memory IDs so Web results can be used directly in API/CLI commands.
 - Part 129 Agent Registry rows now show copyable `memory_scope` values through a shared dashboard copy-value primitive.
+- Part 130 CLI Memory command tests are split into `memory_cli_test.go`, keeping CLI test responsibilities more reviewable.
 
 ## Current Work
 
-Part 129 copyable Agent memory scopes.
+Part 130 CLI test split.
 
 ## Blockers
 
@@ -154,11 +155,11 @@ None currently.
 
 ## Next Step
 
-Run verification for Part 129, commit, run handoff-check, and continue improving Agent/Memory workflow experience.
+Run verification for Part 130, commit, run handoff-check, and continue improving Agent/Memory workflow experience.
 
 ## Status Sentence
 
-第一百二十九部分执行阶段，Agent Registry 正在补齐可复制 memory_scope，并复用共享复制控件，默认功能和安全边界保持不变，目标仍待用户验收。
+第一百三十部分执行阶段，CLI Memory 测试正在拆分到独立文件，默认功能和安全边界保持不变，目标仍待用户验收。
 
 ## Last Update
 

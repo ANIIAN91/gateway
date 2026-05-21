@@ -151,3 +151,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 127 CLI Agent-scoped Memory flow: `memory add/list/search/context` accept `--scope` and filter-capable commands accept `--kind`, so terminal workflows can target an Agent without curl.
 - Part 128 copyable Memory IDs: Memory rows expose the full ID plus a copy action so Web search results feed API/CLI commands directly.
 - Part 129 copyable Agent memory scopes: Agent Registry rows expose `memory_scope` through shared copy UI, and Memory rows reuse the same primitive.
+- Part 130 CLI test split: Memory CLI tests now live in `memory_cli_test.go`, leaving `main_test.go` focused on Agent preview and shared test helpers.
