@@ -1,4 +1,4 @@
-import { Plus, Search } from "lucide-react";
+import { Plus, Search, Trash2, X } from "lucide-react";
 import { useState } from "react";
 
 import type { AgentDescriptor, CreateMemoryPayload, MemoryEntry, MemorySearchFilters, StatusPayload } from "../../api";
@@ -16,6 +16,7 @@ export function MemoryPanel({
   busy,
   onCreateMemory,
   onSearchMemories,
+  onForgetMemory,
 }: {
   status: StatusPayload | null;
   agents: AgentDescriptor[];
@@ -23,6 +24,7 @@ export function MemoryPanel({
   busy: boolean;
   onCreateMemory: (memory: CreateMemoryPayload) => Promise<void>;
   onSearchMemories: (query: string, filters?: MemorySearchFilters) => Promise<void>;
+  onForgetMemory: (id: string) => Promise<void>;
 }) {
   const [scope, setScope] = useState("global");
   const [kind, setKind] = useState("note");
@@ -124,7 +126,7 @@ export function MemoryPanel({
             {memories.length === 0 ? (
               <div className="rounded-md border border-neutral-200 px-3 py-3 text-sm text-neutral-500">No memories</div>
             ) : (
-              memories.map((memory) => <MemoryRow key={memory.id} memory={memory} />)
+              memories.map((memory) => <MemoryRow key={memory.id} memory={memory} busy={busy} onForgetMemory={onForgetMemory} />)
             )}
           </div>
         </CardContent>
@@ -133,14 +135,43 @@ export function MemoryPanel({
   );
 }
 
-function MemoryRow({ memory }: { memory: MemoryEntry }) {
+function MemoryRow({ memory, busy, onForgetMemory }: { memory: MemoryEntry; busy: boolean; onForgetMemory: (id: string) => Promise<void> }) {
+  const [confirmForget, setConfirmForget] = useState(false);
+  const [forgetState, setForgetState] = useState<"idle" | "failed">("idle");
+
+  async function forgetMemory() {
+    setForgetState("idle");
+    try {
+      await onForgetMemory(memory.id);
+    } catch {
+      setForgetState("failed");
+    }
+  }
+
   return (
     <div className="grid gap-2 rounded-md border border-neutral-200 px-3 py-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="font-medium text-neutral-950">{memory.title}</div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Badge tone="info">{memory.scope}</Badge>
           <Badge tone="info">{memory.kind}</Badge>
+          <DashboardInlineStateText state={forgetState} labels={{ failed: "Forget failed" }} />
+          {confirmForget ? (
+            <>
+              <Button type="button" variant="secondary" size="icon" aria-label={`Cancel forget ${memory.title}`} onClick={() => setConfirmForget(false)}>
+                <X className="h-4 w-4" aria-hidden="true" />
+              </Button>
+              <Button type="button" variant="danger" onClick={() => void forgetMemory()} disabled={busy}>
+                <Trash2 className="h-4 w-4" aria-hidden="true" />
+                Confirm
+              </Button>
+            </>
+          ) : (
+            <Button type="button" variant="secondary" onClick={() => setConfirmForget(true)} disabled={busy}>
+              <Trash2 className="h-4 w-4" aria-hidden="true" />
+              Forget
+            </Button>
+          )}
         </div>
       </div>
       <div className="whitespace-pre-wrap text-sm text-neutral-700">{memory.content}</div>

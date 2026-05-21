@@ -54,6 +54,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Agent-scoped terminal memory flow is documented (`part_122`) | Command page Memory examples include `agent:s3-backup-server` create/search commands using existing `/memory` endpoints and no secrets | Verified |
 | LLM Chat can use Agent-scoped memory (`part_123`) | `/llm/chat` accepts optional `memory_scope`, Go tests prove scoped recall only injects the requested Agent scope, and LLM Chat renders shared Memory Scope controls | Verified |
 | Agent Registry exposes memory scope (`part_124`) | `GET /agents` returns non-secret `memory_scope` values for built-in and custom descriptors, smoke checks representative scopes, and frontend controls prefer the registry field | Verified |
+| Stale memories can be forgotten (`part_125`) | `DELETE /memory/{memory_id}` removes local memory with `forget_memory` audit evidence, and the Memory page exposes a two-step Forget control | Verified |
 | Frontend keeps Overview free of Agent settings forms | `npm run render-check` renders `/` and asserts `Telegram Bot Settings` is absent | Verified |
 | Frontend rendered output exposes dedicated Telegram settings page | `npm run render-check` renders `/#telegram` / `?tab=telegram` with Telegram Bot Settings and asserts `/#agents` does not render that settings form | Verified |
 | Frontend exposes LLM settings/chat path | `LLMPanel` shows runtime readiness, base URL host, model, save controls, and chat; Command page owns `make llm-check` | Verified |

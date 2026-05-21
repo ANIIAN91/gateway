@@ -330,6 +330,8 @@ export const api = {
   memories: () => request<{ memories: MemoryEntry[] }>("/memory"),
   createMemory: (memory: CreateMemoryPayload) =>
     request<{ memory: MemoryEntry }>("/memory", { method: "POST", body: JSON.stringify(memory) }),
+  forgetMemory: (id: string) =>
+    request<{ memory: MemoryEntry }>(`/memory/${encodeURIComponent(id)}`, { method: "DELETE" }),
   searchMemories: (query: string, filters: MemorySearchFilters = {}) => {
     const params = new URLSearchParams();
     params.set("q", query);

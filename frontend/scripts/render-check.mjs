@@ -71,10 +71,10 @@ try {
     "Content",
     "Agent Scope",
     "Global",
-    "Scope Filter",
-    "Kind Filter",
-    "Tags",
-  ]);
+      "Scope Filter",
+      "Kind Filter",
+      "Tags",
+    ]);
 
   assertRendered(App, "http://127.0.0.1:5173/?tab=memory", [
     "Memory Core",
@@ -140,6 +140,7 @@ try {
     "Memory Command",
     "/memory/search",
     "agent:s3-backup-server",
+    "DELETE http://127.0.0.1:18789/memory/&lt;memory-id&gt;",
     "Agent Scan Command",
     "Agent Profile Template Command",
     "lab-server-ops.local.json",
@@ -340,9 +341,36 @@ try {
       busy: false,
       onCreateMemory: async () => undefined,
       onSearchMemories: async () => undefined,
+      onForgetMemory: async () => undefined,
     }),
     "MemoryPanel agent scopes",
     ["Agent Scope", "Global", "Memory Core Agent", "Lab Server Ops"],
+  );
+
+  assertRenderedElement(
+    React.createElement(MemoryPanel, {
+      status: null,
+      agents: [],
+      memories: [
+        {
+          id: "memory-1",
+          scope: "agent:s3-backup-server",
+          kind: "decision",
+          title: "Stale S3 note",
+          content: "Old endpoint preference.",
+          tags: ["s3"],
+          source: "test",
+          created_at: "2026-05-20T00:00:00Z",
+          updated_at: "2026-05-20T00:00:00Z",
+        },
+      ],
+      busy: false,
+      onCreateMemory: async () => undefined,
+      onSearchMemories: async () => undefined,
+      onForgetMemory: async () => undefined,
+    }),
+    "MemoryPanel forget memory",
+    ["Stale S3 note", "agent:s3-backup-server", "Forget"],
   );
 
   console.log("frontend render check ok");

@@ -77,6 +77,7 @@ export default function App() {
     scanAgentProfiles,
     createMemory,
     searchMemories,
+    forgetMemory,
     dispatchQueue,
     cancelJob,
     drainQueue,
@@ -184,6 +185,7 @@ export default function App() {
               busy={busy}
               onCreateMemory={createMemory}
               onSearchMemories={searchMemories}
+              onForgetMemory={forgetMemory}
             />
           ) : null}
           {tab === "tasks" ? (

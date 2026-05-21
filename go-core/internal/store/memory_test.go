@@ -49,6 +49,54 @@ func TestMemoryCreateSearchAndStats(t *testing.T) {
 	}
 }
 
+func TestMemoryForgetRemovesAndAudits(t *testing.T) {
+	ctx := context.Background()
+	st, err := Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	memory, err := st.CreateMemory(ctx, "agent:s3-backup-server", "decision", "Stale S3 note", "Old S3 endpoint preference.", nil, "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	forgotten, err := st.ForgetMemory(ctx, memory.ID, "stale memory")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if forgotten.ID != memory.ID || forgotten.Scope != "agent:s3-backup-server" {
+		t.Fatalf("unexpected forgotten memory: %#v", forgotten)
+	}
+	results, err := st.SearchMemories(ctx, MemoryFilter{Query: "S3 endpoint", Limit: 10})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(results) != 0 {
+		t.Fatalf("forgotten memory should not be searchable: %#v", results)
+	}
+	stats, err := st.MemoryStats(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if stats.Total != 0 {
+		t.Fatalf("forgotten memory should not count in stats: %#v", stats)
+	}
+	logs, err := st.ListAudit(ctx, 10)
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, log := range logs {
+		if log.Action == "forget_memory" && log.TargetID != nil && *log.TargetID == memory.ID {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("forget_memory audit log missing: %#v", logs)
+	}
+}
+
 func TestMemoryDerivedTitleKeepsUTF8(t *testing.T) {
 	ctx := context.Background()
 	st, err := Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))

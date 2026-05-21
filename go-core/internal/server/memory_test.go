@@ -78,6 +78,48 @@ func TestMemoryAPIStoresSearchesAndReportsStatus(t *testing.T) {
 	}
 }
 
+func TestMemoryAPIForgetsMemory(t *testing.T) {
+	ctx := context.Background()
+	st, err := store.Open(ctx, filepath.Join(t.TempDir(), "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+	memory, err := st.CreateMemory(ctx, "global", "decision", "Stale note", "Outdated local preference.", nil, "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	app := New(config.Config{Name: "Test Go Gateway", LLMModel: "mock"}, st)
+	server := httptest.NewServer(app.Handler())
+	defer server.Close()
+
+	req, err := http.NewRequest(http.MethodDelete, server.URL+"/memory/"+memory.ID, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp, err := http.DefaultClient.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("forget status = %d", resp.StatusCode)
+	}
+	searchResp, err := http.Get(server.URL + "/memory/search?q=Outdated")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var searched struct {
+		Memories []store.MemoryEntry `json:"memories"`
+	}
+	if err := json.NewDecoder(searchResp.Body).Decode(&searched); err != nil {
+		t.Fatal(err)
+	}
+	if len(searched.Memories) != 0 {
+		t.Fatalf("forgotten memory should not be returned: %#v", searched)
+	}
+}
+
 func TestCompactMemoryContentKeepsUTF8(t *testing.T) {
 	content := strings.Repeat("中文记忆", 80)
 	compact := compactMemoryContent(content, 25)

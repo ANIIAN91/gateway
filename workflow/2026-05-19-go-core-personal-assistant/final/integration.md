@@ -146,3 +146,4 @@ cd go-core && go run ./cmd/researchops-gateway --db /tmp/researchops-gateway-cli
 - Part 122 Agent-scoped Memory command examples: the Command page now shows create/search examples using `agent:s3-backup-server` with the existing Memory API.
 - Part 123 LLM scoped memory recall: `/llm/chat` now accepts optional `memory_scope`, LLM Chat exposes shared Memory Scope controls, and omitted scope preserves existing all-memory recall.
 - Part 124 Agent Registry memory scope contract: Agent descriptors now include non-secret `memory_scope`, and Memory/LLM controls consume that registry field.
+- Part 125 audited Memory Forget lifecycle: stale memories can be removed with `DELETE /memory/{id}` and the Memory page's two-step Forget control, with audit evidence.

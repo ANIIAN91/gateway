@@ -182,6 +182,13 @@ export function useGatewayDashboard() {
     });
   }
 
+  async function forgetMemory(id: string) {
+    await runDashboardAction("Forget memory failed", async () => {
+      await api.forgetMemory(id);
+      await refresh();
+    });
+  }
+
   async function dispatchQueue() {
     await runQuietDashboardAction("Dispatch failed", async () => {
       await api.dispatchQueue();
@@ -265,6 +272,7 @@ export function useGatewayDashboard() {
     scanAgentProfiles,
     createMemory,
     searchMemories,
+    forgetMemory,
     dispatchQueue,
     cancelJob,
     drainQueue,

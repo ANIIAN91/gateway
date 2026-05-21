@@ -79,6 +79,46 @@ FROM memories WHERE id = ?`, id)
 	return scanMemory(row)
 }
 
+func (s *Store) ForgetMemory(ctx context.Context, id string, reason string) (MemoryEntry, error) {
+	id = strings.TrimSpace(id)
+	if id == "" {
+		return MemoryEntry{}, errors.New("memory id is required")
+	}
+	reason = strings.TrimSpace(reason)
+	tx, err := s.db.BeginTx(ctx, nil)
+	if err != nil {
+		return MemoryEntry{}, err
+	}
+	defer tx.Rollback()
+	row := tx.QueryRowContext(ctx, `SELECT id,scope,kind,title,content,tags,source,created_at,updated_at,last_recalled_at
+FROM memories WHERE id = ?`, id)
+	memory, err := scanMemory(row)
+	if err != nil {
+		return MemoryEntry{}, err
+	}
+	result, err := tx.ExecContext(ctx, `DELETE FROM memories WHERE id = ?`, id)
+	if err != nil {
+		return MemoryEntry{}, err
+	}
+	affected, err := result.RowsAffected()
+	if err != nil {
+		return MemoryEntry{}, err
+	}
+	if affected != 1 {
+		return MemoryEntry{}, errors.New("memory not found")
+	}
+	if reason == "" {
+		reason = memory.Title
+	}
+	if err := insertAudit(ctx, tx, "go-core", "forget_memory", "memory", &id, "allow", reason); err != nil {
+		return MemoryEntry{}, err
+	}
+	if err := tx.Commit(); err != nil {
+		return MemoryEntry{}, err
+	}
+	return memory, nil
+}
+
 func (s *Store) SearchMemories(ctx context.Context, filter MemoryFilter) ([]MemoryEntry, error) {
 	limit := filter.Limit
 	if limit <= 0 || limit > 500 {

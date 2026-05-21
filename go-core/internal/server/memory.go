@@ -78,12 +78,25 @@ func (a *App) memorySubroutes(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]any{"memory_context": contextText, "memories": memories})
 		return
 	}
-	if r.Method != http.MethodGet {
-		methodNotAllowed(w)
-		return
-	}
 	if path == "" {
 		writeError(w, http.StatusBadRequest, errors.New("memory id is required"))
+		return
+	}
+	if r.Method == http.MethodDelete {
+		if !localOriginAllowed(r.Header.Get("Origin")) {
+			writeError(w, http.StatusForbidden, errors.New("memory deletion is limited to the local console origin"))
+			return
+		}
+		memory, err := a.Store.ForgetMemory(r.Context(), path, "manual forget from console")
+		if err != nil {
+			writeError(w, http.StatusNotFound, err)
+			return
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"memory": memory})
+		return
+	}
+	if r.Method != http.MethodGet {
+		methodNotAllowed(w)
 		return
 	}
 	memory, err := a.Store.GetMemory(r.Context(), path)

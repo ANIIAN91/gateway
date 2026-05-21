@@ -40,6 +40,7 @@ export function CommandPanel({ status }: { status: StatusPayload | null }) {
           "curl -sS 'http://127.0.0.1:18789/memory/search?q=backup&scope=agent:s3-backup-server'",
           "curl -sS -X POST http://127.0.0.1:18789/memory -H 'Content-Type: application/json' -d '{\"kind\":\"preference\",\"title\":\"Shell style\",\"content\":\"Prefer explicit Make targets for local checks.\",\"tags\":[\"ops\"]}'",
           "curl -sS -X POST http://127.0.0.1:18789/memory -H 'Content-Type: application/json' -d '{\"scope\":\"agent:s3-backup-server\",\"kind\":\"decision\",\"title\":\"S3 backup owner\",\"content\":\"Keep S3 server settings under the S3 Backup Server Agent.\",\"tags\":[\"agent\",\"s3\"]}'",
+          "curl -sS -X DELETE http://127.0.0.1:18789/memory/<memory-id>",
           "cd go-core",
           "go run ./cmd/researchops-gateway --db ../data/gateway.sqlite memory search s3",
         ].join("\n"),

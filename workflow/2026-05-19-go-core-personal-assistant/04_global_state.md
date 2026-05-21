@@ -138,10 +138,11 @@ Part 119 Agent Registry usage entry points.
 - Part 122 Command page Memory examples now include Agent-scoped create/search commands using `agent:s3-backup-server`, aligning terminal usage with the Memory UI scope controls.
 - Part 123 LLM Chat now accepts optional `memory_scope`, can recall only one Agent's memory when requested, and shares Agent memory scope controls with the Memory page.
 - Part 124 Agent Registry descriptors now expose non-secret `memory_scope` values, and frontend Memory/LLM controls prefer the backend contract over local string construction.
+- Part 125 Memory now has an audited local Forget lifecycle through `DELETE /memory/{id}` and a two-step Memory page control for removing stale recall material.
 
 ## Current Work
 
-Part 124 Agent Registry memory scope contract.
+Part 125 audited Memory Forget lifecycle.
 
 ## Blockers
 
@@ -149,11 +150,11 @@ None currently.
 
 ## Next Step
 
-Run full acceptance for Part 124, commit, run handoff-check, and continue improving Agent/Memory workflow experience.
+Run full acceptance for Part 125, commit, run handoff-check, and continue improving Agent/Memory workflow experience.
 
 ## Status Sentence
 
-第一百二十四部分执行阶段，Agent Registry 已显式暴露记忆作用域契约，默认功能和安全边界保持不变，目标仍待用户验收。
+第一百二十五部分执行阶段，Memory 已增加可审计 Forget 生命周期，默认功能和安全边界保持不变，目标仍待用户验收。
 
 ## Last Update
 
