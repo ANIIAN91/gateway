@@ -59,11 +59,12 @@ type AgentScanPreviewResponse struct {
 }
 
 type AgentScanProfile struct {
-	ID         string `json:"id"`
-	Name       string `json:"name"`
-	Kind       string `json:"kind"`
-	Capability string `json:"capability"`
-	File       string `json:"file"`
+	ID          string `json:"id"`
+	Name        string `json:"name"`
+	Kind        string `json:"kind"`
+	Capability  string `json:"capability"`
+	File        string `json:"file"`
+	MemoryScope string `json:"memory_scope"`
 }
 
 func (a *App) agentsRoot(w http.ResponseWriter, r *http.Request) {
@@ -154,11 +155,12 @@ func (a *App) PreviewAgentProfiles(dir string) AgentScanPreviewResponse {
 	profiles := make([]AgentScanProfile, 0, len(scan.Profiles))
 	for _, definition := range scan.Profiles {
 		profiles = append(profiles, AgentScanProfile{
-			ID:         definition.ID,
-			Name:       definition.Name,
-			Kind:       definition.Kind,
-			Capability: definition.Capability,
-			File:       definition.Path,
+			ID:          definition.ID,
+			Name:        definition.Name,
+			Kind:        definition.Kind,
+			Capability:  definition.Capability,
+			File:        definition.Path,
+			MemoryScope: memoryScopeForAgent(customAgentID(definition.ID)),
 		})
 	}
 	return AgentScanPreviewResponse{
@@ -325,7 +327,7 @@ func (a *App) customAgentDescriptors(ctx context.Context) ([]AgentDescriptor, er
 }
 
 func customAgentDescriptor(profile store.AgentProfile) AgentDescriptor {
-	id := "custom-" + profile.ID
+	id := customAgentID(profile.ID)
 	return AgentDescriptor{
 		ID:          id,
 		Name:        profile.Name,
@@ -338,6 +340,10 @@ func customAgentDescriptor(profile store.AgentProfile) AgentDescriptor {
 		Custom:      true,
 		MemoryScope: memoryScopeForAgent(id),
 	}
+}
+
+func customAgentID(profileID string) string {
+	return "custom-" + strings.TrimSpace(profileID)
 }
 
 func coreGatewayAgent() AgentDescriptor {

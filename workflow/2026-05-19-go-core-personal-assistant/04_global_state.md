@@ -144,10 +144,11 @@ Part 119 Agent Registry usage entry points.
 - Part 128 Memory page now shows copyable Memory IDs so Web results can be used directly in API/CLI commands.
 - Part 129 Agent Registry rows now show copyable `memory_scope` values through a shared dashboard copy-value primitive.
 - Part 130 CLI Memory command tests are split into `memory_cli_test.go`, keeping CLI test responsibilities more reviewable.
+- Part 131 Agent scan preview now exposes copyable resulting `memory_scope` values before import.
 
 ## Current Work
 
-Part 130 CLI test split.
+Part 131 Agent scan preview memory scopes.
 
 ## Blockers
 
@@ -155,11 +156,11 @@ None currently.
 
 ## Next Step
 
-Run verification for Part 130, commit, run handoff-check, and continue improving Agent/Memory workflow experience.
+Run verification for Part 131, commit, run handoff-check, and continue improving Agent/Memory workflow experience.
 
 ## Status Sentence
 
-第一百三十部分执行阶段，CLI Memory 测试正在拆分到独立文件，默认功能和安全边界保持不变，目标仍待用户验收。
+第一百三十一部分执行阶段，Agent scan preview 正在补齐导入后的 memory_scope 可见性，默认功能和安全边界保持不变，目标仍待用户验收。
 
 ## Last Update
 

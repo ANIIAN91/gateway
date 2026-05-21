@@ -116,6 +116,7 @@ export type AgentScanPreviewResponse = {
     kind: string;
     capability: string;
     file: string;
+    memory_scope: string;
   }>;
 };
 

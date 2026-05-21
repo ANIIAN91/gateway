@@ -1,6 +1,7 @@
 import type { AgentScanPreviewResponse } from "../../api";
 import { Badge } from "../ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
+import { DashboardCopyValue } from "./DashboardPrimitives";
 
 export function AgentFileScanCard({ preview }: { preview: AgentScanPreviewResponse | null }) {
   const hasErrors = (preview?.errors.length ?? 0) > 0;
@@ -29,6 +30,7 @@ export function AgentFileScanCard({ preview }: { preview: AgentScanPreviewRespon
                 <div className="min-w-0">
                   <div className="font-medium text-neutral-950">{profile.name}</div>
                   <div className="truncate text-sm text-neutral-500">{profile.kind} / {profile.capability}</div>
+                  <DashboardCopyValue label="Memory Scope" value={profile.memory_scope} copyLabel={`Copy preview memory scope ${profile.name}`} />
                 </div>
                 <div className="break-all text-xs text-neutral-500">{profile.file}</div>
               </div>

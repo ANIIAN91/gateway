@@ -169,6 +169,9 @@ func TestAgentsScanImportsLocalProfileFiles(t *testing.T) {
 	if preview.Files != 1 || preview.Valid != 1 || preview.Skipped != 0 || len(preview.Profiles) != 1 {
 		t.Fatalf("unexpected scan preview: %#v", preview)
 	}
+	if preview.Profiles[0].MemoryScope != "agent:custom-file-lab-server-ops" {
+		t.Fatalf("unexpected preview memory scope: %#v", preview.Profiles[0])
+	}
 	resp, err = http.Get(server.URL + "/agents")
 	if err != nil {
 		t.Fatal(err)

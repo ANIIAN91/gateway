@@ -23,8 +23,9 @@ func TestAgentsPreviewDoesNotImportProfiles(t *testing.T) {
 		Files    int `json:"files"`
 		Valid    int `json:"valid"`
 		Profiles []struct {
-			Name string `json:"name"`
-			File string `json:"file"`
+			Name        string `json:"name"`
+			File        string `json:"file"`
+			MemoryScope string `json:"memory_scope"`
 		} `json:"profiles"`
 	}
 	if err := json.Unmarshal([]byte(preview), &previewBody); err != nil {
@@ -32,6 +33,9 @@ func TestAgentsPreviewDoesNotImportProfiles(t *testing.T) {
 	}
 	if previewBody.Files != 1 || previewBody.Valid != 1 || len(previewBody.Profiles) != 1 || previewBody.Profiles[0].Name != "Lab Server Ops" {
 		t.Fatalf("unexpected preview output: %s", preview)
+	}
+	if previewBody.Profiles[0].MemoryScope != "agent:custom-file-lab-server-ops" {
+		t.Fatalf("unexpected preview memory scope: %s", preview)
 	}
 
 	list := captureStdout(t, func() error {

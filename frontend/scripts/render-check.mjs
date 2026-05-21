@@ -221,6 +221,7 @@ try {
             kind: "ops",
             capability: "ssh maintenance",
             file: "../agents/lab-server-ops.agent.json",
+            memory_scope: "agent:custom-file-preview-lab-server-ops",
           },
         ],
       },
@@ -234,7 +235,7 @@ try {
       onRestoreAgent: async () => undefined,
     }),
     "AgentPanel custom archive row",
-    ["agent:custom-lab-server-ops", "Copy memory scope Lab Server Ops", "Edit Lab Server Ops", "Archive Lab Server Ops", "Restore Old Lab Server Ops", "Detected Profiles", "Preview Lab Server Ops", "lab-server-ops.agent.json"],
+    ["agent:custom-lab-server-ops", "Copy memory scope Lab Server Ops", "Edit Lab Server Ops", "Archive Lab Server Ops", "Restore Old Lab Server Ops", "Detected Profiles", "Preview Lab Server Ops", "agent:custom-file-preview-lab-server-ops", "Copy preview memory scope Preview Lab Server Ops", "lab-server-ops.agent.json"],
   );
   assertNotRenderedElement(
     React.createElement(AgentPanel, {
