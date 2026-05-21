@@ -148,6 +148,7 @@
 | Part 150 Agent/LLM flow polish | S3 and Bitwarden Agent actions now stay on Agents, and Local Codex auth errors point to Codex credentials | Done |
 | Part 151 Local Codex status | Local Codex readiness no longer reports remote API key/base URL configured flags as required | Done |
 | Part 152 Runtime error clarity | LLM provider rejection details are preserved, and Web task deletion DELETE preflight is allowed | Done |
+| Part 153 Frontend network clarity | Browser network failures now show the Gateway target URL and browser detail instead of only raw fetch wording | Done |
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |

@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 152 LLM upstream errors and DELETE CORS.
+Part 153 Web network error guidance.
 
 ## Completed Work
 
@@ -166,10 +166,11 @@ Part 152 LLM upstream errors and DELETE CORS.
 - Part 150 Agent Registry S3/Bitwarden actions now target their Agents-page sections, and Local Codex 401 guidance is Codex-specific.
 - Part 151 Local Codex status now suppresses remote API key/base URL configured flags while preserving optional model override visibility.
 - Part 152 LLM provider rejection details are preserved when upstream returns them, and Web DELETE preflight now supports task deletion.
+- Part 153 Web API network failures now report the target Gateway URL and browser detail instead of only raw fetch wording.
 
 ## Current Work
 
-Part 152 LLM upstream errors and DELETE CORS.
+Part 153 Web network error guidance.
 
 ## Blockers
 
@@ -177,11 +178,11 @@ None currently.
 
 ## Next Step
 
-Restart Go core and run full handoff verification for Part 152 so live Web/API behavior includes detailed LLM errors and DELETE CORS.
+Run full handoff verification for Part 153 and restart the frontend so live Web requests use the improved network-failure guidance.
 
 ## Status Sentence
 
-第一百五十二部分执行阶段，LLM 上游错误与 Web 删除任务预检已修复，目标仍待用户验收。
+第一百五十三部分执行阶段，Web 网络错误提示已增强，目标仍待用户验收。
 
 ## Last Update
 

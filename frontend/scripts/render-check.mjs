@@ -23,6 +23,7 @@ try {
   const { LLMPanel } = await server.ssrLoadModule("/src/components/dashboard/LLMPanel.tsx");
   const { MemoryPanel } = await server.ssrLoadModule("/src/components/dashboard/MemoryPanel.tsx");
   const { TasksPanel } = await server.ssrLoadModule("/src/components/dashboard/TasksPanel.tsx");
+  const { gatewayNetworkErrorMessage } = await server.ssrLoadModule("/src/api.ts");
 
   assertRendered(App, "http://127.0.0.1:5173/", [
     "ResearchOps Gateway",
@@ -232,6 +233,12 @@ try {
     ["Stale S3 note", "agent:s3-backup-server", "memory-1", "Copy memory id Stale S3 note", "Forget"],
   );
 
+  assertText(
+    gatewayNetworkErrorMessage("/tasks/task-1", new TypeError("NetworkError when attempting to fetch resource")),
+    "API network error guidance",
+    ["Gateway request failed before the API responded", "http://127.0.0.1:18789/tasks/task-1", "NetworkError when attempting to fetch resource"],
+  );
+
   console.log("frontend render check ok");
 } finally {
   restoreWindow();
@@ -276,6 +283,14 @@ function assertNotRenderedElement(element, label, blockedMarkers) {
   for (const marker of blockedMarkers) {
     if (html.includes(marker)) {
       throw new Error(`unexpected rendered marker '${marker}' for ${label}`);
+    }
+  }
+}
+
+function assertText(text, label, expectedMarkers) {
+  for (const marker of expectedMarkers) {
+    if (!text.includes(marker)) {
+      throw new Error(`missing text marker '${marker}' for ${label}`);
     }
   }
 }

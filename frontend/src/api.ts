@@ -290,14 +290,24 @@ export type S3ConfigResponse = {
 };
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const response = await fetch(`${API_BASE}${path}`, {
-    headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
-    ...init,
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE}${path}`, {
+      headers: { "Content-Type": "application/json", ...(init?.headers ?? {}) },
+      ...init,
+    });
+  } catch (err) {
+    throw new Error(gatewayNetworkErrorMessage(path, err));
+  }
   if (!response.ok) {
     throw new Error(await readableHTTPError(response));
   }
   return response.json() as Promise<T>;
+}
+
+export function gatewayNetworkErrorMessage(path: string, err: unknown): string {
+  const detail = err instanceof Error && err.message.trim() ? ` Browser detail: ${err.message.trim()}` : "";
+  return `Gateway request failed before the API responded. Check that the local stack is running and that the browser can reach ${API_BASE}${path}.${detail}`;
 }
 
 async function readableHTTPError(response: Response): Promise<string> {

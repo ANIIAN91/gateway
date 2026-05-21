@@ -6,7 +6,7 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 152 LLM upstream errors and DELETE CORS
+# passed after Part 153 Web network error guidance
 ```
 
 The handoff gate currently runs:
@@ -454,6 +454,9 @@ cd frontend && npm run build
 
 cd go-core && go test ./cmd/researchops-gateway ./internal/server ./internal/store
 # passed after Part 143 Telegram explicit memory commands
+
+cd frontend && npm run build && npm run render-check
+# passed after Part 153 Web network error guidance
 ```
 
 ## Residual Scope Notes
