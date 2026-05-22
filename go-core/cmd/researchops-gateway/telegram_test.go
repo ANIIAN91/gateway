@@ -6,6 +6,7 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"path/filepath"
 	"strings"
 	"testing"
@@ -108,9 +109,70 @@ func TestTelegramHelpCommandListsMenuCommands(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, expected := range []string{"/help", "/commands", "/status", "/tasks", "/task", "/remember", "/memory", "/forget", "/restart", "/tools"} {
+	for _, expected := range []string{"/help", "/commands", "/status", "/llm", "/tasks", "/task", "/remember", "/memory", "/forget", "/restart", "/tools"} {
 		if !strings.Contains(reply, expected) {
 			t.Fatalf("expected help reply to include %s, got: %q", expected, reply)
+		}
+	}
+}
+
+func TestTelegramLLMCommandSwitchesProvider(t *testing.T) {
+	ctx := context.Background()
+	tempDir := t.TempDir()
+	st, err := store.Open(ctx, filepath.Join(tempDir, "gateway.sqlite"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer st.Close()
+
+	envPath := filepath.Join(tempDir, ".env")
+	app := server.New(config.Config{
+		Name:            "Test Go Gateway",
+		LLMProvider:     "local-codex",
+		LLMBaseURL:      "https://code.example.test/v1",
+		LLMAPIKey:       "test-key",
+		LLMModel:        "fast-model",
+		LLMCodexCommand: "codex",
+		EnvFilePath:     envPath,
+	}, st)
+	handler := telegramReplyHandler(app)
+
+	reply, err := handler(ctx, "/llm responses")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(reply, "OpenAI Responses") || !strings.Contains(reply, "Ready: yes") || strings.Contains(reply, "test-key") {
+		t.Fatalf("unexpected switch reply: %q", reply)
+	}
+	if app.LLM.Provider != "openai-responses" {
+		t.Fatalf("runtime LLM provider was not switched: %#v", app.LLM)
+	}
+	envContent, err := os.ReadFile(envPath)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(envContent), "RESEARCHOPS_LLM_PROVIDER='openai-responses'") {
+		t.Fatalf("provider was not persisted to env file: %s", envContent)
+	}
+
+	statusReply, err := handler(ctx, "/llm")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(statusReply, "OpenAI Responses") || !strings.Contains(statusReply, "/llm chat") {
+		t.Fatalf("unexpected LLM status reply: %q", statusReply)
+	}
+}
+
+func TestTelegramLLMProviderCommandAliases(t *testing.T) {
+	for input, expected := range map[string]string{
+		"chat":      "openai-compatible",
+		"responses": "openai-responses",
+		"codex":     "local-codex",
+	} {
+		provider, ok := telegramLLMProviderFromCommand(input)
+		if !ok || provider != expected {
+			t.Fatalf("provider alias %q = %q, %v; want %q, true", input, provider, ok, expected)
 		}
 	}
 }

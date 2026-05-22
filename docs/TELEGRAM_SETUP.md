@@ -46,6 +46,7 @@ make telegram-bot
 - `/help`
 - `/commands`
 - `/status`
+- `/llm` 查看当前 LLM 聊天后端；`/llm chat` 切换到 OpenAI Chat，`/llm responses` 切换到 OpenAI Responses，`/llm codex` 切换到 Local Codex
 - `/tasks` 或 `/today`
 - `/task 任务标题` 会创建新任务
 - `/remember 记忆内容` 会写入 `agent:telegram-interface` 范围的记忆

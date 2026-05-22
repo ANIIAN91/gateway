@@ -28,12 +28,12 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `.env.example`: 43 lines after Part 147.
 - `README.md`: 319 lines after Part 161.
 - `agents/README.md`: 30 lines after Part 89.
-- `docs/API.md`: 214 lines after Part 154.
+- `docs/API.md`: 214 lines after Part 163.
 - `docs/HYBRID_ARCHITECTURE.md`: 142 lines after Part 147.
-- `docs/RUNBOOK.md`: 376 lines after Part 161.
-- `docs/TELEGRAM_SETUP.md`: 56 lines after Part 156.
-- `docs/ACCEPTANCE.md`: 149 lines after Part 161.
-- `docs/REVIEW_PACKET.md`: 192 lines after Part 161.
+- `docs/RUNBOOK.md`: 376 lines after Part 163.
+- `docs/TELEGRAM_SETUP.md`: 57 lines after Part 163.
+- `docs/ACCEPTANCE.md`: 150 lines after Part 163.
+- `docs/REVIEW_PACKET.md`: 193 lines after Part 163.
 - New Go and frontend files should be split before 500 lines.
 - `src/researchops_gateway/config.py`: 147 lines after Part 71.
 - `src/researchops_gateway/executor/local_executor.py`: 264 lines after Part 71.
@@ -52,9 +52,9 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/store/jobs.go`: 119 lines after Part 06 split.
 - `go-core/cmd/researchops-gateway/main.go`: 330 lines after Part 155.
 - `go-core/cmd/researchops-gateway/agents.go`: 105 lines after Part 137 split.
-- `go-core/cmd/researchops-gateway/telegram.go`: 266 lines after Part 156.
+- `go-core/cmd/researchops-gateway/telegram.go`: 355 lines after Part 163.
 - `go-core/cmd/researchops-gateway/telegram_memory.go`: 136 lines after Part 145 split.
-- `go-core/cmd/researchops-gateway/telegram_test.go`: 300 lines after Part 155.
+- `go-core/cmd/researchops-gateway/telegram_test.go`: 362 lines after Part 163.
 - `go-core/cmd/researchops-gateway/memory.go`: 86 lines after Part 101.
 - `go-core/cmd/researchops-gateway/main_test.go`: 70 lines after Part 89.
 - `go-core/internal/config/config.go`: 100 lines after Part 147.
@@ -79,7 +79,7 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `go-core/internal/agentscan/scanner_test.go`: 50 lines after Part 87.
 - `go-core/internal/store/agents.go`: 258 lines after Part 86.
 - `go-core/internal/server/agents.go`: 262 lines after Part 132 split.
-- `go-core/internal/server/agent_config.go`: 202 lines after Part 155.
+- `go-core/internal/server/agent_config.go`: 214 lines after Part 163.
 - `go-core/internal/server/agents_registry.go`: 258 lines after Part 147.
 - `go-core/internal/server/agents_test.go`: 194 lines after Part 101.
 - `go-core/internal/server/agents_profiles_test.go`: 362 lines after Part 94.
@@ -118,8 +118,8 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/review-status.sh`: 354 lines after Part 160.
 - `scripts/smoke.sh`: 341 lines after Part 147.
 - `scripts/frontend-source-smoke.py`: 193 lines after Part 162.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 153 lines after Part 162.
-- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 196 lines after Part 162.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 154 lines after Part 163.
+- `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 197 lines after Part 163.
 - `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 180 lines after Part 158.
 - `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 54 lines after Part 158 split.
 - `workflow/2026-05-19-go-core-personal-assistant/final/recent_magi_evidence.md`: 33 lines after Part 158 split.

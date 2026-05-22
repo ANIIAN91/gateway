@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"researchops-gateway-go/internal/config"
+	"researchops-gateway-go/internal/llm"
 	"researchops-gateway-go/internal/server"
 	"researchops-gateway-go/internal/telegram"
 )
@@ -19,6 +20,7 @@ var telegramCommandMenu = []telegram.Command{
 	{Command: "help", Description: "Show available commands."},
 	{Command: "commands", Description: "List available slash commands."},
 	{Command: "status", Description: "Show gateway status."},
+	{Command: "llm", Description: "Show or switch LLM chat backend."},
 	{Command: "tasks", Description: "List recent tasks."},
 	{Command: "today", Description: "List recent tasks."},
 	{Command: "task", Description: "Create a task with /task title."},
@@ -62,6 +64,10 @@ func telegramReplyHandlerWithRestart(app *server.App, restart telegramRestartHan
 				return "", err
 			}
 			return telegramStatusSummary(value), nil
+		case text == "/llm":
+			return telegramLLMStatus(app), nil
+		case strings.HasPrefix(text, "/llm "):
+			return telegramSwitchLLM(app, strings.TrimSpace(strings.TrimPrefix(text, "/llm ")))
 		case text == "/today" || text == "/tasks":
 			tasks, err := app.Tasks.List(ctx, 20)
 			if err != nil {
@@ -128,6 +134,89 @@ func telegramRestartAllServices(_ context.Context, cfg config.Config) (string, e
 		"- Telegram may be unavailable for a few seconds while the bot reconnects.",
 		fmt.Sprintf("- Restart log: %s", logPath),
 	}, "\n"), nil
+}
+
+func telegramLLMStatus(app *server.App) string {
+	response := app.LLMConfig()
+	return strings.Join([]string{
+		"LLM backend:",
+		fmt.Sprintf("- Provider: %s", telegramLLMProviderLabel(response.Config.Provider)),
+		fmt.Sprintf("- Model: %s", emptyAs(response.Config.Model, "Codex default")),
+		fmt.Sprintf("- Ready: %s", boolStatus(response.LLM.Ready, "yes", "no")),
+		"Switch with /llm chat, /llm responses, or /llm codex.",
+	}, "\n")
+}
+
+func telegramSwitchLLM(app *server.App, value string) (string, error) {
+	provider, ok := telegramLLMProviderFromCommand(value)
+	if !ok {
+		return "Usage: /llm chat | responses | codex", nil
+	}
+	response, err := app.UpdateLLMConfig(server.LLMConfigRequest{Provider: stringPointer(provider)})
+	if err != nil {
+		return "", err
+	}
+	lines := []string{
+		"LLM backend updated.",
+		fmt.Sprintf("- Provider: %s", telegramLLMProviderLabel(response.Config.Provider)),
+		fmt.Sprintf("- Model: %s", emptyAs(response.Config.Model, "Codex default")),
+		fmt.Sprintf("- Ready: %s", boolStatus(response.LLM.Ready, "yes", "no")),
+	}
+	if !response.LLM.Ready {
+		lines = append(lines, telegramLLMNotReadyHint(response))
+	}
+	if response.EnvFileConfigured && response.EnvFileUpdated {
+		lines = append(lines, "- Saved to local .env for the next restart.")
+	} else if !response.EnvFileConfigured {
+		lines = append(lines, "- Runtime updated for this Telegram bot process only; RESEARCHOPS_ENV_FILE is not configured.")
+	}
+	return strings.Join(lines, "\n"), nil
+}
+
+func telegramLLMProviderFromCommand(value string) (string, bool) {
+	switch strings.ToLower(strings.TrimSpace(value)) {
+	case "chat", "openai", "openai-chat", "openai-compatible", "chat-completions":
+		return llm.ProviderOpenAICompatible, true
+	case "responses", "openai-responses", "response":
+		return llm.ProviderOpenAIResponses, true
+	case "codex", "local-codex", "local":
+		return llm.ProviderLocalCodex, true
+	default:
+		return "", false
+	}
+}
+
+func telegramLLMProviderLabel(provider string) string {
+	switch llm.NormalizeProvider(provider) {
+	case llm.ProviderOpenAIResponses:
+		return "OpenAI Responses"
+	case llm.ProviderLocalCodex:
+		return "Local Codex"
+	default:
+		return "OpenAI Chat"
+	}
+}
+
+func telegramLLMNotReadyHint(response server.LLMConfigResponse) string {
+	switch response.LLM.Provider {
+	case llm.ProviderLocalCodex:
+		return "- Not ready: Codex CLI is not available."
+	default:
+		if !response.LLM.APIKeyConfigured {
+			return "- Not ready: API key is missing. Save it in LLM Settings first."
+		}
+		if !response.LLM.BaseURLConfigured {
+			return "- Not ready: Base URL is missing. Save it in LLM Settings first."
+		}
+		if !response.LLM.ModelConfigured {
+			return "- Not ready: model is missing. Save it in LLM Settings first."
+		}
+		return "- Not ready: check LLM Settings."
+	}
+}
+
+func stringPointer(value string) *string {
+	return &value
 }
 
 func queueAllLocalServicesRestart(repoRoot string) (string, error) {

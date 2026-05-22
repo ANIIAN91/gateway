@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 162
+- Latest committed Part at this audit: Part 163
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -79,6 +79,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Telegram chat uses Agent-scoped memory (`part_140`) | Telegram handler tests seed global and `agent:telegram-interface` memories, then prove only the Telegram Interface Agent memory is injected into ordinary chat | Verified |
 | Telegram command menu is discoverable (`part_141`) | Bot tests prove `setMyCommands` registration payload and error reporting; handler tests prove `/help` and `/tools` replies | Verified |
 | Telegram command menu can be verified (`part_146`) | `telegram commands` / `make telegram-menu-check` calls `getMyCommands`, reports registered/expected/missing/unexpected command names, and tests prove mismatch detection plus token redaction | Verified |
+| Telegram can switch LLM backend (`part_163`) | `/llm` shows the active provider, `/llm chat` / `/llm responses` / `/llm codex` switch OpenAI Chat, OpenAI Responses, or Local Codex through shared LLM config save logic, and replies do not return API keys | Verified |
 | Web LLM chat stays focused (`part_147`, `part_150`) | The LLM page keeps `Use Memory` and recalled-memory display but no longer exposes Agent Memory Scope controls; render-check now blocks `Memory Scope` and `Agent Scope`; API callers can still send `memory_scope` | Verified |
 | Tasks can be deleted and statuses are readable (`part_142`) | Store/server tests prove `DELETE /tasks/{id}` removes tasks with audit evidence; render-check proves task states render as natural-language labels | Verified |
 | Web task deletion passes browser preflight (`part_152`) | CORS allows `DELETE`, and server tests cover `OPTIONS /tasks/{id}` with `Access-Control-Request-Method: DELETE` | Verified |

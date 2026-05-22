@@ -59,28 +59,40 @@ func (a *App) llmConfigRoot(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusBadRequest, err)
 			return
 		}
-		cfg := a.updateConfig(func(cfg *config.Config) {
-			applyString(req.Provider, &cfg.LLMProvider)
-			applyString(req.BaseURL, &cfg.LLMBaseURL)
-			applyString(req.APIKey, &cfg.LLMAPIKey)
-			applyString(req.Model, &cfg.LLMModel)
-			applyString(req.CodexCommand, &cfg.LLMCodexCommand)
-			applyString(req.CodexWorkdir, &cfg.LLMCodexWorkdir)
-		})
-		a.updateLLMClient(cfg)
-
-		envUpdated := false
-		if strings.TrimSpace(cfg.EnvFilePath) != "" {
-			if err := config.WriteEnvValues(cfg.EnvFilePath, llmEnvValues(cfg)); err != nil {
-				writeError(w, http.StatusInternalServerError, err)
-				return
-			}
-			envUpdated = true
+		response, err := a.UpdateLLMConfig(req)
+		if err != nil {
+			writeError(w, http.StatusInternalServerError, err)
+			return
 		}
-		writeJSON(w, http.StatusOK, a.llmConfigResponse(cfg, envUpdated))
+		writeJSON(w, http.StatusOK, response)
 	default:
 		methodNotAllowed(w)
 	}
+}
+
+func (a *App) LLMConfig() LLMConfigResponse {
+	return a.llmConfigResponse(a.configSnapshot(), false)
+}
+
+func (a *App) UpdateLLMConfig(req LLMConfigRequest) (LLMConfigResponse, error) {
+	cfg := a.updateConfig(func(cfg *config.Config) {
+		applyString(req.Provider, &cfg.LLMProvider)
+		applyString(req.BaseURL, &cfg.LLMBaseURL)
+		applyString(req.APIKey, &cfg.LLMAPIKey)
+		applyString(req.Model, &cfg.LLMModel)
+		applyString(req.CodexCommand, &cfg.LLMCodexCommand)
+		applyString(req.CodexWorkdir, &cfg.LLMCodexWorkdir)
+	})
+	a.updateLLMClient(cfg)
+
+	envUpdated := false
+	if strings.TrimSpace(cfg.EnvFilePath) != "" {
+		if err := config.WriteEnvValues(cfg.EnvFilePath, llmEnvValues(cfg)); err != nil {
+			return LLMConfigResponse{}, err
+		}
+		envUpdated = true
+	}
+	return a.llmConfigResponse(cfg, envUpdated), nil
 }
 
 func (a *App) telegramConfigRoot(w http.ResponseWriter, r *http.Request) {

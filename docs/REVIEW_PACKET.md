@@ -75,6 +75,7 @@ Expected high-level state:
 - `make telegram-check` shows a redacted local Telegram config preflight after loading `.env`
 - `llm_local_ready` shows the `.env`/shell LLM preflight result without printing the API key
 - `llm_local_provider` / `llm_runtime_provider` show whether LLM is using `openai-compatible`, `openai-responses`, or `local-codex`
+- Telegram `/llm` shows the active provider, and `/llm chat`, `/llm responses`, or `/llm codex` switch OpenAI Chat, OpenAI Responses, or Local Codex from chat without returning secrets
 - `llm_local_codex_available` / `llm_runtime_codex_available` show whether the configured local Codex command is available without running a chat
 - `llm_runtime_ready` shows the running Go core LLM readiness from `/status.llm` without printing the API key
 - `s3_local_ready` shows the `.env`/shell S3 preflight result without printing the secret key

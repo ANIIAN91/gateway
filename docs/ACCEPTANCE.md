@@ -73,6 +73,7 @@
 - [x] Go core 提供 scheduler due scan
 - [x] Go core 提供 Telegram Bot 入口
 - [x] Go core 提供 OpenAI-compatible LLM client，支持 `/v1/chat/completions`、`/v1/responses`，并可选择 `local-codex` provider 接入本地 Codex CLI
+- [x] Telegram `/llm` 可以查看并切换 OpenAI Chat、OpenAI Responses、Local Codex 聊天后端，且不会回显 API key
 - [x] Go core `/status` 提供 LLM runtime 脱敏 readiness：base URL host、model、API key configured flag、ready
 - [x] Go core 提供 `/agents` 脱敏 Agent Registry，返回 core、LLM、Telegram、S3 Backup Server、Bitwarden SSH Ops 等 Agent 描述
 - [x] Go core 提供 `/agent/config/llm` 和 `/agent/config/telegram` 本地 Agent 配置保存端点，写入忽略提交的 `.env`，响应不返回 API key 或 Bot token

@@ -152,6 +152,7 @@
 | Part 154 Local Codex settings boundary | Web LLM settings no longer send hidden remote API key/base URL fields when saving Local Codex | Done |
 | Part 155 Telegram restart recovery | Telegram menu includes `/restart`; it restarts managed local services, refreshes Telegram runtime config/menu, and returns readable LLM auth guidance | Done |
 | Part 162 Telegram reply latency diagnostics | Telegram bot logs per-update handler/send/total timings without message text and sends `typing` feedback for plain chat while LLM generation runs | Done |
+| Part 163 Telegram LLM backend switch | Telegram `/llm` shows the current backend and `/llm chat`, `/llm responses`, `/llm codex` switch OpenAI Chat, OpenAI Responses, or Local Codex without exposing API keys | Done |
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |

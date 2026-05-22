@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 162 Telegram latency diagnostics.
+Part 163 Telegram LLM backend switch command.
 
 ## Completed Work
 
@@ -176,10 +176,11 @@ Part 162 Telegram latency diagnostics.
 - Part 160 local-status and review-status now share pid/log diagnostic helpers to reduce output drift risk.
 - Part 161 Makefile, Command page, and docs now expose `make agents-preview` / `make agents-scan` for root-level Agent profile preview/import.
 - Part 162 Telegram bot now logs per-update handler/send/total timings and sends a non-blocking typing action for plain chat while LLM generation runs.
+- Part 163 Telegram `/llm` now shows and switches the active OpenAI Chat, OpenAI Responses, or Local Codex backend without returning secrets.
 
 ## Current Work
 
-Part 162 Telegram latency diagnostics.
+Part 163 Telegram LLM backend switch command.
 
 ## Blockers
 
@@ -187,11 +188,11 @@ None currently.
 
 ## Next Step
 
-Verify Telegram latency diagnostics and rerun handoff checks.
+Verify Telegram `/llm` switching, menu sync, and handoff checks.
 
 ## Status Sentence
 
-第一百六十二部分执行阶段，Telegram 慢回复已定位到 Local Codex 聊天生成耗时，并补充了可观测性与 typing 反馈，目标仍待用户验收。
+第一百六十三部分执行阶段，Telegram 内已可通过 `/llm` 查看并切换 OpenAI Chat、OpenAI Responses、Local Codex 后端，目标仍待用户验收。
 
 ## Last Update
 
