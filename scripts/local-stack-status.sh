@@ -12,6 +12,7 @@ PYTHON_EXECUTOR_PID_FILE="${PYTHON_EXECUTOR_PID_FILE:-$LOG_DIR/python-executor.p
 FRONTEND_URL="${FRONTEND_URL:-http://127.0.0.1:5173}"
 FRONTEND_PID_FILE="${FRONTEND_PID_FILE:-$LOG_DIR/frontend.pid}"
 TELEGRAM_BOT_PID_FILE="${TELEGRAM_BOT_PID_FILE:-$LOG_DIR/telegram-bot.pid}"
+TELEGRAM_BOT_LOG_FILE="${TELEGRAM_BOT_LOG_FILE:-$LOG_DIR/telegram-bot.log}"
 PYTHON="${PYTHON:-python}"
 if ! command -v "$PYTHON" >/dev/null 2>&1; then
 	if [ -x "$ROOT/.venv/bin/python" ]; then
@@ -57,6 +58,26 @@ print_process_status() {
 		printf '%s_managed: true\n' "$label"
 	else
 		printf '%s_managed: false\n' "$label"
+	fi
+}
+
+print_recent_log_error() {
+	local label="$1"
+	local log_file="$2"
+	local recent
+	printf '%s_log_file: %s\n' "$label" "$log_file"
+	if [ ! -f "$log_file" ]; then
+		printf '%s_recent_error: none\n' "$label"
+		return
+	fi
+	recent="$(tail -80 "$log_file" 2>/dev/null | grep -E '(telegram .*(failed|Conflict)|setMyCommands failed|telegram bot failed)' | tail -1 || true)"
+	recent="${recent//$'\r'/ }"
+	recent="${recent//$'\n'/ }"
+	recent="${recent:0:300}"
+	if [ -z "$recent" ]; then
+		printf '%s_recent_error: none\n' "$label"
+	else
+		printf '%s_recent_error: %s\n' "$label" "$recent"
 	fi
 }
 
@@ -106,3 +127,4 @@ print_process_status "python_executor" "$PYTHON_EXECUTOR_PID_FILE"
 print_status "frontend" "$FRONTEND_URL/"
 print_process_status "frontend" "$FRONTEND_PID_FILE"
 print_process_status "telegram_bot" "$TELEGRAM_BOT_PID_FILE"
+print_recent_log_error "telegram_bot" "$TELEGRAM_BOT_LOG_FILE"

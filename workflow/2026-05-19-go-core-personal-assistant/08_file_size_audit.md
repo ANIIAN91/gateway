@@ -12,11 +12,11 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `scripts/handoff-check.sh`: 18 lines after Part 68.
 - `scripts/start-local-stack.sh`: 137 lines after Part 71.
 - `scripts/stop-local-stack.sh`: 64 lines after Part 46.
-- `scripts/local-stack-status.sh`: 108 lines after Part 156.
+- `scripts/local-stack-status.sh`: 130 lines after Part 159.
 - `scripts/start-telegram-bot.sh`: 62 lines after Part 156.
 - `scripts/stop-telegram-bot.sh`: 38 lines after Part 156.
 - `scripts/restart-all-services.sh`: 16 lines after Part 156.
-- `scripts/review-status.sh`: 372 lines after Part 157.
+- `scripts/review-status.sh`: 394 lines after Part 159.
 - `scripts/llm-check.sh`: 43 lines after Part 147.
 - `scripts/s3-check.sh`: 43 lines after Part 70.
 - `scripts/secret-scan.sh`: 9 lines after Part 70.
@@ -29,10 +29,10 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `agents/README.md`: 30 lines after Part 89.
 - `docs/API.md`: 214 lines after Part 154.
 - `docs/HYBRID_ARCHITECTURE.md`: 142 lines after Part 147.
-- `docs/RUNBOOK.md`: 374 lines after Part 156.
+- `docs/RUNBOOK.md`: 374 lines after Part 159.
 - `docs/TELEGRAM_SETUP.md`: 56 lines after Part 156.
-- `docs/ACCEPTANCE.md`: 147 lines after Part 156.
-- `docs/REVIEW_PACKET.md`: 190 lines after Part 158.
+- `docs/ACCEPTANCE.md`: 148 lines after Part 159.
+- `docs/REVIEW_PACKET.md`: 191 lines after Part 159.
 - New Go and frontend files should be split before 500 lines.
 - `src/researchops_gateway/config.py`: 147 lines after Part 71.
 - `src/researchops_gateway/executor/local_executor.py`: 264 lines after Part 71.
@@ -113,11 +113,11 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `frontend/src/components/dashboard/OpsPanel.tsx`: 47 lines after Part 117.
 - `frontend/scripts/render-check.mjs`: 353 lines after Part 156.
 - `frontend/scripts/render-check-fixtures.mjs`: 270 lines after Part 154.
-- `scripts/local-stack-status.sh`: 108 lines after Part 156.
-- `scripts/review-status.sh`: 372 lines after Part 157.
+- `scripts/local-stack-status.sh`: 130 lines after Part 159.
+- `scripts/review-status.sh`: 394 lines after Part 159.
 - `scripts/smoke.sh`: 341 lines after Part 147.
 - `scripts/frontend-source-smoke.py`: 193 lines after Part 147.
-- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 149 lines after Part 157.
+- `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 150 lines after Part 159.
 - `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`: 195 lines after Part 158.
 - `workflow/2026-05-19-go-core-personal-assistant/final/integration.md`: 180 lines after Part 158.
 - `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`: 54 lines after Part 158 split.
