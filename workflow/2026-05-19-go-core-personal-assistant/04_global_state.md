@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 159 Telegram no-reply diagnostics.
+Part 160 shared status diagnostics helper.
 
 ## Completed Work
 
@@ -173,10 +173,11 @@ Part 159 Telegram no-reply diagnostics.
 - Part 157 review-status now reports Telegram bot pid ownership, closing the final all-service restart evidence gap.
 - Part 158 final verification evidence is split into a current handoff index and a compact recent MAGI evidence history.
 - Part 159 local-status and review-status now show Telegram bot log path and latest recent polling/menu error for no-reply diagnostics.
+- Part 160 local-status and review-status now share pid/log diagnostic helpers to reduce output drift risk.
 
 ## Current Work
 
-Part 159 Telegram no-reply diagnostics.
+Part 160 shared status diagnostics helper.
 
 ## Blockers
 
@@ -184,11 +185,11 @@ None currently.
 
 ## Next Step
 
-Run status-script diagnostics verification and handoff checks for Part 159.
+Run status-script helper verification and handoff checks for Part 160.
 
 ## Status Sentence
 
-第一百五十九部分执行阶段，Telegram 无回复诊断已进入本地状态和验收状态输出，目标仍待用户验收。
+第一百六十部分执行阶段，本地状态与验收状态诊断逻辑已抽成共享 helper，目标仍待用户验收。
 
 ## Last Update
 

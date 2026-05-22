@@ -8,15 +8,16 @@ Keep generated and modified files under 600 lines unless an exception is documen
 
 - Existing `src/researchops_gateway/storage/database.py`: 363 lines, below limit.
 - `Makefile`: 139 lines after Part 156.
-- `scripts/doctor.sh`: 83 lines after Part 156.
+- `scripts/doctor.sh`: 84 lines after Part 160.
 - `scripts/handoff-check.sh`: 18 lines after Part 68.
 - `scripts/start-local-stack.sh`: 137 lines after Part 71.
 - `scripts/stop-local-stack.sh`: 64 lines after Part 46.
-- `scripts/local-stack-status.sh`: 130 lines after Part 159.
+- `scripts/local-stack-status.sh`: 89 lines after Part 160.
+- `scripts/status-helpers.sh`: 48 lines after Part 160.
 - `scripts/start-telegram-bot.sh`: 62 lines after Part 156.
 - `scripts/stop-telegram-bot.sh`: 38 lines after Part 156.
 - `scripts/restart-all-services.sh`: 16 lines after Part 156.
-- `scripts/review-status.sh`: 394 lines after Part 159.
+- `scripts/review-status.sh`: 354 lines after Part 160.
 - `scripts/llm-check.sh`: 43 lines after Part 147.
 - `scripts/s3-check.sh`: 43 lines after Part 70.
 - `scripts/secret-scan.sh`: 9 lines after Part 70.
@@ -113,8 +114,8 @@ Keep generated and modified files under 600 lines unless an exception is documen
 - `frontend/src/components/dashboard/OpsPanel.tsx`: 47 lines after Part 117.
 - `frontend/scripts/render-check.mjs`: 353 lines after Part 156.
 - `frontend/scripts/render-check-fixtures.mjs`: 270 lines after Part 154.
-- `scripts/local-stack-status.sh`: 130 lines after Part 159.
-- `scripts/review-status.sh`: 394 lines after Part 159.
+- `scripts/local-stack-status.sh`: 89 lines after Part 160.
+- `scripts/review-status.sh`: 354 lines after Part 160.
 - `scripts/smoke.sh`: 341 lines after Part 147.
 - `scripts/frontend-source-smoke.py`: 193 lines after Part 147.
 - `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`: 150 lines after Part 159.

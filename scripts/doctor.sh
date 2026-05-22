@@ -43,6 +43,7 @@ require_path scripts/stop-go-core.sh
 require_path scripts/start-local-stack.sh
 require_path scripts/stop-local-stack.sh
 require_path scripts/local-stack-status.sh
+require_path scripts/status-helpers.sh
 require_path scripts/review-status.sh
 require_path scripts/handoff-check.sh
 require_path scripts/telegram-check.sh
