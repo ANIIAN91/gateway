@@ -7,7 +7,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 ## Current Runtime Evidence
 
 - Branch: `feature/go-core-personal-assistant`
-- Latest committed Part at this audit: Part 155
+- Latest committed Part at this audit: Part 162
 - Primary command: `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Review command: `make review-status PYTHON=.venv/bin/python`
 - Go core: `http://127.0.0.1:18789`
@@ -57,6 +57,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Agent Registry actions target owned settings (`part_150`) | S3 and Bitwarden built-in Agent rows now target `#agents:s3-config` / `#agents:bitwarden-config` sections instead of making Command the primary settings path | Verified |
 | Agent-scoped memory flow is improved (`part_120`) | Memory page derives `Agent Scope` shortcuts from current Agent descriptors and fills both create-memory scope and search scope without changing backend memory or Agent execution contracts | Verified |
 | Agent profile create/scan flow is easier to use (`part_121`) | Command page exposes an `Agent Profile Template Command` that creates an ignored non-secret `*.local.json` profile and runs existing scan preview/import/readback commands | Verified |
+| Agent scan commands are easier from repo root (`part_161`) | `make agents-preview` and `make agents-scan` wrap CLI preview/import from the repository root, the Command page renders both commands, and isolated-db preview/import checks pass | Verified |
 | Agent-scoped terminal memory flow is documented (`part_122`) | Command page Memory examples include `agent:s3-backup-server` create/search commands using existing `/memory` endpoints and no secrets | Verified |
 | LLM Chat can use Agent-scoped memory (`part_123`) | `/llm/chat` accepts optional `memory_scope`, Go tests prove scoped recall only injects the requested Agent scope, and LLM Chat renders shared Memory Scope controls | Verified |
 | Agent Registry exposes memory scope (`part_124`) | `GET /agents` returns non-secret `memory_scope` values for built-in and custom descriptors, smoke checks representative scopes, and frontend controls prefer the registry field | Verified |
@@ -88,6 +89,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Review status exposes Telegram process ownership (`part_157`) | `make review-status` prints `telegram_bot_pid` and `telegram_bot_managed` alongside Go/Python/Web pid ownership | Verified |
 | Telegram no-reply diagnostics are visible (`part_159`) | `make local-status` and `make review-status` print `telegram_bot_log_file` and `telegram_bot_recent_error` without exposing Telegram token values | Verified |
 | Status diagnostics stay maintainable (`part_160`) | `local-stack-status.sh` and `review-status.sh` share pid/log helper functions while preserving existing status field names | Verified |
+| Telegram slow replies are diagnosable (`part_162`) | The bot logs timestamped polling errors plus per-update `handler_ms`, `send_ms`, and `total_ms`, plain chat sends non-blocking `typing` feedback while LLM generation runs, and local measurement identified `local-codex` chat generation as the dominant delay | Verified |
 | LLM and Telegram status errors are readable (`part_142`) | Frontend API unwraps backend error JSON and maps LLM 401/403/404 to guidance; Telegram handler test proves `/status` is a readable summary | Verified |
 | Local Codex auth guidance is distinct (`part_150`) | Frontend error mapping recognizes Local Codex unauthorized output and points to Codex CLI credentials rather than LLM API key storage | Verified |
 | Telegram can explicitly manage scoped memory (`part_143`) | Telegram handler tests prove `/remember` creates `agent:telegram-interface` memory and `/memory` excludes global memories | Verified |
@@ -110,7 +112,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | LLM runtime status is visible (`part_91`) | `/status.llm`, LLM Settings runtime rows, smoke assertions, and review-status fields expose redacted runtime readiness without API key values | Verified |
 | Telegram settings duplication removed (`part_85`) | Render check asserts `Telegram Bot Settings` is absent from Overview and Agents pages while present under Telegram Bot | Verified |
 | Custom Agent Profiles are supported (`part_78`) | SQLite `agent_profiles`, `POST /agents`, CLI `agents add/list`, and frontend `Create Agent Profile` create non-secret non-executing registry entries | Verified |
-| Local Agent profile files can be scanned (`part_86`) | `RESEARCHOPS_AGENT_PROFILE_DIR`, `POST /agents/scan`, CLI `agents scan`, scanner tests, server tests, and frontend `Scan Agents` import descriptor-only JSON files with stable `file-*` IDs | Verified |
+| Local Agent profile files can be scanned (`part_86`) | `RESEARCHOPS_AGENT_PROFILE_DIR`, `POST /agents/scan`, CLI `agents scan`, Make targets, scanner tests, server tests, and frontend `Scan Agents` import descriptor-only JSON files with stable `file-*` IDs | Verified |
 | Local Agent scan can be previewed (`part_87`) | `GET /agents/scan`, frontend `Agent File Scan`, `make review-status` scan fields, and smoke preview shape checks expose file counts/errors without importing profiles | Verified |
 | Local Agent scan preview identifies profiles (`part_88`) | `Agent File Scan` renders detected profile rows with profile name, kind/capability, and source file; render-check asserts the row content | Verified |
 | CLI Agent scan preview is non-mutating (`part_89`) | `agents preview [DIR]` returns detected profiles and the CLI test verifies `agents list` stays empty until import | Verified |

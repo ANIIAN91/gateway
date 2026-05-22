@@ -67,7 +67,7 @@ func (b Bot) Run(ctx context.Context) error {
 		if err != nil {
 			message := err.Error()
 			if message != lastPollError {
-				fmt.Fprintf(os.Stderr, "telegram getUpdates failed: %s\n", message)
+				fmt.Fprintf(os.Stderr, "%s telegram getUpdates failed: %s\n", telegramLogTime(), message)
 				lastPollError = message
 			}
 			time.Sleep(2 * time.Second)
@@ -82,7 +82,12 @@ func (b Bot) Run(ctx context.Context) error {
 			if b.ChatID != "" && strconv.FormatInt(update.Message.Chat.ID, 10) != b.ChatID {
 				continue
 			}
+			started := time.Now()
+			if isPlainChatText(update.Message.Text) {
+				b.notifyChatAction(client, update.Message.Chat.ID, "typing")
+			}
 			reply := "received"
+			handlerStarted := time.Now()
 			if b.Handler != nil {
 				value, err := b.Handler(ctx, update.Message.Text)
 				if err != nil {
@@ -91,7 +96,21 @@ func (b Bot) Run(ctx context.Context) error {
 					reply = value
 				}
 			}
-			_ = b.sendMessage(ctx, client, update.Message.Chat.ID, reply)
+			handlerElapsed := time.Since(handlerStarted)
+			sendStarted := time.Now()
+			if err := b.sendMessage(ctx, client, update.Message.Chat.ID, reply); err != nil {
+				fmt.Fprintf(os.Stderr, "%s telegram sendMessage failed: update_id=%d error=%s\n", telegramLogTime(), update.UpdateID, err)
+			}
+			fmt.Fprintf(
+				os.Stderr,
+				"%s telegram update processed: update_id=%d kind=%s handler_ms=%d send_ms=%d total_ms=%d\n",
+				telegramLogTime(),
+				update.UpdateID,
+				messageKind(update.Message.Text),
+				handlerElapsed.Milliseconds(),
+				time.Since(sendStarted).Milliseconds(),
+				time.Since(started).Milliseconds(),
+			)
 		}
 	}
 }
@@ -256,6 +275,34 @@ func (b Bot) sendMessage(ctx context.Context, client *http.Client, chatID int64,
 	return nil
 }
 
+func (b Bot) notifyChatAction(client *http.Client, chatID int64, action string) {
+	go func() {
+		ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
+		defer cancel()
+		if err := b.sendChatAction(ctx, client, chatID, action); err != nil {
+			fmt.Fprintf(os.Stderr, "%s telegram sendChatAction failed: %s\n", telegramLogTime(), err)
+		}
+	}()
+}
+
+func (b Bot) sendChatAction(ctx context.Context, client *http.Client, chatID int64, action string) error {
+	body, _ := json.Marshal(map[string]any{"chat_id": chatID, "action": action})
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, b.endpoint("sendChatAction"), bytes.NewReader(body))
+	if err != nil {
+		return err
+	}
+	req.Header.Set("Content-Type", "application/json")
+	resp, err := client.Do(req)
+	if err != nil {
+		return redactTelegramError(err, b.Token)
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		return fmt.Errorf("telegram sendChatAction failed: %s", resp.Status)
+	}
+	return nil
+}
+
 func (b Bot) endpoint(method string) string {
 	base := strings.TrimRight(b.APIBaseURL, "/")
 	if base == "" {
@@ -302,6 +349,25 @@ func redactTelegramToken(value string, token string) string {
 	}
 	value = strings.ReplaceAll(value, token, "<telegram-token>")
 	return strings.ReplaceAll(value, url.PathEscape(token), "<telegram-token>")
+}
+
+func isPlainChatText(text string) bool {
+	text = strings.TrimSpace(text)
+	return text != "" && !strings.HasPrefix(text, "/")
+}
+
+func messageKind(text string) string {
+	if isPlainChatText(text) {
+		return "chat"
+	}
+	if strings.HasPrefix(strings.TrimSpace(text), "/") {
+		return "command"
+	}
+	return "other"
+}
+
+func telegramLogTime() string {
+	return time.Now().Format(time.RFC3339)
 }
 
 type update struct {

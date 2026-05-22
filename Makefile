@@ -1,4 +1,4 @@
-.PHONY: install init test test-go test-frontend frontend-render-check frontend-source-smoke test-all doctor workflow-doctor secret-scan verify smoke acceptance acceptance-live handoff-check review-status local-start local-stop local-restart local-status serve python-serve go-serve go-start go-stop go-status telegram-check telegram-menu-check telegram-menu-sync telegram-bot telegram-start telegram-stop llm-check s3-check bitwarden-check frontend-dev frontend-build daemon command health docker
+.PHONY: install init test test-go test-frontend frontend-render-check frontend-source-smoke test-all doctor workflow-doctor secret-scan verify smoke acceptance acceptance-live handoff-check review-status local-start local-stop local-restart local-status serve python-serve go-serve go-start go-stop go-status telegram-check telegram-menu-check telegram-menu-sync telegram-bot telegram-start telegram-stop llm-check s3-check bitwarden-check agents-preview agents-scan frontend-dev frontend-build daemon command health docker
 
 PYTHON ?= python
 GO ?= go
@@ -16,6 +16,7 @@ FRONTEND_URL ?= http://$(FRONTEND_HOST):$(FRONTEND_PORT)
 CHECK_LLM ?= 0
 EXPECTED_BRANCH ?= feature/go-core-personal-assistant
 GO_CORE_DB ?= ../data/gateway.sqlite
+AGENT_PROFILE_DIR ?= agents
 
 install:
 	$(PYTHON) -m pip install -e ".[dev]"
@@ -119,6 +120,12 @@ s3-check:
 
 bitwarden-check:
 	GO=$(GO) ./scripts/bitwarden-check.sh
+
+agents-preview:
+	cd go-core && $(GO) run ./cmd/researchops-gateway --db "$(GO_CORE_DB)" agents preview "$(abspath $(AGENT_PROFILE_DIR))"
+
+agents-scan:
+	cd go-core && $(GO) run ./cmd/researchops-gateway --db "$(GO_CORE_DB)" agents scan "$(abspath $(AGENT_PROFILE_DIR))"
 
 frontend-dev:
 	cd frontend && VITE_GATEWAY_API_URL=$(GO_URL) $(NPM) run dev -- --host $(FRONTEND_HOST) --port $(FRONTEND_PORT)

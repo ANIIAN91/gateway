@@ -152,3 +152,28 @@ func TestGetUpdatesReportsTelegramDescription(t *testing.T) {
 		t.Fatalf("telegram token leaked in getUpdates error: %q", err.Error())
 	}
 }
+
+func TestSendChatActionPostsTypingAction(t *testing.T) {
+	var requested struct {
+		ChatID int64  `json:"chat_id"`
+		Action string `json:"action"`
+	}
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !strings.HasSuffix(r.URL.Path, "/sendChatAction") {
+			t.Fatalf("unexpected path: %s", r.URL.Path)
+		}
+		if err := json.NewDecoder(r.Body).Decode(&requested); err != nil {
+			t.Fatal(err)
+		}
+		_ = json.NewEncoder(w).Encode(map[string]any{"ok": true, "result": true})
+	}))
+	defer server.Close()
+
+	bot := Bot{Token: "123456:test-token", APIBaseURL: server.URL, HTTPClient: server.Client()}
+	if err := bot.sendChatAction(context.Background(), server.Client(), 42, "typing"); err != nil {
+		t.Fatal(err)
+	}
+	if requested.ChatID != 42 || requested.Action != "typing" {
+		t.Fatalf("unexpected chat action payload: %#v", requested)
+	}
+}

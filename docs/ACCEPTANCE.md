@@ -79,6 +79,7 @@
 - [x] Go tests 证明保存后的 S3、Telegram Bot、LLM 配置进入可用状态：S3 本地 readiness、Telegram preflight/status、LLM fake provider chat
 - [x] Go core 支持本地自定义 Agent Profile：`POST /agents` 写入 SQLite，`GET /agents` 合并返回，且不包含 secret 字段
 - [x] Go core 支持扫描本地 Agent Profile 文件：`GET /agents/scan` / CLI `agents preview` 只读预览，`POST /agents/scan` / CLI `agents scan` 从 `RESEARCHOPS_AGENT_PROFILE_DIR` 导入只含 `id/name/kind/capability` 的 JSON
+- [x] Makefile 提供 `make agents-preview` / `make agents-scan` 作为仓库根目录下的 Agent 文件预览/导入快捷入口
 - [x] Go core 支持编辑本地自定义 Agent Profile：`POST /agents/{id}` / CLI `agents update` 只更新 name/kind/capability，不影响内置 Agent
 - [x] Go core 支持归档本地自定义 Agent Profile：`POST /agents/{id}/archive` / CLI `agents archive` 仅禁用 custom profile，不删除记录、不影响内置 Agent
 - [x] Go core 支持查看和恢复已归档自定义 Agent Profile：`GET /agents/archived`、`POST /agents/{id}/restore` / CLI `agents archived`、`agents restore`

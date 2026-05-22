@@ -151,6 +151,7 @@
 | Part 153 Frontend network clarity | Browser network failures now show the Gateway target URL and browser detail instead of only raw fetch wording | Done |
 | Part 154 Local Codex settings boundary | Web LLM settings no longer send hidden remote API key/base URL fields when saving Local Codex | Done |
 | Part 155 Telegram restart recovery | Telegram menu includes `/restart`; it restarts managed local services, refreshes Telegram runtime config/menu, and returns readable LLM auth guidance | Done |
+| Part 162 Telegram reply latency diagnostics | Telegram bot logs per-update handler/send/total timings without message text and sends `typing` feedback for plain chat while LLM generation runs | Done |
 | Self-starting live acceptance | `make acceptance-live` starts/reuses the local stack before running no-secret acceptance | Done |
 | Pre-acceptance status diagnostics | `make review-status` reports readiness plus false/unknown fields even when services are not reachable | Done |
 | Local endpoint override consistency | Makefile host/port variables derive service URLs and Go bind address for local stack startup | Done |
@@ -170,7 +171,7 @@
 | Custom Agent Profile restore | `GET /agents/archived`, `POST /agents/{id}/restore`, CLI `agents archived` / `agents restore`, and frontend Archived Agent Profiles panel restore custom profiles without duplicates | Done |
 | Archived Agent diagnostics | `make review-status` prints `agent_archived_profiles`; smoke validates `/agents/archived` list shape and secret hygiene | Done |
 | Agent scan action | Frontend `/#agents` previews `GET /agents/scan`, shows Agent File Scan diagnostics with detected profile rows, and imports local non-secret JSON profile files through `POST /agents/scan` | Done |
-| Local Agent profile files | `RESEARCHOPS_AGENT_PROFILE_DIR`, CLI `agents preview` / `agents scan`, and `agents/README.md` document how to create `*.json` / ignored `*.local.json` profiles | Done |
+| Local Agent profile files | `RESEARCHOPS_AGENT_PROFILE_DIR`, `make agents-preview` / `make agents-scan`, CLI `agents preview` / `agents scan`, and `agents/README.md` document how to create `*.json` / ignored `*.local.json` profiles | Done |
 | Custom Agent lifecycle render proof | `frontend/scripts/render-check.mjs` renders `AgentPanel` with custom, archived, and built-in rows to verify edit/archive/restore visibility is custom-only | Done |
 | Bitwarden SSH Ops preflight | `ops.bitwarden` and `make bitwarden-check` report local SSH agent readiness without returning `BW_SESSION` | Done |
 | Queue pending cancel | Go API/CLI and frontend Queue page can cancel pending jobs without deleting records | Done |

@@ -176,6 +176,8 @@ try {
     "Agent Scan Command",
     "Agent Profile Template Command",
     "lab-server-ops.local.json",
+    "make agents-preview",
+    "make agents-scan",
     "/agents/scan",
     "agents preview",
     "/agents/archived",
@@ -183,7 +185,8 @@ try {
 
   assertRendered(App, "http://127.0.0.1:5173/?tab=commands", [
     "Agent Scan Command",
-    "agents preview",
+    "make agents-preview",
+    "make agents-scan",
     "curl -sS http://127.0.0.1:18789/agents",
   ]);
 

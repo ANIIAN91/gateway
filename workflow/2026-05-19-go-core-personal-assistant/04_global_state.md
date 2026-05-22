@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 160 shared status diagnostics helper.
+Part 162 Telegram latency diagnostics.
 
 ## Completed Work
 
@@ -174,10 +174,12 @@ Part 160 shared status diagnostics helper.
 - Part 158 final verification evidence is split into a current handoff index and a compact recent MAGI evidence history.
 - Part 159 local-status and review-status now show Telegram bot log path and latest recent polling/menu error for no-reply diagnostics.
 - Part 160 local-status and review-status now share pid/log diagnostic helpers to reduce output drift risk.
+- Part 161 Makefile, Command page, and docs now expose `make agents-preview` / `make agents-scan` for root-level Agent profile preview/import.
+- Part 162 Telegram bot now logs per-update handler/send/total timings and sends a non-blocking typing action for plain chat while LLM generation runs.
 
 ## Current Work
 
-Part 160 shared status diagnostics helper.
+Part 162 Telegram latency diagnostics.
 
 ## Blockers
 
@@ -185,11 +187,11 @@ None currently.
 
 ## Next Step
 
-Run status-script helper verification and handoff checks for Part 160.
+Verify Telegram latency diagnostics and rerun handoff checks.
 
 ## Status Sentence
 
-第一百六十部分执行阶段，本地状态与验收状态诊断逻辑已抽成共享 helper，目标仍待用户验收。
+第一百六十二部分执行阶段，Telegram 慢回复已定位到 Local Codex 聊天生成耗时，并补充了可观测性与 typing 反馈，目标仍待用户验收。
 
 ## Last Update
 

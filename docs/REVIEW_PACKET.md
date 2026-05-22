@@ -84,6 +84,7 @@ Expected high-level state:
 - `GET /agents` returns the backend-owned Agent Registry, including `s3-backup-server` with `config_route=/agent/config/s3`, non-secret `memory_scope=agent:s3-backup-server`, and `bitwarden-ssh-ops` with `ssh operations preflight`
 - Custom Agent Profiles created through `POST /agents` or the frontend appear in `GET /agents` with `custom=true`
 - The Agents page shows copyable Agent `memory_scope` values so custom and built-in Agents can be used directly from Memory, LLM, API, and CLI flows
+- `make agents-preview` and `make agents-scan` wrap the common CLI preview/import flow from the repository root
 - `GET /agents/scan` and CLI `agents preview` preview local non-secret `*.json` profile files from `RESEARCHOPS_AGENT_PROFILE_DIR` without importing them, and the Web preview shows the resulting copyable `memory_scope`
 - `make smoke` also creates a temporary non-secret Agent profile fixture and asserts CLI `agents preview` returns `agent:custom-file-lab-server-ops`, so memory-scope preview coverage does not depend on existing local Agent files
 - `POST /agents/scan` and CLI `agents scan` import local non-secret profile files from the same directory
@@ -144,7 +145,7 @@ Do not commit `.env`.
 - Frontend Command page with all Local Check Command blocks: `http://127.0.0.1:5173/#commands`
 - Frontend overview: `http://127.0.0.1:5173/` shows aggregate status and Core Gateway Agent without duplicating Agent settings forms
 - Frontend render check: `cd frontend && npm run render-check`
-- Frontend Command page includes `make llm-check`, `make telegram-check`, `make telegram-menu-check`, `make telegram-menu-sync`, `make telegram-start`, `make telegram-stop`, `make telegram-bot`, `make s3-check`, and `make bitwarden-check`
+- Frontend Command page includes `make llm-check`, `make telegram-check`, `make telegram-menu-check`, `make telegram-menu-sync`, `make telegram-start`, `make telegram-stop`, `make telegram-bot`, `make s3-check`, `make bitwarden-check`, `make agents-preview`, and `make agents-scan`
 - Frontend Agents page consumes `GET /agents` for the registry, with a static fallback only for first render/loading
 - Frontend Agents page includes `Agent File Scan` diagnostics with detected profile rows, plus `Scan Agents` for local file import and registry refresh
 - Frontend Overview and Agents pages do not duplicate the Telegram Bot Settings form
