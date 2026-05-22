@@ -46,6 +46,7 @@ require_file "$WORKFLOW_DIR/final/acceptance_audit.md"
 require_file "$WORKFLOW_DIR/final/final_review.md"
 require_file "$WORKFLOW_DIR/final/final_output.md"
 require_file "$WORKFLOW_DIR/final/verification_evidence.md"
+require_file "$WORKFLOW_DIR/final/recent_magi_evidence.md"
 
 mapfile -t parts < <(find "$WORKFLOW_DIR" -maxdepth 1 -type d -name 'part_[0-9]*' | sort -V)
 if [ "${#parts[@]}" -eq 0 ]; then
@@ -83,7 +84,8 @@ require_text "verification_evidence.md" "$WORKFLOW_DIR/final/final_output.md"
 require_text "Python tests passed" "$WORKFLOW_DIR/final/final_output.md"
 require_text "Python tests passed" "$WORKFLOW_DIR/final/verification_evidence.md"
 require_text "Current Handoff Gate" "$WORKFLOW_DIR/final/verification_evidence.md"
-require_text "Recent MAGI Spiral Evidence" "$WORKFLOW_DIR/final/verification_evidence.md"
+require_text "recent_magi_evidence.md" "$WORKFLOW_DIR/final/verification_evidence.md"
+require_text "Recent MAGI Spiral Evidence" "$WORKFLOW_DIR/final/recent_magi_evidence.md"
 reject_text "Agent-owned Telegram settings" "$WORKFLOW_DIR/final/acceptance_audit.md"
 reject_text "renders \`/#agents\` with Telegram Bot Settings" "$WORKFLOW_DIR/final/acceptance_audit.md"
 reject_text "renders \`/#telegram\` / \`?tab=telegram\` without that settings form" "$WORKFLOW_DIR/final/acceptance_audit.md"

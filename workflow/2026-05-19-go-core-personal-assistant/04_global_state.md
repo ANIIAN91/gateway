@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 157 Telegram process ownership evidence.
+Part 158 final verification evidence split.
 
 ## Completed Work
 
@@ -171,10 +171,11 @@ Part 157 Telegram process ownership evidence.
 - Part 155 Telegram now registers `/restart`, can restart managed local services, refreshes its LLM config/menu, and maps status-only LLM auth errors to readable guidance.
 - Part 156 local restart now includes the managed Telegram bot, and Telegram `/restart` queues an all-service restart after replying.
 - Part 157 review-status now reports Telegram bot pid ownership, closing the final all-service restart evidence gap.
+- Part 158 final verification evidence is split into a current handoff index and a compact recent MAGI evidence history.
 
 ## Current Work
 
-Part 157 Telegram process ownership evidence.
+Part 158 final verification evidence split.
 
 ## Blockers
 
@@ -182,11 +183,11 @@ None currently.
 
 ## Next Step
 
-Run focused review-status verification and handoff checks for Part 157.
+Run workflow and handoff verification for Part 158 evidence split.
 
 ## Status Sentence
 
-第一百五十七部分执行阶段，验收状态输出已补齐 Telegram bot 托管进程证据，目标仍待用户验收。
+第一百五十八部分执行阶段，最终验证证据已按当前 handoff 与近期 MAGI 历史拆分，目标仍待用户验收。
 
 ## Last Update
 

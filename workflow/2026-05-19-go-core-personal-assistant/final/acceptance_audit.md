@@ -132,7 +132,7 @@ This audit separates engineering readiness from final user acceptance. The imple
 | Local stack avoids stale Go core after memory feature (`part_101`) | `start-go-core.sh` restarts managed stale Go cores that are ready but missing the required `/memory` route | Verified |
 | Secrets are not committed | `.env` ignored; secret grep scan returns no matches | Verified |
 | Secret scan is repeatable | `make secret-scan` and `make doctor` use `scripts/secret-scan.sh` | Verified |
-| Final output remains reviewable (`part_93`, `part_107`) | `final_output.md` is a short checklist/index, `verification_evidence.md` holds current handoff evidence, and workflow doctor requires both | Verified |
+| Final output remains reviewable (`part_93`, `part_107`, `part_158`) | `final_output.md` is a short checklist/index, `verification_evidence.md` holds current handoff evidence, `recent_magi_evidence.md` summarizes recent MAGI evidence, and workflow doctor requires all three | Verified |
 | Smoke script remains reviewable (`part_108`) | Frontend source marker checks moved to `scripts/frontend-source-smoke.py`; `make smoke` and handoff still pass | Verified |
 | Frontend source smoke is directly runnable (`part_109`) | `make frontend-source-smoke` passes and doctor checks the helper executable bit | Verified |
 | Final handoff command exists | `make handoff-check` runs live acceptance, review status, secret scan, and clean worktree check | Verified |

@@ -2,7 +2,7 @@
 
 ## Completion Audit
 
-See `acceptance_audit.md` for the requirement-by-requirement audit, `final_output.md` for the prompt-to-artifact checklist, and `verification_evidence.md` for detailed command evidence.
+See `acceptance_audit.md` for the requirement-by-requirement audit, `final_output.md` for the prompt-to-artifact checklist, `verification_evidence.md` for current command evidence, and `recent_magi_evidence.md` for the recent MAGI verification history.
 
 ## Residual Risks
 

@@ -168,7 +168,8 @@ Do not commit `.env`.
 - S3/OSS backup executor capability: `curl -sS http://127.0.0.1:18789/executor/capabilities`
 - Final acceptance audit: `workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`
 - Final workflow output: `workflow/2026-05-19-go-core-personal-assistant/final/final_output.md`
-- Detailed verification evidence: `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`
+- Current verification evidence: `workflow/2026-05-19-go-core-personal-assistant/final/verification_evidence.md`
+- Recent MAGI verification history: `workflow/2026-05-19-go-core-personal-assistant/final/recent_magi_evidence.md`
 - Post-window completion audit: `workflow/2026-05-19-go-core-personal-assistant/part_39/implementation.md`
 
 ## Acceptance Decision

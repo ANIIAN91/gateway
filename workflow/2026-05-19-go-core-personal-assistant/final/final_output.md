@@ -56,7 +56,7 @@
 | Memory scope/kind controls | Web Memory page creates scoped entries and searches with optional scope/kind filters | Done |
 | Memory recall/filter hardening | Backend tests cover `include_memory:false` and mixed-case memory kind filters | Done |
 | Memory LLM test simplification | Shared test harness keeps memory chat coverage while reducing duplicate setup | Done |
-| Final verification evidence compaction | `verification_evidence.md` now focuses on current handoff evidence and recent MAGI evidence | Done |
+| Final verification evidence compaction | `verification_evidence.md` now focuses on current handoff evidence, while `recent_magi_evidence.md` summarizes recent MAGI verification history | Done |
 | Smoke script simplification | Frontend source-marker checks are split into `scripts/frontend-source-smoke.py` while `make smoke` behavior is preserved | Done |
 | Frontend source smoke target | `make frontend-source-smoke` runs the focused helper directly, and doctor guards its executable bit | Done |
 | Queue and worker observability | `/status` and CLI `status` expose `queue.by_status` and `queue.worker`; frontend shows pending/running/failed job metrics | Done |
@@ -192,4 +192,4 @@
 
 ## Verification Evidence
 
-Current command evidence and residual scope notes are maintained in `verification_evidence.md`.
+Current command evidence and residual scope notes are maintained in `verification_evidence.md`; recent MAGI history is summarized in `recent_magi_evidence.md`.
