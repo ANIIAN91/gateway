@@ -132,7 +132,7 @@
 - [x] Makefile 提供最终交付检查入口：`make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python`
 - [x] Makefile 提供本地栈启动/状态/停止入口：`make local-start`、`make local-status`、`make local-stop`
 - [x] 本地栈 host/port 覆盖会同步推导 readiness URL 与服务监听地址
-- [x] `make local-status` / `make review-status` 会显示服务是否由本地栈 pid 文件管理
+- [x] `make local-status` / `make review-status` 会显示 Go core、Python executor、frontend、Telegram bot 是否由本地栈 pid 文件管理
 - [x] 本地栈启动 frontend 时会把 `VITE_GATEWAY_API_URL` 指向当前 Go URL，smoke 会验证前端 API base
 - [x] Makefile 提供快速验收状态入口：`make review-status PYTHON=.venv/bin/python`
 - [x] `make review-status` 直接输出最终验收审计文件路径和用户验收 pending 状态

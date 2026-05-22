@@ -158,6 +158,7 @@ Do not commit `.env`.
 - Telegram CLI preflight: `make telegram-check`
 - Telegram command-menu verification: `make telegram-menu-check`; use `make telegram-menu-sync` to re-register before checking
 - Telegram Bot foreground process: `make telegram-bot`; managed background process: `make telegram-start` / `make telegram-stop`
+- `make review-status PYTHON=.venv/bin/python` reports `telegram_bot_pid` and `telegram_bot_managed` beside Go/Python/Web process ownership
 - Telegram startup registers slash-command suggestions with `setMyCommands`; `telegram commands` / `make telegram-menu-check` verifies the currently registered server-side menu; `make telegram-menu-sync` re-registers and checks it; `/help` and `/commands` list the same commands in chat
 - Telegram default text path is LLM chat with `agent:telegram-interface` memory; task creation is explicit through `/task <title>`
 - Telegram `/remember <memory>` creates `agent:telegram-interface` memory, `/memory [query]` searches only that scope with IDs, and `/forget <id>` deletes only Telegram-scoped memory

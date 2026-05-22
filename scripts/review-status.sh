@@ -10,6 +10,7 @@ PYTHON_EXECUTOR_URL="${PYTHON_EXECUTOR_URL:-http://127.0.0.1:8000}"
 PYTHON_EXECUTOR_PID_FILE="${PYTHON_EXECUTOR_PID_FILE:-$LOG_DIR/python-executor.pid}"
 FRONTEND_URL="${FRONTEND_URL:-http://127.0.0.1:5173}"
 FRONTEND_PID_FILE="${FRONTEND_PID_FILE:-$LOG_DIR/frontend.pid}"
+TELEGRAM_BOT_PID_FILE="${TELEGRAM_BOT_PID_FILE:-$LOG_DIR/telegram-bot.pid}"
 PYTHON="${PYTHON:-python}"
 if ! command -v "$PYTHON" >/dev/null 2>&1; then
 	if [ -x "$ROOT/.venv/bin/python" ]; then
@@ -68,6 +69,7 @@ printf 'frontend_url: %s\n' "$FRONTEND_URL"
 print_process_status "go" "$GO_CORE_PID_FILE"
 print_process_status "python_executor" "$PYTHON_EXECUTOR_PID_FILE"
 print_process_status "frontend" "$FRONTEND_PID_FILE"
+print_process_status "telegram_bot" "$TELEGRAM_BOT_PID_FILE"
 
 if curl -fsS --max-time 3 "$PYTHON_EXECUTOR_URL/health" >/dev/null 2>&1; then
 	printf 'python_executor_ready: true\n'

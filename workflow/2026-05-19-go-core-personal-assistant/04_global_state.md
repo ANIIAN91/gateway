@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 156 all-service restart recovery.
+Part 157 Telegram process ownership evidence.
 
 ## Completed Work
 
@@ -170,10 +170,11 @@ Part 156 all-service restart recovery.
 - Part 154 Web LLM settings now saves Local Codex without sending hidden remote API key/base URL fields.
 - Part 155 Telegram now registers `/restart`, can restart managed local services, refreshes its LLM config/menu, and maps status-only LLM auth errors to readable guidance.
 - Part 156 local restart now includes the managed Telegram bot, and Telegram `/restart` queues an all-service restart after replying.
+- Part 157 review-status now reports Telegram bot pid ownership, closing the final all-service restart evidence gap.
 
 ## Current Work
 
-Part 156 all-service restart recovery.
+Part 157 Telegram process ownership evidence.
 
 ## Blockers
 
@@ -181,11 +182,11 @@ None currently.
 
 ## Next Step
 
-Run full handoff verification for Part 156 and restart managed services so Telegram/Web/Go all use the latest all-service recovery behavior.
+Run focused review-status verification and handoff checks for Part 157.
 
 ## Status Sentence
 
-第一百五十六部分执行阶段，重启语义已扩展为包含 Telegram bot 在内的全部本地托管服务，目标仍待用户验收。
+第一百五十七部分执行阶段，验收状态输出已补齐 Telegram bot 托管进程证据，目标仍待用户验收。
 
 ## Last Update
 
