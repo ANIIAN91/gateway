@@ -144,7 +144,7 @@ Do not commit `.env`.
 - Frontend Command page with all Local Check Command blocks: `http://127.0.0.1:5173/#commands`
 - Frontend overview: `http://127.0.0.1:5173/` shows aggregate status and Core Gateway Agent without duplicating Agent settings forms
 - Frontend render check: `cd frontend && npm run render-check`
-- Frontend Command page includes `make llm-check`, `make telegram-check`, `make telegram-menu-check`, `make telegram-menu-sync`, `make telegram-bot`, `make s3-check`, and `make bitwarden-check`
+- Frontend Command page includes `make llm-check`, `make telegram-check`, `make telegram-menu-check`, `make telegram-menu-sync`, `make telegram-start`, `make telegram-stop`, `make telegram-bot`, `make s3-check`, and `make bitwarden-check`
 - Frontend Agents page consumes `GET /agents` for the registry, with a static fallback only for first render/loading
 - Frontend Agents page includes `Agent File Scan` diagnostics with detected profile rows, plus `Scan Agents` for local file import and registry refresh
 - Frontend Overview and Agents pages do not duplicate the Telegram Bot Settings form
@@ -157,11 +157,11 @@ Do not commit `.env`.
 - Final handoff check: `make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python`
 - Telegram CLI preflight: `make telegram-check`
 - Telegram command-menu verification: `make telegram-menu-check`; use `make telegram-menu-sync` to re-register before checking
-- Telegram Bot foreground process: `make telegram-bot`
+- Telegram Bot foreground process: `make telegram-bot`; managed background process: `make telegram-start` / `make telegram-stop`
 - Telegram startup registers slash-command suggestions with `setMyCommands`; `telegram commands` / `make telegram-menu-check` verifies the currently registered server-side menu; `make telegram-menu-sync` re-registers and checks it; `/help` and `/commands` list the same commands in chat
 - Telegram default text path is LLM chat with `agent:telegram-interface` memory; task creation is explicit through `/task <title>`
 - Telegram `/remember <memory>` creates `agent:telegram-interface` memory, `/memory [query]` searches only that scope with IDs, and `/forget <id>` deletes only Telegram-scoped memory
-- Telegram `/restart` restarts the managed local Go/Python/Web services and refreshes the current Telegram bot runtime config/menu after Web settings changes
+- Telegram `/restart` queues a restart of all managed local services, including Telegram bot, Go/Python/Web services, and new `.env` runtime config
 - S3/OSS backup config preflight: `make s3-check`
 - Bitwarden SSH Ops Agent preflight: `make bitwarden-check`
 - S3/OSS backup executor capability: `curl -sS http://127.0.0.1:18789/executor/capabilities`

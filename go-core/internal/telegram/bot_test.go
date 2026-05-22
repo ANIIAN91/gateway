@@ -132,3 +132,23 @@ func TestCheckCommandMenuDoesNotExposeTokenOnHTTPError(t *testing.T) {
 		t.Fatalf("telegram token leaked in error: %q", status.Error)
 	}
 }
+
+func TestGetUpdatesReportsTelegramDescription(t *testing.T) {
+	token := "123456:secret-token"
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"ok":          false,
+			"description": "Conflict: terminated by other getUpdates request for " + token,
+		})
+	}))
+	defer server.Close()
+
+	bot := Bot{Token: token, APIBaseURL: server.URL, HTTPClient: server.Client()}
+	_, err := bot.getUpdates(context.Background(), server.Client(), 0)
+	if err == nil || !strings.Contains(err.Error(), "Conflict: terminated by other getUpdates request") {
+		t.Fatalf("expected Telegram description, got: %v", err)
+	}
+	if strings.Contains(err.Error(), token) {
+		t.Fatalf("telegram token leaked in getUpdates error: %q", err.Error())
+	}
+}

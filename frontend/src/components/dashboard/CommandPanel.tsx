@@ -19,7 +19,7 @@ export function CommandPanel({ status }: { status: StatusPayload | null }) {
       {
         title: "Telegram Local Check Command",
         badge: status?.telegram?.bot_token_configured ? "configured" : "telegram",
-        command: "make telegram-check\nmake telegram-menu-check\nmake telegram-menu-sync\nmake local-restart PYTHON=.venv/bin/python\nmake telegram-bot",
+        command: "make telegram-check\nmake telegram-menu-check\nmake telegram-menu-sync\nmake telegram-start\nmake telegram-stop\nmake local-restart PYTHON=.venv/bin/python\nmake local-status PYTHON=.venv/bin/python\nmake telegram-bot",
       },
       {
         title: "S3 Local Check Command",

@@ -2,7 +2,7 @@
 
 ## Current Stage
 
-Part 155 Telegram restart and LLM error recovery.
+Part 156 all-service restart recovery.
 
 ## Completed Work
 
@@ -169,10 +169,11 @@ Part 155 Telegram restart and LLM error recovery.
 - Part 153 Web API network failures now report the target Gateway URL and browser detail instead of only raw fetch wording.
 - Part 154 Web LLM settings now saves Local Codex without sending hidden remote API key/base URL fields.
 - Part 155 Telegram now registers `/restart`, can restart managed local services, refreshes its LLM config/menu, and maps status-only LLM auth errors to readable guidance.
+- Part 156 local restart now includes the managed Telegram bot, and Telegram `/restart` queues an all-service restart after replying.
 
 ## Current Work
 
-Part 155 Telegram restart and LLM error recovery.
+Part 156 all-service restart recovery.
 
 ## Blockers
 
@@ -180,11 +181,11 @@ None currently.
 
 ## Next Step
 
-Run full handoff verification for Part 155 and restart managed services so Telegram/Web/Go all use the latest recovery behavior.
+Run full handoff verification for Part 156 and restart managed services so Telegram/Web/Go all use the latest all-service recovery behavior.
 
 ## Status Sentence
 
-第一百五十五部分执行阶段，Telegram 重启与 LLM 错误恢复已增强，目标仍待用户验收。
+第一百五十六部分执行阶段，重启语义已扩展为包含 Telegram bot 在内的全部本地托管服务，目标仍待用户验收。
 
 ## Last Update
 

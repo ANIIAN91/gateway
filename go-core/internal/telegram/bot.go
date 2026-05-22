@@ -9,6 +9,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"os"
 	"strconv"
 	"strings"
 	"time"
@@ -55,6 +56,7 @@ func (b Bot) Run(ctx context.Context) error {
 		}
 	}
 	offset := 0
+	lastPollError := ""
 	for {
 		select {
 		case <-ctx.Done():
@@ -63,9 +65,15 @@ func (b Bot) Run(ctx context.Context) error {
 		}
 		updates, err := b.getUpdates(ctx, client, offset)
 		if err != nil {
+			message := err.Error()
+			if message != lastPollError {
+				fmt.Fprintf(os.Stderr, "telegram getUpdates failed: %s\n", message)
+				lastPollError = message
+			}
 			time.Sleep(2 * time.Second)
 			continue
 		}
+		lastPollError = ""
 		for _, update := range updates {
 			offset = update.UpdateID + 1
 			if update.Message.Text == "" {
@@ -213,14 +221,19 @@ func (b Bot) getUpdates(ctx context.Context, client *http.Client, offset int) ([
 	}
 	defer resp.Body.Close()
 	var decoded struct {
-		OK     bool     `json:"ok"`
-		Result []update `json:"result"`
+		OK          bool     `json:"ok"`
+		Result      []update `json:"result"`
+		Description string   `json:"description"`
 	}
 	if err := json.NewDecoder(resp.Body).Decode(&decoded); err != nil {
 		return nil, err
 	}
 	if !decoded.OK {
-		return nil, errors.New("telegram getUpdates returned ok=false")
+		description := strings.TrimSpace(decoded.Description)
+		if description == "" {
+			description = "telegram getUpdates returned ok=false"
+		}
+		return nil, errors.New(redactTelegramToken(description, b.Token))
 	}
 	return decoded.Result, nil
 }

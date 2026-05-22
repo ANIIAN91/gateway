@@ -108,8 +108,9 @@
 - [x] Go core 提供 `telegram check` 脱敏预检，不联网即可确认 Telegram 配置状态
 - [x] Go core 提供 `telegram commands` / `make telegram-menu-check` 脱敏联网检查，可定位 Telegram 服务端命令菜单是否被覆盖、删除或缓存为旧版本；`make telegram-menu-sync` 可重新注册后再检查
 - [x] Telegram 本地预检要求 token 格式可识别，并在 `make review-status` 给出下一步提示
-- [x] Makefile 提供 `.env` 感知的 `make telegram-check`、`make telegram-menu-check`、`make telegram-menu-sync` 和 `make telegram-bot`
-- [x] 前端 Command 页提供 `make telegram-check` / `make telegram-menu-check` / `make telegram-menu-sync` / `make telegram-bot`
+- [x] Makefile 提供 `.env` 感知的 `make telegram-check`、`make telegram-menu-check`、`make telegram-menu-sync`、`make telegram-bot`、`make telegram-start` 和 `make telegram-stop`
+- [x] 前端 Command 页提供 `make telegram-check` / `make telegram-menu-check` / `make telegram-menu-sync` / `make telegram-start` / `make telegram-stop` / `make telegram-bot`
+- [x] `make local-start` / `make local-stop` / `make local-restart` 覆盖托管 Telegram bot；Telegram `/restart` 会在回复后后台重启 Telegram、Go core、Python executor 和 Web frontend
 - [x] `make review-status` 展示 Go runtime Telegram 状态和本地 Telegram 预检状态
 - [x] Makefile 提供 `make s3-check` S3/OSS 备份配置脱敏预检
 - [x] `make review-status` 展示 Go runtime S3 状态和本地 S3 预检状态

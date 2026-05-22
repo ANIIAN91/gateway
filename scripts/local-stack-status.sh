@@ -2,6 +2,7 @@
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+ENV_FILE="${ENV_FILE:-$ROOT/.env}"
 LOG_DIR="${LOG_DIR:-$ROOT/logs}"
 
 GO_URL="${GO_URL:-http://127.0.0.1:18789}"
@@ -10,11 +11,19 @@ PYTHON_EXECUTOR_URL="${PYTHON_EXECUTOR_URL:-http://127.0.0.1:8000}"
 PYTHON_EXECUTOR_PID_FILE="${PYTHON_EXECUTOR_PID_FILE:-$LOG_DIR/python-executor.pid}"
 FRONTEND_URL="${FRONTEND_URL:-http://127.0.0.1:5173}"
 FRONTEND_PID_FILE="${FRONTEND_PID_FILE:-$LOG_DIR/frontend.pid}"
+TELEGRAM_BOT_PID_FILE="${TELEGRAM_BOT_PID_FILE:-$LOG_DIR/telegram-bot.pid}"
 PYTHON="${PYTHON:-python}"
 if ! command -v "$PYTHON" >/dev/null 2>&1; then
 	if [ -x "$ROOT/.venv/bin/python" ]; then
 		PYTHON="$ROOT/.venv/bin/python"
 	fi
+fi
+
+if [ -f "$ENV_FILE" ]; then
+	set -a
+	# shellcheck disable=SC1090
+	. "$ENV_FILE"
+	set +a
 fi
 
 print_status() {
@@ -84,6 +93,11 @@ print("llm_runtime_codex_available: " + str(llm.get("codex_available") is True).
 printf 'go_url: %s\n' "$GO_URL"
 printf 'python_executor_url: %s\n' "$PYTHON_EXECUTOR_URL"
 printf 'frontend_url: %s\n' "$FRONTEND_URL"
+if [ -n "${RESEARCHOPS_TELEGRAM_TOKEN:-}" ]; then
+	printf 'telegram_bot_configured: true\n'
+else
+	printf 'telegram_bot_configured: false\n'
+fi
 print_status "go" "$GO_URL/ready"
 print_process_status "go" "$GO_CORE_PID_FILE"
 print_go_executor_config
@@ -91,3 +105,4 @@ print_status "python_executor" "$PYTHON_EXECUTOR_URL/health"
 print_process_status "python_executor" "$PYTHON_EXECUTOR_PID_FILE"
 print_status "frontend" "$FRONTEND_URL/"
 print_process_status "frontend" "$FRONTEND_PID_FILE"
+print_process_status "telegram_bot" "$TELEGRAM_BOT_PID_FILE"

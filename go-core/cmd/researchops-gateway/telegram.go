@@ -41,7 +41,7 @@ func telegramCommand(ctx context.Context, cfg config.Config, app *server.App, ar
 		Commands: telegramCommandMenu,
 	}
 	bot.Handler = telegramReplyHandlerWithRestart(app, func(ctx context.Context) (string, error) {
-		return telegramRestartAllServices(ctx, cfg, app, bot)
+		return telegramRestartAllServices(ctx, cfg)
 	})
 	return bot.Run(ctx)
 }
@@ -113,50 +113,48 @@ func telegramReplyHandlerWithRestart(app *server.App, restart telegramRestartHan
 	}
 }
 
-func telegramRestartAllServices(ctx context.Context, cfg config.Config, app *server.App, bot telegram.Bot) (string, error) {
-	output, restartErr := restartManagedLocalServices(ctx, cfg)
-	if restartErr != nil {
-		return "Restart failed: " + trimCommandOutput(output), nil
-	}
-	cfg, err := app.ReloadLLMConfigFromEnvFile()
-	if err != nil {
-		return "Restart failed: services restarted but Telegram could not reload LLM config: " + err.Error(), nil
-	}
-	if menuErr := bot.RegisterCommands(ctx); menuErr != nil {
-		return "Restart failed: services restarted but Telegram menu sync failed: " + menuErr.Error(), nil
-	}
-	status, err := app.Status(ctx, server.StatusOptions{IncludeHealth: false})
-	if err != nil {
-		return "", err
-	}
-	llmState := "not ready"
-	if status.LLM.Ready {
-		llmState = "ready"
-	}
-	return strings.Join([]string{
-		"All local services restarted.",
-		"- Go core, Python executor, and Web frontend restarted.",
-		"- Telegram bot runtime config reloaded and command menu synced.",
-		fmt.Sprintf("- LLM provider: %s", status.LLM.Provider),
-		fmt.Sprintf("- LLM model: %s", emptyAs(cfg.LLMModel, "default")),
-		fmt.Sprintf("- LLM status: %s", llmState),
-	}, "\n"), nil
-}
-
-func restartManagedLocalServices(ctx context.Context, cfg config.Config) (string, error) {
+func telegramRestartAllServices(_ context.Context, cfg config.Config) (string, error) {
 	repoRoot, err := localServiceRepoRoot(cfg)
 	if err != nil {
 		return "", err
 	}
-	restartCtx, cancel := context.WithTimeout(ctx, 90*time.Second)
-	defer cancel()
-	cmd := exec.CommandContext(restartCtx, "make", "local-restart", "PYTHON="+pythonForRestart(repoRoot))
-	cmd.Dir = repoRoot
-	output, err := cmd.CombinedOutput()
-	if restartCtx.Err() == context.DeadlineExceeded {
-		return string(output), fmt.Errorf("local service restart timed out")
+	logPath, err := queueAllLocalServicesRestart(repoRoot)
+	if err != nil {
+		return "Restart failed: " + err.Error(), nil
 	}
-	return string(output), err
+	return strings.Join([]string{
+		"Restart queued for all local services.",
+		"- Go core, Python executor, Web frontend, and Telegram bot will restart.",
+		"- Telegram may be unavailable for a few seconds while the bot reconnects.",
+		fmt.Sprintf("- Restart log: %s", logPath),
+	}, "\n"), nil
+}
+
+func queueAllLocalServicesRestart(repoRoot string) (string, error) {
+	logDir := filepath.Join(repoRoot, "logs")
+	if err := os.MkdirAll(logDir, 0o755); err != nil {
+		return "", err
+	}
+	logPath := filepath.Join(logDir, "restart-all-services.log")
+	logFile, err := os.OpenFile(logPath, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o600)
+	if err != nil {
+		return "", err
+	}
+	cmd := exec.Command("setsid", filepath.Join(repoRoot, "scripts/restart-all-services.sh"))
+	cmd.Dir = repoRoot
+	cmd.Env = append(os.Environ(), "PYTHON="+pythonForRestart(repoRoot), "RESTART_DELAY_SECONDS=2")
+	cmd.Stdout = logFile
+	cmd.Stderr = logFile
+	if err := cmd.Start(); err != nil {
+		_ = logFile.Close()
+		return "", err
+	}
+	if err := cmd.Process.Release(); err != nil {
+		_ = logFile.Close()
+		return "", err
+	}
+	_ = logFile.Close()
+	return logPath, nil
 }
 
 func localServiceRepoRoot(cfg config.Config) (string, error) {
@@ -174,17 +172,6 @@ func pythonForRestart(repoRoot string) string {
 		return ".venv/bin/python"
 	}
 	return "python"
-}
-
-func trimCommandOutput(output string) string {
-	output = strings.TrimSpace(output)
-	if output == "" {
-		return "local service restart command failed without output"
-	}
-	if len(output) > 1200 {
-		return output[len(output)-1200:]
-	}
-	return output
 }
 
 func telegramStatusSummary(value server.StatusPayload) string {

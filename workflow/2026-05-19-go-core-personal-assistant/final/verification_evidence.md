@@ -6,12 +6,12 @@ This file was split from `final_output.md` in Part 93 so the final output can st
 
 ```bash
 make handoff-check CHECK_LLM=0 PYTHON=.venv/bin/python
-# passed after Part 155 Telegram restart recovery
+# passed after Part 156 all-service restart recovery
 ```
 
 The handoff gate currently runs:
 
-- Local stack start/reuse for Go core, Python executor, and frontend.
+- Local stack start/reuse for Go core, Python executor, frontend, and managed Telegram bot when configured.
 - `make doctor`, including `workflow-doctor`.
 - Python tests passed.
 - Go tests passed.
@@ -22,6 +22,19 @@ The handoff gate currently runs:
 - `make review-status`, which reports `final_user_acceptance_state: pending`.
 - `make secret-scan`.
 - Clean worktree check.
+
+## Part 156 Runtime Evidence
+
+```bash
+make local-restart PYTHON=.venv/bin/python
+# passed; removed stale Telegram pid, restarted Go/Python/Web, and started managed Telegram bot pid 56235
+
+make local-status PYTHON=.venv/bin/python
+# passed; reported telegram_bot_configured: true and telegram_bot_managed: true
+
+make telegram-menu-check
+# passed; ready=true with /restart registered and no missing commands
+```
 
 ## Recent MAGI Spiral Evidence
 
