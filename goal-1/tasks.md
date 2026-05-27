@@ -1,0 +1,417 @@
+# MAGI Tasks
+
+`goal-1/tasks.md` is the primary execution queue. Outline files, if added later, are planning artifacts only.
+
+## Task 1: Verify goal initialization state
+
+- Status: Completed
+- MAGI Review Brain notes:
+  - Current task: prove the required MAGI files exist and match the workflow constraints.
+  - Smallest valid solution: inspect the files and record command evidence.
+  - Files allowed to modify: `goal-1/tasks.md`, `goal-1/plan.md` if assumptions or risks need correction.
+  - What can go wrong: `input.md` may not preserve the visible objective; the goal directory may be incomplete.
+  - Verification method: list `goal-1` files and inspect the first lines of each required file.
+  - Goal match: this directly supports MAGI initialization.
+  - Task sizing: this is a small verification task, not a Part.
+- MAGI Execution Brain notes:
+  - Created and verified `goal-1/input.md`, `goal-1/plan.md`, and `goal-1/tasks.md`.
+  - Confirmed `goal-1/input.md` contains the visible user objective exactly as available in the current thread state.
+- MAGI Evolution Brain notes:
+  - Verification passed for required file presence and visible input preservation.
+  - Residual gap remains: the referenced "idea below" is not present in the visible thread state.
+- Files allowed to modify:
+  - `goal-1/tasks.md`
+  - `goal-1/plan.md`
+- Verification method:
+  - `find goal-1 -maxdepth 1 -type f -printf '%f\n' | sort`
+  - `sed -n '1,40p' goal-1/input.md`
+- Validation evidence:
+  - `find goal-1 -maxdepth 1 -type f -printf '%f\n' | sort` returned `input.md`, `plan.md`, and `tasks.md`.
+  - `sed -n '1,40p' goal-1/input.md` returned the visible objective text:
+    - `使用 magi_goal_runner agent，并调用 $magi-goal-workflow  skill。`
+    - `如果项目复杂，只把 $outline-guided-incremental-agent-workflow  当作规划插件。`
+    - `根据下面的想法初始化 goal，并按照 MAGI 三脑循环持续推进。`
+- Residual risk:
+  - The missing "idea below" prevents safe implementation scope definition until resolved from repository evidence or user input.
+- Next step:
+  - Inspect repository evidence for the missing "idea below" before defining implementation work.
+
+## Task 2: Resolve available project idea evidence
+
+- Status: Completed
+- MAGI Review Brain notes:
+  - Current task: determine whether repository docs contain enough authoritative product/project intent to continue without inventing missing user input.
+  - Smallest valid solution: inspect high-level docs and record whether they can serve as context for later task planning.
+  - Files allowed to modify: `goal-1/tasks.md`, `goal-1/plan.md`.
+  - What can go wrong: stale docs could be mistaken for the omitted idea.
+  - Verification method: cite inspected files and summarize evidence limits.
+  - Goal match: this resolves the missing-input risk before implementation.
+  - Task sizing: this is a small research task.
+- MAGI Execution Brain notes:
+  - Re-read `goal-1/input.md`, `goal-1/plan.md`, and `goal-1/tasks.md` before executing this task.
+  - Inspected `README.md`, `docs/ORIGINAL_PLAN.md`, `docs/ACCEPTANCE.md`, and `docs/REVIEW_PACKET.md` as high-level repository evidence.
+  - Found strong repository context for a ResearchOps Gateway always-on personal assistant, but no authoritative replacement for the missing "idea below" text in the active user objective.
+- MAGI Evolution Brain notes:
+  - The repository docs can inform future implementation if the user confirms this is the intended scope.
+  - Current evidence is insufficient to safely invent a new implementation target for this MAGI goal.
+  - Continue by defining a guarded next task that requests or captures the missing idea before touching implementation files.
+- Files allowed to modify:
+  - `goal-1/tasks.md`
+  - `goal-1/plan.md`
+- Verification method:
+  - Inspect selected high-level docs such as `README.md`, `docs/ORIGINAL_PLAN.md`, and `docs/ACCEPTANCE.md`.
+- Validation evidence:
+  - `README.md` identifies the project as a minimal always-on personal assistant backend with task state, reminders, evidence, Go core, Python executor, React console, Telegram, LLM, S3, and Bitwarden integrations.
+  - `docs/ORIGINAL_PLAN.md` defines the original product as "ResearchOps Gateway Agent", a personal research/project/server-ops assistant with Gateway, Scheduler, Task Manager, Policy Engine, Executor, Notifier, SQLite, and Audit Log.
+  - `docs/ACCEPTANCE.md` is largely checked off and records current implemented capabilities and acceptance commands.
+  - `docs/REVIEW_PACKET.md` says final user acceptance remains pending and provides review commands, but it does not supply the missing active-thread idea.
+- Residual risk:
+  - Repository docs may be stale or may describe a previous goal rather than the omitted idea for this active goal.
+  - Implementation work remains unsafe without explicit scope confirmation.
+- Next step:
+  - Define the next executable MAGI task as collecting the missing idea or receiving confirmation that the existing ResearchOps Gateway acceptance path is the intended scope.
+
+## Task 3: Define next executable MAGI task from resolved scope
+
+- Status: Completed
+- MAGI Review Brain notes:
+  - Current task: turn verified scope into the next small implementation or documentation task.
+  - Smallest valid solution: update `tasks.md` with one concrete next task and its verification method.
+  - Files allowed to modify: `goal-1/tasks.md`, optionally `goal-1/plan.md`.
+  - What can go wrong: defining a task broader than available evidence supports.
+  - Verification method: task has explicit files, checks, and completion evidence.
+  - Goal match: keeps continuous MAGI progress grounded in evidence.
+  - Task sizing: this is planning for the next small task, not implementation.
+- MAGI Execution Brain notes:
+  - Re-read `goal-1/input.md`, `goal-1/plan.md`, and `goal-1/tasks.md` before executing this task.
+  - Defined the next executable task as collecting the missing source idea or receiving explicit confirmation that the existing ResearchOps Gateway acceptance path is the intended scope.
+  - Kept implementation files out of scope because current evidence does not prove the omitted idea.
+- MAGI Evolution Brain notes:
+  - The next first unfinished ordinary task is now Task 4.
+  - No outline plugin is needed yet because there is no confirmed complex implementation target.
+  - Continuing into code changes would risk goal drift.
+- Files allowed to modify:
+  - `goal-1/tasks.md`
+  - `goal-1/plan.md`
+- Verification method:
+  - Review the updated queue for a single first unfinished executable task.
+- Validation evidence:
+  - Current `tasks.md` now contains Task 4 with explicit allowed files, verification method, and stop condition around the missing idea.
+  - `git status --short` showed only the new untracked `goal-1/` directory at this point.
+  - `find goal-1 -maxdepth 2 -type f -printf '%p\n' | sort` returned only `goal-1/input.md`, `goal-1/plan.md`, and `goal-1/tasks.md`.
+- Residual risk:
+  - The active goal cannot safely advance into implementation until the missing idea is supplied or confirmed.
+- Next step:
+  - Run the comprehensive debug-review cycle after Task 3.
+
+## Comprehensive Debug-review After Task 3
+
+- Status: Completed
+- Scope:
+  - Goal drift
+  - Bugs
+  - Type checks
+  - Build
+  - Tests
+  - UX
+  - Security
+  - Data consistency
+  - Permissions
+  - Documentation
+  - Rollback
+  - File size
+  - Coupling
+  - Outline / Part / Contract consistency
+  - Next-task validity
+- Validation evidence:
+  - Goal drift: contained. The workflow initialized and advanced only through MAGI state tasks; no product scope was invented.
+  - Bugs: no implementation files were changed, so no runtime bug surface was introduced by this cycle.
+  - Type checks: not applicable for workflow-only markdown initialization.
+  - Build: not applicable for workflow-only markdown initialization.
+  - Tests: not run because no source code or test code changed.
+  - UX: not applicable; no UI changed.
+  - Security: no secrets were read or written; only workflow markdown was created.
+  - Data consistency: `goal-1/input.md`, `goal-1/plan.md`, and `goal-1/tasks.md` are present and internally consistent.
+  - Permissions: no destructive commands or privileged operations were used.
+  - Documentation: workflow state is documented in `goal-1/`.
+  - Rollback: removing `goal-1/` would roll back the workflow-only initialization if explicitly requested.
+  - File size: all created files are small and below the outline skill's 600-line guidance.
+  - Coupling: no project implementation coupling was introduced.
+  - Outline / Part / Contract consistency: no outline plugin exists, which matches the current non-complex confirmed scope.
+  - Next-task validity: Task 4 is the correct first unfinished task because it resolves the missing source idea before implementation.
+
+## Task 4: Capture missing source idea or explicit scope confirmation
+
+- Status: Completed
+- MAGI Review Brain notes:
+  - Current task: obtain the omitted "idea below" or explicit confirmation that the repository's existing ResearchOps Gateway acceptance/review path is the intended goal scope.
+  - Smallest valid solution: ask for the missing idea in the user-facing report and, after receiving it, preserve it in a new goal note without rewriting `input.md`.
+  - Files allowed to modify: `goal-1/tasks.md`, `goal-1/plan.md`, and a new `goal-1/scope.md` if the user provides or confirms scope.
+  - What can go wrong: treating old repository docs as active user intent without confirmation.
+  - Verification method: user-supplied idea or confirmation is recorded verbatim or summarized with an explicit source marker.
+  - Goal match: this is required to continue MAGI cycles without inventing implementation scope.
+  - Task sizing: this is a small scope-resolution task.
+- MAGI Execution Brain notes:
+  - Re-read `goal-1/input.md`, `goal-1/plan.md`, and `goal-1/tasks.md` before executing this continuation.
+  - Launched a read-only `magi_goal_runner` audit subagent; it independently confirmed Task 4 is first unfinished, implementation is unsafe without the omitted idea, and outline plugin is not warranted.
+  - Inspected repository acceptance entry points in `Makefile` and `docs/REVIEW_PACKET.md`.
+  - Created `goal-1/scope.md` to record that the active implementation scope is not confirmed and that the repository acceptance path is only a candidate.
+  - User later confirmed: `按当前仓库的 ResearchOps Gateway 验收/交接路径继续推进`.
+  - Updated `goal-1/scope.md` and `goal-1/plan.md` to make this the active scope.
+- MAGI Evolution Brain notes:
+  - Task 4 cannot be completed yet because no user-supplied idea or explicit scope confirmation is present.
+  - The safest aligned state is to preserve the scope gap, request input, and avoid implementation edits.
+  - This is the second recorded turn with the same missing-idea blocker; do not mark the thread goal blocked unless the strict three-turn blocked audit threshold is met.
+  - Third consecutive blocked audit: this continuation still contains no missing idea text and no explicit confirmation of the candidate repository acceptance scope. The strict blocked threshold is now met.
+  - The previous blocked state is now resolved by explicit user confirmation.
+  - Next valid task is to run the repository review-status command before acceptance-live.
+- Files allowed to modify:
+  - `goal-1/tasks.md`
+  - `goal-1/plan.md`
+  - `goal-1/scope.md`
+- Verification method:
+  - Confirm the missing idea is available in the thread or recorded in `goal-1/scope.md`.
+  - Then define the next concrete implementation or acceptance task in `goal-1/tasks.md`.
+- Validation evidence:
+  - `goal-1/scope.md` records no confirmed scope and lists `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python` only as a candidate repository acceptance path.
+  - `rg -n "^(acceptance|acceptance-live|handoff-check|review-status|workflow-doctor|verify|test-all|doctor|secret-scan|local-status):" Makefile` confirmed Makefile targets for `test-all`, `doctor`, `workflow-doctor`, `secret-scan`, `verify`, `acceptance`, `acceptance-live`, `handoff-check`, `review-status`, and `local-status`.
+  - `docs/REVIEW_PACKET.md` identifies `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python` as the primary acceptance command and says final user acceptance remains pending.
+  - Read-only `magi_goal_runner` audit result: first unfinished task is Task 4; code implementation is not safe without the omitted "idea below"; evidence needed is the missing idea verbatim or explicit confirmation of the repository acceptance/review path; outline plugin is not warranted now.
+  - Third blocked audit evidence: `goal-1/input.md` still contains only the visible three-line objective; `goal-1/scope.md` still says confirmed scope is not available; `git status --short` still shows only `?? goal-1/`.
+  - User confirmation received: `按当前仓库的 ResearchOps Gateway 验收/交接路径继续推进`.
+  - `goal-1/scope.md` now records this as confirmed scope.
+- Residual risk:
+  - `make handoff-check` may fail on clean-worktree requirements while `goal-1/` remains untracked.
+- Next step:
+  - Run `make review-status PYTHON=.venv/bin/python` as the next MAGI task.
+
+## Blocked Audit
+
+- Status: Resolved by user confirmation
+- Blocking condition: the active objective references "下面的想法", but no idea text or explicit scope confirmation is present in the current thread state.
+- Consecutive observations:
+  - First MAGI initialization turn: recorded missing "idea below" after creating `goal-1/input.md`, `goal-1/plan.md`, and `goal-1/tasks.md`.
+  - Second continuation: Task 4 recorded no confirmed scope in `goal-1/scope.md` and requested the missing idea or explicit confirmation.
+  - Third continuation: current audit re-read `goal-1/input.md`, `goal-1/plan.md`, `goal-1/tasks.md`, and `goal-1/scope.md`; the same missing-scope condition remains.
+- Why meaningful progress is exhausted: further implementation would require inventing the omitted idea or treating repository acceptance docs as user intent without confirmation.
+- Required unblock input: provide the missing idea text, or explicitly confirm that the current repository's ResearchOps Gateway acceptance/review path is the intended scope.
+- Resolution: user explicitly confirmed the current repository's ResearchOps Gateway acceptance/review path as the intended scope.
+
+## Task 5: Run ResearchOps review status
+
+- Status: Completed
+- MAGI Review Brain notes:
+  - Current task: run the repository's review-status command for current handoff state.
+  - Smallest valid solution: execute `make review-status PYTHON=.venv/bin/python` and record the high-level result.
+  - Files allowed to modify: `goal-1/tasks.md`, optionally `goal-1/plan.md` if new risks appear.
+  - What can go wrong: local services may be down; `.venv` may be missing; command may reveal stale runtime state.
+  - Verification method: command exits successfully or failure is recorded with actionable output.
+  - Goal match: review-status is explicitly documented in the ResearchOps review packet.
+  - Task sizing: this is a single command/check task.
+- MAGI Execution Brain notes:
+  - Re-read `goal-1/input.md`, `goal-1/plan.md`, `goal-1/tasks.md`, and `goal-1/scope.md` before executing the task.
+  - Ran `make review-status PYTHON=.venv/bin/python`.
+- MAGI Evolution Brain notes:
+  - The command exited successfully and produced actionable handoff diagnostics.
+  - Current runtime is not ready: frontend is not ready, Go status fields are unknown, and overall `ready=false`.
+  - Local no-secret preflights are partially ready: Telegram, LLM, and Bitwarden local checks are ready; S3 local config is missing.
+  - Proceed to `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`, which is the documented primary no-secret acceptance path and can start/reuse the local stack.
+- Files allowed to modify:
+  - `goal-1/tasks.md`
+  - `goal-1/plan.md`
+- Verification method:
+  - `make review-status PYTHON=.venv/bin/python`
+- Validation evidence:
+  - `make review-status PYTHON=.venv/bin/python` exited with code 0.
+  - Output included `branch: feature/go-core-personal-assistant`, `worktree: dirty`, and `acceptance_command: make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`.
+  - Runtime readiness output included `python_executor_ready: true`, `frontend_ready: false`, `ready: false`, and `status_ok: false`.
+  - Go runtime status fields were `unknown`, including `go_config_python_executor_url`, LLM runtime readiness, memory runtime readiness, task totals, queue counts, and agent totals.
+  - Local preflight output included `telegram_local_ready: true`, `llm_local_ready: true`, `bitwarden_local_ready: true`, and `s3_local_ready: false`.
+  - S3 next step from output: set `RESEARCHOPS_S3_ENDPOINT`, `RESEARCHOPS_S3_BUCKET`, `RESEARCHOPS_S3_ACCESS_KEY_ID`, and `RESEARCHOPS_S3_SECRET_ACCESS_KEY` in ignored `.env`, then run `make s3-check`.
+- Residual risk:
+  - `acceptance-live` may need to restart or replace unmanaged services.
+  - S3 readiness may remain false without local S3 credentials, but the no-secret acceptance path may still be valid depending on current scripts.
+- Next step:
+  - If review-status is actionable, run `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`.
+
+## Task 6: Run no-secret acceptance-live
+
+- Status: Completed
+- MAGI Review Brain notes:
+  - Current task: run the primary no-secret acceptance command from `docs/REVIEW_PACKET.md`.
+  - Smallest valid solution: execute `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python` and record pass/fail output.
+  - Files allowed to modify: `goal-1/tasks.md`, `goal-1/plan.md`, and implementation files only if acceptance reveals a concrete defect to fix.
+  - What can go wrong: missing dependencies, stale services, runtime port conflicts, failing tests, frontend build/render failures, smoke failures.
+  - Verification method: command exits successfully, or failure is captured and converted into the next concrete task.
+  - Goal match: this is the primary ResearchOps Gateway acceptance path.
+  - Task sizing: one acceptance command; fixes, if needed, must become separate tasks.
+- MAGI Execution Brain notes:
+  - Re-read `goal-1/input.md`, `goal-1/plan.md`, `goal-1/tasks.md`, and `goal-1/scope.md` before executing the task.
+  - Ran `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`.
+  - The command failed during `local-start` before acceptance checks began.
+  - Diagnosed port `127.0.0.1:8000`: `/health` returned a `docforum-backend` response, while `/executor/capabilities` returned 404.
+  - `ss -ltnp` showed port 8000 owned by `python` pid `93200`, which appears unrelated to this repository's executor.
+- MAGI Evolution Brain notes:
+  - Acceptance did not run because the default Python executor port is occupied by another service.
+  - Do not kill the unrelated process; rerun acceptance with an alternate Python executor port and matching `PYTHON_EXECUTOR_URL`.
+  - This failure is an environment collision, not a ResearchOps code defect yet.
+- Files allowed to modify:
+  - `goal-1/tasks.md`
+  - `goal-1/plan.md`
+  - Defect-specific files only after a concrete acceptance failure is identified.
+- Verification method:
+  - `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`
+- Validation evidence:
+  - `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python` exited with code 2.
+  - Failure output: `python executor already ready: http://127.0.0.1:8000/health`, followed by `python executor capabilities endpoint is unavailable: http://127.0.0.1:8000/executor/capabilities`.
+  - `curl -sS -i http://127.0.0.1:8000/health` returned `{"status":"ok","service":"docforum-backend",...}`.
+  - `curl -sS -i http://127.0.0.1:8000/executor/capabilities` returned HTTP 404.
+  - `ss -ltnp '( sport = :8000 or sport = :18789 or sport = :5173 )'` showed `127.0.0.1:8000` owned by `python` pid `93200`.
+- Residual risk:
+  - Alternate ports may expose additional readiness or acceptance failures.
+- Next step:
+  - Run a comprehensive debug-review after Task 6, then rerun acceptance-live with an alternate Python executor port.
+
+## Comprehensive Debug-review After Task 6
+
+- Status: Completed
+- Scope:
+  - Goal drift
+  - Bugs
+  - Type checks
+  - Build
+  - Tests
+  - UX
+  - Security
+  - Data consistency
+  - Permissions
+  - Documentation
+  - Rollback
+  - File size
+  - Coupling
+  - Outline / Part / Contract consistency
+  - Next-task validity
+- Validation evidence:
+  - Goal drift: contained. Work stayed on the confirmed ResearchOps Gateway acceptance/review path.
+  - Bugs: no source code defect is proven yet; acceptance failed before checks due to a port collision with `docforum-backend`.
+  - Type checks: not reached by the failed acceptance attempt.
+  - Build: not reached by the failed acceptance attempt.
+  - Tests: not reached by the failed acceptance attempt.
+  - UX: not reached by the failed acceptance attempt.
+  - Security: no secrets were printed; the unrelated service response exposed only non-secret service identity.
+  - Data consistency: MAGI state files remain the only modified files.
+  - Permissions: no unrelated process was killed.
+  - Documentation: failure evidence is recorded in Task 6.
+  - Rollback: no runtime or implementation change was made by this task.
+  - File size: goal files remain well under the 600-line guidance.
+  - Coupling: no code coupling introduced.
+  - Outline / Part / Contract consistency: no outline plugin is needed for this environment-port workaround.
+  - Next-task validity: Task 7 should rerun the documented acceptance command with an alternate Python executor port so it starts the correct local executor.
+
+## Task 7: Rerun no-secret acceptance-live on alternate Python executor port
+
+- Status: Completed
+- MAGI Review Brain notes:
+  - Current task: rerun the primary acceptance path without conflicting with the unrelated service on port 8000.
+  - Smallest valid solution: execute acceptance-live with `PYTHON_EXECUTOR_PORT=18000` and `PYTHON_EXECUTOR_URL=http://127.0.0.1:18000`.
+  - Files allowed to modify: `goal-1/tasks.md`, `goal-1/plan.md`, and defect-specific files only if acceptance reveals a concrete project defect.
+  - What can go wrong: alternate port may be occupied; Go core may retain old executor URL; frontend or smoke checks may fail.
+  - Verification method: command exits successfully, or failure is captured and converted into the next focused task.
+  - Goal match: this continues the confirmed no-secret ResearchOps acceptance path while avoiding an unrelated port collision.
+  - Task sizing: one acceptance command with explicit environment override.
+- MAGI Execution Brain notes:
+  - Confirmed port `18000` was free before rerunning acceptance.
+  - Ran `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python PYTHON_EXECUTOR_PORT=18000 PYTHON_EXECUTOR_URL=http://127.0.0.1:18000`.
+  - The command started the local stack using Python executor `http://127.0.0.1:18000`, Go core `http://127.0.0.1:18789`, frontend `http://127.0.0.1:5173`, and Telegram bot.
+- MAGI Evolution Brain notes:
+  - No-secret acceptance passed on the alternate Python executor port.
+  - The prior default-port failure was confirmed as an environment port collision, not a project acceptance failure.
+  - S3 local preflight remains unconfigured and not ready, but it did not block the documented no-secret acceptance path.
+  - Next task should run final `review-status` with the same alternate `PYTHON_EXECUTOR_URL` to record current handoff state.
+- Files allowed to modify:
+  - `goal-1/tasks.md`
+  - `goal-1/plan.md`
+  - Defect-specific files only after a concrete acceptance failure is identified.
+- Verification method:
+  - `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python PYTHON_EXECUTOR_PORT=18000 PYTHON_EXECUTOR_URL=http://127.0.0.1:18000`
+- Validation evidence:
+  - `ss -ltnp '( sport = :18000 or sport = :18789 or sport = :5173 )'` showed port `18000` was free before the rerun.
+  - `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python PYTHON_EXECUTOR_PORT=18000 PYTHON_EXECUTOR_URL=http://127.0.0.1:18000` exited with code 0.
+  - Local stack startup output: Python executor ready at `http://127.0.0.1:18000/health`, Go core ready at `http://127.0.0.1:18789`, frontend ready at `http://127.0.0.1:5173/`, and Telegram bot started.
+  - `scripts/doctor.sh`: `workflow doctor ok`, `doctor ok`.
+  - Python tests: `20 passed in 3.01s`.
+  - Go tests: `go test ./...` passed across Go packages.
+  - Frontend build: `npm run build` completed successfully.
+  - Frontend render check: `frontend render check ok`.
+  - Telegram preflight: `ready: true`.
+  - LLM preflight: provider `openai-responses`, model `gpt-5.5`, `ready: true`.
+  - S3 preflight: `ready: false` because endpoint, bucket, and credentials are not configured.
+  - Bitwarden preflight: `ready: true`.
+  - Smoke: `smoke ok`.
+- Residual risk:
+  - `make handoff-check` still cannot be treated as the next gate while the MAGI `goal-1/` files are untracked and the command requires a clean worktree.
+  - S3 readiness requires local credentials if the user wants credentialed S3 acceptance.
+- Next step:
+  - Run final review-status using `PYTHON_EXECUTOR_URL=http://127.0.0.1:18000`.
+
+## Task 8: Run final review-status on accepted runtime
+
+- Status: Completed
+- MAGI Review Brain notes:
+  - Current task: capture final handoff state after the successful no-secret acceptance run.
+  - Smallest valid solution: run `make review-status` with the same alternate Python executor URL used for acceptance.
+  - Files allowed to modify: `goal-1/tasks.md`, optionally `goal-1/plan.md`.
+  - What can go wrong: runtime status may still report unmanaged services or S3 not ready; these should be recorded as handoff facts rather than hidden.
+  - Verification method: command exits and reports current service readiness and acceptance metadata.
+  - Goal match: this validates the ResearchOps Gateway handoff state after acceptance.
+  - Task sizing: single diagnostic command.
+- MAGI Execution Brain notes:
+  - Re-read `goal-1/input.md`, `goal-1/plan.md`, `goal-1/tasks.md`, and `goal-1/scope.md` before executing the task.
+  - Ran `make review-status PYTHON=.venv/bin/python PYTHON_EXECUTOR_PORT=18000 PYTHON_EXECUTOR_URL=http://127.0.0.1:18000`.
+- MAGI Evolution Brain notes:
+  - Final review-status is coherent with the successful acceptance run.
+  - The local stack is now managed and ready on the alternate Python executor URL.
+  - Go core correctly reports `go_config_python_executor_url: http://127.0.0.1:18000` and `go_config_python_executor_matches_expected: true`.
+  - Remaining handoff facts: S3 config is not ready without credentials, `final_user_acceptance_state` is still `pending`, and worktree is dirty because `goal-1/` is newly created.
+- Files allowed to modify:
+  - `goal-1/tasks.md`
+  - `goal-1/plan.md`
+- Verification method:
+  - `make review-status PYTHON=.venv/bin/python PYTHON_EXECUTOR_PORT=18000 PYTHON_EXECUTOR_URL=http://127.0.0.1:18000`
+- Validation evidence:
+  - `make review-status PYTHON=.venv/bin/python PYTHON_EXECUTOR_PORT=18000 PYTHON_EXECUTOR_URL=http://127.0.0.1:18000` exited with code 0.
+  - Output included `go_managed: true`, `python_executor_managed: true`, `frontend_managed: true`, and `telegram_bot_managed: true`.
+  - Readiness output included `python_executor_ready: true`, `frontend_ready: true`, `ready: true`, and `status_ok: true`.
+  - Runtime executor alignment output included `go_config_python_executor_url: http://127.0.0.1:18000` and `go_config_python_executor_matches_expected: true`.
+  - LLM runtime output included provider `openai-responses`, model `gpt-5.5`, and `llm_runtime_ready: true`.
+  - Memory runtime output included `memory_runtime_ready: true`, backend `sqlite`, and search `keyword`.
+  - Queue output included `pending=0`, `running=0`, `success=5`, `failed=0`, `canceled=2`, and `queue_worker_enabled: false`.
+  - Agent output included `agents_total: 6`, `agent_memory_status: Ready, empty`, `agent_s3_status: Needs config`, and `agent_bitwarden_status: SSH agent ready`.
+  - Local preflight output included `telegram_local_ready: true`, `llm_local_ready: true`, `bitwarden_local_ready: true`, and `s3_local_ready: false`.
+  - Output ended with `acceptance_command: make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python`, `review_packet: docs/REVIEW_PACKET.md`, `acceptance_audit: workflow/2026-05-19-go-core-personal-assistant/final/acceptance_audit.md`, and `final_user_acceptance_state: pending`.
+- Residual risk:
+  - S3 remains unconfigured for credentialed S3 checks.
+  - `make handoff-check` requires clean worktree and should not be treated as complete while `goal-1/` is untracked.
+  - Final user acceptance of the ResearchOps project remains pending per repository handoff docs.
+- Next step:
+  - Perform final MAGI completion audit.
+
+## Final MAGI Completion Audit
+
+- Status: Completed
+- Requirements audited:
+  - Use `magi_goal_runner` agent: satisfied by two read-only `magi_goal_runner` audit subagents recorded in Tasks 1-4 and plan context.
+  - Use `$magi-goal-workflow` skill: satisfied by creating and maintaining `goal-1/input.md`, `goal-1/plan.md`, and `goal-1/tasks.md` according to the skill's file-state workflow.
+  - Use `$outline-guided-incremental-agent-workflow` only as a plugin if complex: satisfied; no outline plugin was created because the confirmed scope did not require complex multi-part planning.
+  - Initialize goal from the idea: satisfied after user confirmed the current repository's ResearchOps Gateway acceptance/review path; this confirmation is recorded in `goal-1/scope.md` and Task 4.
+  - Continue MAGI three-brain cycles: satisfied through Tasks 1-8, each with Review, Execution, Evolution, allowed files, verification, evidence, residual risk, and next step.
+  - Run every-third-task comprehensive review: satisfied after Task 3 and Task 6.
+  - Follow the confirmed ResearchOps Gateway handoff path: satisfied by running review-status, diagnosing the default port collision, running no-secret acceptance-live on alternate executor port, and running final review-status on the accepted runtime.
+- Current authoritative evidence:
+  - `find goal-1 -maxdepth 2 -type f -printf '%p\n' | sort` returned only `goal-1/input.md`, `goal-1/plan.md`, `goal-1/scope.md`, and `goal-1/tasks.md`.
+  - No root-level outline files were created; repository root contains only `./goal-1` among MAGI goal artifacts.
+  - `make acceptance-live CHECK_LLM=0 PYTHON=.venv/bin/python PYTHON_EXECUTOR_PORT=18000 PYTHON_EXECUTOR_URL=http://127.0.0.1:18000` exited with code 0.
+  - Final `make review-status PYTHON=.venv/bin/python PYTHON_EXECUTOR_PORT=18000 PYTHON_EXECUTOR_URL=http://127.0.0.1:18000` exited with code 0 and reported `ready: true`, `status_ok: true`, managed services, and executor URL match.
+- Completion decision:
+  - Thread objective is complete for the confirmed scope.
+  - Remaining facts are handoff caveats, not blockers to this MAGI workflow: S3 credentials are not configured, final project user acceptance remains pending, and `goal-1/` is untracked.
